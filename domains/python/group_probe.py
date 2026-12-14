@@ -16,7 +16,8 @@ async def probe(msg):
 
 async def start():
     child=subprocess.Popen([sys.executable,'-c','import time; time.sleep(120)',str(root)])
-    evidence={'parent':os.getpid(),'child':child.pid,'group':os.getpgrp()}
+    witness=subprocess.Popen([sys.executable,'-c','import time; time.sleep(120)',str(root)])
+    evidence={'parent':os.getpid(),'child':child.pid,'witness':witness.pid,'group':os.getpgrp()}
     temp=root/'group.tmp';temp.write_text(json.dumps(evidence)+'\n');temp.replace(root/'group-executions.jsonl')
 
 asyncio.run(domain.run_async(on_start=start))

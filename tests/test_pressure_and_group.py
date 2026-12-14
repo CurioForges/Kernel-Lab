@@ -52,3 +52,12 @@ class GroupOracle(unittest.TestCase):
         with self.assertRaises(RuntimeError):check_group(12,13,12,{12:True,13:False},{12:True,13:True})
     def test_surviving_descendant(self):
         with self.assertRaises(AssertionError):check_group(12,13,12,{12:True,13:True},{12:True,13:False})
+
+    def test_pid_by_pid_stop_cannot_prove_group_stop(self):
+        with self.assertRaises(RuntimeError):
+            check_group(12,13,12,{12:True,13:True,14:False},{12:True,13:True,14:True},witness=14)
+    def test_whole_group_requires_witness_exit(self):
+        stopped={12:True,13:True,14:True}
+        with self.assertRaises(AssertionError):
+            check_group(12,13,12,stopped,{12:True,13:True,14:False},witness=14)
+        self.assertEqual(check_group(12,13,12,stopped,stopped,witness=14)['witness'],14)
