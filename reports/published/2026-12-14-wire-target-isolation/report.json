@@ -1,0 +1,543 @@
+{
+  "schema": 1,
+  "id": "2026-12-14-wire-target-isolation",
+  "recorded_at": "2026-12-14T15:54:13.692911+00:00",
+  "started_at": "2026-12-14T15:53:30.742798+00:00",
+  "finished_at": "2026-12-14T15:53:41.160989+00:00",
+  "state": "COMPLETED",
+  "qualification": "NOT_QUALIFIED",
+  "note": "Linux x86_64 PR20-head CI build; raw wire identity, verified target SIGKILL, invalid assembly, independent instances. Partial samples only.",
+  "manifest": {
+    "build_sha_declared": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
+    "kernel_sha256": "5f9dd18697684e86be2a3bd50eb28fc356fe2319a3f6204c6b48b6cf4c9f3269",
+    "wheel_sha256": "1ed05c200b0459a7f2f76f9df172dd8bd95e8674ba0400a842903c8a79ef01e2",
+    "kernel_version": "atelier-kernel 0.0.9",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "messages": 100,
+    "concurrency": 16,
+    "selected": [
+      "wire_identity",
+      "target_exit",
+      "invalid_attach",
+      "instance_isolation"
+    ],
+    "qualification": "NOT_QUALIFIED",
+    "started_at": "2026-12-14T15:53:30.742798+00:00",
+    "case_sources": {
+      "wire_identity": {
+        "scenarios/cases/wire_identity.py": "ddc33831388a32999341ab8ed69e3536b333c789c5aa60624b27b4d4fb3c0960",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/wire/identity.py": "bae71d53dde478c5ae794816c201d5f0075a3fc880c9f3c02185800bcc491889",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "oracles/identity.py": "d4e753d4bad9c09959c1f00d2de961eeee00d9c962a29c7fd5b0aecd52faff20",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "target_exit": {
+        "scenarios/cases/target_exit.py": "d11e06df1bd0bda6d7dabb57c272f9ee8be98d79cd420d3816f45241c361ba74",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "oracles/target_exit.py": "a50aa85030e01067165a46cdde198e4069ea3c7cc75d861ba44d86bd930b06fa",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "invalid_attach": {
+        "scenarios/cases/invalid_attach.py": "067e4716fd922c7b40bf95c7f7e90b09932e81ec87775e4f46ac57f695d2cd52",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "instance_isolation": {
+        "scenarios/cases/instance_isolation.py": "c302230e77481ed5fc428247e214ebd4303987ee3cfdecbc2b92f2046df74d1b",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "wire_identity",
+      "families": [
+        "B07",
+        "C02",
+        "C03",
+        "C05",
+        "C12"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "unique_durable_children": 5,
+        "actual_executions": 7,
+        "volatile_replayed": true,
+        "ephemeral_new_after_terminal": true,
+        "zero_seq_new": true,
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              4
+            ],
+            [
+              "target_invalid",
+              1
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 3.102,
+      "source_hashes": {
+        "scenarios/cases/wire_identity.py": "ddc33831388a32999341ab8ed69e3536b333c789c5aa60624b27b4d4fb3c0960",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/wire/identity.py": "bae71d53dde478c5ae794816c201d5f0075a3fc880c9f3c02185800bcc491889",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "oracles/identity.py": "d4e753d4bad9c09959c1f00d2de961eeee00d9c962a29c7fd5b0aecd52faff20",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "wire_identity.zip",
+        "sha256": "6e1e386b0d925767c6f96f49aa590ad0adbd10e9d433889b08902d16dc5df147",
+        "bytes": 4782,
+        "members": {
+          "client.jsonl": {
+            "sha256": "31f01bec6d8a073bb58504f5663c13b13a93f6c692ea62d084a8b5ad5efe5fb6",
+            "bytes": 12444
+          },
+          "kernel.log": {
+            "sha256": "9a2aec7461ff857a27e3b74c2d9852cd23b9a10801deda290dcf220ab35b1348",
+            "bytes": 2651
+          },
+          "ledger-extract.json": {
+            "sha256": "9312ca8a595e130edcd449fd89525218829c8db679243a8551a81dc3437c121e",
+            "bytes": 3248
+          },
+          "result.json": {
+            "sha256": "6a4047b2ea836551703926b122bc2506a97fb1c9686cc6b03b1083d0ee2ec9e2",
+            "bytes": 667
+          },
+          "wire-receipts.jsonl": {
+            "sha256": "a39cefe3375acc074d1bd26c0376500621c9318fe54dc1abf445734731fe7a73",
+            "bytes": 16202
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "650bac84cfbe7e614509c246738129c6eb101f903972c97bf8d27fdc3cbcbe1f",
+            "bytes": 956
+          },
+          "worker1-executions.jsonl": {
+            "sha256": "6a0bc14b0802d88315f236edc0eb720974a555a9e0636409b83fb6b65c953ec2",
+            "bytes": 159
+          }
+        }
+      }
+    },
+    {
+      "case": "target_exit",
+      "families": [
+        "D05",
+        "E05"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "fault_pid": 2817,
+        "message_id": "msg_1797263616754_5e3ca32bfa3846cd81196d69a8e22daa_00000000000000000004",
+        "reply": {
+          "logical_id": "logical_1797263616754_5e3ca32bfa3846cd81196d69a8e22daa_00000000000000000003",
+          "message_id": "msg_1797263616754_5e3ca32bfa3846cd81196d69a8e22daa_00000000000000000004",
+          "seq": 1,
+          "target": "worker0.echo",
+          "message_type": "Echo",
+          "policy": "durable",
+          "status": "execution_failed",
+          "data": {
+            "domain": "worker0",
+            "error": "target_domain_faulted",
+            "execution_outcome": "unknown",
+            "reason": "domain IPC closed: Ok(())"
+          },
+          "timestamp": 1797263616812
+        },
+        "audit": [
+          [
+            "execution_failed",
+            "{\"domain\":\"worker0\",\"error\":\"target_domain_faulted\",\"execution_outcome\":\"unknown\",\"reason\":\"domain IPC closed: Ok(())\"}"
+          ]
+        ],
+        "executions": [
+          {
+            "id": "kill-me",
+            "role": "worker0",
+            "generation": "old",
+            "message_id": "msg_1797263616754_5e3ca32bfa3846cd81196d69a8e22daa_00000000000000000004",
+            "mode": "sleep"
+          },
+          {
+            "id": "fresh",
+            "role": "worker0",
+            "generation": "replacement",
+            "message_id": "msg_1797263617828_5e3ca32bfa3846cd81196d69a8e22daa_00000000000000000008",
+            "mode": "echo"
+          }
+        ],
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              1
+            ],
+            [
+              "execution_failed",
+              1
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 2.205,
+      "source_hashes": {
+        "scenarios/cases/target_exit.py": "d11e06df1bd0bda6d7dabb57c272f9ee8be98d79cd420d3816f45241c361ba74",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "oracles/target_exit.py": "a50aa85030e01067165a46cdde198e4069ea3c7cc75d861ba44d86bd930b06fa",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "target_exit.zip",
+        "sha256": "cb46b81c89679b253acbda2778a384505baec17d79c456b230c4f029714b7f65",
+        "bytes": 4597,
+        "members": {
+          "before-crash.json": {
+            "sha256": "96e7f191082c479382f18b28e1416a5ab50be85aadd5f6073f8219e4684a50fb",
+            "bytes": 132
+          },
+          "client.jsonl": {
+            "sha256": "18ab3be2165f6b8abc42f0427b084191b6a7652499291d7d2405971c91ae1d2e",
+            "bytes": 12198
+          },
+          "faults.jsonl": {
+            "sha256": "37dc897f311bb9253a992d4fd3065048c1d3133593223a2004dbd341a10b0a37",
+            "bytes": 152
+          },
+          "interrupted-call.log": {
+            "sha256": "d30f44061ec8d3a8aaf78035d98cf9ae7f5b18e780785fa3cbd72baaee22fd71",
+            "bytes": 435
+          },
+          "kernel.log": {
+            "sha256": "6837677af7654c7a8b0c2f2049b9e6d3329a78fbfbd4aab1d6ccbbd685d5e95f",
+            "bytes": 1956
+          },
+          "ledger-extract.json": {
+            "sha256": "8e7ce1cfb81fb20076fe468f740fb35c1d1193096f637fbdee4c50b4e7720e5c",
+            "bytes": 1665
+          },
+          "result.json": {
+            "sha256": "863a93177149d0738e474a87c77be8d34ff2a66547a44602bd2ad45322c046b1",
+            "bytes": 1842
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "e16b0c766558aa7859b07eb3aa761a0eac155b41ccd3de6bc61eb619b89c23da",
+            "bytes": 333
+          }
+        }
+      }
+    },
+    {
+      "case": "invalid_attach",
+      "families": [
+        "A02",
+        "A03",
+        "J01",
+        "K08"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "rejections": [
+          {
+            "case": "duplicate",
+            "rc": 1,
+            "reply": {
+              "error": "already_attached",
+              "id": 2,
+              "message": "domain \"worker0\" is already running; use `update` to replace it",
+              "ok": false
+            },
+            "expected_error": "already_attached"
+          },
+          {
+            "case": "bad_name",
+            "rc": 1,
+            "reply": {
+              "error": "invalid_spec",
+              "id": 2,
+              "message": "[M1] invalid domain_id \"bad.name\": expected non-empty ASCII alphanumeric or '_'",
+              "ok": false
+            },
+            "expected_error": "invalid_spec"
+          },
+          {
+            "case": "bad_cwd",
+            "rc": 1,
+            "reply": {
+              "error": "invalid_spec",
+              "id": 2,
+              "message": "[M6] working_dir is not a directory: \"/mnt/data/lab-stage4-final/invalid_attach/missing-dir\"",
+              "ok": false
+            },
+            "expected_error": "invalid_spec"
+          },
+          {
+            "case": "reserved_env",
+            "rc": 1,
+            "reply": {
+              "error": "invalid_spec",
+              "id": 2,
+              "message": "[C1] ATELIER_IPC_* environment keys are reserved by the kernel",
+              "ok": false
+            },
+            "expected_error": "invalid_spec"
+          }
+        ],
+        "active_domains": [
+          {
+            "domain_id": "worker0",
+            "pid": 2915,
+            "restarts": 0,
+            "status": "active"
+          }
+        ],
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              2
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 1.076,
+      "source_hashes": {
+        "scenarios/cases/invalid_attach.py": "067e4716fd922c7b40bf95c7f7e90b09932e81ec87775e4f46ac57f695d2cd52",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "invalid_attach.zip",
+        "sha256": "6c58e0f8c0f1f0a846aabdf93d8e0b03ab38154778c050078d269cc1e852046a",
+        "bytes": 3675,
+        "members": {
+          "client.jsonl": {
+            "sha256": "ce6c6a1a3be36a4fcf241a9c334bbb56851bc22b27225f19624be0deb882a1d5",
+            "bytes": 8326
+          },
+          "kernel.log": {
+            "sha256": "4cba3c5edc06664e6d62ec4ee3677a53ac50cb3229161a2ed0e1c704d3c3b0b2",
+            "bytes": 788
+          },
+          "ledger-extract.json": {
+            "sha256": "dbaed26aa422cec58820cc7e2c54cc611e5f57d359f8557a8b6ce65431c56c82",
+            "bytes": 1578
+          },
+          "result.json": {
+            "sha256": "4a09709a8779d37cf6afc0dd5c861485cf60abe29e0f608ad11637d0a3954b2d",
+            "bytes": 1861
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "4b89aa60153bef18f67a2125c2344981d6a3c079c8a89bf8b2724ae5cdf52c21",
+            "bytes": 323
+          }
+        }
+      }
+    },
+    {
+      "case": "instance_isolation",
+      "families": [
+        "A10"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "first": {
+          "receipt": {
+            "logical_id": "logical_1797263621027_0080e91256564cf9aab4041dc67d23bb_00000000000000000003",
+            "message_id": "msg_1797263621027_0080e91256564cf9aab4041dc67d23bb_00000000000000000004",
+            "seq": 1,
+            "target": "worker0.echo",
+            "message_type": "Echo",
+            "policy": "durable",
+            "status": "completed",
+            "data": {
+              "generation": "first",
+              "id": "only-first",
+              "role": "worker0"
+            },
+            "timestamp": 1797263621040
+          },
+          "executions": [
+            {
+              "id": "only-first",
+              "role": "worker0",
+              "generation": "first",
+              "message_id": "msg_1797263621027_0080e91256564cf9aab4041dc67d23bb_00000000000000000004",
+              "mode": "store"
+            }
+          ],
+          "storage": [
+            [
+              "only-first"
+            ]
+          ],
+          "ledger": {
+            "integrity": [
+              [
+                "ok"
+              ]
+            ],
+            "audit": [
+              [
+                "completed",
+                2
+              ]
+            ],
+            "duplicate_terminal": [],
+            "live": 0,
+            "outbox": 0
+          }
+        },
+        "second": {
+          "receipt": {
+            "logical_id": "logical_1797263621050_54bd5122c1cc4fb08745141e74300f90_00000000000000000003",
+            "message_id": "msg_1797263621050_54bd5122c1cc4fb08745141e74300f90_00000000000000000004",
+            "seq": 1,
+            "target": "worker0.echo",
+            "message_type": "Echo",
+            "policy": "durable",
+            "status": "completed",
+            "data": {
+              "generation": "second",
+              "id": "only-second",
+              "role": "worker0"
+            },
+            "timestamp": 1797263621061
+          },
+          "executions": [
+            {
+              "id": "only-second",
+              "role": "worker0",
+              "generation": "second",
+              "message_id": "msg_1797263621050_54bd5122c1cc4fb08745141e74300f90_00000000000000000004",
+              "mode": "store"
+            }
+          ],
+          "storage": [
+            [
+              "only-second"
+            ]
+          ],
+          "ledger": {
+            "integrity": [
+              [
+                "ok"
+              ]
+            ],
+            "audit": [
+              [
+                "completed",
+                2
+              ]
+            ],
+            "duplicate_terminal": [],
+            "live": 0,
+            "outbox": 0
+          }
+        },
+        "first_survives_second_exit": true
+      },
+      "elapsed_seconds": 2.217,
+      "source_hashes": {
+        "scenarios/cases/instance_isolation.py": "c302230e77481ed5fc428247e214ebd4303987ee3cfdecbc2b92f2046df74d1b",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "instance_isolation.zip",
+        "sha256": "6e2ea460228de3c0e7a5b229313581fb5e992e298faf030548011186bde2a7f8",
+        "bytes": 5600,
+        "members": {
+          "client.jsonl": {
+            "sha256": "cb40a9e9b16cea66a3bf78eba4d30ba7f8a5bbc9c183e628fe41caa9c7a33691",
+            "bytes": 7357
+          },
+          "kernel.log": {
+            "sha256": "18a38c1c5ae16e609290753b96d99ae385a048ac50b647f641e8d785c2eb0eb9",
+            "bytes": 796
+          },
+          "ledger-extract.json": {
+            "sha256": "35ab696952cd86a7ea355ff6c1470289a0edf89b77b0abde4d80c0e0f8587be0",
+            "bytes": 2928
+          },
+          "result.json": {
+            "sha256": "577a314a2dc94579ece62c243e35092acc9e537041558ec8aa83c3fb754607aa",
+            "bytes": 2522
+          },
+          "second-client-receipts.jsonl": {
+            "sha256": "edde0fd504dd0d4f33012bc7348f0d4a4a81b3066e40088ab7a58e775e7842bb",
+            "bytes": 8181
+          },
+          "second-ledger-receipts.jsonl": {
+            "sha256": "1432796083ad4325f2a640ea3d0facc5e1e228e0d3e008724bdd3ff1cdad2b43",
+            "bytes": 853
+          },
+          "second-worker0-executions.jsonl": {
+            "sha256": "c1e54ee2d5005215b6ddc6c62fbc2f329bb1e11d7c29216abf7b666bb31c5cf4",
+            "bytes": 171
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "54d920da6f0d9b037815f1b60ba67ea3299582fba7718cf74eeb0f3d033f4895",
+            "bytes": 344
+          }
+        }
+      }
+    }
+  ],
+  "publication_scope": "Synthetic run. Exact selected log/receipt/fault files, read-only SQL extract, result JSON and hashed test sources. Raw DB/WAL, env and object payloads excluded. Export is not an independent third-party attestation."
+}
