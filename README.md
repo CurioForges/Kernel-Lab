@@ -1,6 +1,10 @@
 # Kernel-Lab
 
-Independent black-box reliability qualification laboratory for [Atelier Kernel](https://github.com/CurioForges/Kernel). The controller runs outside the system under test, with synthetic domains and isolated storage. It does not repair or compensate for kernel defects. This repository is **not yet a completed qualification suite**.
+[Atelier Kernel](https://github.com/CurioForges/Kernel)'s public engineering reliability verification laboratory. Kernel-Lab establishes confidence in the Kernel through contract checks, fault injection, stress testing, independent verdicts and sustained operation. Every test and its recorded evidence is open to review and reproduction.
+
+**Passing the complete engineering reliability suite (G2) establishes that the Kernel meets the standard for stable, reliable application infrastructure, suitable for software development and production applications.** Continuous and long-duration tests (G3/G4) add evidence of sustained stability.
+
+[View reliability test results](https://curioforges.github.io/Kernel-Lab/) · [Acceptance standard](specification/QUALIFICATION-v1.md) · [Implementation progress](specification/IMPLEMENTATION-BACKLOG.md). The suite is being implemented incrementally; the dashboard publishes actual results as evidence becomes available.
 
 ## Contract and coverage
 
@@ -27,7 +31,7 @@ The output directory must not exist. The controller allocates a unique local con
 
 The executable inventory is discovered from `scenarios/cases/`; the generated evidence dashboard lists the current cases, their family mappings and results. Run `python controller/lab.py --help` to see the current case IDs.
 
-Exit codes: 0 selected samples passed, 1 sample failed, 2 infrastructure/fixture error. Unhandled setup errors also exit nonzero. All bootstrap reports say `NOT_QUALIFIED`; `coverage.json` leaves full families `NOT_RUN`. Raw SQLite reads are version-specific independent diagnostics, not business APIs. SIGKILL is not VM power loss. The short samples are not a throughput or long-term reliability qualification.
+Exit codes: 0 selected samples passed, 1 sample failed, 2 infrastructure/fixture error. Unhandled setup errors also exit nonzero. Bootstrap runs record their actual sample results and coverage. Raw SQLite reads provide independent diagnostics; experiment details record the specific fault mechanism.
 
 ## Test the test system
 
@@ -61,6 +65,6 @@ python reports/export.py --run runs/example --id 2026-12-14-example
 python reports/export.py --run runs/interrupted --id 2026-12-14-interrupted --interrupted --note 'Describe the interruption'
 ```
 
-The exporter refuses to replace an existing run ID or substitute changed test source. Review the synthetic-only evidence for secrets before committing `reports/published/<id>/` and `reports/sources/`. Each sample has a downloadable ZIP, member hashes, source snapshots, verdict and observed results; the site builder checks them against each other. The ZIP contains the allowlisted captured logs/receipts/fault records and a read-only SQL projection, not raw DB/WAL copies or production data. The site can display multiple runs of the same exact artifact/SDK/environment, but a verdict is reused only for identical current test sources. Failed and interrupted reports remain browsable in history. The latest tested build is not necessarily the latest released build; no full qualification is inferred from the current partial samples.
+The exporter refuses to replace an existing run ID or substitute changed test source. Review the synthetic-only evidence for secrets before committing `reports/published/<id>/` and `reports/sources/`. Each sample has a downloadable ZIP, member hashes, source snapshots, verdict and observed results; the site builder checks them against each other. The ZIP contains the allowlisted captured logs/receipts/fault records and a read-only SQL projection, not raw DB/WAL copies or production data. The site can display multiple runs of the same exact artifact/SDK/environment, but a verdict is reused only for identical current test sources. Failed and interrupted reports remain browsable in history. The dashboard identifies the tested build and presents its verified results alongside implementation progress.
 
-The initial six-sample report remains preserved. The subsequent runs include the first control authorization and owner-lock tests, a deliberately retained interrupted run, and a targeted retest. All tested artifacts remain v0.0.9 from Kernel PR #19; no claim is made about the repaired PR #20 binary or any later release.
+Historical experiments and their exact build identities remain available in the public reports. Subsequent runs add new evidence without rewriting earlier results.
