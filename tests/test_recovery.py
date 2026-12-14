@@ -19,3 +19,8 @@ class RecoveryOracleTests(unittest.TestCase):
         with self.assertRaises(AssertionError): recovered(dict(self.after,audit=[('completed','{}')]),self.executions,'m')
     def test_replay(self):
         with self.assertRaises(AssertionError): recovered(self.after,self.executions*2,'m')
+    def test_half_commit_from_failed_outbox_delete(self):
+        for state in (dict(self.before, live=[]), dict(self.before, audit=self.after['audit']),
+                      dict(self.before, outbox=[])):
+            with self.subTest(state=state), self.assertRaises(AssertionError):
+                unchanged(self.before,state)
