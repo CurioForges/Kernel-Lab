@@ -1,6 +1,10 @@
 import copy
 import hashlib
+import subprocess
 import unittest
+from pathlib import Path
+from unittest.mock import Mock
+from scenarios.cases.durable_backpressure import probe_while_paused
 from oracles.backpressure import check_pressure
 from oracles.process_group import check_group
 
@@ -19,6 +23,13 @@ class PressureOracle(unittest.TestCase):
     def test_probe(self):
         self.paused['probe_completed']=False
         with self.assertRaises(AssertionError):self.check()
+    def test_live_probe_timeout_is_verdict_and_is_journaled(self):
+        lab=Mock(root=Path('/not-written'))
+        lab.call_args=Mock(return_value=['call'])
+        lab.cli.side_effect=subprocess.TimeoutExpired('call',5)
+        with self.assertRaisesRegex(AssertionError,'unrelated domain'):
+            probe_while_paused(lab,48,3*1024*1024,0)
+        self.assertTrue(lab.save.call_args.args[1]['probe_timed_out'])
     def test_duplicate(self):
         self.delivery+=copy.deepcopy(self.delivery)
         with self.assertRaises(AssertionError):self.check()

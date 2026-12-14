@@ -2,10 +2,15 @@
 import collections
 import hashlib
 
-def check_pressure(n,size,paused,delivered,receipts,audit,snap):
+def check_paused(paused):
+    # Durable rows are persisted on admission, not on transient-memory overflow.
     if paused['bytes']<=2*1024*1024 or paused['read_count']!=0:
-        raise RuntimeError('overflow cutpoint not established')
+        raise RuntimeError('durable backlog and pause not established')
     assert paused['probe_completed'], 'unrelated domain failed under load'
+
+
+def check_pressure(n,size,paused,delivered,receipts,audit,snap):
+    check_paused(paused)
     expected=[hashlib.sha256((f'{i:08d}|'+'x'*size)[:size].encode()).hexdigest() for i in range(n)]
     assert [r['index'] for r in delivered]==list(range(n)), 'lost, duplicated or reordered delivery'
     assert [r['sha256'] for r in delivered]==expected, 'payload corruption'
