@@ -11,11 +11,14 @@ import sys
 import time
 import traceback
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
-from oracles.ledger import executions, query, snapshot, check_load
+from scenarios.registry import discover
+
+CASES = discover(REPO)
 
 
 def emit(path, row):
@@ -35,6 +38,8 @@ def sha(path):
 
 
 class Lab:
+    save = staticmethod(save)
+
     def __init__(self, args, root, sdk):
         self.args, self.root, self.sdk = args, root, sdk
         root.mkdir()
@@ -129,119 +134,6 @@ class Lab:
                 self.p.wait(timeout=15)
 
 
-def require(result, status):
-    rc, reply = result
-    assert reply.get("status") == status and (rc == 0) == (status == "completed"), result
-    return reply
-
-
-def admission(lab):
-    lab.attach("worker0")
-    require(lab.call("worker0.echo", "Echo", {"id": 42, "mode": "echo"}), "contract_invalid")
-    require(lab.echo("wrong-type", kind="Wrong"), "contract_invalid")
-    require(lab.echo("missing", target="absent.echo"), "target_invalid")
-    require(lab.echo("bad-result", "bad_result"), "response_contract_invalid")
-    require(lab.echo("exception", "raise"), "execution_failed")
-    require(lab.echo("good"), "completed")
-    actual = sorted(x["id"] for x in executions(lab.root))
-    assert actual == ["bad-result", "exception", "good"], actual
-    return {"executions": actual, "ledger": snapshot(lab.db)}
-
-
-def load(lab):
-    for name in ("worker0", "worker1", "driver"):
-        lab.attach(name)
-    require(lab.call("driver.batch", "Batch", {"n": lab.args.messages, "concurrency": lab.args.concurrency}), "completed")
-    return check_load(lab.root, lab.db, lab.args.messages)
-
-
-def storage(lab):
-    lab.attach("worker0")
-    expected = {"store-" + str(i) for i in range(20)}
-    for ident in sorted(expected):
-        require(lab.echo(ident, "store"), "completed")
-    lab.kill("after confirmed storage writes")
-    lab.start()
-    lab.attach("worker0", "restarted")
-    r = require(lab.call("worker0.read", "Read", {}), "completed")
-    actual = {x["record_id"] for x in r["data"]["items"]}
-    stored = {x[0] for x in query(lab.db, "SELECT record_id FROM store_worker0 WHERE category='proof'")}
-    assert actual == stored == expected, (actual, stored)
-    return {"confirmed": len(expected), "recovered": len(stored), "ledger": snapshot(lab.db)}
-
-
-def rolling(lab):
-    lab.attach("worker0")
-    assert require(lab.echo("old"), "completed")["data"]["generation"] == "old"
-    assert lab.attach("worker0", "new", update=True)[0] == 0
-    assert require(lab.echo("new"), "completed")["data"]["generation"] == "new"
-    assert lab.attach("worker0", "fail", update=True)[0] != 0
-    assert require(lab.echo("after-failure"), "completed")["data"]["generation"] == "new"
-    assert [(x["id"], x["generation"]) for x in executions(lab.root)] == [("old", "old"), ("new", "new"), ("after-failure", "new")]
-    return {"executions": executions(lab.root), "ledger": snapshot(lab.db)}
-
-
-def crash(lab):
-    lab.attach("worker0")
-    with (lab.root / "interrupted-call.log").open("wb") as out:
-        caller = subprocess.Popen([str(lab.args.kernel), *lab.call_args("worker0.echo", "Echo", {"id": "crash", "mode": "sleep"})],
-                                  cwd=lab.root, env=lab.env, stdout=out, stderr=out)
-        try:
-            deadline = time.monotonic() + 15
-            while time.monotonic() < deadline:
-                rows = executions(lab.root)
-                if rows:
-                    mid = rows[0]["message_id"]
-                    if query(lab.db, "SELECT status FROM messages WHERE message_id=?", (mid,)) == [("started",)] and query(lab.db, "SELECT count(*) FROM kernel_outbox WHERE delivery_id=?", (mid,))[0][0] > 0:
-                        break
-                time.sleep(.05)
-            else:
-                raise RuntimeError("fault cutpoint not reached: started + independent execution + persisted outbox")
-            save(lab.root / "before-crash.json", {"message_id": mid, "status": "started", "outbox": query(lab.db, "SELECT count(*) FROM kernel_outbox WHERE delivery_id=?", (mid,))[0][0]})
-            lab.kill("started with persisted outbox")
-        finally:
-            if caller.poll() is None:
-                try:
-                    caller.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    caller.kill()
-                    caller.wait(timeout=5)
-    checks = []
-    for i in range(2):
-        lab.start()
-        lab.attach("worker0", "restart" + str(i))
-        require(lab.echo("fresh-" + str(i)), "completed")
-        audit = query(lab.db, "SELECT status,data FROM audit WHERE message_id=?", (mid,))
-        assert len(audit) == 1 and audit[0][0] == "execution_failed", audit
-        assert json.loads(audit[0][1])["error"] == "kernel_restarted_with_inflight_delivery", audit
-        assert json.loads(audit[0][1])["execution_outcome"] == "unknown", audit
-        assert not query(lab.db, "SELECT message_id FROM messages WHERE message_id=?", (mid,))
-        assert sum(x["id"] == "crash" for x in executions(lab.root)) == 1, "old message replayed"
-        checks.append({"restart": i + 1, "old_outbox": query(lab.db, "SELECT count(*) FROM kernel_outbox WHERE delivery_id=?", (mid,))[0][0], "ledger": snapshot(lab.db)})
-        save(lab.root / "recovery-checks.json", checks)
-        if i == 0:
-            lab.kill("second restart to verify stale outbox remains cleared")
-    assert all(c["old_outbox"] == 0 and c["ledger"]["outbox"] == 0 for c in checks), checks
-    return checks
-
-
-def objects(lab):
-    expected = hashlib.sha256(bytes(range(256)) * 32768).hexdigest()
-    lab.attach("worker0")
-    wanted = {"size": 8388608, "sha256": expected}
-    assert require(lab.call("worker0.file", "File", {"write": True}), "completed")["data"] == wanted
-    lab.kill("after confirmed object put")
-    lab.start()
-    lab.attach("worker0", "restarted")
-    actual = require(lab.call("worker0.file", "File", {"write": False}), "completed")["data"]
-    assert actual == wanted, actual
-    return actual
-
-
-CASES = {"admission": (["B05", "B06", "C08"], admission), "load": (["C01"], load),
-         "storage": (["F01"], storage), "rolling": (["J03", "J04"], rolling),
-         "crash": (["D05", "D08"], crash), "objects": (["G07"], objects)}
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -265,15 +157,18 @@ def main():
     manifest = {"build_sha_declared": a.build_sha, "kernel_sha256": sha(a.kernel), "wheel_sha256": sha(a.wheel),
                 "kernel_version": subprocess.check_output([str(a.kernel), "--version"], text=True).strip(),
                 "platform": platform.platform(), "python": sys.version, "messages": a.messages,
-                "concurrency": a.concurrency, "selected": list(dict.fromkeys(a.case or CASES)), "qualification": "NOT_QUALIFIED"}
+                "concurrency": a.concurrency, "selected": list(dict.fromkeys(a.case or CASES)), "qualification": "NOT_QUALIFIED",
+                "started_at": datetime.now(timezone.utc).isoformat(),
+                "case_sources": {name: CASES[name]["source_hashes"] for name in list(dict.fromkeys(a.case or CASES))}}
     save(a.output / "manifest.json", manifest)
     subprocess.run([sys.executable, "-m", "pip", "install", "--no-deps", "--no-index", "--target", str(sdk), str(a.wheel)], check=True)
     results = []
     for name in manifest["selected"]:
-        families, run = CASES[name]
+        case = CASES[name]
+        families, run = case["families"], case["run"]
         lab = Lab(a, a.output / name, sdk)
         started = time.monotonic()
-        result = {"case": name, "families": families, "scope": "partial family sample", "status": "INFRA_ERROR"}
+        result = {"case": name, "families": families, "scope": case["scope"], "status": "INFRA_ERROR"}
         try:
             lab.start()
             result.update(status="PASS", evidence=run(lab))
@@ -295,7 +190,7 @@ def main():
     catalog = json.loads((REPO / "scenarios/catalog.json").read_text(encoding="utf-8"))
     coverage = [{"family": c["id"], "status": "NOT_RUN", "samples": [{"case": r["case"], "status": r["status"]} for r in results if c["id"] in r["families"]]} for c in catalog]
     save(a.output / "coverage.json", coverage)
-    save(a.output / "summary.json", {"qualification": "NOT_QUALIFIED", "results": results})
+    save(a.output / "summary.json", {"qualification": "NOT_QUALIFIED", "finished_at": datetime.now(timezone.utc).isoformat(), "results": results})
     (a.output / "report.md").write_text("# Bootstrap evidence (not qualification)\n\n" + "\n".join("- " + r["case"] + ": " + r["status"] for r in results) + "\n\nFull families remain NOT_RUN.\n", encoding="utf-8")
     return 2 if any(r["status"] == "INFRA_ERROR" for r in results) else int(any(r["status"] == "FAIL" for r in results))
 

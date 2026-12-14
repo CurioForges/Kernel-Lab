@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "id": "2026-12-14-targeted-retest",
+  "recorded_at": "2026-12-14T13:03:49.528252+00:00",
+  "started_at": "2026-12-14T13:01:55.029666+00:00",
+  "finished_at": "2026-12-14T13:02:13.052610+00:00",
+  "state": "COMPLETED",
+  "qualification": "NOT_QUALIFIED",
+  "note": "Bounded read-only reconnect in control_auth and specific lock-rejection assertion in owner_lock. Targeted retest; not a full suite.",
+  "manifest": {
+    "build_sha_declared": "1ae6c9d39cef891a0faf7236f57530c188020844",
+    "kernel_sha256": "17d975a6f0f0b06d413b78c999b35bbdd6d46170142aa251e50fb7477a25eb90",
+    "wheel_sha256": "2670e0f111ae2be0531f3fb47dfc594e5a877bac9f6116b7dcfed80005ef398e",
+    "kernel_version": "atelier-kernel 0.0.9",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "messages": 1000,
+    "concurrency": 32,
+    "selected": [
+      "control_auth",
+      "owner_lock",
+      "rolling",
+      "storage"
+    ],
+    "qualification": "NOT_QUALIFIED",
+    "started_at": "2026-12-14T13:01:55.029666+00:00",
+    "case_sources": {
+      "control_auth": {
+        "scenarios/cases/control_auth.py": "29a55bbd4ba242b8748c92aa9d505a1f17580438852c4df40bcc44ceb6943278",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "owner_lock": {
+        "scenarios/cases/owner_lock.py": "5b45db75bf971757e83bb2de7bd5eb5ee28bd4c897c4b7bc2199fcd587264c4d",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "rolling": {
+        "scenarios/cases/rolling.py": "a3ba07c54f92ae4b4cc6c98fc6ea7517dc8d9ed696dc1dd5ed35ec72e9934d7b",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "storage": {
+        "scenarios/cases/storage.py": "4fe9fbce6c9086185bb60fadbd68c1f542841a2768c4cb264eea5e77e50f3c6c",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "control_auth",
+      "families": [
+        "K07"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "unauthenticated": "unauthorized",
+        "wrong_token": "unauthorized",
+        "authorized": true,
+        "domain_count": 1,
+        "transport_contention": 0,
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              1
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 1.759,
+      "source_hashes": {
+        "scenarios/cases/control_auth.py": "29a55bbd4ba242b8748c92aa9d505a1f17580438852c4df40bcc44ceb6943278",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "control_auth.zip",
+        "sha256": "0879808e88fb96183c71a809ef3664fc9b88a2929638f8fb983bb13273e0df86",
+        "bytes": 3500,
+        "members": {
+          "client.jsonl": {
+            "sha256": "2fdad810a4aa223452c7fec9f0d09e31c717fdb95565bd6a569412075640b99b",
+            "bytes": 8148
+          },
+          "control-auth.json": {
+            "sha256": "fe967c513bac8305e913f12196afeb3bddf477446afb2438b43fb618b1d6fd3a",
+            "bytes": 986
+          },
+          "kernel.log": {
+            "sha256": "8e7525f86ecf6b2d19fd15882959048ea97912ba4e5496a966400bebf3634d18",
+            "bytes": 783
+          },
+          "ledger-extract.json": {
+            "sha256": "2bdd0d6ac268ba74e738d1c45cf1ae98779b5d24da73000289903bd3fb700964",
+            "bytes": 1025
+          },
+          "result.json": {
+            "sha256": "167801020f83bc341cc46107350e0ffebcecbd3ae57d1ece77e2d367b48b6ecc",
+            "bytes": 552
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "b0fe871cfce55a66bcc50208f2b631eacdfa16e05d5cd1066a6e7d179a97c822",
+            "bytes": 171
+          }
+        }
+      }
+    },
+    {
+      "case": "owner_lock",
+      "families": [
+        "A09"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "rejections": [
+          {
+            "alias": false,
+            "exit": 1,
+            "output": "Error: Io(Custom { kind: Other, error: \"cannot acquire exclusive kernel database owner for /mnt/data/lab-next-retest/owner_lock/ledger.db: lock acquisition failed because the operation would block\" })\n"
+          },
+          {
+            "alias": true,
+            "exit": 1,
+            "output": "Error: Io(Custom { kind: Other, error: \"cannot acquire exclusive kernel database owner for /mnt/data/lab-next-retest/owner_lock/ledger.db: lock acquisition failed because the operation would block\" })\n"
+          }
+        ],
+        "recovered": 2,
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              3
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 3.745,
+      "source_hashes": {
+        "scenarios/cases/owner_lock.py": "5b45db75bf971757e83bb2de7bd5eb5ee28bd4c897c4b7bc2199fcd587264c4d",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "owner_lock.zip",
+        "sha256": "137de8a50499946f5509c1eb2989cb7a81a7247266e6053d0a67bd74fe102b50",
+        "bytes": 4559,
+        "members": {
+          "client.jsonl": {
+            "sha256": "65369843b38fa8e3118f9cb354ec27adc8bab16bc3030fd7a12a2f3e2a13d288",
+            "bytes": 18193
+          },
+          "faults.jsonl": {
+            "sha256": "b8e496c02014be23496fb913b433d0508875c61b3d84cd429afdb76f7fa6e038",
+            "bytes": 92
+          },
+          "kernel.log": {
+            "sha256": "6c53430f628e2d8c6d9a253b688528f36c796e2f8c800d4eae0e148e357b1f6c",
+            "bytes": 2180
+          },
+          "ledger-extract.json": {
+            "sha256": "6c445dae256256029d8cbc9d982d751996c964ca52519e20a49f4900d3655049",
+            "bytes": 3779
+          },
+          "owner-attempts.json": {
+            "sha256": "76234178b16a0d5dae603a90b3a8ece4932d72cb0df7c6823a4b9bac09a4a7b4",
+            "bytes": 532
+          },
+          "result.json": {
+            "sha256": "6c28f731c03f4696b62dba1bbac745d03fb56212bd45f3f97a2082826e8f7af7",
+            "bytes": 1013
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "34d7ba024b28f9dae4ccc6d4fb375d392cf44fdadebd1231c0feb5abad23eabd",
+            "bytes": 346
+          }
+        }
+      }
+    },
+    {
+      "case": "rolling",
+      "families": [
+        "J03",
+        "J04"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "executions": [
+          {
+            "id": "old",
+            "role": "worker0",
+            "generation": "old",
+            "message_id": "msg_1797253324485_24797dee92f84a7e878bf81096bb159b_00000000000000000004",
+            "mode": "echo"
+          },
+          {
+            "id": "new",
+            "role": "worker0",
+            "generation": "new",
+            "message_id": "msg_1797253326972_24797dee92f84a7e878bf81096bb159b_00000000000000000008",
+            "mode": "echo"
+          },
+          {
+            "id": "after-failure",
+            "role": "worker0",
+            "generation": "new",
+            "message_id": "msg_1797253328711_24797dee92f84a7e878bf81096bb159b_00000000000000000012",
+            "mode": "echo"
+          }
+        ],
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              3
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 5.807,
+      "source_hashes": {
+        "scenarios/cases/rolling.py": "a3ba07c54f92ae4b4cc6c98fc6ea7517dc8d9ed696dc1dd5ed35ec72e9934d7b",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "rolling.zip",
+        "sha256": "a8a3cbca11d2f159ed77d1f948e749e714ff2dd9ebf3be1136bdbab0e0343b96",
+        "bytes": 4155,
+        "members": {
+          "client.jsonl": {
+            "sha256": "ebaaee5e4ff84b3f2655166a769502a5f36f29982089a2725d98b055ec0a7b45",
+            "bytes": 10071
+          },
+          "kernel.log": {
+            "sha256": "57d587250e05342242c82a95a504ed5eec876ac13503670fa8baf55cdbe3cefa",
+            "bytes": 5202
+          },
+          "ledger-extract.json": {
+            "sha256": "03e61369ef912d95bcbaaef5bafe43158e70d18576776ed3da4bac3741778d59",
+            "bytes": 2143
+          },
+          "result.json": {
+            "sha256": "3845b13741b5d44d8165dca81cef7cbdbeb01c3e25b6090828508e5f49159af4",
+            "bytes": 1084
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "e27c32a2569380a7024f6aa3dc5bc39123b79773363279332eb8fb54e98948e3",
+            "bytes": 487
+          }
+        }
+      }
+    },
+    {
+      "case": "storage",
+      "families": [
+        "F01"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "confirmed": 20,
+        "recovered": 20,
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              21
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 4.286,
+      "source_hashes": {
+        "scenarios/cases/storage.py": "4fe9fbce6c9086185bb60fadbd68c1f542841a2768c4cb264eea5e77e50f3c6c",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "storage.zip",
+        "sha256": "07ba9307233467f0fcf05dcc8b8779f3394fb667b96ba69bc4fccadb563b9094",
+        "bytes": 6219,
+        "members": {
+          "client.jsonl": {
+            "sha256": "44c6ccef6f96aab0dca85ca55d8b6adc1621bfdf72f1b43770d157c597059a44",
+            "bytes": 35012
+          },
+          "faults.jsonl": {
+            "sha256": "8d7c5e82e264b44c9fd09a67ad88a491fae29a4bd2eb60249d6422f5bdff466e",
+            "bytes": 89
+          },
+          "kernel.log": {
+            "sha256": "8bd4c486ed78636b06bb2a44cf484d02ff108bcb89d12affafe94494e8c310a9",
+            "bytes": 973
+          },
+          "ledger-extract.json": {
+            "sha256": "5032ccd1edffa3001ddde410bf15093b90d4556c6a3f91d2ff946db8812ca764",
+            "bytes": 27579
+          },
+          "result.json": {
+            "sha256": "666010f6ff87ec5ff3317ebffda8c07a8c8bdf07575b5d4d689170b04ce90396",
+            "bytes": 438
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "72b5b90718510999861c5c693fdf53e13c96b4dfe4effcca0db47bb0084dd3fb",
+            "bytes": 3290
+          }
+        }
+      }
+    }
+  ],
+  "publication_scope": "Synthetic run. Exact selected log/receipt/fault files, read-only SQL extract, result JSON and hashed test sources. Raw DB/WAL, env and object payloads excluded. Export is not an independent third-party attestation."
+}
