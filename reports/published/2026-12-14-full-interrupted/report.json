@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "id": "2026-12-14-full-interrupted",
+  "recorded_at": "2026-12-14T13:03:48.015373+00:00",
+  "started_at": "2026-12-14T13:00:19.984135+00:00",
+  "finished_at": null,
+  "state": "INTERRUPTED",
+  "qualification": "NOT_QUALIFIED",
+  "note": "External tool timeout during owner_lock; only completed journal records are counted. Control auth transport contention retained as INFRA_ERROR. Isolated residual processes were cleaned after timeout.",
+  "manifest": {
+    "build_sha_declared": "1ae6c9d39cef891a0faf7236f57530c188020844",
+    "kernel_sha256": "17d975a6f0f0b06d413b78c999b35bbdd6d46170142aa251e50fb7477a25eb90",
+    "wheel_sha256": "2670e0f111ae2be0531f3fb47dfc594e5a877bac9f6116b7dcfed80005ef398e",
+    "kernel_version": "atelier-kernel 0.0.9",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "messages": 1000,
+    "concurrency": 32,
+    "selected": [
+      "admission",
+      "control_auth",
+      "crash",
+      "load",
+      "objects",
+      "owner_lock",
+      "rolling",
+      "storage"
+    ],
+    "qualification": "NOT_QUALIFIED",
+    "started_at": "2026-12-14T13:00:19.984135+00:00",
+    "case_sources": {
+      "admission": {
+        "scenarios/cases/admission.py": "cc7ce87ca4ffc8904cd825e47a5d4cfb9b6b12387932dc53fefaf5ebce02bcea",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "control_auth": {
+        "scenarios/cases/control_auth.py": "86be768a22b5bb81f023a60ad71d7199adaa8afa8673ad934036a57ead76127c",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "crash": {
+        "scenarios/cases/crash.py": "dcc63798d4723f0602877a4bc91dad47dbeb93711e69cb65fc84953b72d56dc8",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "load": {
+        "scenarios/cases/load.py": "29aeef912ec150ac7344921b796809211f2618386618481e5b0fd7e1d9c96187",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "objects": {
+        "scenarios/cases/objects.py": "f6ed6f30315cbda893259240dfd2d5f5982a1a80562c74b1bd47f5ada0dffaa9",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "owner_lock": {
+        "scenarios/cases/owner_lock.py": "9d98b88e4b89e65aac8f428fbe24eec0feae433d6a1c0c1450fe6733298cdc28",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "rolling": {
+        "scenarios/cases/rolling.py": "a3ba07c54f92ae4b4cc6c98fc6ea7517dc8d9ed696dc1dd5ed35ec72e9934d7b",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "storage": {
+        "scenarios/cases/storage.py": "4fe9fbce6c9086185bb60fadbd68c1f542841a2768c4cb264eea5e77e50f3c6c",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "admission",
+      "families": [
+        "B05",
+        "B06",
+        "C08"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "executions": [
+          "bad-result",
+          "exception",
+          "good"
+        ],
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              1
+            ],
+            [
+              "contract_invalid",
+              2
+            ],
+            [
+              "execution_failed",
+              1
+            ],
+            [
+              "response_contract_invalid",
+              1
+            ],
+            [
+              "target_invalid",
+              1
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 2.005,
+      "source_hashes": {
+        "scenarios/cases/admission.py": "cc7ce87ca4ffc8904cd825e47a5d4cfb9b6b12387932dc53fefaf5ebce02bcea",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "admission.zip",
+        "sha256": "04ee44f63a2ac32c2d1937e408278dc80bc6c9b42d92cb4692a8db50209152b1",
+        "bytes": 3779,
+        "members": {
+          "client.jsonl": {
+            "sha256": "fa1ace4f0ff24179ed03756bd1ad7bd3a0930567e32a8273cc2c3e1f970df4f6",
+            "bytes": 12243
+          },
+          "kernel.log": {
+            "sha256": "adbe3e2a349e66109ce2baa7e3df580341b4a1acf6ad0a083a6133b72e9a425b",
+            "bytes": 773
+          },
+          "ledger-extract.json": {
+            "sha256": "da342441a21e6de693d994fe8a5906edc74cb5e32e271aaa15fe9273888f77ed",
+            "bytes": 4187
+          },
+          "result.json": {
+            "sha256": "95a8e425dd6735d18de6d77d0a39f7fe463bfb779bd5e9a7afa82a0320488518",
+            "bytes": 757
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "9c9931dd79529db3a77a9440a15ab33f23e333fdbe9f779412ec06e5371bf36c",
+            "bytes": 498
+          }
+        }
+      }
+    },
+    {
+      "case": "control_auth",
+      "families": [
+        "K07"
+      ],
+      "scope": "partial family sample",
+      "status": "INFRA_ERROR",
+      "error": "Traceback (most recent call last):\n  File \"/mnt/data/lab-next/controller/lab.py\", line 174, in main\n    result.update(status=\"PASS\", evidence=run(lab))\n                                          ~~~^^^^^\n  File \"/mnt/data/lab-next/scenarios/cases/control_auth.py\", line 23, in run\n    no_hello = exchange({'id': 1, 'op': 'list'})[0]\n               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/lab-next/scenarios/cases/control_auth.py\", line 21, in exchange\n    replies.append(json.loads(stream.readline()))\n                              ~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/socket.py\", line 719, in readinto\n    return self._sock.recv_into(b)\n           ~~~~~~~~~~~~~~~~~~~~^^^\nConnectionResetError: [Errno 104] Connection reset by peer\n",
+      "elapsed_seconds": 2.004,
+      "source_hashes": {
+        "scenarios/cases/control_auth.py": "86be768a22b5bb81f023a60ad71d7199adaa8afa8673ad934036a57ead76127c",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "control_auth.zip",
+        "sha256": "92989af85fd6fa93c4e5931763e9817962a2e65deaf59cd72957116e38c92d23",
+        "bytes": 2429,
+        "members": {
+          "client.jsonl": {
+            "sha256": "17dd5568d2bde68541acfa089cb5fc024da54dc873f6717f8b8982eca677c1fc",
+            "bytes": 8454
+          },
+          "kernel.log": {
+            "sha256": "37c2975efacf815b37ef01a50a052d3224982333e31daf08e068111a7505763e",
+            "bytes": 779
+          },
+          "ledger-extract.json": {
+            "sha256": "e36d19824d3da05c7e75e42ee3953bbed36aa99131233a37d4c6b346c93c0a91",
+            "bytes": 449
+          },
+          "result.json": {
+            "sha256": "b30deff026b6bcbf4340d87b1cd318ce3e5f45260eb41811f79ef0a239fa2129",
+            "bytes": 942
+          }
+        }
+      }
+    },
+    {
+      "case": "crash",
+      "families": [
+        "D05",
+        "D08"
+      ],
+      "scope": "partial family sample",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"/mnt/data/lab-next/controller/lab.py\", line 174, in main\n    result.update(status=\"PASS\", evidence=run(lab))\n                                          ~~~^^^^^\n  File \"/mnt/data/lab-next/scenarios/cases/crash.py\", line 50, in run\n    assert all(c[\"old_outbox\"] == 0 and c[\"ledger\"][\"outbox\"] == 0 for c in checks), checks\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [{'restart': 1, 'old_outbox': 1, 'ledger': {'integrity': [('ok',)], 'audit': [('completed', 1), ('execution_failed', 1)], 'duplicate_terminal': [], 'live': 0, 'outbox': 1}}, {'restart': 2, 'old_outbox': 1, 'ledger': {'integrity': [('ok',)], 'audit': [('completed', 2), ('execution_failed', 1)], 'duplicate_terminal': [], 'live': 0, 'outbox': 1}}]\n",
+      "elapsed_seconds": 6.428,
+      "source_hashes": {
+        "scenarios/cases/crash.py": "dcc63798d4723f0602877a4bc91dad47dbeb93711e69cb65fc84953b72d56dc8",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "crash.zip",
+        "sha256": "3b1c6781a13c31b3c68819a2ff55f024912be7e09be832ff5773d8476be1d74a",
+        "bytes": 5116,
+        "members": {
+          "before-crash.json": {
+            "sha256": "ac88bf02201e21e089ee076ba26420d0ed10f455ef8393f78dbdcb70f52c8a78",
+            "bytes": 132
+          },
+          "client.jsonl": {
+            "sha256": "0a9d73b5a1a621c93ba25d68a9c63715afaf42814408491737a09bf9dfc451cd",
+            "bytes": 26928
+          },
+          "faults.jsonl": {
+            "sha256": "17c29abcf9c3679df01c395eddf6e54da1783d5c801bf47c8505ea95ae96c476",
+            "bytes": 200
+          },
+          "interrupted-call.log": {
+            "sha256": "6484e4e40b0f14ee3eef3292bc72872bbf2c2f3044a16e191aa9972e925def6c",
+            "bytes": 78
+          },
+          "kernel.log": {
+            "sha256": "4a4df5dd7761476d23ce4945a86d7d5a131548e6939bc1ada0c10875c2b8ba95",
+            "bytes": 2341
+          },
+          "ledger-extract.json": {
+            "sha256": "0dde31604c941a76d02d1db052a1a501908d9e069192c820769c8fc9935e6a81",
+            "bytes": 2995
+          },
+          "recovery-checks.json": {
+            "sha256": "cad1c6f0b3b2c5ee114b88c9482ddd020db5d5f6926e23a981b8b51b4bd0631c",
+            "bytes": 695
+          },
+          "result.json": {
+            "sha256": "3ad69ab471194c3e2fd88ab4eaf297012e3d4518a548aa557ce3305fcc0bc20a",
+            "bytes": 995
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "09999bc927665f50d64cd604d933531c904c6c724c611d477413853c6bed126f",
+            "bytes": 498
+          }
+        }
+      }
+    },
+    {
+      "case": "load",
+      "families": [
+        "C01"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "messages": 1000,
+        "executions": 1000,
+        "receipts": 1000,
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              1001
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 13.959,
+      "source_hashes": {
+        "scenarios/cases/load.py": "29aeef912ec150ac7344921b796809211f2618386618481e5b0fd7e1d9c96187",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "load.zip",
+        "sha256": "fd4cbb356d85cee09a473ad36cade2f77b24828af3ad997d4ebf7edec8da3f88",
+        "bytes": 60458,
+        "members": {
+          "client.jsonl": {
+            "sha256": "9c6664c792b017cc6cd2d46ddbe932727ccd8ba6a87151ba3a159a720e56c93e",
+            "bytes": 22385
+          },
+          "driver-receipts.jsonl": {
+            "sha256": "57dc83f72da9bce52c9535a27e19fa7d7926ac5a22ba5150e0ceb21660f0f870",
+            "bytes": 461676
+          },
+          "kernel.log": {
+            "sha256": "02d6edce51977e3c60c50b3c83cee00c4aa10abb53fd136a15e772f5b1be4a3e",
+            "bytes": 3834
+          },
+          "ledger-extract.json": {
+            "sha256": "e950c281d927c2db3c4accb7e3d0ce2da3f5aa02d1c8c93a4727023b198091bd",
+            "bytes": 536815
+          },
+          "result.json": {
+            "sha256": "25cc33d460228eeac587677da3caa9dad0fb7b5806ee3206d01b738f9961466b",
+            "bytes": 464
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "b5ccbd096a256333f8f27042dd663bc1cbc608ee7356e7ca3751f754ae4e4d90",
+            "bytes": 81945
+          },
+          "worker1-executions.jsonl": {
+            "sha256": "c33fabfb689d5b72aab16f1d025fc2f28afa30985588a3d8d4b3c0d4c1b0aea1",
+            "bytes": 81945
+          }
+        }
+      }
+    },
+    {
+      "case": "objects",
+      "families": [
+        "G07"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "sha256": "7d212b9c884f5c77896de960ae17cc341cda43b14d6a971f34ca29ebd4badf7f",
+        "size": 8388608
+      },
+      "elapsed_seconds": 3.773,
+      "source_hashes": {
+        "scenarios/cases/objects.py": "f6ed6f30315cbda893259240dfd2d5f5982a1a80562c74b1bd47f5ada0dffaa9",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "objects.zip",
+        "sha256": "09ebb2f0cc508e1efa8e369587e40e53d7f83abf7d1200d46feee92a1f3999b7",
+        "bytes": 3118,
+        "members": {
+          "client.jsonl": {
+            "sha256": "c898e05d57303973db29a2f57fba9beb67bba8ce4292a19a831b78a0858ad35d",
+            "bytes": 16563
+          },
+          "faults.jsonl": {
+            "sha256": "33bbd44041f536eff4edf9e076d7924625950714bd98f479ae18b95e5c6399f0",
+            "bytes": 85
+          },
+          "kernel.log": {
+            "sha256": "d1193959a7f3e0df1f278fe23bf7110a51d73c8dec7d3b7d9a96234d794a3b5f",
+            "bytes": 964
+          },
+          "ledger-extract.json": {
+            "sha256": "ca302a3cd596cc3a28c4c214d3d2609ec15679ea22bad4a17dec8c82ce08a6ba",
+            "bytes": 1649
+          },
+          "result.json": {
+            "sha256": "1230c8774190fd26f7b0fceb682049d8a419794c93221c78b53d8d849c33c17d",
+            "bytes": 262
+          }
+        }
+      }
+    }
+  ],
+  "publication_scope": "Synthetic run. Exact selected log/receipt/fault files, read-only SQL extract, result JSON and hashed test sources. Raw DB/WAL, env and object payloads excluded. Export is not an independent third-party attestation."
+}

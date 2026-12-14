@@ -1,0 +1,818 @@
+[
+  {
+    "id": "A01",
+    "scenario": "正常启动、空域启动、启动文件装配、控制面动态接入；使用真实发布包",
+    "expected": "所有合法组合启动；空域仍登记 C4 根；版本/路径正确",
+    "invariants": "I11,I17,I19"
+  },
+  {
+    "id": "A02",
+    "scenario": "缺少入口、错误工作目录、未知字段、错误类型、重复域 ID、非法域/handler 名",
+    "expected": "在对应入口明确拒绝；无意外进程或路由；已有实例不受影响",
+    "invariants": "I01,I11,I19"
+  },
+  {
+    "id": "A03",
+    "scenario": "保留环境变量伪造、大小写别名冲突、非法 env 键值、子域 env 覆盖",
+    "expected": "非法配置拒绝；合法覆盖只影响该子域，其他域及宿主不变",
+    "invariants": "I01,I19"
+  },
+  {
+    "id": "A04",
+    "scenario": "帧中伪造 source_domain/log 来源/目标拥有者；第三域伪造回执",
+    "expected": "身份取自真实端点；越权回执不改变真实记录；日志来源正确",
+    "invariants": "I01,I04,I13"
+  },
+  {
+    "id": "A05",
+    "scenario": "重启、重复 attach、滚动更新后尝试旧端点和旧代际回执",
+    "expected": "已撤销代际不能准入/注册；新端点不复用；合法排空旧工作不被错杀",
+    "invariants": "I01,I15,I16"
+  },
+  {
+    "id": "A06",
+    "scenario": "stdout/stderr 大量 JSON、伪协议帧、非 JSON/截断行",
+    "expected": "不进入业务 IPC；诊断来源可追溯；合法消息不受污染",
+    "invariants": "I01,I13,I18"
+  },
+  {
+    "id": "A07",
+    "scenario": "M4/M5 静态正反例：三语言跨域私有导入、直接 SQLite、专用端点、C4 明确路径；合法公共 SDK/第三方库",
+    "expected": "`--check` 对声明范围内的违规拒绝，对合法写法通过；间接调用等未承诺覆盖列为边界",
+    "invariants": "I19"
+  },
+  {
+    "id": "A08",
+    "scenario": "核心表和域表列漂移、缺失或非法历史记录；执行 `--check` 与启动路径",
+    "expected": "按各入口校验范围明确拒绝；不静默改表或删除历史；区分按需历史校验",
+    "invariants": "I11,I19"
+  },
+  {
+    "id": "A09",
+    "scenario": "并发打开同一 DB（含规范路径/软链接别名）、索引维护与运行实例冲突；崩溃后重新取得所有权",
+    "expected": "同一持久库仅一个所有者；失败不执行恢复性写入；OS 锁释放后可重新启动",
+    "invariants": "I11,I15"
+  },
+  {
+    "id": "A10",
+    "scenario": "独立两内核实例、相同域名、不同 DB/root/端点",
+    "expected": "数据、身份、端口及 CLI 实例选择不串；消息 ID 跨内核实例唯一",
+    "invariants": "I01,I03,I10,I17"
+  },
+  {
+    "id": "B01",
+    "scenario": "三语言注册正常契约，多 handler、多 message_type、多版本示例",
+    "expected": "路由与契约均准确发布，合法调用按契约执行",
+    "invariants": "I02,I19"
+  },
+  {
+    "id": "B02",
+    "scenario": "批次含一个非法 handler；重复名/类型、空 purpose、错误 version、缺 Schema/example、示例不合法",
+    "expected": "整批拒绝；不留部分新路由；无旧契约意外覆盖",
+    "invariants": "I02"
+  },
+  {
+    "id": "B03",
+    "scenario": "注册数量 128、类型数量 32、名称 128 UTF-8 字节、声明 1 MiB 的界前/界上/界后值",
+    "expected": "实际契约边界一致、超限显式拒绝；按序列化字节测量而非字符",
+    "invariants": "I02,I18"
+  },
+  {
+    "id": "B04",
+    "scenario": "Schema 16 KiB、32 层、512 展开节点边界；本地引用、循环/动态引用、嵌套 `$id`、高复杂 regex",
+    "expected": "合法子集接受；禁用/超预算规则拒绝；验证耗时/内存有界，不访问网络",
+    "invariants": "I02,I18"
+  },
+  {
+    "id": "B05",
+    "scenario": "params 不是对象、非法 data、错误消息类型、未知字段/缺失字段、null 与缺失区分、合法 JSON 原始值",
+    "expected": "per-target 校验；不合法者从未进入 handler；合法者准确接收",
+    "invariants": "I02,I04"
+  },
+  {
+    "id": "B06",
+    "scenario": "handler 返回错误结构、DomainExecutionFailed、未处理异常；副作用后返回非法成功值",
+    "expected": "分别报告原业务失败/兜底失败/ResponseContractInvalid；无伪成功；不自动重试",
+    "invariants": "I02,I04,I09"
+  },
+  {
+    "id": "B07",
+    "scenario": "同一显式扇出混合合法、无效、不同契约目标",
+    "expected": "各子消息分别准入与终结，合法子不被非法子阻断",
+    "invariants": "I02,I03"
+  },
+  {
+    "id": "B08",
+    "scenario": "动态注册/注销与并发调用；候选使用不同 Schema，旧调用晚回结果",
+    "expected": "请求使用实际投递时契约；候选未公开；旧调用成功结果按绑定旧 Schema 判定",
+    "invariants": "I02,I16"
+  },
+  {
+    "id": "B09",
+    "scenario": "SDK/原始 IPC/Control Pipe/CLI 离线内置 discovery：directory/full、scope、exact AND 过滤、inactive、message_type",
+    "expected": "各入口符合各自投影；CLI literal 精确裁剪，不误称直接协议也裁剪；不执行示例",
+    "invariants": "I02,I19"
+  },
+  {
+    "id": "B10",
+    "scenario": "discovery 空结果、非法过滤器、3 MiB 响应预算、候选和 draining 查询",
+    "expected": "错误明确、无静默截断，候选/排空契约不公开；缩小合法筛选可查询",
+    "invariants": "I02,I18"
+  },
+  {
+    "id": "B11",
+    "scenario": "CLI 示例含单双引号、反斜杠、Unicode、嵌套 JSON；POSIX shell/受支持 PowerShell 7.3+",
+    "expected": "从发现到真实调用，params/data/message_type 保真；`--db`/`--config` 指向正确实例；帮助不执行",
+    "invariants": "I02,I17,I19"
+  },
+  {
+    "id": "C01",
+    "scenario": "每种投递策略的正常单目标全链路；请求与 send/wait 两种 API",
+    "expected": "合法阶段顺序、身份一致、业务结果正确；策略决定持久性",
+    "invariants": "I03,I04,I08"
+  },
+  {
+    "id": "C02",
+    "scenario": "扇出含重复目标，混合合法/非法与三种策略",
+    "expected": "去重后顺序及 distinct child ID 正确；同一 logical_id；每目标执行计数符合契约",
+    "invariants": "I03,I04,I08"
+  },
+  {
+    "id": "C03",
+    "scenario": "同来源代际同正 seq 并发重复、已完成重复、相同 seq 不同请求",
+    "expected": "窗口内重放原身份/权威回执，不接受新业务执行或生成新的 ID",
+    "invariants": "I03"
+  },
+  {
+    "id": "C04",
+    "scenario": "2048 去重窗口边界，逐出后旧 seq，序号空洞、倒退、高水位",
+    "expected": "Durable/Volatile/混合投递对已逐出旧提交显式 stale_submission，不盲重执行",
+    "invariants": "I03,I18"
+  },
+  {
+    "id": "C05",
+    "scenario": "Ephemeral 在途重复、终态回收后同 seq、seq=0、混合扇出子回收",
+    "expected": "与各策略明确去重语义一致，不强加 Durable 语义给 Ephemeral",
+    "invariants": "I03,I08"
+  },
+  {
+    "id": "C06",
+    "scenario": "不同域同 seq、同域新代际同 seq、宿主重启同 seq",
+    "expected": "身份归属不冲突；会话去重按代际重置；历史 ID 不碰撞",
+    "invariants": "I01,I03,I06"
+  },
+  {
+    "id": "C07",
+    "scenario": "重复 Received/Started/Completed，倒退、提前/非法状态、伪造终态",
+    "expected": "只接受允许转换；终态不覆盖；非法或重复不引发第二次业务执行",
+    "invariants": "I03,I04"
+  },
+  {
+    "id": "C08",
+    "scenario": "目标不存在、未 Active、刚停止、注册/注销竞争、同名新代际",
+    "expected": "无效目标前置拦截且不形成未来待投递；有效目标绑定实际代际",
+    "invariants": "I01,I02,I04,I07"
+  },
+  {
+    "id": "C09",
+    "scenario": "发送端断开，已交付请求继续执行；终态回执不可达",
+    "expected": "不伪造取消/失败结果给其他代际；已提交结果可按现有 ledger API 检索",
+    "invariants": "I04,I06,I09"
+  },
+  {
+    "id": "C10",
+    "scenario": "目标异常退出前已经写出完整终态，IPC 缓冲未读；与显式 stop/restart 对照",
+    "expected": "故障排空按契约保留已写回执；显式取消按规则处理；无重复/冲突终态",
+    "invariants": "I04,I06,I15"
+  },
+  {
+    "id": "C11",
+    "scenario": "源/目标断开同时发生，生命周期控制从本域发起，并发对方控制",
+    "expected": "无来源锁死锁；控制结果及旧在途义务按契约收敛",
+    "invariants": "I07,I15,I18"
+  },
+  {
+    "id": "C12",
+    "scenario": "Volatile/Ephemeral 临时传输、终态结果回收、宿主重启",
+    "expected": "不出现持久业务记录；不跨代际重放；Ephemeral 身份不随完成量增长",
+    "invariants": "I07,I08,I18"
+  },
+  {
+    "id": "C13",
+    "scenario": "原始协议帧分片/合并、CRLF、合法 Unicode、非法 UTF-8/JSON、超长无换行及合法边界",
+    "expected": "依据端点协议正确解码/拒绝；不污染下一合法帧或其他域；资源有界",
+    "invariants": "I01,I04,I18"
+  },
+  {
+    "id": "D01",
+    "scenario": "CP02 全部子切点：事务未提交时故障或进程崩溃",
+    "expected": "没有虚假的持久 Sent 或交付；无接收三件套的半提交",
+    "invariants": "I05"
+  },
+  {
+    "id": "D02",
+    "scenario": "接收提交后、发送方收到 Sent 前宿主退出；源断开但宿主存活对照",
+    "expected": "宿主重启审计明确失败、可能未知；源断开不自动撤销合法交付",
+    "invariants": "I05,I06,I07"
+  },
+  {
+    "id": "D03",
+    "scenario": "CP03 物理写前、部分写、写完/flush 后但未 Received 崩溃",
+    "expected": "不能将物理传输当作业务成功；旧代际不重放",
+    "invariants": "I04,I07"
+  },
+  {
+    "id": "D04",
+    "scenario": "CP04 Received 与 Started 事务及发布切点故障",
+    "expected": "无回执领先账本的伪成功；未知状态按契约恢复",
+    "invariants": "I04,I05,I07"
+  },
+  {
+    "id": "D05",
+    "scenario": "CP05 副作用前/后内核或目标强杀、处理器回包前强杀",
+    "expected": "恢复故障原因真实、执行结果未知；独立副作用账本不出现重放新增",
+    "invariants": "I06,I07"
+  },
+  {
+    "id": "D06",
+    "scenario": "CP06 终态事务逐步失败/崩溃：live 删除、outbox 删除、audit 插入及 commit",
+    "expected": "事务原子；已提交终态不可消失或覆盖；未提交成功不得发布",
+    "invariants": "I05,I06,I07"
+  },
+  {
+    "id": "D07",
+    "scenario": "CP07 已提交成功后发送回执失败、部分发送、控制帧待写清除失败",
+    "expected": "权威终态及载荷仍可查；没有对新代际主动补发；旧待写安全回收",
+    "invariants": "I06,I07"
+  },
+  {
+    "id": "D08",
+    "scenario": "PR #20：真实 Started 后 SIGKILL；重启两次；存在 audit 终态但无 live 行的 orphan deliver",
+    "expected": "旧投递和失效控制回执按契约清除；审计保留；不盲重放。测试必须证明原故障前有 outbox 行",
+    "invariants": "I06,I07"
+  },
+  {
+    "id": "D09",
+    "scenario": "CP08 恢复事务执行中再次杀内核/模拟写失败，之后恢复正常介质",
+    "expected": "恢复可重复，未完成恢复不暴露半状态；最终无旧在途/孤立行",
+    "invariants": "I07,I11"
+  },
+  {
+    "id": "D10",
+    "scenario": "账本接收/推进/终态真实 SQLITE_FULL、BUSY/LOCKED、IOERR、只读；故障解除再合法提交",
+    "expected": "未持久成功不发布；故障回执不依赖同一失效 DB；既有历史保留；恢复后新工作可推进",
+    "invariants": "I05,I06,I20"
+  },
+  {
+    "id": "D11",
+    "scenario": "非法状态、损坏 JSON、坏 outbox frame/priority/delivery ID、损坏索引；正常历史对照",
+    "expected": "启动按契约拒绝坏 live/outbox，历史坏行由 --check/按需入口发现；不以清空掩盖损坏",
+    "invariants": "I07,I11"
+  },
+  {
+    "id": "D12",
+    "scenario": "大历史账本（10万、100万条分档），重启、按 message_id/logical_id 查完整结果",
+    "expected": "保留终态与身份；启动不全量展开历史载荷；内存不与历史载荷线性增长",
+    "invariants": "I06,I18"
+  },
+  {
+    "id": "D13",
+    "scenario": "持久化失败同时源回执不可达、随后该源同会话重复/重启",
+    "expected": "无 durable 成功假象；明确区分进程内故障反馈和可跨重启审计的结果",
+    "invariants": "I03,I05,I06"
+  },
+  {
+    "id": "D14",
+    "scenario": "两实例竞争库所有权 + 第一实例故障恢复 + 并发重复启动",
+    "expected": "先独占再恢复；无并发修库；唯一安全所有者恢复服务",
+    "invariants": "I11,I20"
+  },
+  {
+    "id": "E01",
+    "scenario": "目标域读速率降到 1/10、暂停读取、恢复读取；Durable 信封溢出内存窗口",
+    "expected": "持久信封积压、目标恢复后按规则交付；RSS 不复制全部载荷；无关域可调用",
+    "invariants": "I05,I08,I18"
+  },
+  {
+    "id": "E02",
+    "scenario": "Volatile/Ephemeral 的同等慢读压力，跨内存窗口进入临时文件",
+    "expected": "不升级业务持久化策略；合法积压不因窗口大小杀域；按契约回收临时帧",
+    "invariants": "I08,I18"
+  },
+  {
+    "id": "E03",
+    "scenario": "12 MiB 合法存储查询结果（非分页路径）、1500 条非观察积压及其邻界；观察流同时拥塞",
+    "expected": "合法大结果完整，目标代际保持；丢失只在允许的观察副本；其他域可响应",
+    "invariants": "I08,I14,I18"
+  },
+  {
+    "id": "E04",
+    "scenario": "控制回执出口饱和，业务信封积压；持久 DB 与临时卷分别耗尽",
+    "expected": "回执优先与有界出口按契约；故障明确，无未持久成功；无全局阻塞",
+    "invariants": "I05,I08,I18"
+  },
+  {
+    "id": "E05",
+    "scenario": "慢/不读目标被 stop/kill；故障后新同名代际接入",
+    "expected": "旧义务收敛，旧队列/临时文件释放，不向新代际发旧信封",
+    "invariants": "I07,I08,I15"
+  },
+  {
+    "id": "E06",
+    "scenario": "源不读回执、SDK 停止消费、已知结果未 forget；然后断开",
+    "expected": "内核和 SDK 按各自资源契约工作；没有未经授权自动释放调用者拥有的未消费结果",
+    "invariants": "I08,I09,I18"
+  },
+  {
+    "id": "E07",
+    "scenario": "长 handler、同步卡死域、CPU 密集域、异常洪泛域并存；其他域低速探针",
+    "expected": "不把 handler 完成时间当内核 SLA；无关域查询、调用、生命周期控制仍可推进",
+    "invariants": "I18,I20"
+  },
+  {
+    "id": "E08",
+    "scenario": "SQLite 长写锁、长分页/日志导入与无关内核查询同时发生",
+    "expected": "不持全局路由锁等待库；按文档允许的同源/分页串行，不无故阻塞无关工作",
+    "invariants": "I10,I13,I18"
+  },
+  {
+    "id": "E09",
+    "scenario": "FD/句柄/线程/域数等实际内部预算前后；资源不足后释放并接入",
+    "expected": "拒绝或明确失败，现有域不受无关故障牵连，资源可回收",
+    "invariants": "I15,I18,I20"
+  },
+  {
+    "id": "E10",
+    "scenario": "逐轮 10k/100k/1M 业务消息，停止负载、排空、再次负载",
+    "expected": "在途、临时帧、订阅、进程资源返回契约允许基线；合法持久历史增长单独统计",
+    "invariants": "I06,I08,I18"
+  },
+  {
+    "id": "F01",
+    "scenario": "CRUD、存在/不存在记录、重复插入/upsert、patch/整体替换、合法 JSON null",
+    "expected": "与现有操作契约及独立 map oracle 一致；失败不误覆盖",
+    "invariants": "I10"
+  },
+  {
+    "id": "F02",
+    "scenario": "跨域只读查询、跨域插入/更新/删除、本域合法写入",
+    "expected": "跨域读按契约允许，越域写拒绝；目标真实数据未改变",
+    "invariants": "I10,I19"
+  },
+  {
+    "id": "F03",
+    "scenario": "并发写同一 ID 与不同 ID、跨域混合并发、读写交错",
+    "expected": "每个操作符合事务语义；不存在半更新、损坏 JSON 或越域写入；不强加无承诺的业务级多操作事务",
+    "invariants": "I10"
+  },
+  {
+    "id": "F04",
+    "scenario": "JSON 过滤：缺失/null、布尔/整数/浮点、对象/数组、Unicode/字面键、data/params 任一列匹配、多键组合",
+    "expected": "与独立 oracle 完全一致；limit 在过滤后应用；不因索引改变结果",
+    "invariants": "I10"
+  },
+  {
+    "id": "F05",
+    "scenario": "无索引、索引构建后、删除索引、字段新出现于另一列；维护中止后重试",
+    "expected": "查询结果一致；字段登记/索引语义正确；维护可接续且不静默丢字段",
+    "invariants": "I10,I11"
+  },
+  {
+    "id": "F06",
+    "scenario": "CP12 记录写入、字段登记及 commit 前后故障；索引构建失败、磁盘恢复",
+    "expected": "原子记录/字段登记；失败显式；成功后查询可用；维护不破坏业务记录",
+    "invariants": "I10,I11"
+  },
+  {
+    "id": "F07",
+    "scenario": "分页所有排序列/类型/方向，重复排序值与 record_id tie-break；静态数据遍历",
+    "expected": "每页与独立排序 oracle 一致；静态集合无漏无重；has_more/cursor/count 正确",
+    "invariants": "I10"
+  },
+  {
+    "id": "F08",
+    "scenario": "1/2000 limit 边界、2 MiB 结果预算、超大单条、2 MiB 附近的完整游标",
+    "expected": "合法截页、不跳记录；单条装不下明确 resource_exhausted；无虚假末页",
+    "invariants": "I10,I18"
+  },
+  {
+    "id": "F09",
+    "scenario": "损坏/篡改 cursor、换域/过滤/排序使用、另一独立 DB；同库重启及完整 DB 副本",
+    "expected": "绑定与签名规则正确；非法拒绝；同库重启及合法同身份副本按契约可用",
+    "invariants": "I10,I11"
+  },
+  {
+    "id": "F10",
+    "scenario": "页间插入、删除、修改排序键/过滤成员、翻页时并发修改 limit",
+    "expected": "按文档的跨页弱一致性判定，单页一致；不误要求动态集合静态遍历",
+    "invariants": "I10"
+  },
+  {
+    "id": "F11",
+    "scenario": "损坏 params/data，patch/查询/索引维护；合法 null 与显式替换对照",
+    "expected": "读取与 patch 不能把损坏当 null 静默覆盖；显式允许的替换遵守契约",
+    "invariants": "I10,I11"
+  },
+  {
+    "id": "F12",
+    "scenario": "字段发现待处理额度 64 前后、索引稀疏匹配、深层分页",
+    "expected": "额度和提示有界，缺索引不影响正确性；性能按预先声明规模测试",
+    "invariants": "I10,I18"
+  },
+  {
+    "id": "G01",
+    "scenario": "各 SDK 正常创建、覆盖、get/list/delete；0 字节、小文件、8 MiB、256 MiB 分档",
+    "expected": "读回 SHA-256 与独立原始内容一致；索引/size/type/path 正确；覆盖复用物理身份，删除幂等",
+    "invariants": "I12"
+  },
+  {
+    "id": "G02",
+    "scenario": "Python/Node vfs 拦截关闭归档；Rust 显式 staging/put；Rust Drop 未 put",
+    "expected": "Python/Node 正常完成按契约归档；Rust 未显式 put 不发布；不要求统一语言内部 API",
+    "invariants": "I12,I19"
+  },
+  {
+    "id": "G03",
+    "scenario": "A 域创建，B 域跨域 get/list/delete；B 尝试以 A 身份 put",
+    "expected": "合法跨域操作成功，归属域写入受约束；原始数据不被越权 put 修改",
+    "invariants": "I12"
+  },
+  {
+    "id": "G04",
+    "scenario": "路径规范、非法路径、同名不同 owner、重复覆盖、特殊字符",
+    "expected": "按实际 C4 命名空间规则处理；无越过逻辑命名空间的内核接口效果",
+    "invariants": "I12"
+  },
+  {
+    "id": "G05",
+    "scenario": "CP14 staging 写失败/半写、关闭前域异常退出、索引提交前后宿主退出",
+    "expected": "不伪称成功；已知物理文件无未索引对象；暂存残留单列，不擅自清理业务对象",
+    "invariants": "I12,I20"
+  },
+  {
+    "id": "G06",
+    "scenario": "rename/stat/unlink 故障、缺物理文件、磁盘满、权限拒绝，随后恢复",
+    "expected": "错误真实且符合各 API 语义；无伪成功/未索引域根文件；显式记录索引存在但文件缺失的边界",
+    "invariants": "I12"
+  },
+  {
+    "id": "G07",
+    "scenario": "put 成功后重启域/内核，重复 get/list；域卸载、历史消息清理",
+    "expected": "文件索引不因域退出或消息删除而消失；无隐式 TTL；实际读回字节正确（在支持持久性条件内）",
+    "invariants": "I12"
+  },
+  {
+    "id": "G08",
+    "scenario": "三语言互发 `__atelier_file__` 引用；大文件通过引用而非 IPC 内容；同一路径不同 owner",
+    "expected": "真实文件读回正确，语言差异符合文档；Rust 显式解引用不冒充自动转型",
+    "invariants": "I12,I19"
+  },
+  {
+    "id": "G09",
+    "scenario": "put 结果未知、调用者保留 staging 后读取权威状态；并发 put/get/delete 同路径",
+    "expected": "不自动重放未知 put；合法竞态结果按契约；无未索引域根文件，未定义并发语义标 SPEC_GAP",
+    "invariants": "I12,I20"
+  },
+  {
+    "id": "H01",
+    "scenario": "普通结构化日志、stdout/stderr、console_only/ephemeral；并发多域",
+    "expected": "来源真实；普通持久接收与实时副本区分；非入库模式不误持久化",
+    "invariants": "I01,I13"
+  },
+  {
+    "id": "H02",
+    "scenario": "主库持写锁时产生至少 12,500 条普通日志；解锁、flush、查询",
+    "expected": "独立 WAL 已确认接收的日志全数导入，无重；主库锁不造成已确认日志丢失",
+    "invariants": "I13,I18"
+  },
+  {
+    "id": "H03",
+    "scenario": "CP13 每个切点：缓冲 commit、导入事务、游标、缓冲清除前后崩溃/写失败",
+    "expected": "接收成功先持久；导入与游标原子，重启不重复；flush 不虚报",
+    "invariants": "I13"
+  },
+  {
+    "id": "H04",
+    "scenario": "日志缓冲卷耗尽、主库不可写、flush 超时；恢复后继续",
+    "expected": "写入/flush 失败显式、健康可观测；已确认且介质可读的日志最终正确导入",
+    "invariants": "I13,I20"
+  },
+  {
+    "id": "H05",
+    "scenario": "日志分页 before_id/limit 1..2000、过滤改变、2 MiB 预算及单条超限；并发追加",
+    "expected": "稳定 ID 顺序、游标正确，不混入未导入缓存；单条过大显式失败不跳过",
+    "invariants": "I13"
+  },
+  {
+    "id": "H06",
+    "scenario": "Progress：running/completed/failed/cancelled、state 优先于 done、非法状态、同 key 不同域/代际、域退出/滚动",
+    "expected": "终态归一化 done=true/waiting=false 并移除活动条目，保留 frac；旧实例清理不误删新实例，非法状态拒绝；进度不入持久日志，查不到不代表成功",
+    "invariants": "I13,I14"
+  },
+  {
+    "id": "H07",
+    "scenario": "四类系统流订阅/取消：callback 先注册/后注册、同名业务 message_type",
+    "expected": "系统推流零业务回执；同名业务 handler 仍正常四阶段；取消及退出解除订阅",
+    "invariants": "I08,I14,I19"
+  },
+  {
+    "id": "H08",
+    "scenario": "慢/不读订阅者、超大观察事件、高频遥测/通知，与业务负载叠加",
+    "expected": "实时允许缺口；累计丢弃计数可观测；无永久阻塞、无持久事件副本升级",
+    "invariants": "I14,I18"
+  },
+  {
+    "id": "H09",
+    "scenario": "QueryObserver 反复读取大历史、QueryRuntime/其他只读内置查询",
+    "expected": "查询结果只给请求方，观察事件仅有界元数据；不形成自包含放大或持久结果累积",
+    "invariants": "I08,I14,I18"
+  },
+  {
+    "id": "H10",
+    "scenario": "订阅初始镜像、注册/停止/故障/自动重启/成功或失败滚动更新；迟到旧状态",
+    "expected": "真实状态转换，候选失败不改旧状态，stream/revision 不回退；当前镜像一致",
+    "invariants": "I14,I16"
+  },
+  {
+    "id": "H11",
+    "scenario": "饱和观察队列期间多次状态切换，恢复读取，随后内核重启",
+    "expected": "普通历史可丢；最新镜像最终收敛；新 stream_id 建立新基线，不强制补发所有历史",
+    "invariants": "I14"
+  },
+  {
+    "id": "H12",
+    "scenario": "计数器及速率采样、同实例差分、实例重启、观察事件丢失",
+    "expected": "与各自计数定义一致；不以事件数或 sent−terminal 冒充准确消息数/速率；诊断非原子限制明确",
+    "invariants": "I14"
+  },
+  {
+    "id": "H13",
+    "scenario": "Telemetry 调用者自定义消息类型、保留控制类型；Notify 的原始 data、severity、params、订阅者断开",
+    "expected": "来源可信；遥测不虚构历史指标，通知保持 details 原包且写入约定日志审计；通知受理不代表观察者收到或已读",
+    "invariants": "I01,I13,I14"
+  },
+  {
+    "id": "H14",
+    "scenario": "QueryObserver 按 message_id/target/source_domain 过滤、limit 默认100/上限1000；Node 透传 snake_case，错误 camelCase 对照",
+    "expected": "查询仅保留窗口内事实；过滤及参数透传符合文档，不将丢失的阶段解释为业务结果；无自包含放大",
+    "invariants": "I14,I19"
+  },
+  {
+    "id": "J01",
+    "scenario": "Start/Stop/Restart/Update/attach/detach 正常路径、对不存在域及重复操作",
+    "expected": "状态与文档错误一致；不存在的目标不误创建，重复 attach 不静默替换",
+    "invariants": "I15,I16,I17"
+  },
+  {
+    "id": "J02",
+    "scenario": "启动程序不存在、启动后立即退出、连接一半、注册失败、on_start 失败、候选不 ready",
+    "expected": "失败显式；不发布不合格候选，不破坏旧服务；无漏进程/端点",
+    "invariants": "I15,I16"
+  },
+  {
+    "id": "J03",
+    "scenario": "正常注册、应用 ready 延迟，候选换用不同路由与契约；持续调用",
+    "expected": "仅就绪成功才切换；新请求走新路由/契约；在途旧请求按原规则收敛",
+    "invariants": "I02,I16"
+  },
+  {
+    "id": "J04",
+    "scenario": "候选注册后故障、ready 前故障、切换前后故障；反复滚动成功/失败",
+    "expected": "旧代际保留或新代际实际提交事实正确；没有错误代际投递",
+    "invariants": "I01,I15,I16"
+  },
+  {
+    "id": "J05",
+    "scenario": "文件装配无 spec update 重读配置；文件删除域/无法读取/非法新配置",
+    "expected": "读取最新有效规格；不合法保持旧代际，错误明确",
+    "invariants": "I11,I16"
+  },
+  {
+    "id": "J06",
+    "scenario": "动态域无 spec update、零域宿主无启动文件；显式 spec 更新",
+    "expected": "使用正确的规格来源，不要求业务域读取启动文件；约束合法",
+    "invariants": "I16,I17"
+  },
+  {
+    "id": "J07",
+    "scenario": "并发 stop/restart/update/detach、同域及不同域组合；域内发起自生命周期控制",
+    "expected": "操作所有权串行，结果可线性化；不死锁、不重复启动、不误清除新代际",
+    "invariants": "I15,I16,I18"
+  },
+  {
+    "id": "J08",
+    "scenario": "kill/wait/join 延迟与 OS wait Interrupted/其他错误",
+    "expected": "主槽位 PID 保留至真实回收；Interrupted 重试；其他失败不启动替代进程；查询不等待回收锁",
+    "invariants": "I15,I18"
+  },
+  {
+    "id": "J09",
+    "scenario": "子域 IPC EOF 后进程继续运行、发送失败、进程自然退出、尾部回执缓冲",
+    "expected": "按契约先排空完整帧，收敛剩余消息，正确停止与清理",
+    "invariants": "I04,I07,I15"
+  },
+  {
+    "id": "J10",
+    "scenario": "auto_restart 开/关、最大次数、重启延迟、故障循环、停止期间禁止重启",
+    "expected": "与配置策略一致，无无限意外重启；错误时保持真实状态",
+    "invariants": "I15,I20"
+  },
+  {
+    "id": "J11",
+    "scenario": "内核正常关闭/Drop 与后台任务交错、关闭中尝试新生命周期命令",
+    "expected": "先表达关闭；拒绝新启动；后台引用不阻止资源回收；进程与句柄符合平台保证",
+    "invariants": "I15,I17"
+  },
+  {
+    "id": "J12",
+    "scenario": "Linux 内核异常退出：同原始进程组后代、业务进程 SIGSTOP、守护初始化失败；Windows Job Object 对等路径",
+    "expected": "Linux/Windows 按各自承诺回收；守护初始化不合格拒绝启动；排除脱离进程组/不受管后代",
+    "invariants": "I15"
+  },
+  {
+    "id": "J13",
+    "scenario": "macOS 主动停域、Windows `windows_job=false`、Linux 已离组后代",
+    "expected": "验证支持范围并标注已知限制；不虚构宿主强杀后自动回收保证",
+    "invariants": "I15"
+  },
+  {
+    "id": "J14",
+    "scenario": "连续 attach→update→detach 1,000 轮，混合失败候选；检查资源与域镜像",
+    "expected": "detach 真正卸载，不留路由/进程/监听/观察条目；无历史轮次线性资源泄漏",
+    "invariants": "I08,I14,I15,I18"
+  },
+  {
+    "id": "K01",
+    "scenario": "真实 TCP 双端口、多域并发，公开监听与内部 loopback，启动延迟",
+    "expected": "未切换前不显示 active_managed_ports；就绪后真实流量和当前代际拓扑匹配",
+    "invariants": "I16,I17"
+  },
+  {
+    "id": "K02",
+    "scenario": "公开端口冲突、重复名、非法地址/端口、运行中增删或变更绑定",
+    "expected": "按契约拒绝，不破坏原服务；不存在私有端口误报为公开入口",
+    "invariants": "I16,I17"
+  },
+  {
+    "id": "K03",
+    "scenario": "滚动期间持续短连接与长连接，候选成功换代",
+    "expected": "新连接到新代际，旧连接仍属旧代际；最多 30 秒排空，不声称跨代际迁移 TCP 会话",
+    "invariants": "I16,I17"
+  },
+  {
+    "id": "K04",
+    "scenario": "多端口部分切换失败、候选进程故障；在受控切点和真实 TCP 上复核",
+    "expected": "已声明失败回退保证成立；旧服务不被错误报告为新代际；过渡期是否跨端口原子按契约判定",
+    "invariants": "I16,I17"
+  },
+  {
+    "id": "K05",
+    "scenario": "杀死 relay；当前后端保持；故障后新连接恢复",
+    "expected": "自动恢复当前目标，新连接可用；旧连接断开允许；拓扑不冒充健康探测",
+    "invariants": "I17,I20"
+  },
+  {
+    "id": "K06",
+    "scenario": "Stop/Restart/Detach/宿主退出；端口无后端、再次接入、外部重绑端口",
+    "expected": "无后端关闭新连接；Stop 保留内核公开监听，Detach/宿主退出释放；实际 bind 可验证",
+    "invariants": "I15,I17"
+  },
+  {
+    "id": "K07",
+    "scenario": "Control Pipe 无/错误 token、未 hello、合法 token；第二连接竞争、断开重连",
+    "expected": "按本机握手/单连接契约拒绝或成功；已接入域继续运行；不要求控制命令四阶段回执",
+    "invariants": "I17"
+  },
+  {
+    "id": "K08",
+    "scenario": "Control Pipe 4 MiB 界值、坏 JSON、无换行超限、未知 op、错误 spec/ID",
+    "expected": "明确错误和继续/关闭连接行为符合文档；不影响业务路由",
+    "invariants": "I17,I18"
+  },
+  {
+    "id": "K09",
+    "scenario": "业务 CLI/HTTP 调用（按当前发布版启用方式），非法目标/类型/请求/结果，客户端中途断开",
+    "expected": "与原生业务准入、身份、终态一致；HTTP 不能绕开业务契约；外部连接断开不等于取消",
+    "invariants": "I02,I04,I09,I17"
+  },
+  {
+    "id": "K10",
+    "scenario": "多实例 CLI、实例 DB/config 错误、控制端点不存在；并发 update 及查询",
+    "expected": "不调用错误实例；选择失败显式；查询/控制不会泄露未授权业务数据或隐含重试",
+    "invariants": "I17,I18"
+  },
+  {
+    "id": "L01",
+    "scenario": "3×3 SDK 源→目标组合，正常、扇出、失败与三投递策略",
+    "expected": "wire 身份与行为一致；允许各 SDK API/类型差异，不比较具体异常类名称",
+    "invariants": "I01–I04,I19"
+  },
+  {
+    "id": "L02",
+    "scenario": "本地 timeout/cancel：尚未提交、提交后未获 ID、已获 ID、终态前后",
+    "expected": "不自动重发，不伪造内核终态，不把 timeout 当业务取消；submitted 语义按语言契约",
+    "invariants": "I09"
+  },
+  {
+    "id": "L03",
+    "scenario": "request 自有结果槽与 send/wait 已知 ID；并发等待、超时后再等、forget、消费失败终态",
+    "expected": "严格按所有权规则；forget 有等待者拒绝；无不应保留的已消费结果槽",
+    "invariants": "I09,I18"
+  },
+  {
+    "id": "L04",
+    "scenario": "初始回执迟到、孤儿关联 4096 前后、未匹配回执、未知状态、坏帧",
+    "expected": "有界关联与计数；不错误关联新请求；未知/坏帧可观测",
+    "invariants": "I09,I18"
+  },
+  {
+    "id": "L05",
+    "scenario": "shutdown/EOF/读写故障、关闭后再 send/request、传输中断",
+    "expected": "本地错误与权威终态区分；未提交拒绝明确；不永久挂起本地等待",
+    "invariants": "I09,I20"
+  },
+  {
+    "id": "L06",
+    "scenario": "无默认时限的正常长请求、显式短超时、目标恢复",
+    "expected": "无意外默认超时；等待停止不妨碍目标执行；已有结果按契约处理",
+    "invariants": "I09"
+  },
+  {
+    "id": "L07",
+    "scenario": "大量回调、慢同步回调、回调异常、日志/观察订阅、SDK 生命周期钩子",
+    "expected": "按语言已承诺行为执行；本地回调不保证自动恢复；退出/取消无 SDK 非预期资源泄漏",
+    "invariants": "I09,I14,I18"
+  },
+  {
+    "id": "L08",
+    "scenario": "使用 wheel/tgz/crate 实际安装后独立启动；文档示例、版本不匹配/旧 SDK 注册",
+    "expected": "匹配版本通过；不兼容明确失败且滚动保留旧代际；不以源码导入替代发行包测试",
+    "invariants": "I02,I16,I19"
+  },
+  {
+    "id": "M01",
+    "scenario": "Durable 负载 + 目标慢读 + 主库锁 + 观察饱和 + 无关探针",
+    "expected": "所有安全不变量成立；允许明确故障；无关域可推进",
+    "invariants": "I05,I08,I14,I18"
+  },
+  {
+    "id": "M02",
+    "scenario": "滚动更新 + 并发跨语言调用 + 旧代际迟到回执 + 候选失败",
+    "expected": "不错代际、不绑定错误 Schema，正确切换/保留及终态",
+    "invariants": "I01,I02,I04,I16"
+  },
+  {
+    "id": "M03",
+    "scenario": "正在导入日志 + C4 写入 + Durable 终态提交 + 宿主强杀并恢复",
+    "expected": "各持久设施分别符合其提交边界；不强求跨设施全局原子性",
+    "invariants": "I05,I07,I12,I13"
+  },
+  {
+    "id": "M04",
+    "scenario": "磁盘耗尽 + 业务写/临时溢出/日志缓冲 + 进程退出 + 空间恢复",
+    "expected": "不假成功，不丢已确认且介质完好事实，恢复后能执行新工作",
+    "invariants": "I05,I07,I08,I10,I13,I20"
+  },
+  {
+    "id": "M05",
+    "scenario": "源断连、目标断连、内核重启交错（含连续重启）；多个域与三策略混合",
+    "expected": "权威状态按模型收敛；无自动重放、无孤立传输记录",
+    "invariants": "I03–I09"
+  },
+  {
+    "id": "M06",
+    "scenario": "随机合法操作序列（调用、存储、生命周期、订阅、文件）+ 单故障注入",
+    "expected": "参考模型、独立执行账本、资源检查全部一致",
+    "invariants": "I01–I20"
+  },
+  {
+    "id": "M07",
+    "scenario": "两故障及三故障高风险组合 + 重复故障期间恢复再次失败",
+    "expected": "安全性不降级；依赖恢复后明确收敛；反例可复现",
+    "invariants": "I01–I20"
+  },
+  {
+    "id": "M08",
+    "scenario": "CPU 配额/调度压力、短暂停顿、墙钟前后跳、相同时间戳、长历史和高并发",
+    "expected": "不因时间回退生成冲突身份或错误顺序；排序按契约，资源不无界增长",
+    "invariants": "I03,I10,I14,I18"
+  },
+  {
+    "id": "M09",
+    "scenario": "VM 强制断电（若可用受控宿主）、恢复镜像，与 SIGKILL 结果区分",
+    "expected": "已承诺且具备介质持久前提的 SQLite 记录恢复；不将未验证的 C4 掉电性质当保证；报告实际 FS/缓存模式",
+    "invariants": "I05,I06,I11,I12"
+  },
+  {
+    "id": "M10",
+    "scenario": "72 小时混合负载、随机故障及周期性排空",
+    "expected": "无契约违约、无累积资源泄漏、无永久悬挂；稳定性门槛见 §7",
+    "invariants": "I01–I20"
+  },
+  {
+    "id": "M11",
+    "scenario": "30 天真实应用型负载 + 可控换代、重启及恢复；只用隔离测试应用",
+    "expected": "长期无新严重缺陷；长期资源趋势符合基线；历史与合法对象增长可解释",
+    "invariants": "I01–I20"
+  }
+]

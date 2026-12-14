@@ -1,0 +1,49 @@
+name: Reliability evidence site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate discovery and evidence
+        run: python -m unittest discover -s tests -v
+      - name: Build static evidence site
+        run: python site/build.py --output _site --revision "$GITHUB_SHA"
+      - name: Retain site preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: reliability-site
+          path: _site
+      - name: Prepare Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy checked evidence
+        id: deployment
+        uses: actions/deploy-pages@v4

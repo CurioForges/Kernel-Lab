@@ -1,0 +1,233 @@
+{
+  "qualification": "NOT_QUALIFIED",
+  "kernel_build_sha_declared": "1ae6c9d39cef891a0faf7236f57530c188020844",
+  "kernel_sha256": "17d975a6f0f0b06d413b78c999b35bbdd6d46170142aa251e50fb7477a25eb90",
+  "wheel_sha256": "2670e0f111ae2be0531f3fb47dfc594e5a877bac9f6116b7dcfed80005ef398e",
+  "kernel_version": "atelier-kernel 0.0.9",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "runs": [
+    {
+      "name": "first",
+      "messages": 1000,
+      "concurrency": 32,
+      "interrupted_after": "crash"
+    },
+    {
+      "name": "object retry",
+      "case": "objects"
+    }
+  ],
+  "samples": [
+    {
+      "case": "admission",
+      "status": "PASS",
+      "elapsed_seconds": 1.943,
+      "evidence": {
+        "executions": [
+          "bad-result",
+          "exception",
+          "good"
+        ],
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              1
+            ],
+            [
+              "contract_invalid",
+              2
+            ],
+            [
+              "execution_failed",
+              1
+            ],
+            [
+              "response_contract_invalid",
+              1
+            ],
+            [
+              "target_invalid",
+              1
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      }
+    },
+    {
+      "case": "load",
+      "status": "PASS",
+      "elapsed_seconds": 11.062,
+      "evidence": {
+        "messages": 1000,
+        "executions": 1000,
+        "receipts": 1000,
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              1001
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      }
+    },
+    {
+      "case": "storage",
+      "status": "PASS",
+      "elapsed_seconds": 4.031,
+      "evidence": {
+        "confirmed": 20,
+        "recovered": 20,
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              21
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      }
+    },
+    {
+      "case": "rolling",
+      "status": "PASS",
+      "elapsed_seconds": 5.273,
+      "evidence": {
+        "executions": [
+          {
+            "id": "old",
+            "role": "worker0",
+            "generation": "old",
+            "message_id": "msg_1797252295545_9595b9a1568e4e44be87fae6bef43590_00000000000000000004",
+            "mode": "echo"
+          },
+          {
+            "id": "new",
+            "role": "worker0",
+            "generation": "new",
+            "message_id": "msg_1797252297383_9595b9a1568e4e44be87fae6bef43590_00000000000000000008",
+            "mode": "echo"
+          },
+          {
+            "id": "after-failure",
+            "role": "worker0",
+            "generation": "new",
+            "message_id": "msg_1797252298875_9595b9a1568e4e44be87fae6bef43590_00000000000000000012",
+            "mode": "echo"
+          }
+        ],
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              3
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      }
+    },
+    {
+      "case": "crash",
+      "status": "FAIL",
+      "elapsed_seconds": 5.199
+    },
+    {
+      "case": "objects",
+      "status": "PASS",
+      "elapsed_seconds": 3.682,
+      "evidence": {
+        "sha256": "7d212b9c884f5c77896de960ae17cc341cda43b14d6a971f34ca29ebd4badf7f",
+        "size": 8388608
+      }
+    }
+  ],
+  "crash_before": {
+    "message_id": "msg_1797252300689_8ebb161f4c334d6494a1421d43f14b5b_00000000000000000004",
+    "status": "started",
+    "outbox": 1
+  },
+  "crash_recovery_checks": [
+    {
+      "restart": 1,
+      "old_outbox": 1,
+      "ledger": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "audit": [
+          [
+            "completed",
+            1
+          ],
+          [
+            "execution_failed",
+            1
+          ]
+        ],
+        "duplicate_terminal": [],
+        "live": 0,
+        "outbox": 1
+      }
+    },
+    {
+      "restart": 2,
+      "old_outbox": 1,
+      "ledger": {
+        "integrity": [
+          [
+            "ok"
+          ]
+        ],
+        "audit": [
+          [
+            "completed",
+            2
+          ],
+          [
+            "execution_failed",
+            1
+          ]
+        ],
+        "duplicate_terminal": [],
+        "live": 0,
+        "outbox": 1
+      }
+    }
+  ]
+}
