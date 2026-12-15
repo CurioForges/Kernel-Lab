@@ -6,6 +6,7 @@ Independent black-box reliability qualification laboratory for [Atelier Kernel](
 
 - [Qualification specification V1.0](specification/QUALIFICATION-v1.md): 20 invariants, 136 required scenario families, fault boundaries and release gates.
 - [Scenario catalog](scenarios/catalog.json): machine-readable index of all families. Each implemented sample is mapped to one or more families; no sample certifies a full family.
+- [Qualification case matrix](specification/QUALIFICATION-CASE-MATRIX.md): atomic requirements, reusable test designs, and evidence mapping rules. Check consistency with "python scenarios/qualification_plan.py --check".
 - [Bootstrap evidence](reports/bootstrap-2026-12-14.md): first Linux experiment, including the known PR #20 failure.
 
 ## Run the initial laboratory
