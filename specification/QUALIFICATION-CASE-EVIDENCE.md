@@ -32,3 +32,14 @@
 | D06.01 / D06.02 | INSERT audit 的 SQL 语句中止 | 独立执行一次；账本事务回滚；旧成功保留，恢复后无残留 | PASS | PASS |
 
 语句中止已被观测后才终止实验台自己的内核进程，Linux 用 SIGKILL，Windows 用 TerminateProcess。这个恢复步骤不证明故障发生在 COMMIT 前后；D06.03 及提交时刻的崩溃取证仍未覆盖。
+
+## 第 54 批：Received / Started 的 UPDATE 拒绝
+
+测试源码 `2f6e0318a9e8c10055ed5b248fc6e1f2fa25d957`，两端源码指纹和测试树一致；候选制品同上。复用现有两个模块，覆盖下列局部证据，不把同一个语句故障当作发布前后全部切点。
+
+| 原子要求 | 变体 | 原生 Linux | 原生 Windows |
+|---|---|---|---|
+| D04.01 / D04.03 | Received 的 SQLite UPDATE 中止：持久状态留在 Sent、无成功审计、outbox 保留；重启终态失败/结果未知 | PASS | PASS |
+| D04.01 / D04.03 | Started 的 SQLite UPDATE 中止：持久状态留在 Received、无成功审计、outbox 保留；重启终态失败/结果未知 | PASS | PASS |
+
+同代际后续合法请求能成功，重启后旧请求不重做。本测试没有阻断真实 handler 已经开始执行的可能性；两端分别使用 SIGKILL 和 TerminateProcess 作故障解除后的恢复步骤。D04.02 的完整阶段发布顺序与 COMMIT 两侧中断仍待校准。
