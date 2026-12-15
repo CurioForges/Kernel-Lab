@@ -20,3 +20,15 @@
 
 - D06.01/02：审查并复用已有 DELETE/live、DELETE/outbox、audit INSERT 三个模块；原先 Linux-only 的平台限制与宿主退出方法单独核对，再决定哪些可在 Windows 原生补证。验证前不创建重复模块。
 - D06.01/03：区别 COMMIT 失败、COMMIT 前宿主异常退出、COMMIT 后终态可追溯。上述成果没有覆盖崩溃窗口或后置回执。
+
+## 第 53 批：终态事务三种语句失败
+
+用例 `case-d06-01` / `case-d06-02` 的分项复测，测试源码提交 `67f72532cb6297978cce54990b4cf5bf95ee06a6`，Linux 与 Windows 源指纹和测试树一致，固定候选仍是上表制品。
+
+| 原子要求 | 实际切点 | 独立判据 | 原生 Linux | 原生 Windows |
+|---|---|---|---|---|
+| D06.01 / D06.02 | DELETE live 的 SQL 语句中止 | Started / outbox 保留，audit 无成功，源不获成功；解除故障后恢复无重放 | PASS | PASS |
+| D06.01 / D06.02 | DELETE outbox 的 SQL 语句中止 | 同一请求没有半删除或成功终态；后续合法请求完成 | PASS | PASS |
+| D06.01 / D06.02 | INSERT audit 的 SQL 语句中止 | 独立执行一次；账本事务回滚；旧成功保留，恢复后无残留 | PASS | PASS |
+
+语句中止已被观测后才终止实验台自己的内核进程，Linux 用 SIGKILL，Windows 用 TerminateProcess。这个恢复步骤不证明故障发生在 COMMIT 前后；D06.03 及提交时刻的崩溃取证仍未覆盖。
