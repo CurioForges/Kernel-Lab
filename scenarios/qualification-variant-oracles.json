@@ -1,0 +1,1487 @@
+{
+  "baseline": "0fd98ca68c056cfb2e4fb4aaed6202da32491a3b",
+  "scope": "D, F, G only",
+  "rows": {
+    "D01.01": {
+      "axes": {
+        "point": [
+          "begin",
+          "before_live_insert",
+          "after_live_insert",
+          "before_outbox_insert",
+          "after_outbox_insert",
+          "before_submission_index_insert",
+          "after_submission_index_insert",
+          "before_commit",
+          "after_commit_before_dispatch"
+        ],
+        "fault": [
+          "statement_abort",
+          "process_exit (only where physically applicable)"
+        ]
+      },
+      "rule": "切点日志或独立探针须证明故障落在声明的前/后；未校准的中断不得计入该变体。"
+    },
+    "D01.02": {
+      "axes": {
+        "commit": [
+          "not_reached",
+          "failed",
+          "completed_control"
+        ]
+      },
+      "rule": "以同一 logical_id 读 live/outbox/submission 三项，未提交为 0/0/0，提交对照全部存在；检查期间不发送业务。"
+    },
+    "D01.03": {
+      "axes": {
+        "commit": [
+          "pending",
+          "aborted",
+          "success_control"
+        ]
+      },
+      "rule": "未提交前，无 Sent 成功回执且目标 side-effect count=0；提交对照先见三项再见 Sent/目标接收。"
+    },
+    "D02.01": {
+      "axes": {
+        "source_delivery": [
+          "terminal_not_reachable"
+        ],
+        "point": [
+          "commit_done_before_sent_delivery"
+        ],
+        "exit": [
+          "kernel"
+        ]
+      },
+      "rule": "故障前接收三项已提交且发端 Sent 未收到；重启后只一条审计失败/未知、无旧投递、新代无旧业务。"
+    },
+    "D02.02": {
+      "axes": {
+        "source_only": [
+          "disconnect"
+        ],
+        "target": [
+          "received_and_gated"
+        ]
+      },
+      "rule": "先独立观察已交付，再断源提升目标门控；目标只执行一次且成功结果保留，不要求断源者收到回执。"
+    },
+    "D03.01": {
+      "axes": {
+        "point": [
+          "before_enqueue",
+          "before_first_byte",
+          "after_partial_write",
+          "after_final_byte_before_flush",
+          "after_flush_before_received"
+        ],
+        "exit": [
+          "kernel"
+        ]
+      },
+      "rule": "记录实际写入字节数及目标没有 Received 的证据；用户态排队不等于真实物理写入。"
+    },
+    "D03.02": {
+      "axes": {
+        "point": [
+          "each_cp03_without_received"
+        ]
+      },
+      "rule": "对同一 ID，目标独立未确认执行，结果不得为业务成功；允许恢复后明确 execution_failed/unknown。"
+    },
+    "D03.03": {
+      "axes": {
+        "restart": [
+          "once",
+          "twice"
+        ],
+        "point": [
+          "each_cp03_without_received"
+        ]
+      },
+      "rule": "重启后旧 delivery ID 在 outbox 为 0，新目标执行记录中旧 ID 为 0，正对照的新 ID 可完成。"
+    },
+    "D04.01": {
+      "axes": {
+        "phase": [
+          "received",
+          "started"
+        ],
+        "point": [
+          "before_update",
+          "after_update_before_commit",
+          "after_commit_before_publish",
+          "after_publish"
+        ],
+        "fault": [
+          "statement_abort",
+          "process_exit (only where physically applicable)"
+        ]
+      },
+      "rule": "每次据独立账本和观测事件校准相对顺序；单纯 UPDATE 中止不得升级成 COMMIT 后发布切点。"
+    },
+    "D04.02": {
+      "axes": {
+        "phase": [
+          "received",
+          "started"
+        ],
+        "persisted": [
+          "no",
+          "yes"
+        ]
+      },
+      "rule": "给定阶段回执仅在同阶段持久事实之后可见；失败前置时该阶段回执不得出现；不得影响前序合法阶段。"
+    },
+    "D04.03": {
+      "axes": {
+        "phase": [
+          "received",
+          "started"
+        ],
+        "outcome": [
+          "known_not_executed",
+          "unknown"
+        ]
+      },
+      "rule": "恢复终态唯一；独立执行账本决定可证事实，不能把运行未知改报未执行或成功。"
+    },
+    "D05.01": {
+      "axes": {
+        "point": [
+          "before_effect",
+          "during_effect",
+          "after_effect_before_reply"
+        ],
+        "victim": [
+          "target",
+          "kernel"
+        ]
+      },
+      "rule": "独立可刷盘标记确认切点，目标与内核的退出分别取证；未校准实际时刻归 INFRA。"
+    },
+    "D05.02": {
+      "axes": {
+        "victim": [
+          "target",
+          "kernel"
+        ],
+        "effect": [
+          "absent",
+          "partial",
+          "committed"
+        ],
+        "delivery": [
+          "bound_generation"
+        ]
+      },
+      "rule": "审计状态、原因与观察顺序能解释故障；从证据推不出执行结果时必须保留 unknown。"
+    },
+    "D05.03": {
+      "axes": {
+        "after": [
+          "target_replacement",
+          "kernel_restart"
+        ]
+      },
+      "rule": "一次试验前后独立副作用条目不因恢复新增；新独立请求正对照可推进。"
+    },
+    "D06.01": {
+      "axes": {
+        "point": [
+          "terminal_validation",
+          "delete_live",
+          "delete_outbox",
+          "insert_audit",
+          "before_commit",
+          "commit_failure",
+          "after_commit"
+        ],
+        "fault": [
+          "statement_abort",
+          "deferred_constraint",
+          "process_exit (by applicable point)"
+        ]
+      },
+      "rule": "实际故障点由拒绝类型/触发点及前后快照证明；延迟外键 COMMIT 失败不计崩溃窗口，反之亦然。"
+    },
+    "D06.02": {
+      "axes": {
+        "fault": [
+          "delete_live_abort",
+          "delete_outbox_abort",
+          "insert_audit_abort",
+          "deferred_fk_commit",
+          "precommit_exit"
+        ]
+      },
+      "rule": "未提交时 Started 和关联 outbox 不被部分删除，audit 不得留 Completed，源不得收到成功；与基线成功对照。"
+    },
+    "D06.03": {
+      "axes": {
+        "after": [
+          "commit_before_send",
+          "commit_after_send",
+          "after_restart"
+        ]
+      },
+      "rule": "同 ID 仅一条完整终态，按现有账本接口读回原始结果与身份；重启后与故障前比对不变。"
+    },
+    "D07.01": {
+      "axes": {
+        "point": [
+          "before_receipt_enqueue",
+          "after_enqueue_before_write",
+          "partial_write",
+          "after_full_write",
+          "before_pending_cleanup",
+          "after_pending_cleanup"
+        ]
+      },
+      "rule": "终态事务先验确已提交；连接/传输观测要区分积压、部分帧和完整帧。"
+    },
+    "D07.02": {
+      "axes": {
+        "delivery": [
+          "source_disconnected",
+          "partial_receipt",
+          "full_receipt"
+        ]
+      },
+      "rule": "按 ID 读取权威结果及载荷摘要等于提交前独立记录，回执丢失不反删终态。"
+    },
+    "D07.03": {
+      "axes": {
+        "consumer": [
+          "old_source",
+          "new_generation"
+        ],
+        "recovery": [
+          "restart",
+          "reattach"
+        ]
+      },
+      "rule": "旧待写最终为零，新代际捕获旧终态帧数为零；其合法新请求可查。"
+    },
+    "D08.01": {
+      "axes": {
+        "setup": [
+          "started_and_real_outbox"
+        ],
+        "exit": [
+          "forced_kernel_only"
+        ]
+      },
+      "rule": "杀前独立 SQL 必须看到目标 ID 的 Started 和至少一条实际 deliver；缺其中一项不得当重现。"
+    },
+    "D08.02": {
+      "axes": {
+        "restart": [
+          "first",
+          "second"
+        ],
+        "old_delivery": [
+          "known_id"
+        ]
+      },
+      "rule": "每轮旧行都已清理且独立执行次数不再增；恢复不可把第二次零重放推断为第一次成功。"
+    },
+    "D08.03": {
+      "axes": {
+        "fixture": [
+          "audit_terminal_without_live_with_outbox"
+        ]
+      },
+      "rule": "起点三者分别有/无/有；启动后 audit 内容相同，孤立 outbox 无，旧调用不执行。"
+    },
+    "D08.04": {
+      "axes": {
+        "baseline": [
+          "previously_completed",
+          "failed_in_recovery"
+        ]
+      },
+      "rule": "正对照终态内容不变，原旧在途明确审计；记录不能因删除 outbox 被清空。"
+    },
+    "D09.01": {
+      "axes": {
+        "point": [
+          "bad_row_validation",
+          "resolve_live",
+          "clean_outbox",
+          "before_commit",
+          "after_commit"
+        ],
+        "fault": [
+          "statement_abort",
+          "process_exit (by applicable point)"
+        ]
+      },
+      "rule": "校准切点并在再次启动前读取库；不能凭最后一次成功倒推出中断位置。"
+    },
+    "D09.02": {
+      "axes": {
+        "fault": [
+          "second_forced_exit",
+          "synthetic_write_failure"
+        ]
+      },
+      "rule": "每种失败独立收集 OS 退出或 SQLite 错误，保留前后快照，二者不能互相算覆盖。"
+    },
+    "D09.03": {
+      "axes": {
+        "dependency": [
+          "restored"
+        ],
+        "restart": [
+          "first",
+          "second"
+        ]
+      },
+      "rule": "失败时无半提交，依赖恢复后连续两次得到相同规范化状态：无旧 live、无旧 outbox、审计仅一份。"
+    },
+    "D10.01": {
+      "axes": {
+        "phase": [
+          "admission",
+          "progress",
+          "terminal"
+        ],
+        "error": [
+          "full",
+          "busy",
+          "locked",
+          "ioerr",
+          "readonly"
+        ]
+      },
+      "rule": "记录真实 SQLite 错误代码与精确阶段；SQL 触发器不能替代真实 FULL/IOERR 等介质结果。"
+    },
+    "D10.02": {
+      "axes": {
+        "phase": [
+          "admission",
+          "progress",
+          "terminal"
+        ],
+        "commit": [
+          "no"
+        ]
+      },
+      "rule": "同一 ID 在输出回执与观察流皆无未持久成功；SQL 终态也相符。"
+    },
+    "D10.03": {
+      "axes": {
+        "db": [
+          "still_failed"
+        ],
+        "client": [
+          "reachable",
+          "unreachable"
+        ]
+      },
+      "rule": "可达时明确反馈失败并带诊断，不假称落盘；不可达时没有把本地反馈当跨重启审计。"
+    },
+    "D10.04": {
+      "axes": {
+        "phase": [
+          "before_failure",
+          "after_media_restored"
+        ]
+      },
+      "rule": "既有历史的 ID/状态/载荷不变；解除介质故障后新调用完成且无旧队列重放。"
+    },
+    "D11.01": {
+      "axes": {
+        "field": [
+          "live_status",
+          "live_json",
+          "outbox_frame",
+          "outbox_priority",
+          "outbox_delivery_id",
+          "index"
+        ]
+      },
+      "rule": "独立读回验证损坏类型，正常同形对照通过；不能将坏 JSON 一次错误算作其他字段。"
+    },
+    "D11.02": {
+      "axes": {
+        "input": [
+          "bad_live",
+          "bad_outbox"
+        ],
+        "entry": [
+          "boot"
+        ]
+      },
+      "rule": "启动拒绝且不分配业务路由；独立校验未清空坏行；观察不到真实入口必须标未验。"
+    },
+    "D11.03": {
+      "axes": {
+        "input": [
+          "bad_history"
+        ],
+        "entry": [
+          "check",
+          "on_demand_query",
+          "normal_boot_control"
+        ]
+      },
+      "rule": "--check 或按需读取按范围报告错误；普通启动不得被认定全扫；分入口留证。"
+    },
+    "D11.04": {
+      "axes": {
+        "fixture": [
+          "healthy_history",
+          "bad_row"
+        ]
+      },
+      "rule": "失败前后正常历史与坏行原始值相同，无静默删行或修表；正常副本仍可读取。"
+    },
+    "D12.01": {
+      "axes": {
+        "rows": [
+          "100000",
+          "1000000"
+        ],
+        "lookup": [
+          "message_id",
+          "logical_id"
+        ]
+      },
+      "rule": "在每档和每入口核对精确 ID/状态与原载荷摘要，不以行数为成功。"
+    },
+    "D12.02": {
+      "axes": {
+        "rows": [
+          "100000",
+          "1000000"
+        ],
+        "restart": [
+          "before",
+          "after"
+        ]
+      },
+      "rule": "同一组样本 ID 对照重启前后的身份、终态和载荷；不得用另库等量数据替代。"
+    },
+    "D12.03": {
+      "axes": {
+        "rows": [
+          "100000",
+          "1000000"
+        ],
+        "payload": [
+          "baseline",
+          "larger_fixed"
+        ],
+        "phase": [
+          "boot_idle"
+        ]
+      },
+      "rule": "固定宿主、采样窗口、初始 RSS 和阈值后比较内存趋势；未定义阈值或采样不可判 PASS。"
+    },
+    "D13.01": {
+      "axes": {
+        "fault": [
+          "persistence_failed"
+        ],
+        "source": [
+          "receipt_unreachable"
+        ]
+      },
+      "rule": "同时保留故障装置命中、源连通状态与数据库快照，排除只是接收者超时。"
+    },
+    "D13.02": {
+      "axes": {
+        "retry": [
+          "same_session_same_seq"
+        ],
+        "db": [
+          "failed",
+          "restored"
+        ]
+      },
+      "rule": "没有 durable 成功假象或未知请求自动变成新执行；按公开重提/去重契约对照。"
+    },
+    "D13.03": {
+      "axes": {
+        "visibility": [
+          "local_feedback",
+          "restart_audit"
+        ]
+      },
+      "rule": "分别记录本地失败与重启后审计实际存在性；未持久结果不冒称重启仍可查。"
+    },
+    "D14.01": {
+      "axes": {
+        "contender": [
+          "same_path",
+          "canonical_alias"
+        ],
+        "phase": [
+          "first_owner_active"
+        ]
+      },
+      "rule": "真实进程/DB 只出现一名写所有者，失败者不进入恢复写。"
+    },
+    "D14.02": {
+      "axes": {
+        "phase": [
+          "first_owner_forced_exit"
+        ],
+        "contenders": [
+          "two_or_more"
+        ],
+        "start": [
+          "overlapped"
+        ]
+      },
+      "rule": "证明首实例已退出、新进程争用重叠，只有胜者能运行恢复、新业务可用。"
+    },
+    "D14.03": {
+      "axes": {
+        "observer": [
+          "original_audit",
+          "recovery_trace",
+          "os_owner"
+        ]
+      },
+      "rule": "同一数据库身份的三份独立证据合成，无并行修库、无重复终态，旧历史不被改写。"
+    },
+    "F01.01": {
+      "axes": {
+        "op": [
+          "insert_then_query_existing",
+          "query_missing"
+        ]
+      },
+      "rule": "compare exact IDs and data to independent map; missing query has zero items."
+    },
+    "F01.02": {
+      "axes": {
+        "op": [
+          "duplicate_insert",
+          "upsert_same_id"
+        ]
+      },
+      "rule": "duplicate fails without modifying data or timestamps; upsert changes only the target record under documented identity rules."
+    },
+    "F01.03": {
+      "axes": {
+        "op": [
+          "patch",
+          "replace"
+        ],
+        "payload": [
+          "nonoverlap",
+          "existing_key"
+        ]
+      },
+      "rule": "patch preserves unrelated keys; replace drops unprovided keys; independent data equals intended result."
+    },
+    "F01.04": {
+      "axes": {
+        "existing": [
+          "yes",
+          "no"
+        ]
+      },
+      "rule": "delete existing removes one target; absent deletion leaves count and all records unchanged under contract."
+    },
+    "F01.05": {
+      "axes": {
+        "payload": [
+          "explicit_json_null",
+          "missing",
+          "object_control"
+        ]
+      },
+      "rule": "decode valid null as null, not missing or corrupt; compare public reply and stored JSON."
+    },
+    "F01.06": {
+      "axes": {
+        "stage": [
+          "after_each_op"
+        ]
+      },
+      "rule": "compare operation return, IDs, count and values to independent map before taking next mutation."
+    },
+    "F02.01": {
+      "axes": {
+        "actor": [
+          "other_owner"
+        ],
+        "op": [
+          "query"
+        ]
+      },
+      "rule": "authorized read returns target's records only with exact data and identity."
+    },
+    "F02.02": {
+      "axes": {
+        "actor": [
+          "other_owner"
+        ],
+        "op": [
+          "insert",
+          "update",
+          "delete"
+        ]
+      },
+      "rule": "each mutating request is denied; target table, timestamps and owner result unchanged."
+    },
+    "F02.03": {
+      "axes": {
+        "actor": [
+          "owner"
+        ],
+        "op": [
+          "insert",
+          "update",
+          "delete"
+        ]
+      },
+      "rule": "matching owner operation performs expected change; another table remains unchanged."
+    },
+    "F03.01": {
+      "axes": {
+        "id": [
+          "same"
+        ],
+        "write": [
+          "disjoint_patch",
+          "competing_replace"
+        ]
+      },
+      "rule": "all nonoverlapping patch fields survive; replacement returns an entire valid generation, not a partial mix."
+    },
+    "F03.02": {
+      "axes": {
+        "id": [
+          "different_within_domain",
+          "same_across_domains"
+        ]
+      },
+      "rule": "physical key contributes only to selected namespace and no unrelated row changes."
+    },
+    "F03.03": {
+      "axes": {
+        "read": [
+          "before_overlap",
+          "during_overlap",
+          "after_overlap"
+        ]
+      },
+      "rule": "every observed record equals a complete committed state; invalid/partial JSON forbidden."
+    },
+    "F03.04": {
+      "axes": {
+        "scope": [
+          "one_operation"
+        ],
+        "group": [
+          "uncoordinated_batch_control"
+        ]
+      },
+      "rule": "do not require work across separate calls to be transactional; preserve only guarantees of individual operations."
+    },
+    "F04.01": {
+      "axes": {
+        "json_type": [
+          "missing",
+          "null",
+          "bool",
+          "int",
+          "float",
+          "object",
+          "array"
+        ],
+        "equality": [
+          "exact",
+          "different"
+        ]
+      },
+      "rule": "IDs match independent JSON-aware comparator; missing is not null and true is not 1."
+    },
+    "F04.02": {
+      "axes": {
+        "key": [
+          "unicode",
+          "dot",
+          "bracket"
+        ],
+        "value": [
+          "unicode",
+          "ascii_control"
+        ]
+      },
+      "rule": "literal keys compare as atomic names; no accidental nested selector."
+    },
+    "F04.03": {
+      "axes": {
+        "match_origin": [
+          "data",
+          "params",
+          "both",
+          "neither"
+        ]
+      },
+      "rule": "one matching column suffices per key; neither does not pass."
+    },
+    "F04.04": {
+      "axes": {
+        "clauses": [
+          "1",
+          "2_or_more"
+        ],
+        "limit": [
+          "1",
+          "all"
+        ]
+      },
+      "rule": "all requested keys must match before count/limit is applied; ordering as documented."
+    },
+    "F04.05": {
+      "axes": {
+        "index": [
+          "absent",
+          "built",
+          "removed",
+          "known_one_column_only"
+        ]
+      },
+      "rule": "fixture and oracle unchanged; compare result IDs/count across all phases."
+    },
+    "F05.01": {
+      "axes": {
+        "state": [
+          "absent",
+          "built",
+          "removed",
+          "new_column_without_index",
+          "both_built"
+        ]
+      },
+      "rule": "query results equal the same live fixture expectation, including newly discoverable column."
+    },
+    "F05.02": {
+      "axes": {
+        "observation": [
+          "registry",
+          "physical_index",
+          "public_query"
+        ]
+      },
+      "rule": "registry keys/columns and index rows correspond without asserting a planner implementation."
+    },
+    "F05.03": {
+      "axes": {
+        "maintenance": [
+          "interrupted",
+          "retry",
+          "control"
+        ]
+      },
+      "rule": "marked interrupted at known step, no data/field loss, second execution reaches same usable result as clean control."
+    },
+    "F06.01": {
+      "axes": {
+        "point": [
+          "record_insert",
+          "record_update",
+          "record_delete",
+          "field_registration",
+          "before_commit",
+          "commit_failure",
+          "after_commit"
+        ],
+        "fault": [
+          "statement_abort",
+          "process_exit_by_applicable_cutpoint"
+        ]
+      },
+      "rule": "fault marker establishes actual step; don't equate statement failure and crash."
+    },
+    "F06.02": {
+      "axes": {
+        "commit": [
+          "failed",
+          "confirmed"
+        ]
+      },
+      "rule": "failed leaves pre-state records and registry intact; confirmed leaves new record and field facts consistent, with no false success."
+    },
+    "F06.03": {
+      "axes": {
+        "maintenance": [
+          "index_build_failure",
+          "post_restore_retry"
+        ]
+      },
+      "rule": "failed maintenance preserves original records; retry makes index usable without data rewrite."
+    },
+    "F06.04": {
+      "axes": {
+        "phase": [
+          "after_dependency_restored"
+        ]
+      },
+      "rule": "read with public API plus SQL oracle, new permitted write can commit."
+    },
+    "F07.01": {
+      "axes": {
+        "sort": [
+          "created_at",
+          "updated_at",
+          "data_integer",
+          "params_integer",
+          "data_string",
+          "params_string"
+        ],
+        "direction": [
+          "asc",
+          "desc"
+        ]
+      },
+      "rule": "expected keys independently sorted by documented data type/direction, excluding untyped/missing/null keys where required."
+    },
+    "F07.02": {
+      "axes": {
+        "tied_key": [
+          "two_or_more_distinct_record_ids"
+        ],
+        "direction": [
+          "asc",
+          "desc"
+        ]
+      },
+      "rule": "exact record ID ordering resolves equal keys in both directions."
+    },
+    "F07.03": {
+      "axes": {
+        "page_size": [
+          "1",
+          "2",
+          "multiple_pages"
+        ]
+      },
+      "rule": "traverse frozen dataset; concatenated IDs equal full independently sorted list without repetition."
+    },
+    "F07.04": {
+      "axes": {
+        "position": [
+          "first",
+          "middle",
+          "last",
+          "empty"
+        ]
+      },
+      "rule": "count equals items length; has_more matches remaining records; cursor exists only when more."
+    },
+    "F08.01": {
+      "axes": {
+        "limit": [
+          "0",
+          "1",
+          "2000",
+          "2001"
+        ],
+        "fixture": [
+          "2001_small_rows"
+        ]
+      },
+      "rule": "valid limits exact, invalid explicit contract rejection; bytes comfortably under 2MiB."
+    },
+    "F08.02": {
+      "axes": {
+        "serialized_bytes": [
+          "below_cap_including_cursor",
+          "above_cap"
+        ],
+        "cap": [
+          "2097152"
+        ]
+      },
+      "rule": "complete serialized page and cursor fit; if crossing cap would truncate a row, paginate instead."
+    },
+    "F08.03": {
+      "axes": {
+        "stop_reason": [
+          "row_budget",
+          "byte_budget"
+        ],
+        "position": [
+          "lookahead_record"
+        ]
+      },
+      "rule": "use exact returned cursor; every excluded complete record is reachable next, no duplicate or omission."
+    },
+    "F08.04": {
+      "axes": {
+        "row": [
+          "one_oversize_item",
+          "normal_control"
+        ]
+      },
+      "rule": "oversize single returns resource_exhausted, not empty terminal page; unrelated query remains usable."
+    },
+    "F09.01": {
+      "axes": {
+        "cursor": [
+          "malformed",
+          "altered_signature",
+          "valid_control"
+        ]
+      },
+      "rule": "invalid token rejected explicitly; control resumes from correct boundary with exact contents."
+    },
+    "F09.02": {
+      "axes": {
+        "change": [
+          "domain",
+          "filter",
+          "sort",
+          "independent_db"
+        ]
+      },
+      "rule": "valid original cursor is refused at each mismatched scope, no partial rows emitted."
+    },
+    "F09.03": {
+      "axes": {
+        "same_db": [
+          "restart"
+        ]
+      },
+      "rule": "same signed cursor resumes with documented snapshot semantics after process replacement."
+    },
+    "F09.04": {
+      "axes": {
+        "copy": [
+          "complete_db_with_identity",
+          "independent_id_control"
+        ]
+      },
+      "rule": "identity-preserving copy accepts original cursor, independent fixture rejects."
+    },
+    "F10.01": {
+      "axes": {
+        "mutation": [
+          "insert_before",
+          "insert_after",
+          "delete",
+          "move_key",
+          "change_filter_membership"
+        ]
+      },
+      "rule": "between pages compute expected live keys strictly after cursor; append results are not treated as a frozen snapshot."
+    },
+    "F10.02": {
+      "axes": {
+        "limit_change": [
+          "1_to_3",
+          "3_to_1"
+        ]
+      },
+      "rule": "same cursor with new valid limit returns exactly the corresponding keyset prefix."
+    },
+    "F10.03": {
+      "axes": {
+        "writer": [
+          "overlap_single_query"
+        ]
+      },
+      "rule": "use gated writer and independent old/new snapshots; a complete page matches one permitted view, not a mix."
+    },
+    "F10.04": {
+      "axes": {
+        "movement": [
+          "already_read_record_moves_forward",
+          "unseen_record_moves_behind"
+        ]
+      },
+      "rule": "reappearance or absence allowed only when consistent with key movement; refresh reveals current full dataset."
+    },
+    "F11.01": {
+      "axes": {
+        "corrupt_column": [
+          "params",
+          "data"
+        ],
+        "entry": [
+          "query",
+          "offline_maintenance"
+        ]
+      },
+      "rule": "isolated malformed JSON yields explicit error identifying affected row/column; failed maintenance leaves records untouched."
+    },
+    "F11.02": {
+      "axes": {
+        "corrupt_column": [
+          "data"
+        ],
+        "op": [
+          "patch"
+        ]
+      },
+      "rule": "explicit storage failure and independent encoded row unchanged, not converted to null."
+    },
+    "F11.03": {
+      "axes": {
+        "fixture": [
+          "valid_null",
+          "malformed_control"
+        ]
+      },
+      "rule": "valid null returns normal data and honors supported semantics, corrupt control stays rejected."
+    },
+    "F11.04": {
+      "axes": {
+        "op": [
+          "explicit_data_replace",
+          "explicit_upsert"
+        ]
+      },
+      "rule": "authorized replacement produces exact intended row and offline maintenance succeeds afterwards."
+    },
+    "F12.01": {
+      "axes": {
+        "pending": [
+          "63",
+          "64",
+          "65th_request",
+          "after_promotion_reuse"
+        ]
+      },
+      "rule": "physical registry count does not exceed 64; promoted request leaves queue and new item can use freed slot."
+    },
+    "F12.02": {
+      "axes": {
+        "pending": [
+          "below_cap",
+          "at_cap",
+          "repeat_above_cap"
+        ],
+        "observer": [
+          "structured_diagnostics"
+        ]
+      },
+      "rule": "diagnostics within documented bound, repeated same request doesn't yield unbounded state or warnings."
+    },
+    "F12.03": {
+      "axes": {
+        "match_density": [
+          "sparse",
+          "control_dense"
+        ],
+        "index": [
+          "absent",
+          "present"
+        ]
+      },
+      "rule": "ordered matches equal independent scan independent of index; no performance claim without predeclared workload."
+    },
+    "F12.04": {
+      "axes": {
+        "page_depth": [
+          "initial",
+          "deep"
+        ],
+        "layout": [
+          "sparse",
+          "dense"
+        ]
+      },
+      "rule": "declare dataset size, latency metric and envelope before run; compare all results and use controlled workload, not ad hoc extrapolation."
+    },
+    "G01.01": {
+      "axes": {
+        "sdk": [
+          "python",
+          "node",
+          "rust"
+        ],
+        "size_bytes": [
+          "0",
+          "small",
+          "8388608",
+          "268435456"
+        ]
+      },
+      "rule": "each supported installed SDK creates and reads exact independently hashed bytes; preserve binary/wheel digest and disclosure of fixture bounds."
+    },
+    "G01.02": {
+      "axes": {
+        "op": [
+          "get",
+          "list"
+        ],
+        "fact": [
+          "size",
+          "type",
+          "virtual_path",
+          "owner"
+        ]
+      },
+      "rule": "metadata exactly matches fixture and namespace, list exposes one authoritative entry."
+    },
+    "G01.03": {
+      "axes": {
+        "write": [
+          "initial",
+          "overwrite_same_virtual_path"
+        ],
+        "content": [
+          "distinct"
+        ]
+      },
+      "rule": "after confirmed overwrite content hash reflects new bytes, physical identity remains stable according to C4 contract."
+    },
+    "G01.04": {
+      "axes": {
+        "delete": [
+          "present",
+          "repeat_absent"
+        ]
+      },
+      "rule": "both authorized deletes obey documented return semantics, and object remains unavailable without side effects to others."
+    },
+    "G02.01": {
+      "axes": {
+        "sdk": [
+          "python",
+          "node"
+        ],
+        "phase": [
+          "open_written_flushed",
+          "close_confirmed"
+        ]
+      },
+      "rule": "not committed before close; close on SDK success makes index and bytes available."
+    },
+    "G02.02": {
+      "axes": {
+        "sdk": [
+          "rust"
+        ],
+        "phase": [
+          "before_put",
+          "after_put"
+        ]
+      },
+      "rule": "staging alone not visible; only successful explicit put yields authoritative file entry."
+    },
+    "G02.03": {
+      "axes": {
+        "sdk": [
+          "rust"
+        ],
+        "exit": [
+          "drop_without_put"
+        ]
+      },
+      "rule": "no new public object or modification to prior object, leftover staging tracked separately."
+    },
+    "G02.04": {
+      "axes": {
+        "entry": [
+          "python_close",
+          "node_close",
+          "rust_explicit_put"
+        ]
+      },
+      "rule": "report each SDK's own receipt mechanism and lifecycle, not a common made-up operation."
+    },
+    "G03.01": {
+      "axes": {
+        "actor": [
+          "second_domain"
+        ],
+        "op": [
+          "get",
+          "list",
+          "delete"
+        ]
+      },
+      "rule": "authorized cross-domain operation returns correct owner fact and documented delete effect."
+    },
+    "G03.02": {
+      "axes": {
+        "actor": [
+          "nonowner"
+        ],
+        "class": [
+          "negative_owner_admission"
+        ]
+      },
+      "rule": "defensive boundary check only: nonowner write rejection preserves authoritative target metadata and hash; do not construct imitation or bypass recipes."
+    },
+    "G03.03": {
+      "axes": {
+        "actor": [
+          "owner"
+        ],
+        "class": [
+          "valid_owner_admission"
+        ]
+      },
+      "rule": "same fixture owner's permitted write succeeds and updates only its own file."
+    },
+    "G04.01": {
+      "axes": {
+        "path": [
+          "plain",
+          "nested",
+          "normalizable",
+          "unicode_or_allowed_punctuation"
+        ]
+      },
+      "rule": "expected canonical name from signed contract; get/list/physical identity agree for each allowed input."
+    },
+    "G04.02": {
+      "axes": {
+        "path_class": [
+          "contract_invalid"
+        ],
+        "control": [
+          "ordinary_allowed_path"
+        ]
+      },
+      "rule": "validate documented invalid classes defensively with synthetic inputs only; report rejection and absence of object side effects."
+    },
+    "G04.03": {
+      "axes": {
+        "name": [
+          "same"
+        ],
+        "owners": [
+          "two_distinct"
+        ]
+      },
+      "rule": "two separately hashed files at same virtual path resolve to respective owners and do not affect each other."
+    },
+    "G04.04": {
+      "axes": {
+        "overwrite_count": [
+          "two_or_more"
+        ],
+        "version": [
+          "different_contents"
+        ]
+      },
+      "rule": "same namespace path gives one public entry and expected latest bytes after each success."
+    },
+    "G05.01": {
+      "axes": {
+        "point": [
+          "staging_write",
+          "midwrite"
+        ],
+        "sim": [
+          "local_fixture_failure"
+        ]
+      },
+      "rule": "confirm actual staging writes failed or truncated, then no public success or unintended file adoption."
+    },
+    "G05.02": {
+      "axes": {
+        "point": [
+          "flushed_before_close"
+        ],
+        "exit": [
+          "isolated_domain_termination"
+        ]
+      },
+      "rule": "confirm gate before close and true exit; another authorized domain sees no newly published result."
+    },
+    "G05.03": {
+      "axes": {
+        "point": [
+          "before_index_commit",
+          "after_index_commit"
+        ],
+        "exit": [
+          "isolated_host_termination"
+        ]
+      },
+      "rule": "compare index and bytes after restart to actual commit side; committed and uncommitted outcomes distinguished."
+    },
+    "G05.04": {
+      "axes": {
+        "location": [
+          "staging",
+          "domain_root",
+          "index"
+        ]
+      },
+      "rule": "reconcile file/registry state: no unindexed domain-root artifact, staging remainder explicitly separate."
+    },
+    "G06.01": {
+      "axes": {
+        "operation": [
+          "rename",
+          "stat",
+          "unlink"
+        ],
+        "fault": [
+          "isolated_fs_failure"
+        ]
+      },
+      "rule": "named actual FS failure produces contract outcome, not a synthetic application error."
+    },
+    "G06.02": {
+      "axes": {
+        "fault": [
+          "missing_file",
+          "full_volume",
+          "permission_denied"
+        ],
+        "phase": [
+          "failed",
+          "recovered"
+        ]
+      },
+      "rule": "exact error surface and restored positive control. No failure injection on live machine volumes."
+    },
+    "G06.03": {
+      "axes": {
+        "state": [
+          "index_entry_present_file_missing"
+        ]
+      },
+      "rule": "report documented status and leave other entries intact; don't claim missing means silently deleted."
+    },
+    "G06.04": {
+      "axes": {
+        "phase": [
+          "after_failure",
+          "after_recovery"
+        ]
+      },
+      "rule": "reconcile index to data and receipts, no new unindexed root object or false success."
+    },
+    "G07.01": {
+      "axes": {
+        "restart": [
+          "domain_only",
+          "kernel"
+        ],
+        "op": [
+          "get",
+          "list"
+        ]
+      },
+      "rule": "same bytes, owner/path and file presence after each independently witnessed restart on same volume."
+    },
+    "G07.02": {
+      "axes": {
+        "event": [
+          "detach",
+          "history_cleanup"
+        ]
+      },
+      "rule": "positive file controls survive while domain removed/history actually changed."
+    },
+    "G07.03": {
+      "axes": {
+        "elapsed": [
+          "long_or_controlled_supported_clock"
+        ]
+      },
+      "rule": "verify no policy-driven expiry in declared interval, don't treat short polling as absence of TTL in all environments."
+    },
+    "G08.01": {
+      "axes": {
+        "source_sdk": [
+          "python",
+          "node",
+          "rust"
+        ],
+        "target_sdk": [
+          "python",
+          "node",
+          "rust"
+        ]
+      },
+      "rule": "each supported pair passes owner+path and recipient digest matches bytes without substituting inline data."
+    },
+    "G08.02": {
+      "axes": {
+        "payload": [
+          "small",
+          "large"
+        ],
+        "observation": [
+          "wire_metadata",
+          "receiver_digest"
+        ]
+      },
+      "rule": "retained transport measurement must bound metadata and show no inline large payload; digest alone does not prove IPC size."
+    },
+    "G08.03": {
+      "axes": {
+        "virtual_path": [
+          "same"
+        ],
+        "owner": [
+          "source",
+          "receiver",
+          "independent_owner_if_applicable"
+        ]
+      },
+      "rule": "normal refs select annotated owner bytes; receiver's own object remains distinct."
+    },
+    "G08.04": {
+      "axes": {
+        "resolution": [
+          "rust_explicit",
+          "python_auto",
+          "node_auto"
+        ]
+      },
+      "rule": "positive test invokes documented language path and marks unsupported conversion rather than treating it as regression."
+    },
+    "G09.01": {
+      "axes": {
+        "outcome": [
+          "unknown"
+        ],
+        "prior": [
+          "write_attempt_once"
+        ]
+      },
+      "rule": "no automatic repeat; authoritative query resolves only information actually present in contract."
+    },
+    "G09.02": {
+      "axes": {
+        "caller_staging": [
+          "retained"
+        ],
+        "readback": [
+          "after_reconnect"
+        ]
+      },
+      "rule": "caller staging and committed facts distinguished until official state known."
+    },
+    "G09.03": {
+      "axes": {
+        "operations": [
+          "put_get",
+          "put_delete",
+          "get_delete",
+          "put_get_delete"
+        ]
+      },
+      "rule": "record ordering and admissible results for concurrent operations; if no signed semantics mark SPEC_GAP."
+    },
+    "G09.04": {
+      "axes": {
+        "phase": [
+          "after_ambiguity",
+          "after_race"
+        ]
+      },
+      "rule": "index and root reconcile with no unindexed object; staging separately listed."
+    }
+  }
+}
