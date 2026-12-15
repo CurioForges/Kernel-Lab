@@ -11,7 +11,7 @@ from scenarios.recovery_fixture import state
 
 CASE = {
     "id": "source_disconnect", "title": "Source detaches before gated target completes",
-    "families": ["C09"], "scope": "partial family sample", "platforms": ["linux"],
+    "families": ["C09"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/disconnect_probe.py", "scenarios/common.py",
                 "scenarios/recovery_fixture.py", "oracles/ledger.py"],
 }

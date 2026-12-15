@@ -10,7 +10,7 @@ Independent black-box reliability qualification laboratory for [Atelier Kernel](
 
 ## Run the initial laboratory
 
-Requires Linux, Python 3.11+ with pip, an executable Kernel release/CI binary and its matching SDK wheel. Obtain both artifacts from the Kernel build/release and check the published hashes; the lab does not download or modify them. The supplied build SHA is recorded as a declaration; hashes bind the actual bytes, not proof of the build's provenance.
+Requires Linux or Windows, Python 3.11+ with pip, an executable Kernel release/CI binary and its matching SDK wheel. Obtain both artifacts from the Kernel build/release and check the published hashes; the lab does not download or modify them. The supplied build SHA is recorded as a declaration; hashes bind the actual bytes, not proof of the build's provenance.
 
 ```sh
 python controller/lab.py \
@@ -23,7 +23,7 @@ python controller/lab.py \
   --messages 1000 --concurrency 32
 ```
 
-The output directory must not exist. The controller allocates a unique local control endpoint, synthetic token, private DB and C4 root per scenario, installs the wheel without fetching dependencies, and records raw evidence. Never give it a production database or run a production domain in this harness. Run on an isolated host or VM. Preserve the entire output directory when investigating failures. Use `--case crash` to run only the PR #20 regression; repeat `--case` to select cases. Default is all discovered executable samples. Run with assertions enabled.
+The output directory must not exist. The controller allocates a unique local control endpoint, synthetic token, private DB and C4 root per scenario, installs the wheel without fetching dependencies, and records raw evidence. Never give it a production database or run a production domain in this harness. Run on an isolated host or VM. Preserve the entire output directory when investigating failures. Use `--case crash` to run only the PR #20 regression; repeat `--case` to select cases. Default is all executable samples declared for the host platform. An explicitly requested unsupported sample is rejected before starting the Kernel. The example above uses POSIX shell continuation; on Windows run the same arguments on one line with the native executable and Windows paths. Run with assertions enabled.
 
 The executable inventory is discovered from `scenarios/cases/`; the generated evidence dashboard lists the current cases, their family mappings and results. Run `python controller/lab.py --help` to see the current case IDs.
 
