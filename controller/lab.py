@@ -53,7 +53,7 @@ class Lab:
 
     def cli(self, *args, timeout=30):
         r = subprocess.run([str(self.args.kernel), *args], cwd=self.root, env=self.env,
-                           capture_output=True, text=True, timeout=timeout)
+                           capture_output=True, encoding="utf-8", timeout=timeout)
         try:
             data = json.loads(r.stdout)
         except ValueError:
