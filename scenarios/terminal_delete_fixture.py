@@ -1,6 +1,7 @@
 """Exercise statement aborts during live terminal commit on an isolated ledger."""
 import json
 import sqlite3
+import sys
 from contextlib import closing
 
 from oracles.ledger import executions, query, snapshot
@@ -15,6 +16,23 @@ CUTPOINTS = {
     # The successful baseline is drained; no other business request is in flight.
     "kernel_outbox": ("OLD.delivery_id IS NOT NULL", "lab_terminal_outbox_delete_abort"),
 }
+
+
+def abort_owned_kernel(lab, reason):
+    """Terminate this test's kernel only; do not equate native exit mechanisms."""
+    if sys.platform != "win32":
+        lab.kill(reason)
+        return "SIGKILL"
+    proc = lab.p
+    if proc is None or proc.poll() is not None:
+        raise RuntimeError("isolated test kernel is not running")
+    proc.kill()  # Windows implementation is TerminateProcess on this owned handle.
+    code = proc.wait(timeout=15)
+    if code != 1:
+        raise RuntimeError(f"expected TerminateProcess exit 1, got {code}")
+    lab.save(lab.root / "windows-terminal-abort.json",
+             {"kind": "TerminateProcess", "pid": proc.pid, "exit": code, "reason": reason})
+    return "TerminateProcess"
 
 
 def check_live_rollback(record):
@@ -60,7 +78,7 @@ def run_delete_abort(lab, table):
             conn.execute(f"DROP TRIGGER {marker}")
             conn.commit()
 
-    lab.kill("recover after verified live terminal DELETE abort")
+    termination = abort_owned_kernel(lab, "recover after verified live terminal DELETE abort")
     lab.start()
     lab.attach("worker0", "restarted")
     require(lab.echo("after-fault"), "completed")
@@ -73,4 +91,4 @@ def run_delete_abort(lab, table):
     assert not ledger["duplicate_terminal"], ledger
     return {"cutpoint": f"live terminal DELETE FROM {table}", "marker": marker,
             "message_id": mid, "before_restart": summary, "recovery": json.loads(after["audit"][0][1]),
-            "ledger": ledger}
+            "ledger": ledger, "host_termination": termination}

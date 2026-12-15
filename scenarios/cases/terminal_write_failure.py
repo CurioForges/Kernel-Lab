@@ -5,8 +5,9 @@ from contextlib import closing
 from oracles.ledger import executions, query, snapshot
 from oracles.transaction_fault import check_terminal
 from scenarios.common import require
+from scenarios.terminal_delete_fixture import abort_owned_kernel
 
-CASE = {'id': 'terminal_write_failure', 'title': 'Durable terminal transaction abort', 'families': ['D06'], 'scope': 'partial family sample', 'platforms': ['linux'], 'sources': ['controller/lab.py', 'scenarios/common.py', 'domains/python/probe.py', 'oracles/ledger.py', 'oracles/transaction_fault.py']}
+CASE = {'id': 'terminal_write_failure', 'title': 'Durable terminal transaction abort', 'families': ['D06'], 'scope': 'partial family sample', 'platforms': ['linux', 'windows'], 'sources': ['controller/lab.py', 'scenarios/common.py', 'domains/python/probe.py', 'oracles/ledger.py', 'oracles/transaction_fault.py', 'scenarios/terminal_delete_fixture.py', 'oracles/recovery.py', 'scenarios/recovery_fixture.py']}
 
 
 def run(lab):
@@ -31,7 +32,7 @@ def run(lab):
         finally:
             conn.execute('DROP TRIGGER lab_abort_audit')
             conn.commit()
-    lab.kill('recover after verified terminal transaction abort')
+    termination = abort_owned_kernel(lab, 'recover after verified terminal transaction abort')
     lab.start()
     lab.attach('worker0','restarted')
     require(lab.echo('after-fault'),'completed')
@@ -43,4 +44,4 @@ def run(lab):
     assert [r['id'] for r in executions(lab.root)] == ['before-fault','faulted-terminal','after-fault']
     snap=snapshot(lab.db)
     assert snap['integrity']==[('ok',)] and snap['live']==snap['outbox']==0 and not snap['duplicate_terminal'], snap
-    return {'injection':'SQLite BEFORE INSERT RAISE(ABORT), not power loss','marker':marker,'reply':reply,'before_restart':before,'recovery':error,'ledger':snap}
+    return {'injection':'SQLite BEFORE INSERT RAISE(ABORT), not power loss','marker':marker,'reply':reply,'before_restart':before,'recovery':error,'ledger':snap, 'host_termination':termination}
