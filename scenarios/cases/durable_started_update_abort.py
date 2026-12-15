@@ -6,9 +6,10 @@ CASE = {
     "title": "Durable started UPDATE abort and restart recovery",
     "families": ["D04"],
     "scope": "partial family sample",
-    "platforms": ["linux"],
+    "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "scenarios/common.py",
-                "scenarios/stage_update_fixture.py", "scenarios/recovery_fixture.py", "oracles/ledger.py"],
+                "scenarios/stage_update_fixture.py", "scenarios/recovery_fixture.py", "oracles/ledger.py",
+                "scenarios/terminal_delete_fixture.py", "oracles/recovery.py", "oracles/transaction_fault.py"],
 }
 
 

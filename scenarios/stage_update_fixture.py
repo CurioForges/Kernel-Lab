@@ -7,6 +7,7 @@ from contextlib import closing
 from oracles.ledger import executions, snapshot
 from scenarios.common import require
 from scenarios.recovery_fixture import state
+from scenarios.terminal_delete_fixture import abort_owned_kernel
 
 PREVIOUS = {"received": "sent", "started": "received"}
 
@@ -66,7 +67,7 @@ def run_stage_abort(lab, stage):
     assert len(seen) <= 1 and all(row["message_id"] == mid for row in seen), seen
     assert state(lab.db, mid) == record, "a later receipt changed the failed transition's ledger"
 
-    lab.kill("recover after verified durable stage UPDATE abort")
+    termination = abort_owned_kernel(lab, "recover after verified durable stage UPDATE abort")
     lab.start()
     lab.attach("worker0", "restarted")
     require(lab.echo("after-restart"), "completed")
@@ -81,4 +82,4 @@ def run_stage_abort(lab, stage):
     assert ledger["integrity"] == [("ok",)] and not ledger["duplicate_terminal"], ledger
     assert ledger["live"] == ledger["outbox"] == 0, ledger
     return {"stage": stage, "fault": marker, "reply": reply, "before_restart": before,
-            "observed_handler_entries_before_restart": len(seen), "after_restart": data, "ledger": ledger}
+            "observed_handler_entries_before_restart": len(seen), "after_restart": data, "ledger": ledger, "host_termination": termination}
