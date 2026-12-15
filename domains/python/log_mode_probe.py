@@ -14,7 +14,7 @@ prefix = "lab-mode-check-"
 
 def contract(kind):
     return {"purpose": "Lab log mode evidence", "version": 1, "messages": [{
-        "message_type": kind, "params_schema": {"const": {}}, "data_schema": {"const": {}},
+        "message_type": kind, "params_schema": {"const": {}}, "data_schema": {"type": "object"} if kind == "History" else {"const": {}},
         "result_schema": {"type": "object"}, "example": {"params": {}, "data": {}, "result": {}},
     }]}
 
@@ -27,8 +27,8 @@ if role == "listener":
                 out.write(json.dumps(row) + "\n")
 
     @domain.handler("history", contract("History"))
-    async def history(_msg):
-        return await domain.query_logs(keyword=prefix, limit=100)
+    async def history(msg):
+        return await domain.query_logs(**{"keyword": prefix, "limit": 100, **msg.data})
 
     async def start():
         await domain.subscribe_logs()
