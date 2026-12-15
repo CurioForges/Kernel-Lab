@@ -69,3 +69,14 @@
 
 - Linux：`07fb8c1cb5a56c282608abdb22e1cb52626fc37522746e73f995576f69e6e433` / `6c1900f34bc14dbd93c7f884bd24c290a2114cfe5fc21f9f97cdad3ff3ab4c97`
 - Windows：`1b8fba11747cf609c7fdba0f50cd861d995092fa42c773fc741676cb1f56cb35` / `a145de1a2914b4d15f19869866d2c498aef8fce0b93cf162c2aa879c5aa3866c`
+
+## 第 57 批：仅源断开，不撤销已交付的目标请求
+
+现有 `source_disconnect` 在原生 Linux x64、Windows x64 使用固定候选各 PASS。测试源 `a88b8f1e574e351a9653ee03054f33d66e9146f8`，两端源树 `2efcf7ea701259c3281a62218dd4c4e063a17462` 与七项源指纹一致。
+
+同一对证据复用给 C09.01 和 D02.02：等目标进入且账本已持久化 Started，再摘掉源域并确认其路由消失。开闸前目标账本和待投递记录不变、无副作用；开闸后目标只执行一次，原消息 ID 终态审计唯一为 Completed，并清空本条 live/outbox。源 CLI 非零退出，不假定它收到回执。未覆盖 D02.01 的内核退出切点或 C09 全族，不将两条映射计为两次测试。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`88eac037a07f429245a293e06b00f002000951c6a4d4073dd89d4ae14b01c1fd` / `050650fbde01237b7b3c38f8aa440af1374a865f452ff747beed55004d2eb233`
+- Windows：`e4defa1d039a94dd533d01e51ac5651faa36bce11c55a73f1b1e620815c4dc95` / `b51161779b47c9c3b4d403376db69267c1b76d9601a4f36f450dde3f55bbfa5f`
