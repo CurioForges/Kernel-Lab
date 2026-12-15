@@ -54,3 +54,18 @@
 | D09.01 / D09.03 | 恢复事务 DELETE outbox 中止；无半恢复，撤销故障后两次启动均只有一条原请求失败审计，无残留投递 | PASS | PASS |
 
 所测是指定 SQL 语句失败，不是在恢复事务内部再次终止进程。D09.02 的二次强杀及 COMMIT 假设未验。初次制造在途任务的实验进程退出在 Linux 用 SIGKILL，在 Windows 用 TerminateProcess。
+
+## 第 56 批：Durable admission 的 outbox INSERT 拒绝
+
+复用 `outbox_write_failure`，原生 Linux x64 和 Windows x64 各 PASS。固定候选 `ab9780cb1f42c665a1dec819b45ff2c82da157d9`；测试源 `5397a072f8bf5e38726509ec95eb99d531cd42fc`，两端源树 `260568e4073cb43d68258e2dd49867f37745e981`，七项测试及依赖指纹相同。
+
+| 原子要求 | 本次实测范围 |
+|---|---|
+| D01.01 | CP02 outbox INSERT 前 SQL ABORT：验证故障标记确实返回。未覆盖 begin、独立账本写失败、索引写及 COMMIT 两侧。 |
+| D01.02 | 失败后没有残留 live/outbox 行，Echo 审计与故障前相同。未独立核对索引项或崩溃后恢复。 |
+| D01.03 | CLI 最终返回 execution_failed，并且 handler 进入次数为零；删除触发器后，同一实例新请求正常。未采集完整回执流，不能证明没有短暂发布 Sent。 |
+
+证据键为 `(manifest_sha256, results_sha256)`，保留原始证据于实验环境：
+
+- Linux：`07fb8c1cb5a56c282608abdb22e1cb52626fc37522746e73f995576f69e6e433` / `6c1900f34bc14dbd93c7f884bd24c290a2114cfe5fc21f9f97cdad3ff3ab4c97`
+- Windows：`1b8fba11747cf609c7fdba0f50cd861d995092fa42c773fc741676cb1f56cb35` / `a145de1a2914b4d15f19869866d2c498aef8fce0b93cf162c2aa879c5aa3866c`
