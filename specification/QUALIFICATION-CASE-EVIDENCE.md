@@ -43,3 +43,14 @@
 | D04.01 / D04.03 | Started 的 SQLite UPDATE 中止：持久状态留在 Received、无成功审计、outbox 保留；重启终态失败/结果未知 | PASS | PASS |
 
 同代际后续合法请求能成功，重启后旧请求不重做。本测试没有阻断真实 handler 已经开始执行的可能性；两端分别使用 SIGKILL 和 TerminateProcess 作故障解除后的恢复步骤。D04.02 的完整阶段发布顺序与 COMMIT 两侧中断仍待校准。
+
+## 第 55 批：启动恢复的两种语句失败
+
+测试源码 `58056c4b3b414c7ba0497fd6c7d71e517d85bb52`，固定候选与两端用例指纹一致。使用隔离实验台已有两个用例，均先观察真实 Started 和待投行，再终止自己的测试内核。
+
+| 原子要求 | 实际变体 | 原生 Linux | 原生 Windows |
+|---|---|---|---|
+| D09.01 / D09.03 | 恢复事务 INSERT audit 中止；独立读回与失败前一致，撤销故障后正常启动，不重做旧任务 | PASS | PASS |
+| D09.01 / D09.03 | 恢复事务 DELETE outbox 中止；无半恢复，撤销故障后两次启动均只有一条原请求失败审计，无残留投递 | PASS | PASS |
+
+所测是指定 SQL 语句失败，不是在恢复事务内部再次终止进程。D09.02 的二次强杀及 COMMIT 假设未验。初次制造在途任务的实验进程退出在 Linux 用 SIGKILL，在 Windows 用 TerminateProcess。
