@@ -29,7 +29,14 @@
           "result_sha256": "36c103cc34adc889c65e20ee3edd1cc155266eae8a190f29ed7709ed690d9baf",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "boot_file_update_specs",
@@ -83,7 +90,26 @@
           "result_sha256": "cc20ddf107f6d5b48312613ddcd848e33b316a8510573d54bbefa7201df09eba",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "J05.01",
+          "J05.02"
+        ],
+        "observed_variant": "valid changed assembly and absent/unreadable/invalid config variants actually invoked",
+        "manifest_result_pairs": {
+          "linux": [
+            "928ded2bd299f1ffe1511b58813810edb4edce68c51665e80d3ba8739fc332f4",
+            "cc20ddf107f6d5b48312613ddcd848e33b316a8510573d54bbefa7201df09eba"
+          ],
+          "windows": [
+            "0fd8aebae516efd86d5741dfa458045d313b04ed5058d66a8a4a1f6db9f730f1",
+            "c6e757067badaf662bf5ada5491c6ca5acfa196385531d98d2d3322bec1b2a75"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "candidate_startup_rejections",
@@ -125,7 +151,28 @@
           "result_sha256": "27d2a6a88f714165a4f221623a47b868e339959167c45f48164fe71bd22491dc",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "J02.01",
+          "J02.02",
+          "J02.03",
+          "J02.04"
+        ],
+        "observed_variant": "five fixture modes; excludes half-connected startup",
+        "manifest_result_pairs": {
+          "linux": [
+            "ccf3026bec982d820654ba071397440d395cf9170bd5a367c675f55c8f4d84e6",
+            "27d2a6a88f714165a4f221623a47b868e339959167c45f48164fe71bd22491dc"
+          ],
+          "windows": [
+            "028426482976ffb43840f199c9580a307d9c12a5728b39b7b3f91f0c75a22fb0",
+            "52e10f0d82bfe89ac1d9e864772b1ea47a5461aabd5df6fc43d38e16e211dc5d"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "cli_example_roundtrip",
@@ -195,7 +242,28 @@
           "result_sha256": "8941a3293f1e871eaacf3b4ed20394647988fa6a0e4640b4c41d688d94388339",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "B11.01",
+          "B11.02",
+          "B11.03",
+          "B11.04"
+        ],
+        "observed_variant": "actual POSIX/PowerShell invocation on their respective platforms, help and two target selectors",
+        "manifest_result_pairs": {
+          "linux": [
+            "06171f0be8617c0671e35f4411ce6baa578ee66d18557bd779bbe1d7498284fe",
+            "8941a3293f1e871eaacf3b4ed20394647988fa6a0e4640b4c41d688d94388339"
+          ],
+          "windows": [
+            "3bc9b62298169aa808828879549e8c2e54a6ffd9d72deb8c500463d37224266f",
+            "4ba5965dd8c9406d66c647969feffa3de6d194deea135bf30a5c9796d751c6e8"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "concurrent_supervisor_update_stop",
@@ -236,7 +304,26 @@
           "result_sha256": "37d85e0cc8a5e801e2c7db826416f17b79af1b72df0e5c6678ca79a5258884d4",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "J07.01",
+          "J07.02"
+        ],
+        "observed_variant": "same-domain update then stop under gate and independent other-domain stop only",
+        "manifest_result_pairs": {
+          "linux": [
+            "d4203be611f3007feeafdeab8006a3593d8d11582003d3bb03819ce252afc97d",
+            "37d85e0cc8a5e801e2c7db826416f17b79af1b72df0e5c6678ca79a5258884d4"
+          ],
+          "windows": [
+            "e0866e7e2e05befd6f70b2ba47e9e11f043c33aa6befe448e46c390b03ebebf6",
+            "8bc87dbefacb3a2141de0f78170c95acd400361177b3649886a78d492fe57a95"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "constitution_static_source_checks",
@@ -277,7 +364,27 @@
           "result_sha256": "fc0c99676b6209c5521a1f8c3e47f3263aea8ca4ccbf24c0ad418cc3aa25d5fa",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "A07.01",
+          "A07.02",
+          "A07.03"
+        ],
+        "observed_variant": "static 14-case sample only; no claim of dynamic enforcement",
+        "manifest_result_pairs": {
+          "linux": [
+            "d3031ce6fb24aa4dcff51e6ab11d9f2ebf250e602480748bd8faa302cae707f5",
+            "fc0c99676b6209c5521a1f8c3e47f3263aea8ca4ccbf24c0ad418cc3aa25d5fa"
+          ],
+          "windows": [
+            "cefc8b610f1b54b42f253d7b5c263f615c1fb5932097f1cddb8836b77520d42d",
+            "0bedae739f1dfc87de26ae27c900ca50f188219aa0b3d83ce89ca0f92e42f335"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "control_auth",
@@ -331,7 +438,14 @@
           "result_sha256": "3084242653122f14ea57899dd96ae73323ea5062e80bb3d9e6f806139f8fd07b",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "corrupt_outbox",
@@ -358,7 +472,14 @@
           "result_sha256": "a5e193ccd6f7b705544407c7c94d2b74b2d40a9127f9cb141f961d1a7c45af98",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "crash",
@@ -429,7 +550,14 @@
           "result_sha256": "e16eae5770c3079661c9107475e0f12cca92aee3a818219a69df744f97cf35a2",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "database_owner_race",
@@ -458,7 +586,14 @@
           "result_sha256": "7417f6ad0fd5d6efcb567a25a3eeda76b1ee9b2f01793755ae94697ac3d90dec",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "delivery_policy_trajectories",
@@ -514,7 +649,28 @@
           "result_sha256": "ab4bd2f2e54605257de9ce44cecc5c985b8578cb486ec5fb6df08d17aeb14707",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "C01.01",
+          "C01.02",
+          "C01.03",
+          "C12.01"
+        ],
+        "observed_variant": "Python fixture: three policies success/business error/absent target; only exercised API path per receipt trace",
+        "manifest_result_pairs": {
+          "linux": [
+            "b44058b0e40e01a9efab8bac545d1a15cdcc563f03679246007b1e4657e8ec39",
+            "ab4bd2f2e54605257de9ce44cecc5c985b8578cb486ec5fb6df08d17aeb14707"
+          ],
+          "windows": [
+            "6edf336dc5f52746e3f5ea673207c28235b315047d2893ffe9b28fffeb34e0ba",
+            "a88fa3038a9e17bc80a031e10a10b0dd6f3d633c964fd314e77b35cdbcb39b32"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "domain_terminal_transport_drain",
@@ -571,7 +727,29 @@
           "result_sha256": "b6dec3e30f021f5eb579ddf9e0c2f30ca6910c750fb1e86df55e318abf0073f1",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "C10.01",
+          "C10.04",
+          "J09.01",
+          "J09.02",
+          "J09.03"
+        ],
+        "observed_variant": "complete natural-exit and EOF tail; no partial write or send-failure claim",
+        "manifest_result_pairs": {
+          "linux": [
+            "1a0196269abab6588eff0a9039f43d5d952a822af5d2392c326e8d6b6013ef6e",
+            "b6dec3e30f021f5eb579ddf9e0c2f30ca6910c750fb1e86df55e318abf0073f1"
+          ],
+          "windows": [
+            "35a25a16fea4a591a3a101d775a7b4f71c11f07e6ff3de8cfca205d619946dae",
+            "b10949ac31393c0b9740a121f45bbb78515567723f6c0b6ad691206e42a16f5f"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "durable_backpressure",
@@ -611,7 +789,14 @@
           "result_sha256": "7db99b6ed0dd64366df09638715b59817b87ac5f15628d6e14e26c34bfd8dd65",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "durable_received_update_abort",
@@ -637,7 +822,14 @@
           "result_sha256": "a30000179c300e6729020201d9890190b3939fe4fb3b0d48054717cbe3a2c05c",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "durable_started_update_abort",
@@ -663,7 +855,14 @@
           "result_sha256": "4ab5370579f8d4b1b656ef5ffd90ff0637d85ecbcf51c88bfae157bc2773210b",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "dynamic_update_spec_sources",
@@ -704,7 +903,27 @@
           "result_sha256": "56a99663f4f3c020359f24a79f2a48517a51ebf9589bd310a09cf0f6a970c4a1",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "J06.01",
+          "J06.02",
+          "J06.03"
+        ],
+        "observed_variant": "dynamic saved explicit spec plus zero-domain host and explicit update",
+        "manifest_result_pairs": {
+          "linux": [
+            "b440b74f9c7ccdd16005427deb6d3b82570537ed36a1c57f6eef9adc225ceaa8",
+            "56a99663f4f3c020359f24a79f2a48517a51ebf9589bd310a09cf0f6a970c4a1"
+          ],
+          "windows": [
+            "8a1aac0c1fcabc38a5b7b94a3da4a81aaf97aa774275d1eee53b60d0b2509057",
+            "c299445849cf0766b0bee0c4244c337ee66bc17316063dd7a9322b39dd2e75fb"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "empty_boot_attach",
@@ -744,7 +963,14 @@
           "result_sha256": "10b8f0d11bd0bba5860ddc17509d3dbd79430246710b7d6215963e2d5d1f152d",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "handler_discovery_views",
@@ -788,7 +1014,29 @@
           "result_sha256": "f9d60f81f763de8a56de5d7bd44d323dcfca3fb9c47201661dc39729c2673f02",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "B09.02",
+          "B09.03",
+          "B09.04",
+          "B10.01",
+          "B10.02"
+        ],
+        "observed_variant": "online SDK/CLI projections, empty and bad filters; no 3MiB/protocol/draining assertion",
+        "manifest_result_pairs": {
+          "linux": [
+            "2d47fb373fa28e24b72de0a4c5b5a4b78ab9ef49ed625ba80fa13637f1072f67",
+            "f9d60f81f763de8a56de5d7bd44d323dcfca3fb9c47201661dc39729c2673f02"
+          ],
+          "windows": [
+            "6a80b0743b91769816af9e5311c313be9e674738920cacb5656cbf1dfd927e0d",
+            "93ff9ae703277dd090ed965d6c720b1471003bef59c3a8c96b7156a399f9136c"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "instance_isolation",
@@ -815,7 +1063,14 @@
           "result_sha256": "0baa07970f9d99b0ad5d2582db2b8a0131a1b7c07542a4ad2a79f80c2a12181d",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "invalid_attach",
@@ -844,7 +1099,14 @@
           "result_sha256": "7d6ff4f5141afe153afb159a4fe1d3096ff88249f84afd4c20bf86a39d4ebc1f",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "load",
@@ -869,7 +1131,14 @@
           "result_sha256": "882c4d5f7ef30deb5732bf13fcacb803e54743dc1d3452bb3318fb6940503165",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "log_history_byte_budget",
@@ -908,7 +1177,25 @@
           "result_sha256": "67d4ca489b803abe4f9e3b1c5bc7d697ca23f74921a935c4a5c58fa5adad524d",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H05.04"
+        ],
+        "observed_variant": "two-page ordered budget; lone oversized entry explicit failure and narrow retry",
+        "manifest_result_pairs": {
+          "linux": [
+            "e1b9ea8a5fecd613ade7391e2433b98155ea1fe2bed1213a69208090dd5cab11",
+            "67d4ca489b803abe4f9e3b1c5bc7d697ca23f74921a935c4a5c58fa5adad524d"
+          ],
+          "windows": [
+            "b8beaef199f6c7192f016a2e5dbb397e6e1323dbec059d2f5abcd40c36c17aec",
+            "f1556913c0d767d21775f834b2ad140680da966ba34999cad6e3f8fa27bdda01"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "log_history_cursors",
@@ -962,7 +1249,26 @@
           "result_sha256": "79bb8a93d81798c49f51407caec0448c97dc7747508fea8b62fdf3ea6519e1d3",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H05.01",
+          "H05.02"
+        ],
+        "observed_variant": "small page limits 1 and 3 plus appending while traversing; not 2000 row boundary",
+        "manifest_result_pairs": {
+          "linux": [
+            "e91ecee7c6952a46f54834c8bf9411f2de1178d4917b48a43d6759aeb3f431fc",
+            "79bb8a93d81798c49f51407caec0448c97dc7747508fea8b62fdf3ea6519e1d3"
+          ],
+          "windows": [
+            "986e21dbbad454b565fd70da82e2170f31c87698db92de58a70336c3e6b2fe4c",
+            "184c7ec6b1db721fcffb6d544b89901ddd7242708c189bc4ffad72eed4522bfb"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "log_mode_isolation",
@@ -1045,7 +1351,27 @@
           "result_sha256": "bff68c11f2a81f7f01cdf2192bc414bd893cc4765f6f3408cbb2551232cc1093",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H01.01",
+          "H01.02",
+          "H01.03"
+        ],
+        "observed_variant": "six stream/mode checks for two simultaneous producers; no console-mirroring claim",
+        "manifest_result_pairs": {
+          "linux": [
+            "e91ecee7c6952a46f54834c8bf9411f2de1178d4917b48a43d6759aeb3f431fc",
+            "bff68c11f2a81f7f01cdf2192bc414bd893cc4765f6f3408cbb2551232cc1093"
+          ],
+          "windows": [
+            "986e21dbbad454b565fd70da82e2170f31c87698db92de58a70336c3e6b2fe4c",
+            "c3d024b42121560eb1a4eeab7430ea2d6cd178896c5ab946500215767a7aed30"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "log_spool_import_cutpoints",
@@ -1085,7 +1411,26 @@
           "result_sha256": "5db0144af407fdd38d9168c1d2e9491e32f6fd90b07136b019490cb9c7f69eba",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H03.01",
+          "H03.03"
+        ],
+        "observed_variant": "two ABORT statement cutpoints, cursor write and buffer cleanup; no abrupt crash",
+        "manifest_result_pairs": {
+          "linux": [
+            "833859062eb926d18616ed9b2aba0f4aab9ac757bc77efe04433752e7d3183e1",
+            "5db0144af407fdd38d9168c1d2e9491e32f6fd90b07136b019490cb9c7f69eba"
+          ],
+          "windows": [
+            "acbfad62eef0eda1541a7d1cb54ba0cd8dd4dd36f98992c62f0562a7efe13b77",
+            "d2f0c9f26b340cd42b6b57ce989ef247a8ae125b948d4d025715422c8ff9ecfb"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "log_spool_locked_database",
@@ -1155,7 +1500,28 @@
           "result_sha256": "ebea40bf58ac1bd415d81f18f8d284c1c05ecaba2285a02aa32076debacce102",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H02.01",
+          "H02.02",
+          "H02.03",
+          "H05.03"
+        ],
+        "observed_variant": "12500 accepted logs and held lock; post-unlock SDK reads; no flush RPC",
+        "manifest_result_pairs": {
+          "linux": [
+            "eeca6a9af84e558eb7b948a2902b2bf548f613b535ee7a1be380596c64c74f05",
+            "ebea40bf58ac1bd415d81f18f8d284c1c05ecaba2285a02aa32076debacce102"
+          ],
+          "windows": [
+            "4d934597f786ed75e73764cccf9eba039742225689a77ae7e0ff75b010fe5f49",
+            "73f91663c38d424e7c3e2cbb3ba1af16775b067aa2dcbe0ec7571bdc082b5ba8"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "message_admission_contract",
@@ -1197,7 +1563,28 @@
           "result_sha256": "66c867bc565f4a6ad3e391d5b261a3c869625f799eccaf65251285543f1c9e4a",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "B05.01",
+          "B05.02",
+          "B05.03",
+          "B05.04"
+        ],
+        "observed_variant": "six rejected variants plus admitted null/integer controls, fixture handler invocation log",
+        "manifest_result_pairs": {
+          "linux": [
+            "b30dc3aad083ef7e6415e8124f88876eaa3f6107d7b90422b1b6b040f1ee1d91",
+            "66c867bc565f4a6ad3e391d5b261a3c869625f799eccaf65251285543f1c9e4a"
+          ],
+          "windows": [
+            "217bdb91cd3273b8edf30d5c239a0efb942e01bb945b26980b8b6456fc4b9211",
+            "627e9b4042bc426ad25331a054784d74c938449fd092c28a6e6af802fee94cd3"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "message_response_contract",
@@ -1239,7 +1626,28 @@
           "result_sha256": "6b9b8328cf6984d719277ebb3b33d3a5eacee467fc1bf9b8c3b893ef22e18b2a",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "B06.01",
+          "B06.02",
+          "B06.03",
+          "B06.04"
+        ],
+        "observed_variant": "four result classes and exact independent execution trace",
+        "manifest_result_pairs": {
+          "linux": [
+            "b30dc3aad083ef7e6415e8124f88876eaa3f6107d7b90422b1b6b040f1ee1d91",
+            "6b9b8328cf6984d719277ebb3b33d3a5eacee467fc1bf9b8c3b893ef22e18b2a"
+          ],
+          "windows": [
+            "217bdb91cd3273b8edf30d5c239a0efb942e01bb945b26980b8b6456fc4b9211",
+            "c49fde6a6cdaed0150afea7d8eb952ac47ecb07c9486a2d8de0a78477feb2c15"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "node_observer_parameters",
@@ -1279,7 +1687,26 @@
           "result_sha256": "5072b1dc9101622e5f10253722dc08ed1496986c6d39ba20b8c0fdd0f019b662",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H14.01",
+          "H14.03"
+        ],
+        "observed_variant": "Node snake_case controls and wrong camelCase; not independent limit boundary",
+        "manifest_result_pairs": {
+          "linux": [
+            "f54cd0254c4584b67a9d1145c7bf1275379277823498d388748d8eee3ed8ae8f",
+            "5072b1dc9101622e5f10253722dc08ed1496986c6d39ba20b8c0fdd0f019b662"
+          ],
+          "windows": [
+            "1bb140f2725792a416d430d0f5ebd7c2532e9082b2e5da8d1101d98d81af9628",
+            "94ff20b25626bfab936201350341ae833631e679347ed9d237f391bd1a3f6b1a"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "notify_telemetry_semantics",
@@ -1321,7 +1748,28 @@
           "result_sha256": "6ccba3b82e1c23e9dddd16a70078ed73704ab616f573b557fe13fb4085b7c90e",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H13.01",
+          "H13.02",
+          "H13.03",
+          "H13.04"
+        ],
+        "observed_variant": "standalone custom telemetry and reserved control, with/without observer notify",
+        "manifest_result_pairs": {
+          "linux": [
+            "ded0f05927659a7ef689744f7a3ce133a1d63568b9e5688c21dc0c444ef03146",
+            "6ccba3b82e1c23e9dddd16a70078ed73704ab616f573b557fe13fb4085b7c90e"
+          ],
+          "windows": [
+            "39cc8631f9ac3434139419814a5f97abf83445355c167a0c09cc78ebc85c32fa",
+            "2bf7d1f2ad2ade2ca03442a6496afc8782dd1f20bc9df44c394c9cf3cd617d13"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "object_python_lifecycle",
@@ -1390,7 +1838,27 @@
           "result_sha256": "38a3def8375e10ad73d816937e49dfecaa36e16c20e5053fb30164be2ff8ea0c",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "G01.01",
+          "G01.02",
+          "G02.01"
+        ],
+        "observed_variant": "Python 0/257/8388608 bytes and same-owner listing/read/close, not Node/Rust nor same physical identity",
+        "manifest_result_pairs": {
+          "linux": [
+            "fc1f6201aab7f06d2c54c05c8a26efd7279a99f36c803812261ada9c92fd2de2",
+            "38a3def8375e10ad73d816937e49dfecaa36e16c20e5053fb30164be2ff8ea0c"
+          ],
+          "windows": [
+            "dbaeedc02b8e771eb286c6521ece026933ce96e92701271a49b3aac331708403",
+            "8208eed8960c877160461d89a5e02715b85fb01de9ef72db5907d62c868705e9"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "object_python_reference_roundtrip",
@@ -1431,7 +1899,27 @@
           "result_sha256": "bee46b3ce3565600e7159bf87de53888c1c3794cfeb2ab71db7afd22b951bf8f",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "G04.03",
+          "G08.01",
+          "G08.03"
+        ],
+        "observed_variant": "Python to Python 9900000 byte same-path distinct owners; no wire-byte bound measured",
+        "manifest_result_pairs": {
+          "linux": [
+            "8732bde51985e3054a8aa5d80e17707e40c9629382dba219d01a8e66b7f38c27",
+            "bee46b3ce3565600e7159bf87de53888c1c3794cfeb2ab71db7afd22b951bf8f"
+          ],
+          "windows": [
+            "3ac301d65940182abf7148d11435547e4c086a094e68f13c5858ce76daa94b35",
+            "a160ea9fdf2335b033cf6c3e3a2c4c693106f91fde1c27cdbc7608b0a7bae331"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "objects",
@@ -1456,7 +1944,14 @@
           "result_sha256": "0dfcf3f4078779b0345f99ba3a3b8dc37c1c4742820d6fbbcd8859695e172205",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "observer_instance_counter_deltas",
@@ -1497,7 +1992,26 @@
           "result_sha256": "48f8c2a7731e08b1dfc232ac60b0cb9861bb736d3714e719ad7a08ecdcc3a800",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H12.01",
+          "H12.02"
+        ],
+        "observed_variant": "same-instance one-message delta and restart baseline; no forced observation drops",
+        "manifest_result_pairs": {
+          "linux": [
+            "7ba69c5f69f5dd7c9ba647d67c4604aaf7fe305461580f83c402e9f63c264155",
+            "48f8c2a7731e08b1dfc232ac60b0cb9861bb736d3714e719ad7a08ecdcc3a800"
+          ],
+          "windows": [
+            "d6c02ac469196eaf12ac185794ea86918b010549d7df1c0033d99791430e181f",
+            "a3aed66b895212b684bb480074410794ce3ab8c47ef6e1655d11a0f1ad4794b5"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "observer_lifecycle_snapshots",
@@ -1540,7 +2054,29 @@
           "result_sha256": "4186002d2e39d3c4c2d43e2dacce40726f1e464318dbbdc48d34b94d890c3e85",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H10.01",
+          "H10.02",
+          "H10.03",
+          "H10.04",
+          "H10.05"
+        ],
+        "observed_variant": "registration, successful/failed roll and true generation snapshots; not every fault mode",
+        "manifest_result_pairs": {
+          "linux": [
+            "25264d871fd9304a7d408d841d290222bf94263dc84c7669e4a336032ff39bde",
+            "4186002d2e39d3c4c2d43e2dacce40726f1e464318dbbdc48d34b94d890c3e85"
+          ],
+          "windows": [
+            "8d1ffc1366e71363c90fd03a3c68df1e432e6ab24c92bcae39497b087ac10ff1",
+            "a0bf46e1d14cca1f39461ce4ae885811bf6f6897c3eb1cf883027772dd7d69e2"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "observer_queries_bounded",
@@ -1598,7 +2134,30 @@
           "result_sha256": "7bb47d3c5e3e75f06e834b89e3c68c99fc0210cc0688cbf8aae4ab7137157e1f",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H09.01",
+          "H09.02",
+          "H09.03",
+          "H14.01",
+          "H14.02",
+          "H14.04"
+        ],
+        "observed_variant": "280 Python calls plus exact filters and 100/1000 limits, checks observable bounded metadata",
+        "manifest_result_pairs": {
+          "linux": [
+            "d33c8eb81a83ebf8244bab24bf4980f58666a0c18e5d72ab16d40c637ebabebc",
+            "7bb47d3c5e3e75f06e834b89e3c68c99fc0210cc0688cbf8aae4ab7137157e1f"
+          ],
+          "windows": [
+            "99b9c5fe285d2b90fe27f5e06cfcb61fe8d76c8e95249c974215b44fc85ad2d3",
+            "2253db709084b1abe8fc79d01435949e78649aee2f6b5d79948f3f5d6a3427bc"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "observer_restart_streams",
@@ -1653,7 +2212,27 @@
           "result_sha256": "70a782de1462941c2f56bb53f29b47c585de4a93815706bad85bc3c057d9329d",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H10.02",
+          "H10.04",
+          "H11.03"
+        ],
+        "observed_variant": "domain auto-restart with stream continuity then host restart new stream; not saturated",
+        "manifest_result_pairs": {
+          "linux": [
+            "544a172c867bed193283c7f5bfbb437ba7be66075c047eef4087bb1d27945b16",
+            "70a782de1462941c2f56bb53f29b47c585de4a93815706bad85bc3c057d9329d"
+          ],
+          "windows": [
+            "8884425e1a34602c95cf97efda42628a084dc5384c37ce72619cc29755296bbd",
+            "bd0993d3d0e2712d50f451bfacb4860fa23dba1e9a4ef4567dce5d58bf1fec75"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "outbox_write_failure",
@@ -1680,7 +2259,14 @@
           "result_sha256": "12f81b8a6001a357a5158e372ebf00e926e4fa3a4d3ceaed8b6f4887a5129b44",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "owner_lock",
@@ -1720,7 +2306,14 @@
           "result_sha256": "0495095e6d5a15a8e5307938c2ffe2c4381db7c1b17a4c85423a611743f36fe1",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "process_group_crash",
@@ -1760,7 +2353,14 @@
           "result_sha256": "e75704f2204a00abb0e05ebde2f521561609a58f14e5188698d145e2f7003616",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "progress_state_isolation",
@@ -1803,7 +2403,29 @@
           "result_sha256": "eff9ed781bbb656b60484e87104815f54df8d5e755a4c7b4d98162969d4f0f1b",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H06.01",
+          "H06.03",
+          "H06.04",
+          "H06.05",
+          "H06.06"
+        ],
+        "observed_variant": "two fixture domains same key, terminal states and detach; no rolling generation overlap",
+        "manifest_result_pairs": {
+          "linux": [
+            "af57f40ea853138e62c74f1fd162c574b54cc513aea1a7203c45cb3469fb9720",
+            "eff9ed781bbb656b60484e87104815f54df8d5e755a4c7b4d98162969d4f0f1b"
+          ],
+          "windows": [
+            "7766380493f6b5a5d492b4810690b289dde4abb14ee6e93759b1493403c9b3a9",
+            "c47173137d4259c9381c820dcd8aae7ee400aad6f5e550bc94100a724ef14425"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "recovery_abort",
@@ -1843,7 +2465,14 @@
           "result_sha256": "fa9f8f0247d293494c93d697064f008cf08c92bfdc6ab509f6255ae035044445",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "recovery_outbox_delete_abort",
@@ -1869,7 +2498,14 @@
           "result_sha256": "dd30f6a31c99862acec1dff379963555fcd258e48b209897be411c5da135f2a6",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "registration_accept",
@@ -1967,7 +2603,14 @@
           "result_sha256": "c8fff2ed00324faaaf2281337700c26fc56448fdeeee007feda9fa76d2a8ffa9",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "registration_limits",
@@ -2036,7 +2679,27 @@
           "result_sha256": "463d6816b888e393d58ae7528e9afa7974c99a1b998b4b582d56a495d3652abd",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "B03.01",
+          "B03.02",
+          "B03.03"
+        ],
+        "observed_variant": "four size axes below/equal/above in Python including serialized UTF-8 byte count",
+        "manifest_result_pairs": {
+          "linux": [
+            "4d5808ad0b1773649f06a3aa95f2632c1e02a2c739780bb8523149b94207166f",
+            "463d6816b888e393d58ae7528e9afa7974c99a1b998b4b582d56a495d3652abd"
+          ],
+          "windows": [
+            "131820168be58a19ff4cf001a2be456b5638ddb7f475169fb9473d57deca018e",
+            "28e1d38999d26027097b2e011e4f528e5ba940401ce0cb41afaa82a89d08d397"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "registration_reject_atomic",
@@ -2161,7 +2824,23 @@
           "result_sha256": "ae6888ba8f8209ea5d19da97f5a37ad9fa54a4a8d27121d61a98c60f13ac4f07",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "B02.01",
+          "B02.02",
+          "B02.03"
+        ],
+        "observed_variant": "seven Python invalid mixed batches with real routing snapshot; only evidence platforms listed",
+        "manifest_result_pairs": {
+          "linux": [
+            "4d5808ad0b1773649f06a3aa95f2632c1e02a2c739780bb8523149b94207166f",
+            "ae6888ba8f8209ea5d19da97f5a37ad9fa54a4a8d27121d61a98c60f13ac4f07"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "rolling_generation_contracts",
@@ -2204,7 +2883,29 @@
           "result_sha256": "4c291d61aa342cb82eb95ac0817ad0942a547539a263057b0d3af8733edb4264",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "B08.02",
+          "B08.03",
+          "J03.01",
+          "J03.03",
+          "J03.04"
+        ],
+        "observed_variant": "pending-ready gate and old execution finishes under old schema; not deregistration race",
+        "manifest_result_pairs": {
+          "linux": [
+            "5249872d8156129b2da50247b6f5d8f1e97eadf922a1b96cf6c4090609c06813",
+            "4c291d61aa342cb82eb95ac0817ad0942a547539a263057b0d3af8733edb4264"
+          ],
+          "windows": [
+            "0253b8f5972ad83c7be86c8ade76d26737f48435ac5962253a6dd8e563f3251d",
+            "7743bd8de48e5b32c50aaa9c32dbfa9e4749b92159dbc5c4be57ba647ea7becc"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "rolling",
@@ -2231,7 +2932,14 @@
           "result_sha256": "712930cde243fd42ad2bd8470ade383471cb871e02a9482f5ad3899402074dae",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "schema_and_history_checks",
@@ -2287,7 +2995,28 @@
           "result_sha256": "941f447a9f87be480b6d992dc934c7efd6fa99b97ff3503c0573ea5d8baf1430",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "A08.01",
+          "A08.02",
+          "A08.03",
+          "A08.04"
+        ],
+        "observed_variant": "isolated table-column additions and malformed historical JSON; no claim of all schema drift",
+        "manifest_result_pairs": {
+          "linux": [
+            "842229fbe862a9e7d8705561bdfba60b4af33065ff122df441da654d698ead20",
+            "941f447a9f87be480b6d992dc934c7efd6fa99b97ff3503c0573ea5d8baf1430"
+          ],
+          "windows": [
+            "e4e59a27fff6f790d16d7f680766bbec847ec0026ed782748aaa550871316394",
+            "abed10a18346ed90efe722d6f6d9aa71fa8c06cfe614ebd485fae65a06893cf9"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "schema_registration_limits",
@@ -2328,7 +3057,27 @@
           "result_sha256": "f5534ebacbea5130c3cf1a091bae973c9a0b75cfe246b758675d6af7eb5765fe",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "B04.01",
+          "B04.02",
+          "B04.03"
+        ],
+        "observed_variant": "byte/depth/nodes input edges and bounded local reference classes; no regex budget proof",
+        "manifest_result_pairs": {
+          "linux": [
+            "a2b508eadec2bd5a0fdd192820fb4ffd5181f51696bfe501414517cf74b26817",
+            "f5534ebacbea5130c3cf1a091bae973c9a0b75cfe246b758675d6af7eb5765fe"
+          ],
+          "windows": [
+            "7969cb3f71882619e4e7657201f1b3e1bef7614d6b4854b2d4ed042ca0adfaf9",
+            "a8210ed587706b87dda676bb28c5ec6e7d33b66e216c2d00346d408320e86aee"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "source_disconnect",
@@ -2383,7 +3132,14 @@
           "result_sha256": "43696198823f4d8196a63dc445f5e9bdd41b3b9345543aa184269b40cbd16ae0",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_concurrent_consistency",
@@ -2425,7 +3181,28 @@
           "result_sha256": "61e0176828b03304c1f9aa8890d3f5a8eb658c66dd56ae5d583aa8e5313afca9",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "F03.01",
+          "F03.02",
+          "F03.03",
+          "F03.04"
+        ],
+        "observed_variant": "two isolated pipelines, 128 operations including 32 overlapping reads",
+        "manifest_result_pairs": {
+          "linux": [
+            "65a330ae50cc3ad90903b678ae5d4b0992f766595fe52b3b03957b749e4378b9",
+            "61e0176828b03304c1f9aa8890d3f5a8eb658c66dd56ae5d583aa8e5313afca9"
+          ],
+          "windows": [
+            "332177486c707b9df38b8ef828abb491f983d092349aa0ac9e9ad43f546e4dd3",
+            "cacc0957b49d4faf4abbf57299731f015e05c20e0fefe650847576d34ea2d939"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_corrupt_json_is_not_null",
@@ -2495,7 +3272,28 @@
           "result_sha256": "739b8a75c35416814ac5d2a502d550a0384cb15a4153d14d9e0d881885c7b6c7",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "F11.01",
+          "F11.02",
+          "F11.03",
+          "F11.04"
+        ],
+        "observed_variant": "malformed stored data versus malformed params with separate categories; maintenance and explicit repair",
+        "manifest_result_pairs": {
+          "linux": [
+            "5ae130783bf94239ca239a5ec6cb69386765d77d63ee806cea690a6ae3c7e540",
+            "739b8a75c35416814ac5d2a502d550a0384cb15a4153d14d9e0d881885c7b6c7"
+          ],
+          "windows": [
+            "8d36c3bdab982e66476e56459a6be91b1005911f48199cbc68d49cc148a6283f",
+            "499729ffa53a0d0ef34261f0e71e75895d6c43bd0ba293b0b6dbbe9e3f13fe49"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_field_registration_atomicity",
@@ -2536,7 +3334,27 @@
           "result_sha256": "0273b14cd304020b3c639b4ab474fef15ce2b8ef16cb8584c0a3237a7e9ac072",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "F06.01",
+          "F06.02",
+          "F06.04"
+        ],
+        "observed_variant": "field-registration SQL statement failure after row write; exact rollback, no commit-window claim",
+        "manifest_result_pairs": {
+          "linux": [
+            "7a64d85f5301b93b48a5ee94062c7fc4d9cbabdfaa3d34bf64753cda057ea932",
+            "0273b14cd304020b3c639b4ab474fef15ce2b8ef16cb8584c0a3237a7e9ac072"
+          ],
+          "windows": [
+            "68675a13deafce91018d8b5e111281ed816004e45e7e38e2fd10e8f872be7186",
+            "7c50e1cf397cd6fead7922c0aaab779eb9e652388e29a7648691115c09312d1d"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_filters",
@@ -2564,7 +3382,14 @@
           "result_sha256": "fd5847c31e8b9d8a1fee578c4a54467b4e52f1256ff0ef873a4c489e727ba1f3",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_index_rebuild_consistency",
@@ -2605,7 +3430,27 @@
           "result_sha256": "9c052604947f2aafe45b010ba6aab3874ef1342f0d188030cddfc98728e66aec",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "F04.05",
+          "F05.01",
+          "F05.02"
+        ],
+        "observed_variant": "six index phases, both columns, readback policy; no aborted maintenance",
+        "manifest_result_pairs": {
+          "linux": [
+            "cc34163ba0e9b1b232461de3b601bb7559d06e3294de2413d05aa71e6c79c4c1",
+            "9c052604947f2aafe45b010ba6aab3874ef1342f0d188030cddfc98728e66aec"
+          ],
+          "windows": [
+            "40fb61414636b82657a18cf68f3cc765a5bf4161b43e4335ac9777b1d25c2332",
+            "81ab32393757010c3f5d137636265440005fd2960633d9c2a144a22fe7bf9dbc"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_ownership",
@@ -2632,7 +3477,14 @@
           "result_sha256": "78536008e5969bec3c0071e84f027e086c22d024ce737c866296ca8bc6093bf2",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_page_byte_limit_boundaries",
@@ -2673,7 +3525,27 @@
           "result_sha256": "3e192362f15077787603fd50d3d6d6ba0a4f55979822a14d6b6604fcdde4259f",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "F08.02",
+          "F08.03",
+          "F08.04"
+        ],
+        "observed_variant": "2096431 bytes including cursor, two plus one rows, independent oversized item rejection",
+        "manifest_result_pairs": {
+          "linux": [
+            "07e9a889f95b2dff9fd85d68f33d184b8c845a5cb97b803b0c0d8b926a99baa0",
+            "3e192362f15077787603fd50d3d6d6ba0a4f55979822a14d6b6604fcdde4259f"
+          ],
+          "windows": [
+            "93f74c0b72861236c03bfa4f60baacd51194aa353dc1b5ad4844f93a1cd099e5",
+            "c54699dd3749db890a262c59a0c9f3c9e8acd3cc9d13a7c8fd7d358e9a8ec965"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_page_interleaved_writes",
@@ -2714,7 +3586,27 @@
           "result_sha256": "42fc31dc585d1d3523c8f7f6c943b8e1232884d26ce71fc3718804f8af543330",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "F10.01",
+          "F10.02",
+          "F10.04"
+        ],
+        "observed_variant": "seven inter-page writes, limit sequences 1/3; does not prove within-page overlap",
+        "manifest_result_pairs": {
+          "linux": [
+            "3c51a85e5b821df6e5bb4dfa0568e2f0d80aaa811d355bc18696dc762ebf2293",
+            "42fc31dc585d1d3523c8f7f6c943b8e1232884d26ce71fc3718804f8af543330"
+          ],
+          "windows": [
+            "c9f5994802c4b14318d87251d10e77e1356229e117efb86e89bf6ab5e66d2434",
+            "dde5ebd63a38ae14c5d008d697bc906ab98334386ae0d872f74146e9d0b82a9c"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_page_row_limit_boundaries",
@@ -2754,7 +3646,26 @@
           "result_sha256": "822169b85779b92d96b4cf54721bf773bd79e5b328b3f915e558a03e65373589",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "F08.01",
+          "F08.03"
+        ],
+        "observed_variant": "2001 small rows, pages 1/2000, limit 0 and 2001 invalid, below byte cap",
+        "manifest_result_pairs": {
+          "linux": [
+            "cadfd44a2f0e5b6e708852de0ba061e74308660801353c9c6f3c411db577ec65",
+            "822169b85779b92d96b4cf54721bf773bd79e5b328b3f915e558a03e65373589"
+          ],
+          "windows": [
+            "61e090a309e354fbb53562993f88d037345676a616c644a945cc453223fe2a80",
+            "3901734cb23ec0401705a72ea0ead59fd75979c53ebe90eef74df3a20ff5b862"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_pagination",
@@ -2785,7 +3696,14 @@
           "result_sha256": "a74aff32055e2f88875ccfbb3063da50f4e164cef5ce80f5a95ee408585ef862",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage_pending_order_quota",
@@ -2825,7 +3743,26 @@
           "result_sha256": "fbd4dd922eead0b8ff72f8ce18118c392910d155442e34f9c094aa1b1d093253",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "F12.01",
+          "F12.03"
+        ],
+        "observed_variant": "count 63/64/full and maintenance slot reuse; one query control, no sparse/deep benchmark",
+        "manifest_result_pairs": {
+          "linux": [
+            "06bd3065599ab658a8d96ab977155472ab04cd5e93310580c67509f0e3b1f7b1",
+            "fbd4dd922eead0b8ff72f8ce18118c392910d155442e34f9c094aa1b1d093253"
+          ],
+          "windows": [
+            "7e89023fd30746a01a7e52dc23e355b280e922cdd6f4278c601f99e67b1aff72",
+            "f07942dd152949572305071b227b92adb3531606699298eaa160660bda54d230"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "storage",
@@ -2850,7 +3787,14 @@
           "result_sha256": "110e484d6f86cd160b844ad972c33e5007832669faa412cd6e07d851989babf1",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "subprocess_stdio_is_not_ipc",
@@ -2891,7 +3835,27 @@
           "result_sha256": "8bc31875ecf55fdb1b67dac9fbaf146a9fe47d0243882a6962fc2534823e032b",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "A06.01",
+          "A06.02",
+          "A06.03"
+        ],
+        "observed_variant": "244 synthetic lines, valid-shaped JSON stays logs, invalid bytes replacement; no truncated EOF",
+        "manifest_result_pairs": {
+          "linux": [
+            "076c90deabb3787aa4590c86721c7cfbe4764b13eed6c31851d71a293aa8149f",
+            "8bc31875ecf55fdb1b67dac9fbaf146a9fe47d0243882a6962fc2534823e032b"
+          ],
+          "windows": [
+            "e06339a109a5ffd1b234575336e826c63ef4e139e50d833164b4b3a262950109",
+            "b21e3145968841586126b4345cb8b5501c2ce0c3491ac0ee38dc2f093fe456a3"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "supervisor_public_lifecycle",
@@ -2933,7 +3897,28 @@
           "result_sha256": "8f2d59e7c5e24f7a04fa928362d3cc39a866b1c480f2aed1a0d7c676fb28c656",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "J01.01",
+          "J01.02",
+          "J01.03",
+          "J01.04"
+        ],
+        "observed_variant": "public common lifecycle paths, known missing/repeat operations; not races",
+        "manifest_result_pairs": {
+          "linux": [
+            "78f9dc705c6b22e0b22db0932d8fac049b505a38838b7501aff0ed6cf30729d4",
+            "8f2d59e7c5e24f7a04fa928362d3cc39a866b1c480f2aed1a0d7c676fb28c656"
+          ],
+          "windows": [
+            "d396f2b0897cb4e7651aef51a295b152fafe2a02a21a1d1c6cacc06df468e3f0",
+            "dd4ee3654720eb6ae6f72bde95ff3bef0f6efdbf8cee893b7c90da2458b20d50"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "supervisor_repeated_lifecycles",
@@ -2973,7 +3958,26 @@
           "result_sha256": "06aba7e742e8ca2925bef4544978fb44ee015334d2de83e7d741cbed32467fcb",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "J14.01",
+          "J14.02"
+        ],
+        "observed_variant": "only 8 rounds with four fault modes; do not credit 1000-round requirement",
+        "manifest_result_pairs": {
+          "linux": [
+            "2ba494a4fa7a0fbcdf87201ae77bd7681d4ebde4d0de1cc6f520c37a74cb99fd",
+            "06aba7e742e8ca2925bef4544978fb44ee015334d2de83e7d741cbed32467fcb"
+          ],
+          "windows": [
+            "17b4b86d0dc30ce743422a40ef0c8a4a53e648dd4e9173ac06835583485e6e08",
+            "1bb7aa07df54bc386bc67c783e9555fa235c2216a72dc35e5006074347d2c882"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "supervisor_restart_limits",
@@ -3013,7 +4017,26 @@
           "result_sha256": "9291c2023d4ff50031685828c840e7f8d9d5b7eea32bd7fbfac0ad76c25de185",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "J10.01",
+          "J10.02"
+        ],
+        "observed_variant": "enable, disabled, delay around 700ms, configured two restart limit; no explicit-stop race",
+        "manifest_result_pairs": {
+          "linux": [
+            "2ed4db805ecba114b0949e30a3e5284e7235fcd6da014a6efff864061cb361ee",
+            "9291c2023d4ff50031685828c840e7f8d9d5b7eea32bd7fbfac0ad76c25de185"
+          ],
+          "windows": [
+            "e29f95d65279d161df37e345f119460088f66a3a8db980f413f7d7a888396f0d",
+            "3fd04f0929f1f8ea641f1f54f03c76ae2488bc83655cc8dd78f8de24e9d93e65"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "system_stream_subscription_lifecycle",
@@ -3055,7 +4078,28 @@
           "result_sha256": "5ffa9ffa0d91c10699bdbc7338e51abe36d25dfca8b56b8ecee020f4e8ac84dc",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "H07.01",
+          "H07.02",
+          "H07.03",
+          "H07.04"
+        ],
+        "observed_variant": "four initial fixture streams and matched business traffic; read callback order of actual fixture only",
+        "manifest_result_pairs": {
+          "linux": [
+            "b4bf87ae8a60523a5bca9b751c081b6c3632d30ef9933a10d183dc603eff6fe2",
+            "5ffa9ffa0d91c10699bdbc7338e51abe36d25dfca8b56b8ecee020f4e8ac84dc"
+          ],
+          "windows": [
+            "a7b4b3934e93f7a5b3586e751d4ef78caf56db8bd3e5f65ec327932e45ffa88a",
+            "d1861d48264f89d030d33fa4dab985d64313208ba77890a25aa317dc4c3aea4f"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "target_exit",
@@ -3081,7 +4125,14 @@
           "result_sha256": "a484c0bbdd606fcf2f1d94a1a652acaea7c812e47c827a0a4789ce6674d29a65",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "target_lifecycle_admission",
@@ -3135,7 +4186,26 @@
           "result_sha256": "49508ddadb42f2bb9788d12e23a17b7aae88325b80e6fea98a8496d5c2228f83",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "C08.01",
+          "C08.02"
+        ],
+        "observed_variant": "missing/pending/detached rejection and later legal reattach; not concurrent register race",
+        "manifest_result_pairs": {
+          "linux": [
+            "a8e79d4d5102cfb736439b94b1141e1c34046b2469f81b63b999dc78552c00f6",
+            "49508ddadb42f2bb9788d12e23a17b7aae88325b80e6fea98a8496d5c2228f83"
+          ],
+          "windows": [
+            "ac88526017ae806d4962d0e0c34f65f87133e6360b38a955b8c8935c777ead89",
+            "7fec0c725842c03729de04ed12977571de3d31755a02728dbd7caf04aa45b4c5"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "terminal_deferred_commit_failure",
@@ -3203,7 +4273,26 @@
           "result_sha256": "ea122f2f1cec478f3090928b2b8e4500801a889553eb97eda8469c5674bf6730",
           "evidence_state": "matching_candidate_source"
         }
-      ]
+      ],
+      "support": {
+        "classification": "bounded_variant_witness",
+        "atoms": [
+          "D06.01",
+          "D06.02"
+        ],
+        "observed_variant": "deferred constraint fails at SQLite COMMIT; no success published, live and outbox remain; no crash",
+        "manifest_result_pairs": {
+          "linux": [
+            "c81a8e84b047e62b494cf66f0395501fb70ef3f69f2f87372805303688955a62",
+            "ea122f2f1cec478f3090928b2b8e4500801a889553eb97eda8469c5674bf6730"
+          ],
+          "windows": [
+            "6f8ed6580b2dac624ea7307f40860db924b5ec8a22a1dc434c1ddb9a4279ba77",
+            "d1beeeb5760386024b6c59278b0a4ac8b802e6be434b9bb0638d81dc9db61f80"
+          ]
+        },
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "terminal_messages_delete_abort",
@@ -3243,7 +4332,14 @@
           "result_sha256": "90b8262b34058a30b9610dfda7f46df8ef20c0943a4c76657a8137c119a032d4",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "terminal_outbox_delete_abort",
@@ -3283,7 +4379,14 @@
           "result_sha256": "80346f6904d051f07dd70233347094712bc201657e5fc0c93fe410ccb900a42b",
           "evidence_state": "candidate_source_differs"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "terminal_write_failure",
@@ -3351,7 +4454,14 @@
           "result_sha256": "92bb486f0d2887c8e46cf7bfe6844a9565a3bc85a9b26ffb6af3ed2d8600c0ce",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     },
     {
       "module": "wire_identity",
@@ -3384,7 +4494,14 @@
           "result_sha256": "ea01d096e3d5e541d9a3247fd92178c6c9e06d31659dfff438bd1d4b483efdd3",
           "evidence_state": "other_build"
         }
-      ]
+      ],
+      "support": {
+        "classification": "historical_or_source_mismatch_only",
+        "atoms": [],
+        "observed_variant": "No exact eligible PASS tied to the current pinned source and build.",
+        "manifest_result_pairs": {},
+        "qualification": "NOT_QUALIFIED"
+      }
     }
   ]
 }

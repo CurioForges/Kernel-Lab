@@ -30,3 +30,10 @@ class EvidenceCrosswalkTest(unittest.TestCase):
         del self.variants["rows"]["D06.01"]
         with self.assertRaisesRegex(ValueError, "oracle gaps"):
             qe.validate(self.plan, self.cross, self.variants)
+
+    def test_pointer_cannot_use_historical_or_missing_result(self):
+        row = next(r for r in self.cross["modules"] if r["support"]["manifest_result_pairs"])
+        platform = next(iter(row["support"]["manifest_result_pairs"]))
+        row["support"]["manifest_result_pairs"][platform][1] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "does not bind"):
+            qe.validate(self.plan, self.cross, self.variants)

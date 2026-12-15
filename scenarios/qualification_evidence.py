@@ -24,7 +24,8 @@ def validate(plan, crosswalk, oracles):
     require(len(rows) == len(expected) == 75 and {r["module"] for r in rows} == expected,
             "baseline 75 module inventory must be exact")
     require(crosswalk["baseline"] == "0fd98ca68c056cfb2e4fb4aaed6202da32491a3b", "wrong audit base")
-    require(set(oracles["rows"]) == {a for a in atoms if a[0] in {"B", "C", "D", "F", "G"}}, "refined group oracle gaps")
+    require(set(oracles["rows"]) == atoms, "oracle gaps across all 136 families")
+    require(oracles["normative_envelopes"], "missing performance and resource envelope anchors")
     for atom, item in oracles["rows"].items():
         require(item["axes"] and item["rule"] and all(vals and isinstance(vals, list) for vals in item["axes"].values()),
                 f"unusable variant: {atom}")
@@ -38,23 +39,40 @@ def validate(plan, crosswalk, oracles):
                                                   "other_build", "missing_fingerprint"}, "bad run state")
             require(all(re.fullmatch(r"[a-f0-9]{64}", run[k]) for k in ("manifest_sha256","result_sha256")),
                     "bad evidence digest")
+        support = row["support"]
+        require(support["qualification"] == "NOT_QUALIFIED", "witness is not a qualification verdict")
+        active = {(r["platform"], r["manifest_sha256"], r["result_sha256"]) for r in row["runs"]
+                  if r["evidence_state"] == "matching_candidate_source" and r["result"] == "PASS"}
+        selected = support["manifest_result_pairs"]
+        if support["classification"] == "bounded_variant_witness":
+            require(support["atoms"] and set(support["atoms"]) <= set(row["candidate_atoms"])
+                    and selected and set(selected) == {r[0] for r in active}, "bad atom/platform witness")
+            require(all((platform, *pair) in active for platform, pair in selected.items()),
+                    "evidence pair does not bind an eligible run")
+        else:
+            require(support["classification"] == "historical_or_source_mismatch_only" and not active
+                    and not support["atoms"] and not selected, "an eligible witness was left unattached")
     return rows
 
 
 def summary(rows, oracles):
-    lines = ["# 既有测试证据索引（复核中）", "",
-             "每行说明该模块的断言可能承接哪些原子项、实际变体边界及已经找回的运行。",
+    lines = ["# 参数变体、判据和既有测试证据索引", "",
+             "每行说明模块的候选断言、实际变体边界、已找回运行和可绑定的见证。匹配运行的 manifest/result 摘要对在机器可读索引中按平台保存。",
              "**运行 PASS 不是原子 PASS。** 只有断言、切点、匹配候选与源码以及独立结果都校准，才能将具体变体记为已验。此表不自动提升任何判据。",
              "优先级：同候选同源码可进一步逐断言复核；旧候选或不同源码只保留为历史对照；找不到运行不是失败。",
              "原始文件私有。机器可读索引保留制品、源码、manifest 和结果指纹，不包含诊断文本、路径或结果载荷。",
-             "", "| 模块 | 原子项候选 | 实际断言边界与不足 | 保留运行 |", "|---|---|---|---|"]
+             "", "| 模块 | 原子项候选 | 实际断言边界与不足 | 保留运行 | 可绑定见证 |", "|---|---|---|---|---|"]
     for r in rows:
         stats = collections.Counter((t["evidence_state"], t["result"]) for t in r["runs"])
         hits = ", ".join(f"{state}:{result}×{n}" for (state,result),n in sorted(stats.items())) or "未找到"
-        lines.append(f"| [{r['module']}](../{r['script']}) | {', '.join(r['candidate_atoms'])} | {r['scope']}。{r['limits']}。 | {hits} |")
-    lines.extend(["", "## B、C、D、F、G 组显式变体和判据", "",
+        support = r["support"]
+        selected = support["manifest_result_pairs"]
+        bound = (", ".join(support["atoms"]) + "；" + ", ".join(selected) + "；" +
+                 support["observed_variant"]) if selected else "无当前候选+源码一致的 PASS；历史或差异待复验"
+        lines.append(f"| [{r['module']}](../{r['script']}) | {', '.join(r['candidate_atoms'])} | {r['scope']}。{r['limits']}。 | {hits} | {bound} |")
+    lines.extend(["", "## 136 族显式变体和判据", "",
                   "每个字段的值是显式参数。多个字段需按契约配对；不适用的组合逐项说明，不能静默跳过。收到旧结果不等于命中任何一个切点。",
-                  "A/E/H/J/K/L/M 的详细变体表仍待逐项复核。", "",
+                  "性能、资源及长稳阈值另见机器可读 normative_envelopes 与原规范 §7。建议阈值在执行前冻结，不因结果不佳调宽；无法证实切点或证据不足，不算通过。", "",
                   "| 原子项 | 参数 | 通过判据 |", "|---|---|---|"])
     for atom, item in oracles["rows"].items():
         axes="；".join(f"{k}={' / '.join(vals)}" for k,vals in item["axes"].items())
