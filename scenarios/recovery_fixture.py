@@ -5,7 +5,7 @@ import time
 from oracles.ledger import executions, query
 
 
-def crash_started(lab):
+def crash_started(lab, *, terminate=None):
     lab.attach('worker0')
     with (lab.root/'interrupted-call.log').open('wb') as out:
         caller = subprocess.Popen([str(lab.args.kernel), *lab.call_args('worker0.echo','Echo',{'id':'recovery-fault','mode':'sleep'})], cwd=lab.root,env=lab.env,stdout=out,stderr=out)
@@ -19,7 +19,10 @@ def crash_started(lab):
                     pending=query(lab.db,'SELECT id,frame,priority FROM kernel_outbox WHERE delivery_id=?',(mid,))
                     if live==[('started',)] and len(pending)==1:
                         lab.save(lab.root/'before-crash.json',{'message_id':mid,'status':'started','outbox':1})
-                        lab.kill('verified started and persisted delivery')
+                        if terminate is None:
+                            lab.kill('verified started and persisted delivery')
+                        else:
+                            terminate(lab, 'verified started and persisted delivery')
                         return mid,pending[0]
                 if caller.poll() is not None: break
                 time.sleep(.05)
