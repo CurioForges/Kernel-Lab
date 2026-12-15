@@ -24,7 +24,7 @@ def validate(plan, crosswalk, oracles):
     require(len(rows) == len(expected) == 75 and {r["module"] for r in rows} == expected,
             "baseline 75 module inventory must be exact")
     require(crosswalk["baseline"] == "0fd98ca68c056cfb2e4fb4aaed6202da32491a3b", "wrong audit base")
-    require(set(oracles["rows"]) == {a for a in atoms if a[0] in {"D", "F", "G"}}, "refined group oracle gaps")
+    require(set(oracles["rows"]) == {a for a in atoms if a[0] in {"B", "C", "D", "F", "G"}}, "refined group oracle gaps")
     for atom, item in oracles["rows"].items():
         require(item["axes"] and item["rule"] and all(vals and isinstance(vals, list) for vals in item["axes"].values()),
                 f"unusable variant: {atom}")
@@ -52,9 +52,9 @@ def summary(rows, oracles):
         stats = collections.Counter((t["evidence_state"], t["result"]) for t in r["runs"])
         hits = ", ".join(f"{state}:{result}×{n}" for (state,result),n in sorted(stats.items())) or "未找到"
         lines.append(f"| [{r['module']}](../{r['script']}) | {', '.join(r['candidate_atoms'])} | {r['scope']}。{r['limits']}。 | {hits} |")
-    lines.extend(["", "## D、F、G 组显式变体和判据", "",
+    lines.extend(["", "## B、C、D、F、G 组显式变体和判据", "",
                   "每个字段的值是显式参数。多个字段需按契约配对；不适用的组合逐项说明，不能静默跳过。收到旧结果不等于命中任何一个切点。",
-                  "A/B/C/E/H/J/K/L/M 的详细变体表仍待逐项复核。", "",
+                  "A/E/H/J/K/L/M 的详细变体表仍待逐项复核。", "",
                   "| 原子项 | 参数 | 通过判据 |", "|---|---|---|"])
     for atom, item in oracles["rows"].items():
         axes="；".join(f"{k}={' / '.join(vals)}" for k,vals in item["axes"].items())

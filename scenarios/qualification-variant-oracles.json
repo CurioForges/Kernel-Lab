@@ -1,6 +1,6 @@
 {
   "baseline": "0fd98ca68c056cfb2e4fb4aaed6202da32491a3b",
-  "scope": "D, F, G only",
+  "scope": "B, C, D, F, G only",
   "rows": {
     "D01.01": {
       "axes": {
@@ -1482,6 +1482,1019 @@
         ]
       },
       "rule": "index and root reconcile with no unindexed object; staging separately listed."
+    },
+    "B01.01": {
+      "axes": {
+        "sdk": [
+          "python",
+          "node",
+          "rust"
+        ],
+        "handler_count": [
+          "one",
+          "multiple"
+        ]
+      },
+      "rule": "successful registration routes have exactly declared names and each callable receives matching contract."
+    },
+    "B01.02": {
+      "axes": {
+        "message_types": [
+          "one",
+          "multiple"
+        ],
+        "handler": [
+          "shared",
+          "separate"
+        ]
+      },
+      "rule": "each type routes once to declared handler; a different type doesn't borrow rules."
+    },
+    "B01.03": {
+      "axes": {
+        "contract_version": [
+          "two_declared_versions"
+        ],
+        "view": [
+          "full"
+        ]
+      },
+      "rule": "discoverable purpose, version, schema and example match accepted declarations and current generation."
+    },
+    "B01.04": {
+      "axes": {
+        "sdk": [
+          "python",
+          "node",
+          "rust"
+        ],
+        "call": [
+          "legal_for_each_type"
+        ]
+      },
+      "rule": "actual execution and response validate against target used for that type."
+    },
+    "B02.01": {
+      "axes": {
+        "invalid": [
+          "duplicate_handler",
+          "duplicate_type",
+          "purpose_empty",
+          "version_wrong",
+          "schema_absent",
+          "example_absent",
+          "example_invalid"
+        ],
+        "mix": [
+          "one_invalid_plus_valid"
+        ]
+      },
+      "rule": "each invalid batch yields explicit diagnostic and positive-only control succeeds."
+    },
+    "B02.02": {
+      "axes": {
+        "invalid_position": [
+          "first",
+          "middle",
+          "last"
+        ],
+        "view": [
+          "before",
+          "after"
+        ]
+      },
+      "rule": "valid item from rejected batch never becomes discoverable or callable."
+    },
+    "B02.03": {
+      "axes": {
+        "active_old": [
+          "yes",
+          "no"
+        ],
+        "attempted_override": [
+          "yes"
+        ]
+      },
+      "rule": "pre-existing route and schema still correspond to original instance; rejected registration creates no typed alias."
+    },
+    "B03.01": {
+      "axes": {
+        "dimension": [
+          "128_handlers",
+          "32_types",
+          "128_utf8_bytes",
+          "1048576_declared_bytes"
+        ],
+        "input": [
+          "below",
+          "at",
+          "above"
+        ]
+      },
+      "rule": "accepted below or at each ceiling, explicit refusal above; measure per contract unit."
+    },
+    "B03.02": {
+      "axes": {
+        "input": [
+          "above"
+        ],
+        "active_old": [
+          "yes",
+          "no"
+        ]
+      },
+      "rule": "no handler from rejected batch appears, old routing untouched."
+    },
+    "B03.03": {
+      "axes": {
+        "payload": [
+          "ascii",
+          "multibyte"
+        ],
+        "normalization": [
+          "kernel_expected_serialization"
+        ]
+      },
+      "rule": "manifest records byte count at authoritative encoding; character count never substituted."
+    },
+    "B04.01": {
+      "axes": {
+        "dimension": [
+          "16384_bytes",
+          "32_levels",
+          "512_expanded_nodes"
+        ],
+        "input": [
+          "below",
+          "at",
+          "above"
+        ]
+      },
+      "rule": "measure actual serialized/depth/expanded count; positive and below/above on one axis at a time."
+    },
+    "B04.02": {
+      "axes": {
+        "ref": [
+          "local_literal",
+          "local_dag"
+        ],
+        "baseline": [
+          "no_ref"
+        ]
+      },
+      "rule": "registered contract and legal example accepted, actual valid input handled."
+    },
+    "B04.03": {
+      "axes": {
+        "ref": [
+          "cyclic",
+          "dynamic",
+          "nested_id",
+          "external"
+        ]
+      },
+      "rule": "reject independently under public schema subset; no external lookup inferred from rejection alone."
+    },
+    "B04.04": {
+      "axes": {
+        "regex": [
+          "ordinary",
+          "complexity_limit"
+        ],
+        "bound": [
+          "version_documented"
+        ]
+      },
+      "rule": "verify allowed control and documented rejection; undefined limit separately blocked, no invented milliseconds."
+    },
+    "B04.05": {
+      "axes": {
+        "metric": [
+          "network_attempts",
+          "cpu_or_wall_time",
+          "peak_memory"
+        ],
+        "scale": [
+          "moderate",
+          "admitted_limit"
+        ]
+      },
+      "rule": "isolated evidence shows no network resolution and bounded verification against predeclared resource envelope."
+    },
+    "B05.01": {
+      "axes": {
+        "input": [
+          "params_not_object",
+          "data_illegal",
+          "type_unknown",
+          "extra_field",
+          "missing_required"
+        ]
+      },
+      "rule": "each invalid variant explicitly rejected for the bound target."
+    },
+    "B05.02": {
+      "axes": {
+        "input": [
+          "explicit_null",
+          "absent",
+          "allowed_nonnull"
+        ]
+      },
+      "rule": "compare to selected schema; null never recoded as absence."
+    },
+    "B05.03": {
+      "axes": {
+        "input": [
+          "legal_object",
+          "legal_integer",
+          "legal_null",
+          "other_declared_primitive"
+        ]
+      },
+      "rule": "captured handler entry equals wire data for schemas admitting values."
+    },
+    "B05.04": {
+      "axes": {
+        "input": [
+          "each_rejected",
+          "valid_control"
+        ]
+      },
+      "rule": "independent execution log has zero entries per rejected logical request and one for control."
+    },
+    "B06.01": {
+      "axes": {
+        "result": [
+          "explicit_business_failure"
+        ]
+      },
+      "rule": "authoritative receipt preserves documented business status and payload."
+    },
+    "B06.02": {
+      "axes": {
+        "result": [
+          "unhandled_exception"
+        ]
+      },
+      "rule": "reports execution failure without made-up successful payload, original effect distinguished."
+    },
+    "B06.03": {
+      "axes": {
+        "result": [
+          "invalid_success_structure"
+        ],
+        "control": [
+          "valid"
+        ]
+      },
+      "rule": "failure names bound response contract and field, no genuine Completed success."
+    },
+    "B06.04": {
+      "axes": {
+        "effect": [
+          "already_committed"
+        ],
+        "result": [
+          "invalid_success"
+        ]
+      },
+      "rule": "effect count exactly one, no automatic resend, rejection kept separate from effect."
+    },
+    "B07.01": {
+      "axes": {
+        "target": [
+          "accepting",
+          "rejecting",
+          "different_contract"
+        ],
+        "dispatch": [
+          "one_fanout"
+        ]
+      },
+      "rule": "each result evidence matches its own target's bound contract."
+    },
+    "B07.02": {
+      "axes": {
+        "target": [
+          "bad_target",
+          "contract_invalid"
+        ],
+        "mix": [
+          "positive_sibling"
+        ]
+      },
+      "rule": "each refused child has independent correct outcome and is never executed."
+    },
+    "B07.03": {
+      "axes": {
+        "target": [
+          "good_sibling"
+        ],
+        "bad_sibling": [
+          "before",
+          "after"
+        ]
+      },
+      "rule": "execution count and result of good sibling remain as allowed regardless of bad sibling order."
+    },
+    "B08.01": {
+      "axes": {
+        "operation": [
+          "register",
+          "unregister"
+        ],
+        "race": [
+          "call_before",
+          "call_during",
+          "call_after"
+        ]
+      },
+      "rule": "correlate actual target generation and its contract to all accepted calls; rejection must not land on a different target."
+    },
+    "B08.02": {
+      "axes": {
+        "candidate": [
+          "registered_not_ready",
+          "ready_control"
+        ]
+      },
+      "rule": "active directory hides candidate before readiness and exposes expected active version after cutover."
+    },
+    "B08.03": {
+      "axes": {
+        "old_request": [
+          "started_before_cutover_finishes_after"
+        ],
+        "schemas": [
+          "incompatible"
+        ]
+      },
+      "rule": "old receipt passes only old schema, new calls use new schema; no replay or premature response."
+    },
+    "B09.01": {
+      "axes": {
+        "entry": [
+          "python_sdk",
+          "protocol",
+          "control_pipe",
+          "cli_offline"
+        ]
+      },
+      "rule": "each permitted entry shows its documented projection and only supported fields."
+    },
+    "B09.02": {
+      "axes": {
+        "view": [
+          "directory",
+          "full"
+        ],
+        "filters": [
+          "scope",
+          "exact_and",
+          "inactive",
+          "message_type"
+        ]
+      },
+      "rule": "match exact known target set, ordering/contract inclusion per interface."
+    },
+    "B09.03": {
+      "axes": {
+        "entry": [
+          "cli",
+          "non_cli"
+        ],
+        "type_filter": [
+          "matches_one_of_many"
+        ]
+      },
+      "rule": "CLI only strips nonmatching type details; complete non-CLI projection preserved where promised."
+    },
+    "B09.04": {
+      "axes": {
+        "operation": [
+          "discovery",
+          "help"
+        ],
+        "example": [
+          "would_change_fixture_if_called"
+        ]
+      },
+      "rule": "execution side log stays empty until separately running example."
+    },
+    "B10.01": {
+      "axes": {
+        "match": [
+          "none"
+        ],
+        "filter": [
+          "valid"
+        ]
+      },
+      "rule": "valid empty result with count zero; not an error or substituted default."
+    },
+    "B10.02": {
+      "axes": {
+        "filter": [
+          "bad_type",
+          "unsupported_value",
+          "invalid_combination"
+        ]
+      },
+      "rule": "explicit diagnostic and no blended partial success."
+    },
+    "B10.03": {
+      "axes": {
+        "response_bytes": [
+          "below_3MiB",
+          "near_3MiB",
+          "above_3MiB"
+        ],
+        "followup": [
+          "narrow_filter"
+        ]
+      },
+      "rule": "under budget complete; exceeds budget explicit error; narrowed request remains valid."
+    },
+    "B10.04": {
+      "axes": {
+        "generation": [
+          "candidate",
+          "draining",
+          "active"
+        ]
+      },
+      "rule": "never publish inactive implementation contract beyond exposed status allowed; active contract correct."
+    },
+    "B11.01": {
+      "axes": {
+        "shell": [
+          "POSIX",
+          "PowerShell_7_3_plus"
+        ],
+        "payload": [
+          "single_quote",
+          "double_quote",
+          "backslash",
+          "unicode",
+          "nested_json"
+        ]
+      },
+      "rule": "copy generated line unchanged; shell exit and actual handler data match expectation."
+    },
+    "B11.02": {
+      "axes": {
+        "field": [
+          "params",
+          "data",
+          "message_type"
+        ]
+      },
+      "rule": "exactly preserve expected values and type casing at true target."
+    },
+    "B11.03": {
+      "axes": {
+        "selector": [
+          "db",
+          "config"
+        ],
+        "instances": [
+          "two"
+        ]
+      },
+      "rule": "each invocation reaches intended isolated instance, independent per-instance proof."
+    },
+    "B11.04": {
+      "axes": {
+        "operation": [
+          "help",
+          "explicit_copy"
+        ]
+      },
+      "rule": "help has no execution entry; running the invocation adds exactly one."
+    },
+    "C01.01": {
+      "axes": {
+        "policy": [
+          "durable",
+          "volatile",
+          "ephemeral"
+        ],
+        "entry": [
+          "request",
+          "send_wait"
+        ]
+      },
+      "rule": "verify same bound ID and intended target, separately record each policy and API outcome."
+    },
+    "C01.02": {
+      "axes": {
+        "outcome": [
+          "success",
+          "business_failure",
+          "invalid_target_control"
+        ],
+        "phase": [
+          "sent",
+          "received",
+          "started",
+          "terminal_as_applicable"
+        ]
+      },
+      "rule": "legal order by authoritative recorder; no repeated handler and completed payload exact."
+    },
+    "C01.03": {
+      "axes": {
+        "policy": [
+          "durable",
+          "volatile",
+          "ephemeral"
+        ],
+        "read": [
+          "while_inflight",
+          "after_terminal"
+        ]
+      },
+      "rule": "only intended durable live/outbox/audit facts persist; temporary policy status not computed from durable history."
+    },
+    "C02.01": {
+      "axes": {
+        "targets": [
+          "unique",
+          "duplicate_adjacent",
+          "duplicate_separated"
+        ],
+        "order": [
+          "mixed"
+        ]
+      },
+      "rule": "unique surviving children maintain contract order and duplicate target executes at most once."
+    },
+    "C02.02": {
+      "axes": {
+        "targets": [
+          "two_or_more"
+        ],
+        "logical_submission": [
+          "one"
+        ]
+      },
+      "rule": "child IDs all distinct and all relate to same logical identity."
+    },
+    "C02.03": {
+      "axes": {
+        "target": [
+          "valid",
+          "invalid",
+          "incompatible_contract"
+        ],
+        "order": [
+          "varied"
+        ]
+      },
+      "rule": "per-child receipt and independent executions match each target, good siblings unaffected."
+    },
+    "C02.04": {
+      "axes": {
+        "policy": [
+          "durable",
+          "volatile",
+          "ephemeral",
+          "mixed_if_supported"
+        ]
+      },
+      "rule": "applicable fanout shape proves each policy's identity and persistence semantics without homogenizing them."
+    },
+    "C03.01": {
+      "axes": {
+        "phase": [
+          "inflight"
+        ],
+        "repeats": [
+          "two_concurrent",
+          "more_than_two"
+        ],
+        "seq": [
+          "same_positive"
+        ]
+      },
+      "rule": "duplicate repeats return original identity and independent business execution count stays one."
+    },
+    "C03.02": {
+      "axes": {
+        "phase": [
+          "completed_within_window"
+        ],
+        "seq": [
+          "same_positive"
+        ]
+      },
+      "rule": "replayed authority matches original terminal including data, no new ID or effect."
+    },
+    "C03.03": {
+      "axes": {
+        "mutation": [
+          "target",
+          "message_type",
+          "payload"
+        ],
+        "seq": [
+          "same_positive"
+        ]
+      },
+      "rule": "per documented duplicate/conflict outcome, no new business request asserted accepted."
+    },
+    "C03.04": {
+      "axes": {
+        "policy": [
+          "durable",
+          "volatile"
+        ],
+        "window": [
+          "resident"
+        ]
+      },
+      "rule": "returned identity and terminal correlate exactly to initial entry; do not add new execution."
+    },
+    "C03.05": {
+      "axes": {
+        "point": [
+          "before_complete_ingress",
+          "after_complete_ingress",
+          "before_identity_assignment",
+          "after_identity_assignment"
+        ]
+      },
+      "rule": "no acceptance without defined complete submission; allocated identity is not duplicated or leaked across retries."
+    },
+    "C04.01": {
+      "axes": {
+        "window_count": [
+          "2047",
+          "2048",
+          "2049"
+        ],
+        "target_seq": [
+          "resident",
+          "evicted"
+        ]
+      },
+      "rule": "verify actual retention boundary and old seq behavior on each side."
+    },
+    "C04.02": {
+      "axes": {
+        "seq": [
+          "gap",
+          "reordered",
+          "highwatermark",
+          "below_highwatermark"
+        ]
+      },
+      "rule": "separate outcomes; no new business execution for stale request."
+    },
+    "C04.03": {
+      "axes": {
+        "policy": [
+          "durable",
+          "volatile",
+          "mixed"
+        ],
+        "seq": [
+          "evicted"
+        ]
+      },
+      "rule": "explicit stale_submission for applicable retained policies, no regenerated logical ID."
+    },
+    "C05.01": {
+      "axes": {
+        "phase": [
+          "ephemeral_inflight"
+        ],
+        "seq": [
+          "same"
+        ]
+      },
+      "rule": "specified reuse identity while pending, one effect."
+    },
+    "C05.02": {
+      "axes": {
+        "phase": [
+          "after_terminal_resource_release"
+        ],
+        "seq": [
+          "same"
+        ]
+      },
+      "rule": "verify documented ephemeral behavior independently of durable stale semantics."
+    },
+    "C05.03": {
+      "axes": {
+        "seq": [
+          "0",
+          "positive_control"
+        ]
+      },
+      "rule": "compare assignment and authoritative return without assuming zero in dedup window."
+    },
+    "C05.04": {
+      "axes": {
+        "fanout_policy": [
+          "ephemeral_plus_retained"
+        ],
+        "child": [
+          "finished_ephemeral",
+          "retained_other"
+        ]
+      },
+      "rule": "reclaim ephemeral without mutating result or identity obligations of retained siblings."
+    },
+    "C06.01": {
+      "axes": {
+        "source": [
+          "two_domains"
+        ],
+        "seq": [
+          "same"
+        ]
+      },
+      "rule": "identities and business executions independent."
+    },
+    "C06.02": {
+      "axes": {
+        "source": [
+          "same_name"
+        ],
+        "generation": [
+          "old",
+          "new"
+        ],
+        "seq": [
+          "same"
+        ]
+      },
+      "rule": "new session doesn't inherit old dedup; independently accepted IDs distinct."
+    },
+    "C06.03": {
+      "axes": {
+        "kernel_instance": [
+          "original",
+          "restarted",
+          "parallel_if_applicable"
+        ],
+        "seq": [
+          "same"
+        ]
+      },
+      "rule": "ID and logical ID histories do not collide across instance boundaries."
+    },
+    "C07.01": {
+      "axes": {
+        "repetition": [
+          "received",
+          "started",
+          "completed"
+        ]
+      },
+      "rule": "duplicate acknowledgements never replay the handler or alter accepted progression."
+    },
+    "C07.02": {
+      "axes": {
+        "status": [
+          "reversal",
+          "early",
+          "invalid_enum"
+        ],
+        "control": [
+          "legal_sequence"
+        ]
+      },
+      "rule": "defensively log invalid state rejection, verify real ledger unchanged; only legal sequence advances."
+    },
+    "C07.03": {
+      "axes": {
+        "stage": [
+          "after_committed_terminal"
+        ],
+        "later_transition": [
+          "ignored_or_rejected"
+        ]
+      },
+      "rule": "unique terminal payload remains byte-equivalent; no overwrite."
+    },
+    "C08.01": {
+      "axes": {
+        "target": [
+          "nonexistent",
+          "not_active",
+          "just_stopped"
+        ],
+        "control": [
+          "ready"
+        ]
+      },
+      "rule": "invalid target not delivered; rejected outcome explicit with no handler entry."
+    },
+    "C08.02": {
+      "axes": {
+        "target": [
+          "reappears_with_same_name"
+        ],
+        "prior": [
+          "invalid"
+        ]
+      },
+      "rule": "new generation has no deferred old deliveries; new valid submission works."
+    },
+    "C08.03": {
+      "axes": {
+        "operation": [
+          "register",
+          "unregister"
+        ],
+        "relative_call": [
+          "before",
+          "during",
+          "after"
+        ]
+      },
+      "rule": "a legitimate admitted request arrives only at its bound generation, decision and dispatch traced together."
+    },
+    "C09.01": {
+      "axes": {
+        "source": [
+          "disconnect_after_target_received"
+        ],
+        "target": [
+          "gated"
+        ]
+      },
+      "rule": "confirmed receiving followed by source disconnect doesn't cancel real target side effect, one execution."
+    },
+    "C09.02": {
+      "axes": {
+        "source": [
+          "reconnect_as_new_generation"
+        ],
+        "old_terminal": [
+          "completed_after_disconnect"
+        ]
+      },
+      "rule": "new connection receives no unsolicited old result; fresh positive control returns."
+    },
+    "C09.03": {
+      "axes": {
+        "outcome": [
+          "committed_success",
+          "committed_error"
+        ]
+      },
+      "rule": "existing ledger API returns exact authoritative terminal result and IDs; no inference from disconnected source."
+    },
+    "C10.01": {
+      "axes": {
+        "exit": [
+          "natural_fault"
+        ],
+        "frame": [
+          "complete_not_yet_consumed"
+        ]
+      },
+      "rule": "independent trace and ledger prove sent complete terminal is preserved, not converted to unknown."
+    },
+    "C10.02": {
+      "axes": {
+        "exit": [
+          "natural_fault"
+        ],
+        "frame": [
+          "partial"
+        ]
+      },
+      "rule": "incomplete record cannot cause successful terminal; separate from complete control."
+    },
+    "C10.03": {
+      "axes": {
+        "exit": [
+          "stop",
+          "restart"
+        ],
+        "contrasted": [
+          "natural_fault"
+        ]
+      },
+      "rule": "terminal/cancellation outcome matches explicit supervisor operation and binding rules."
+    },
+    "C10.04": {
+      "axes": {
+        "exit": [
+          "each_tested_exit"
+        ],
+        "count": [
+          "by_message_id"
+        ]
+      },
+      "rule": "audit contains at most one terminal outcome and coherent side-effect count under documented semantics."
+    },
+    "C11.01": {
+      "axes": {
+        "disconnect": [
+          "source_and_target_overlapping"
+        ]
+      },
+      "rule": "both disappear, old obligations converge to correct state and unrelated probe still completes."
+    },
+    "C11.02": {
+      "axes": {
+        "issuer": [
+          "self_domain"
+        ],
+        "action": [
+          "stop",
+          "restart",
+          "detach_if_supported"
+        ]
+      },
+      "rule": "per-action result and OS state converge within documented bound; no self-lock indefinite wait."
+    },
+    "C11.03": {
+      "axes": {
+        "issuer": [
+          "one_domain_controls_other"
+        ],
+        "reciprocal": [
+          "on",
+          "off"
+        ]
+      },
+      "rule": "independent control records both outcomes; compatible operations complete without lock cycle."
+    },
+    "C12.01": {
+      "axes": {
+        "policy": [
+          "volatile",
+          "ephemeral"
+        ],
+        "phase": [
+          "inflight",
+          "after_terminal"
+        ]
+      },
+      "rule": "no durable business audit or delivery rows; explicitly separate temporary transport storage."
+    },
+    "C12.02": {
+      "axes": {
+        "boundary": [
+          "target_replacement",
+          "kernel_restart"
+        ]
+      },
+      "rule": "old work is not delivered to new generation even if IDs/seq reused."
+    },
+    "C12.03": {
+      "axes": {
+        "policy": [
+          "ephemeral"
+        ],
+        "load": [
+          "predeclared_rounds"
+        ],
+        "phase": [
+          "post_drain"
+        ]
+      },
+      "rule": "identity memory or count post drain does not trend with total completion count."
+    },
+    "C13.01": {
+      "axes": {
+        "framing": [
+          "split",
+          "coalesced",
+          "CRLF",
+          "valid_unicode"
+        ]
+      },
+      "rule": "defensive protocol conformance: exactly expected legitimate frames decoded and correlated."
+    },
+    "C13.02": {
+      "axes": {
+        "framing_class": [
+          "invalid_utf8",
+          "invalid_json",
+          "over_limit_no_newline",
+          "valid_boundary"
+        ]
+      },
+      "rule": "defensive boundary acceptance/rejection and explicit diagnostic per documented protocol; no exploit payload production."
+    },
+    "C13.03": {
+      "axes": {
+        "observer": [
+          "next_valid_frame",
+          "unrelated_endpoint",
+          "resource_budget"
+        ]
+      },
+      "rule": "subsequent valid activity is either supported on stream or clean reconnect according to framing contract, unrelated domain unchanged and no resource growth."
     }
   }
 }

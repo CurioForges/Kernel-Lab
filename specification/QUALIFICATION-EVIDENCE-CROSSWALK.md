@@ -83,10 +83,10 @@
 | [terminal_write_failure](../scenarios/cases/terminal_write_failure.py) | D06.01, D06.02 | 故障在 INSERT audit，语句回滚，旧任务不重做。不是 COMMIT、掉电或 Windows 样本。 | candidate_source_differs:PASS×3, other_build:PASS×1 |
 | [wire_identity](../scenarios/cases/wire_identity.py) | B07.02, B07.03, C02.01, C02.02, C02.03, C03.01, C03.02, C05.01, C12.01 | Linux 同源合成提交、混合扇出、身份及独立执行记录。不覆盖所有窗口/策略组合或资源回收。 | other_build:PASS×1 |
 
-## D、F、G 组显式变体和判据
+## B、C、D、F、G 组显式变体和判据
 
 每个字段的值是显式参数。多个字段需按契约配对；不适用的组合逐项说明，不能静默跳过。收到旧结果不等于命中任何一个切点。
-A/B/C/E/H/J/K/L/M 的详细变体表仍待逐项复核。
+A/E/H/J/K/L/M 的详细变体表仍待逐项复核。
 
 | 原子项 | 参数 | 通过判据 |
 |---|---|---|
@@ -217,3 +217,88 @@ A/B/C/E/H/J/K/L/M 的详细变体表仍待逐项复核。
 | G09.02 | caller_staging=retained；readback=after_reconnect | caller staging and committed facts distinguished until official state known. |
 | G09.03 | operations=put_get / put_delete / get_delete / put_get_delete | record ordering and admissible results for concurrent operations; if no signed semantics mark SPEC_GAP. |
 | G09.04 | phase=after_ambiguity / after_race | index and root reconcile with no unindexed object; staging separately listed. |
+| B01.01 | sdk=python / node / rust；handler_count=one / multiple | successful registration routes have exactly declared names and each callable receives matching contract. |
+| B01.02 | message_types=one / multiple；handler=shared / separate | each type routes once to declared handler; a different type doesn't borrow rules. |
+| B01.03 | contract_version=two_declared_versions；view=full | discoverable purpose, version, schema and example match accepted declarations and current generation. |
+| B01.04 | sdk=python / node / rust；call=legal_for_each_type | actual execution and response validate against target used for that type. |
+| B02.01 | invalid=duplicate_handler / duplicate_type / purpose_empty / version_wrong / schema_absent / example_absent / example_invalid；mix=one_invalid_plus_valid | each invalid batch yields explicit diagnostic and positive-only control succeeds. |
+| B02.02 | invalid_position=first / middle / last；view=before / after | valid item from rejected batch never becomes discoverable or callable. |
+| B02.03 | active_old=yes / no；attempted_override=yes | pre-existing route and schema still correspond to original instance; rejected registration creates no typed alias. |
+| B03.01 | dimension=128_handlers / 32_types / 128_utf8_bytes / 1048576_declared_bytes；input=below / at / above | accepted below or at each ceiling, explicit refusal above; measure per contract unit. |
+| B03.02 | input=above；active_old=yes / no | no handler from rejected batch appears, old routing untouched. |
+| B03.03 | payload=ascii / multibyte；normalization=kernel_expected_serialization | manifest records byte count at authoritative encoding; character count never substituted. |
+| B04.01 | dimension=16384_bytes / 32_levels / 512_expanded_nodes；input=below / at / above | measure actual serialized/depth/expanded count; positive and below/above on one axis at a time. |
+| B04.02 | ref=local_literal / local_dag；baseline=no_ref | registered contract and legal example accepted, actual valid input handled. |
+| B04.03 | ref=cyclic / dynamic / nested_id / external | reject independently under public schema subset; no external lookup inferred from rejection alone. |
+| B04.04 | regex=ordinary / complexity_limit；bound=version_documented | verify allowed control and documented rejection; undefined limit separately blocked, no invented milliseconds. |
+| B04.05 | metric=network_attempts / cpu_or_wall_time / peak_memory；scale=moderate / admitted_limit | isolated evidence shows no network resolution and bounded verification against predeclared resource envelope. |
+| B05.01 | input=params_not_object / data_illegal / type_unknown / extra_field / missing_required | each invalid variant explicitly rejected for the bound target. |
+| B05.02 | input=explicit_null / absent / allowed_nonnull | compare to selected schema; null never recoded as absence. |
+| B05.03 | input=legal_object / legal_integer / legal_null / other_declared_primitive | captured handler entry equals wire data for schemas admitting values. |
+| B05.04 | input=each_rejected / valid_control | independent execution log has zero entries per rejected logical request and one for control. |
+| B06.01 | result=explicit_business_failure | authoritative receipt preserves documented business status and payload. |
+| B06.02 | result=unhandled_exception | reports execution failure without made-up successful payload, original effect distinguished. |
+| B06.03 | result=invalid_success_structure；control=valid | failure names bound response contract and field, no genuine Completed success. |
+| B06.04 | effect=already_committed；result=invalid_success | effect count exactly one, no automatic resend, rejection kept separate from effect. |
+| B07.01 | target=accepting / rejecting / different_contract；dispatch=one_fanout | each result evidence matches its own target's bound contract. |
+| B07.02 | target=bad_target / contract_invalid；mix=positive_sibling | each refused child has independent correct outcome and is never executed. |
+| B07.03 | target=good_sibling；bad_sibling=before / after | execution count and result of good sibling remain as allowed regardless of bad sibling order. |
+| B08.01 | operation=register / unregister；race=call_before / call_during / call_after | correlate actual target generation and its contract to all accepted calls; rejection must not land on a different target. |
+| B08.02 | candidate=registered_not_ready / ready_control | active directory hides candidate before readiness and exposes expected active version after cutover. |
+| B08.03 | old_request=started_before_cutover_finishes_after；schemas=incompatible | old receipt passes only old schema, new calls use new schema; no replay or premature response. |
+| B09.01 | entry=python_sdk / protocol / control_pipe / cli_offline | each permitted entry shows its documented projection and only supported fields. |
+| B09.02 | view=directory / full；filters=scope / exact_and / inactive / message_type | match exact known target set, ordering/contract inclusion per interface. |
+| B09.03 | entry=cli / non_cli；type_filter=matches_one_of_many | CLI only strips nonmatching type details; complete non-CLI projection preserved where promised. |
+| B09.04 | operation=discovery / help；example=would_change_fixture_if_called | execution side log stays empty until separately running example. |
+| B10.01 | match=none；filter=valid | valid empty result with count zero; not an error or substituted default. |
+| B10.02 | filter=bad_type / unsupported_value / invalid_combination | explicit diagnostic and no blended partial success. |
+| B10.03 | response_bytes=below_3MiB / near_3MiB / above_3MiB；followup=narrow_filter | under budget complete; exceeds budget explicit error; narrowed request remains valid. |
+| B10.04 | generation=candidate / draining / active | never publish inactive implementation contract beyond exposed status allowed; active contract correct. |
+| B11.01 | shell=POSIX / PowerShell_7_3_plus；payload=single_quote / double_quote / backslash / unicode / nested_json | copy generated line unchanged; shell exit and actual handler data match expectation. |
+| B11.02 | field=params / data / message_type | exactly preserve expected values and type casing at true target. |
+| B11.03 | selector=db / config；instances=two | each invocation reaches intended isolated instance, independent per-instance proof. |
+| B11.04 | operation=help / explicit_copy | help has no execution entry; running the invocation adds exactly one. |
+| C01.01 | policy=durable / volatile / ephemeral；entry=request / send_wait | verify same bound ID and intended target, separately record each policy and API outcome. |
+| C01.02 | outcome=success / business_failure / invalid_target_control；phase=sent / received / started / terminal_as_applicable | legal order by authoritative recorder; no repeated handler and completed payload exact. |
+| C01.03 | policy=durable / volatile / ephemeral；read=while_inflight / after_terminal | only intended durable live/outbox/audit facts persist; temporary policy status not computed from durable history. |
+| C02.01 | targets=unique / duplicate_adjacent / duplicate_separated；order=mixed | unique surviving children maintain contract order and duplicate target executes at most once. |
+| C02.02 | targets=two_or_more；logical_submission=one | child IDs all distinct and all relate to same logical identity. |
+| C02.03 | target=valid / invalid / incompatible_contract；order=varied | per-child receipt and independent executions match each target, good siblings unaffected. |
+| C02.04 | policy=durable / volatile / ephemeral / mixed_if_supported | applicable fanout shape proves each policy's identity and persistence semantics without homogenizing them. |
+| C03.01 | phase=inflight；repeats=two_concurrent / more_than_two；seq=same_positive | duplicate repeats return original identity and independent business execution count stays one. |
+| C03.02 | phase=completed_within_window；seq=same_positive | replayed authority matches original terminal including data, no new ID or effect. |
+| C03.03 | mutation=target / message_type / payload；seq=same_positive | per documented duplicate/conflict outcome, no new business request asserted accepted. |
+| C03.04 | policy=durable / volatile；window=resident | returned identity and terminal correlate exactly to initial entry; do not add new execution. |
+| C03.05 | point=before_complete_ingress / after_complete_ingress / before_identity_assignment / after_identity_assignment | no acceptance without defined complete submission; allocated identity is not duplicated or leaked across retries. |
+| C04.01 | window_count=2047 / 2048 / 2049；target_seq=resident / evicted | verify actual retention boundary and old seq behavior on each side. |
+| C04.02 | seq=gap / reordered / highwatermark / below_highwatermark | separate outcomes; no new business execution for stale request. |
+| C04.03 | policy=durable / volatile / mixed；seq=evicted | explicit stale_submission for applicable retained policies, no regenerated logical ID. |
+| C05.01 | phase=ephemeral_inflight；seq=same | specified reuse identity while pending, one effect. |
+| C05.02 | phase=after_terminal_resource_release；seq=same | verify documented ephemeral behavior independently of durable stale semantics. |
+| C05.03 | seq=0 / positive_control | compare assignment and authoritative return without assuming zero in dedup window. |
+| C05.04 | fanout_policy=ephemeral_plus_retained；child=finished_ephemeral / retained_other | reclaim ephemeral without mutating result or identity obligations of retained siblings. |
+| C06.01 | source=two_domains；seq=same | identities and business executions independent. |
+| C06.02 | source=same_name；generation=old / new；seq=same | new session doesn't inherit old dedup; independently accepted IDs distinct. |
+| C06.03 | kernel_instance=original / restarted / parallel_if_applicable；seq=same | ID and logical ID histories do not collide across instance boundaries. |
+| C07.01 | repetition=received / started / completed | duplicate acknowledgements never replay the handler or alter accepted progression. |
+| C07.02 | status=reversal / early / invalid_enum；control=legal_sequence | defensively log invalid state rejection, verify real ledger unchanged; only legal sequence advances. |
+| C07.03 | stage=after_committed_terminal；later_transition=ignored_or_rejected | unique terminal payload remains byte-equivalent; no overwrite. |
+| C08.01 | target=nonexistent / not_active / just_stopped；control=ready | invalid target not delivered; rejected outcome explicit with no handler entry. |
+| C08.02 | target=reappears_with_same_name；prior=invalid | new generation has no deferred old deliveries; new valid submission works. |
+| C08.03 | operation=register / unregister；relative_call=before / during / after | a legitimate admitted request arrives only at its bound generation, decision and dispatch traced together. |
+| C09.01 | source=disconnect_after_target_received；target=gated | confirmed receiving followed by source disconnect doesn't cancel real target side effect, one execution. |
+| C09.02 | source=reconnect_as_new_generation；old_terminal=completed_after_disconnect | new connection receives no unsolicited old result; fresh positive control returns. |
+| C09.03 | outcome=committed_success / committed_error | existing ledger API returns exact authoritative terminal result and IDs; no inference from disconnected source. |
+| C10.01 | exit=natural_fault；frame=complete_not_yet_consumed | independent trace and ledger prove sent complete terminal is preserved, not converted to unknown. |
+| C10.02 | exit=natural_fault；frame=partial | incomplete record cannot cause successful terminal; separate from complete control. |
+| C10.03 | exit=stop / restart；contrasted=natural_fault | terminal/cancellation outcome matches explicit supervisor operation and binding rules. |
+| C10.04 | exit=each_tested_exit；count=by_message_id | audit contains at most one terminal outcome and coherent side-effect count under documented semantics. |
+| C11.01 | disconnect=source_and_target_overlapping | both disappear, old obligations converge to correct state and unrelated probe still completes. |
+| C11.02 | issuer=self_domain；action=stop / restart / detach_if_supported | per-action result and OS state converge within documented bound; no self-lock indefinite wait. |
+| C11.03 | issuer=one_domain_controls_other；reciprocal=on / off | independent control records both outcomes; compatible operations complete without lock cycle. |
+| C12.01 | policy=volatile / ephemeral；phase=inflight / after_terminal | no durable business audit or delivery rows; explicitly separate temporary transport storage. |
+| C12.02 | boundary=target_replacement / kernel_restart | old work is not delivered to new generation even if IDs/seq reused. |
+| C12.03 | policy=ephemeral；load=predeclared_rounds；phase=post_drain | identity memory or count post drain does not trend with total completion count. |
+| C13.01 | framing=split / coalesced / CRLF / valid_unicode | defensive protocol conformance: exactly expected legitimate frames decoded and correlated. |
+| C13.02 | framing_class=invalid_utf8 / invalid_json / over_limit_no_newline / valid_boundary | defensive boundary acceptance/rejection and explicit diagnostic per documented protocol; no exploit payload production. |
+| C13.03 | observer=next_valid_frame / unrelated_endpoint / resource_budget | subsequent valid activity is either supported on stream or clean reconnect according to framing contract, unrelated domain unchanged and no resource growth. |
