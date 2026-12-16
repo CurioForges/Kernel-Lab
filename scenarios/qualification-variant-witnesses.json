@@ -304,6 +304,35 @@
           "5173ac438487a6d9836a74f839c0a6e1491adde08be3230e7163971ac77723bb"
         ]
       }
+    },
+    {
+      "batch": 64,
+      "module": "observer_history_eviction",
+      "tested_commit": "68c9ab6c70a41604ee605da62c8816f7a6659468",
+      "tested_tree": "9b8d7adfaf8d3ccb62b7473a1ca88f7cc0db4986",
+      "variants": {
+        "H14.04": [
+          {
+            "events": "window_gap",
+            "result": "metadata_only"
+          },
+          {
+            "events": "ordinary_complete",
+            "result": "metadata_only"
+          }
+        ]
+      },
+      "limits": "Python SDK; history eviction across 10413 event IDs, not subscriber queue saturation or throughput qualification.",
+      "runs": {
+        "linux": [
+          "df807e7589167530a0847a38dd2d78aaa98b1fe7ac97f94eddee4e22c4e9acbf",
+          "91c3ccda5136b3d21f5b7d2c7348a2dd5a890580defad56c5d964045c7b9358d"
+        ],
+        "windows": [
+          "b6bbc69c988424b60c002157e2555c00782a1d41340545800c4d8ed1668049fd",
+          "076673aabbc678e7eb677f88bd7725260de4c3143b0d135411b1186e1e90c173"
+        ]
+      }
     }
   ]
 }
