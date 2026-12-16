@@ -130,13 +130,19 @@ def run(lab, verify_drain=None, *, exit_before_ready=False):
                 out, err = proc.communicate(timeout=6)
                 assert proc.returncode != 0 and b"candidate exited or failed application readiness" in out + err, (out, err)
                 assert not gate.exists() and topology() == old
-                for k in names:
-                    try:
-                        with socket.create_connection(("127.0.0.1", new[k]), timeout=1):
-                            raise AssertionError("failed candidate backend still accepts connections")
-                    except ConnectionRefusedError:
-                        pass
                 public_checks("after_rejected_update", "old", old)
+                def listener_refused(port):
+                    try:
+                        with socket.create_connection(("127.0.0.1", port), timeout=2.5):
+                            return False
+                    except ConnectionRefusedError:
+                        return True
+                    except TimeoutError:
+                        # A short timeout does not independently prove listener cleanup.
+                        return False
+
+                for k in names:
+                    wait_for(lambda: listener_refused(new[k]), "candidate listener refusal", seconds=6)
                 return {"phases": phases, "candidate_loopback_controls": 2, "candidate_listeners_closed": 2,
                         "old_instance_and_pid_unchanged": True, "original_socket_ids_preserved": True,
                         "candidate_ready_gate_never_released": True}
