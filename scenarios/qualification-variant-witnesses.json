@@ -1577,6 +1577,39 @@
           "9d2bbc1c3eb1746ff325c9cdfa48f094705d19810f91269ba6facc1c80f0b489"
         ]
       }
+    },
+    {
+      "batch": 99,
+      "module": "object_python_reference_roundtrip",
+      "tested_commit": "fddafc261b313cc81e5c3247c913ed3ca3720b9d",
+      "tested_tree": "4cd37498583917ac5767496fc9e18a75d6f86115",
+      "variants": {
+        "G03.01": [
+          {
+            "actor": "second_domain",
+            "op": "get"
+          },
+          {
+            "actor": "second_domain",
+            "op": "list"
+          },
+          {
+            "actor": "second_domain",
+            "op": "delete"
+          }
+        ]
+      },
+      "limits": "Only the documented SDK get, list and delete naming a known peer owner in an isolated fixture. No admission-boundary, nonowner writes, restart, or concurrent deletion.",
+      "runs": {
+        "linux": [
+          "8ae4dabcf3eb6be5a8d154f87d2fc67a7c62eb5af166c58461cf10eebccd0452",
+          "78b6a71ddbfa341ba1b383870c2102f0b8148f6ca2b66fff6783bc5907737d0e"
+        ],
+        "windows": [
+          "99bc9094a77cbefea0012751ba5ef8610f7b7ae9847a6eeef4b02630aab89f4b",
+          "69affe2741d3896b7365f6793dcc1ef148a3839f8b89c2a38d222039d28a3867"
+        ]
+      }
     }
   ]
 }

@@ -453,3 +453,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 0b13eb66538d
 
 - Linux: `056036fe0a2130af99d676fc85ed4877a59a8241f133ffe102d820c016c53e8f` / `eb40dfe377dadf7a124fa85617b83b0499410d23a1bd9e4263f7182ebbd0cc73`
 - Windows: `b2d37b4335aed70477db77a35c11d4d5b0840b32d4254b4428fd5a52563649a9` / `9d2bbc1c3eb1746ff325c9cdfa48f094705d19810f91269ba6facc1c80f0b489`
+
+## Batch 99: Public SDK object operations on a documented peer owner (G03.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test fddafc261b313cc81e5c3247c913ed3ca3720b9d (Windows), 89d364cac5d01793de09cb71f9c0cfc68e9f5a2e (Linux patch application), shared tree 4cd37498583917ac5767496fc9e18a75d6f86115; five case-source digests match. The receiving domain uses public SDK get/list with an explicit peer owner and sees the expected owner, name, and size. An independent inspection of the lab owner's object directory confirms the expected bytes before deletion and no physical object after the peer call returns deleted=true. Subsequent peer get returns object_not_found, peer list is empty, and repeat delete reports no deletion. The receiving domain's own object at the same virtual name still has its original hash, owner, and index entry. Only the documented SDK get, list and delete naming a known peer owner in an isolated fixture. No admission-boundary, nonowner writes, restart, or concurrent deletion.
+
+- Linux: `8ae4dabcf3eb6be5a8d154f87d2fc67a7c62eb5af166c58461cf10eebccd0452` / `78b6a71ddbfa341ba1b383870c2102f0b8148f6ca2b66fff6783bc5907737d0e`
+- Windows: `99bc9094a77cbefea0012751ba5ef8610f7b7ae9847a6eeef4b02630aab89f4b` / `69affe2741d3896b7365f6793dcc1ef148a3839f8b89c2a38d222039d28a3867`
