@@ -12,7 +12,7 @@ from scenarios.recovery_fixture import state
 
 CASE = {
     "id": "rolling_generation_contracts", "title": "Old in-flight result and new calls use their own generation schemas",
-    "families": ["B08"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["A05", "B08"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/rolling_contract_probe.py", "scenarios/common.py",
                 "scenarios/recovery_fixture.py", "oracles/ledger.py"],
 }

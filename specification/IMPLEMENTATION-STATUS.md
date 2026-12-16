@@ -6,8 +6,8 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 
 - Required families: 136
 - Discovered executable modules: 96
-- Families with partial samples: 87
-- Families without any executable sample: 49
+- Families with partial samples: 88
+- Families without any executable sample: 48
 - Families with complete qualification: 0
 
 | Family | Implementation | Executable modules | Required scenario |
@@ -16,7 +16,7 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 | A02 | PARTIAL | [invalid_attach](../scenarios/cases/invalid_attach.py) | 缺少入口、错误工作目录、未知字段、错误类型、重复域 ID、非法域/handler 名 |
 | A03 | PARTIAL | [invalid_attach](../scenarios/cases/invalid_attach.py) | 保留环境变量伪造、大小写别名冲突、非法 env 键值、子域 env 覆盖 |
 | A04 | UNIMPLEMENTED | — | 帧中伪造 source_domain/log 来源/目标拥有者；第三域伪造回执 |
-| A05 | UNIMPLEMENTED | — | 重启、重复 attach、滚动更新后尝试旧端点和旧代际回执 |
+| A05 | PARTIAL | [rolling_generation_contracts](../scenarios/cases/rolling_generation_contracts.py) | 重启、重复 attach、滚动更新后尝试旧端点和旧代际回执 |
 | A06 | PARTIAL | [subprocess_stdio_is_not_ipc](../scenarios/cases/subprocess_stdio_is_not_ipc.py) | stdout/stderr 大量 JSON、伪协议帧、非 JSON/截断行 |
 | A07 | PARTIAL | [constitution_static_source_checks](../scenarios/cases/constitution_static_source_checks.py) | M4/M5 静态正反例：三语言跨域私有导入、直接 SQLite、专用端点、C4 明确路径；合法公共 SDK/第三方库 |
 | A08 | PARTIAL | [schema_and_history_checks](../scenarios/cases/schema_and_history_checks.py) | 核心表和域表列漂移、缺失或非法历史记录；执行 `--check` 与启动路径 |
