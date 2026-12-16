@@ -309,3 +309,10 @@ The initial attempt `29e4ddf19e34059ac516e3c1e78a4ff01d5fa575` recorded FAIL on 
 
 - Linux: `0911ace863e4b1fe7c28e375786c7ea20c3c0262b5d0c10469ce5687bd255f1f` / `5b4b9867d43e19accc9e2aed4e9165ce94237d94b04c21e6cb65c6bb047f78b9`
 - Windows: `101d1b0592c62736312fd8ffb0e68ae7d650028468a98268c94b9087056f6a88` / `dd9c8563087fea32164da59a65038f669f8e578516bdaa0a98c0f7a7b3211bea`
+
+## Batch 79: managed TCP port reuse after abrupt kernel exit (K06.01/.03)
+
+Native Linux x64 and Windows x64 PASS on frozen candidate `ab9780cb`. Test `41c2bc4e6ac60eca13fb6c5a0bc0d67b0af6cacd`, tree `dd723a526337bdd43195fed0a351a9d3140d54d8`; nine case-source digests match. Before exit, fresh calls reached both actual loopback backends and echoed exact bytes. No domain was detached. After confirmed exit of the test's own kernel (Linux SIGKILL, Windows TerminateProcess), independent listeners bound both public endpoints, accepted fresh connections, and exchanged bytes in both directions. This does not assert graceful shutdown, old-socket continuity, a timing limit, or full process-tree cleanup. The prior stop/restart/detach case was also rerun successfully on both hosts after reuse of the independent bind helper; its historical witness is unchanged.
+
+- Linux: `c0cfa645b9cffff85f5d09f2c0fdaef827d044bc2bd0db393cd23b970f4bb7e8` / `55d743dcdce769843ad794e3d755e70018ec4584eabb1c7312f432165ff2aa2c`
+- Windows: `1bc6f12150a196c9e3337299f83208886567c180a8c940ddd2499db4e0554b4a` / `d9d2d09d84c39dd8d25878cadcf2ae831b17a16f3f7ed866945ce0c620321cc5`

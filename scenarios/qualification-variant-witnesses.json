@@ -949,6 +949,37 @@
           "dd9c8563087fea32164da59a65038f669f8e578516bdaa0a98c0f7a7b3211bea"
         ]
       }
+    },
+    {
+      "batch": 79,
+      "module": "managed_port_kernel_exit",
+      "tested_commit": "41c2bc4e6ac60eca13fb6c5a0bc0d67b0af6cacd",
+      "tested_tree": "dd723a526337bdd43195fed0a351a9d3140d54d8",
+      "variants": {
+        "K06.01": [
+          {
+            "operation": "kernel_exit",
+            "call": "new_tcp"
+          }
+        ],
+        "K06.03": [
+          {
+            "operation": "kernel_exit",
+            "rebind": "independent_fixture"
+          }
+        ]
+      },
+      "limits": "Abrupt exit of the lab-owned process only: Linux SIGKILL, Windows TerminateProcess. Two real IPv4 loopback ports with working backends before exit; no pre-detach. Actual independent bind, accept and byte exchange proves reuse. No graceful shutdown, old socket continuity, exit timing guarantee, or full process-tree census.",
+      "runs": {
+        "linux": [
+          "c0cfa645b9cffff85f5d09f2c0fdaef827d044bc2bd0db393cd23b970f4bb7e8",
+          "55d743dcdce769843ad794e3d755e70018ec4584eabb1c7312f432165ff2aa2c"
+        ],
+        "windows": [
+          "1bc6f12150a196c9e3337299f83208886567c180a8c940ddd2499db4e0554b4a",
+          "d9d2d09d84c39dd8d25878cadcf2ae831b17a16f3f7ed866945ce0c620321cc5"
+        ]
+      }
     }
   ]
 }
