@@ -372,3 +372,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `785999df9ec
 
 - Linux: `6e25e320bbd4e89468980ccdee3a2556569c421b6d1d064b464d20e34c85fc53` / `e67baed58535c4d0c900cc403ec8bc2c1e579175c433111289fae189c2b22220`
 - Windows: `94891eb935aa1bbac91667b7a6303c5e69649780450ed0268a9649bede7cfa87` / `d19eb40e300ef38e5e0416b6a172d29b3cfb4f7c5ec6075809617f00999400df`
+
+## Batch 88: Discovery during candidate startup and old-generation draining (B10.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `21582db711db6ce937873a206d891a6435b610be` (Windows), `915075dbee91f068f3d2e0209d522a0445dc9f44` (Linux patch application), shared tree `79ff3c3008bd2d4a1dabe39bb478ddd212f12733`; 8 case-source digests match. With a registered candidate gated before Ready, the public Python SDK showed only the old active descriptor and schema. After the new handler answered, the old request was still held and durably Started; only the new active instance and schema were returned. The final active-only query returned the same new descriptor. In each phase, setting include_inactive did not reveal an implementation contract from another generation. The old request was then released and completed under its original contract. The first test tree b0448aa8547b3af78cf47f79b5f146a0074397ac recorded FAIL for the control-pipe path while the update was pending (Linux connection reset; Windows pipe unavailable; results digests Linux a06cd894b6388ffc17539ca4cc30286c28941f95499861a690b1d6f790eece80, Windows a8f339d622f7b85511a1ba902010a5bd4daccbffd35133f72ebf6d7850f17ebe). That observation is retained and is not a proven cause or a control-pipe pass. The retry uses the existing SDK discovery fixture and changes no product code.
+
+- Linux: `c888f3c50b06d2c8619a32cd411e869a961236d7878aba2488958c76a8ab9b32` / `4ca12f68040f3a9aa1603ea3aaf137662e974bb5b30b46dcefecbeae50d51d60`
+- Windows: `dd3f7edd0d49a4aec95b6e86fd89613b9001d1ce81390ef5f1e5dc2dbeab82cc` / `259346498d24fffc4c3bd07238d4015e21e70d53b9ef33595d1842cb67e399f5`

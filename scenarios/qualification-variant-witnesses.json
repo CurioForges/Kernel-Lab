@@ -1223,6 +1223,36 @@
           "d19eb40e300ef38e5e0416b6a172d29b3cfb4f7c5ec6075809617f00999400df"
         ]
       }
+    },
+    {
+      "batch": 88,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "21582db711db6ce937873a206d891a6435b610be",
+      "tested_tree": "79ff3c3008bd2d4a1dabe39bb478ddd212f12733",
+      "variants": {
+        "B10.04": [
+          {
+            "generation": "candidate"
+          },
+          {
+            "generation": "draining"
+          },
+          {
+            "generation": "active"
+          }
+        ]
+      },
+      "limits": "Public Python SDK full business discovery only. The first control-pipe attempt could not complete a discovery connection during an update; that result is retained separately and not converted into a control-pipe pass. Neither other SDKs nor other discovery views are covered.",
+      "runs": {
+        "linux": [
+          "c888f3c50b06d2c8619a32cd411e869a961236d7878aba2488958c76a8ab9b32",
+          "4ca12f68040f3a9aa1603ea3aaf137662e974bb5b30b46dcefecbeae50d51d60"
+        ],
+        "windows": [
+          "dd3f7edd0d49a4aec95b6e86fd89613b9001d1ce81390ef5f1e5dc2dbeab82cc",
+          "259346498d24fffc4c3bd07238d4015e21e70d53b9ef33595d1842cb67e399f5"
+        ]
+      }
     }
   ]
 }
