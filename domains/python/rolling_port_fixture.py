@@ -1,6 +1,7 @@
 """Persistent loopback fixture exposing accepted socket identity and generation."""
 import asyncio
 import json
+import os
 import struct
 import sys
 from uuid import uuid4
@@ -71,6 +72,8 @@ async def start():
             pending.write_text(json.dumps(domain.bindings), encoding="utf8")
             pending.replace("backend-bound.json")
             for _ in range(900):
+                if Path("exit-before-ready").exists():
+                    os._exit(73)
                 if Path("release-ready").exists():
                     break
                 await asyncio.sleep(.01)

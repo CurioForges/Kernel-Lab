@@ -19,7 +19,7 @@ CASE = {
 }
 
 
-def run(lab, verify_drain=None):
+def run(lab, verify_drain=None, *, exit_before_ready=False):
     script = Path(__file__).resolve().parents[2] / "domains/python/rolling_port_fixture.py"
     role = "rollingservice"
     names = ("primary", "secondary")
@@ -43,9 +43,18 @@ def run(lab, verify_drain=None):
     assert lab.ctl("attach", "--spec", spec(role, "old", ports))[0] == 0
     lab.names.add(role)
 
+    old_identity = None
+
     def topology():
+        nonlocal old_identity
         row = require(lab.call("inspector.topology", "Topology", {"domain": role}), "completed")["data"]
         assert row["domain_id"] == role
+        if exit_before_ready and row["process"]["active_managed_ports"]:
+            identity = (row["instance_id"], row["process"]["pid"])
+            assert row["status"] == "Active" and all(isinstance(n, int) and n > 0 for n in identity)
+            if old_identity is None:
+                old_identity = identity
+            assert identity == old_identity, (identity, old_identity)
         mappings = {}
         for p in row["process"]["active_managed_ports"]:
             name = p["name"]
@@ -116,6 +125,21 @@ def run(lab, verify_drain=None):
             public_checks("during", "old", old)
             gate = lab.root / "release-ready"
             assert not gate.exists() and topology() == old
+            if exit_before_ready:
+                (lab.root / "exit-before-ready").touch(exist_ok=False)
+                out, err = proc.communicate(timeout=6)
+                assert proc.returncode != 0 and b"candidate exited or failed application readiness" in out + err, (out, err)
+                assert not gate.exists() and topology() == old
+                for k in names:
+                    try:
+                        with socket.create_connection(("127.0.0.1", new[k]), timeout=1):
+                            raise AssertionError("failed candidate backend still accepts connections")
+                    except ConnectionRefusedError:
+                        pass
+                public_checks("after_rejected_update", "old", old)
+                return {"phases": phases, "candidate_loopback_controls": 2, "candidate_listeners_closed": 2,
+                        "old_instance_and_pid_unchanged": True, "original_socket_ids_preserved": True,
+                        "candidate_ready_gate_never_released": True}
             released_at = time.monotonic()
             gate.touch(exist_ok=False)
             out, err = proc.communicate(timeout=6)
