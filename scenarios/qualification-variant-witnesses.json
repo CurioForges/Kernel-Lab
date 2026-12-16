@@ -360,6 +360,50 @@
           "fff4289eb829707855b14d8954c2521008b244f46e7d2c2342499d2367c370fa"
         ]
       }
+    },
+    {
+      "batch": 66,
+      "module": "progress_state_isolation",
+      "tested_commit": "6fa4880d1f9815ef9766710a5fc1675e75987a10",
+      "tested_tree": "84d29b9465f8c69454b3251806577596c7327a47",
+      "variants": {
+        "H06.01": [
+          {
+            "status": "running"
+          },
+          {
+            "status": "completed"
+          },
+          {
+            "status": "failed"
+          },
+          {
+            "status": "cancelled"
+          },
+          {
+            "status": "invalid"
+          }
+        ],
+        "H06.02": [
+          {
+            "input": "explicit_state_conflicts_done"
+          },
+          {
+            "input": "done_only"
+          }
+        ]
+      },
+      "limits": "Python SDK. Invalid controls are unknown string, empty string, and integer with conflicting legacy done=true; not an exhaustive invalid-input matrix or a subscriber delivery guarantee.",
+      "runs": {
+        "linux": [
+          "4cceb1256237318c4384a77bf4c27b4ffef5dea59e2ee17132b948451bbe6bb1",
+          "6e5bda0b7015ea6d1a16a023cf90bdaa6b5bc9be758cfba22ee7b1a9847055c9"
+        ],
+        "windows": [
+          "2f26b7fa743805801cebce5323b2dfa171b8c5ffbf0542983fb259b792db45fe",
+          "e6fc1f5658d8fe43ccf8a349d0535f53f0a817db61ee5303e800e8a61f4a5c00"
+        ]
+      }
     }
   ]
 }

@@ -172,3 +172,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`9b4d94da90a8869af8052f5e70483c196985fd195f69837f16b329da2b335ced` / `74982310343add79583efcd88a344f65bab283ea805bfa874338a5a9ed75c356`
 - Windows：`0558d0eeaac9f4f97f88e189bdb5695cdb3a8e325aaf8f67147901ca8884a2ad` / `fff4289eb829707855b14d8954c2521008b244f46e7d2c2342499d2367c370fa`
+
+## 第 66 批：非法进度不更改活动表（H06.01／H06.02）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `6fa4880d1f9815ef9766710a5fc1675e75987a10` / tree `84d29b9465f8c69454b3251806577596c7327a47`；两端测试源码指纹一致。
+
+通过 Python SDK 先建立两个域同 key 的活动条目。一个域分别上报未知字符串、空字符串和整数状态，同时带 `done=true`、`waiting=true` 和不同进度比例；每次在任何后续有效更新前，逐字段对照两个原始活动条目均未变化。随后见到同一来源的有效取消事件，只移除该域条目；低流量订阅样本中三条非法记录均未出现，独立 SQLite 核对进度未写入持久日志。另有四种显式状态和仅用 `done=true` 的正对照：显式 running/completed 分别覆盖与 done 冲突，终态保留 frac 并按契约归一化。业务夹具回执只证明夹具执行，不是日志受理回执；订阅流仍允许丢事件，不以未收到事件单独判定拒绝。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`4cceb1256237318c4384a77bf4c27b4ffef5dea59e2ee17132b948451bbe6bb1` / `6e5bda0b7015ea6d1a16a023cf90bdaa6b5bc9be758cfba22ee7b1a9847055c9`
+- Windows：`2f26b7fa743805801cebce5323b2dfa171b8c5ffbf0542983fb259b792db45fe` / `e6fc1f5658d8fe43ccf8a349d0535f53f0a817db61ee5303e800e8a61f4a5c00`
