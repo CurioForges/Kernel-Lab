@@ -41,7 +41,9 @@ def run(lab):
 
     def topology(role):
         row = require(lab.call("inspector.topology", "Topology", {"domain": role}), "completed")["data"]
-        if row["status"] != "active":
+        if row["status"] == "Faulted":
+            raise RuntimeError(f"{role} did not enter its startup hook")
+        if row["status"] != "Active":
             return None
         assert row["domain_id"] == role
         return row["process"]["active_managed_ports"]

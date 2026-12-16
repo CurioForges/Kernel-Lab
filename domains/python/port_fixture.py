@@ -25,6 +25,13 @@ if role == "inspector":
         return reply["data"]["domain"]
 
 
+else:
+    @domain.handler("health", contract("Health"))
+    async def health(_msg):
+        return {"domain": role}
+
+
+
 def handle(name):
     async def serve(reader, writer):
         try:
