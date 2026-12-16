@@ -291,3 +291,12 @@ Elapsed time is relative to Ready gate release, not a claimed internal timestamp
 
 - Linux: `c4d1b637a3bb087fd0e8c117202c4453eedd437864f1928caf819f5440b79012` / `9546869e5429ed84140b107b0f34edfb51b618b98bc0591de441a045076bd47c`
 - Windows: `adf08da708ca7be95920ee7556e3aee47a6b051817c23322b2fcdfca81677834` / `82c9245950c07a2c63ef608336275ca3a60d4c16003d5de637e0dbb2a7b21c04`
+
+## Batch 77: candidate exit before managed TCP publication (K04.01–.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `4dab66dbaa2ab450093378c6d8bafb59233083bb`, tree `82f1e38b763a293e4a9d2dd31cfb9755d14f9859`; seven case-source digests match. The candidate answered at both real private loopback bindings, then was told to exit without releasing its Ready gate. The update was rejected during readiness validation. Both public listeners retained their old mappings, PID and instance; new sockets and the same two existing sockets exchanged exact bytes with the old backend before, during and after rejection. Both candidate listeners subsequently explicitly refused connections. This is pre-switch rejection, not rollback after a partial ingress switch or proof of atomicity across ports.
+
+Initial commit `6478b925fb5a232252f8cd26e24352036f2dcf69` passed Linux but produced an infrastructure error on Windows at the one-second connection-refusal probe. The retry retained the requirement for actual refusal, gave the platform time to report it and did not count a timeout as refusal. Both initial results are retained privately; no product change.
+
+- Linux: `15ee2168f77076425790d7ba05b8659d04898216c9bbb5944db1c8ab96c30af2` / `d8ce27b51db38360a844fd89d3bd01ee8e9cb7064ce10c3bf8f35c75cbc5ff4a`
+- Windows: `df7370d211e9356a37ae67d6a6d831f6ff12b897bf9aba7178f3d461251e8a3f` / `3342f73b154a65a00629ef953e8b9da8b1d3f7325af58a2f7a487f3d2808cd70`

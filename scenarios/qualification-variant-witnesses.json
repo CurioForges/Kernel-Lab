@@ -846,6 +846,54 @@
           "82c9245950c07a2c63ef608336275ca3a60d4c16003d5de637e0dbb2a7b21c04"
         ]
       }
+    },
+    {
+      "batch": 77,
+      "module": "managed_port_candidate_exit",
+      "tested_commit": "4dab66dbaa2ab450093378c6d8bafb59233083bb",
+      "tested_tree": "82f1e38b763a293e4a9d2dd31cfb9755d14f9859",
+      "variants": {
+        "K04.01": [
+          {
+            "fault": "candidate_exit",
+            "fixture": "isolated_two_ports"
+          }
+        ],
+        "K04.02": [
+          {
+            "observer": "real_tcp",
+            "phase": "before_fault"
+          },
+          {
+            "observer": "real_tcp",
+            "phase": "after_rollback"
+          },
+          {
+            "observer": "topology",
+            "phase": "before_fault"
+          },
+          {
+            "observer": "topology",
+            "phase": "after_rollback"
+          }
+        ],
+        "K04.03": [
+          {
+            "claim": "per_listener"
+          }
+        ]
+      },
+      "limits": "Gated candidate exits before application Ready or relay switch. Both old mappings and old process identity preserved. No induced failure of one relay after a partial switch, polling proof of every intermediate instant, or cross-listener atomic guarantee.",
+      "runs": {
+        "linux": [
+          "15ee2168f77076425790d7ba05b8659d04898216c9bbb5944db1c8ab96c30af2",
+          "d8ce27b51db38360a844fd89d3bd01ee8e9cb7064ce10c3bf8f35c75cbc5ff4a"
+        ],
+        "windows": [
+          "df7370d211e9356a37ae67d6a6d831f6ff12b897bf9aba7178f3d461251e8a3f",
+          "3342f73b154a65a00629ef953e8b9da8b1d3f7325af58a2f7a487f3d2808cd70"
+        ]
+      }
     }
   ]
 }
