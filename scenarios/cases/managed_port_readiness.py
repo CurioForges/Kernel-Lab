@@ -80,11 +80,17 @@ def run(lab):
         (lab.root / "release-ready").touch(exist_ok=False)
         out, error = proc.communicate(timeout=6)
         assert proc.returncode == 0, (out,error)
-        active = topology()
-        assert active["status"] == "Active" and active["instance_id"] == held["instance_id"]
-        assert {row["name"]:(row["service_listen"],row["internal_bind"]) for row in
-                active["process"]["active_managed_ports"]} == {
-                    k:(f"127.0.0.1:{public[k]}",f"127.0.0.1:{internal[k]}") for k in names}
+        expected = {k:(f"127.0.0.1:{public[k]}",f"127.0.0.1:{internal[k]}") for k in names}
+        def activated():
+            row = topology()
+            assert row["instance_id"] == held["instance_id"]
+            ports = {p["name"]:(p["service_listen"],p["internal_bind"]) for p in
+                     row["process"]["active_managed_ports"]}
+            assert all(expected.get(name) == addresses for name, addresses in ports.items()), ports
+            if row["status"] == "Active" and ports == expected:
+                return row
+
+        active = wait_for(activated, "both relay targets published after Ready", seconds=4)
         for name in names:
             assert_route(public[name], name, b"new-connection-after-ready-" + name.encode("ascii"))
         return {"blocked_before_ready": negative, "historical_topology": [held["status"], active["status"]],
