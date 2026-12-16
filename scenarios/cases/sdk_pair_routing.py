@@ -25,18 +25,21 @@ def records(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
 
 
-def run(lab):
+def run_pairs(lab, languages, combinations, rust_binary=None):
     node = shutil.which("node")
     assert node and os.getenv("LAB_NODE_SDK"), "Node binary and pinned SDK entry are required"
     entry = Path(os.environ["LAB_NODE_SDK"]).resolve(strict=True)
     sdk_sha = hashlib.sha256(entry.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     assert sdk_sha == FROZEN_NODE_SHA, "wrong Node SDK"
     repo = Path(__file__).resolve().parents[2]
-    roles = ("python_source", "python_target", "node_source", "node_target")
+    roles = tuple(f"{lang}_{role}" for lang in languages for role in ("source", "target"))
     for role in roles:
         if role.startswith("node"):
             command = node
             args = [str(repo / "domains/nodejs/sdk_pair_probe.cjs"), str(entry), role, str(lab.root)]
+        elif role.startswith("rust"):
+            command = str(rust_binary)
+            args = [role, str(lab.root)]
         else:
             command = sys.executable
             args = [str(repo / "domains/python/sdk_pair_probe.py"), role, str(lab.root)]
@@ -53,28 +56,32 @@ def run(lab):
     expected = {role: [] for role in roles}
     ids = set()
     evidence = []
-    for issuer in ("python", "node"):
-        for receiver in ("python", "node"):
-            target_role = receiver + "_target"
-            target = target_role + ".work"
-            data = {"variant": issuer + "-" + receiver, "nested": [None, False, 0, {"value": "\u30c6\u30b9\u30c8"}]}
-            outer = require(lab.call(issuer + "_source.drive", "Drive", {"target": target, "input": data}),
-                            "completed")["data"]
-            mid = outer["sent_id"]
-            reply = outer["result"]
-            assert mid and mid not in ids and reply["message_id"] == mid, outer
-            assert reply["status"] == "completed" and reply["data"] == {"echo": data}, reply
-            ids.add(mid)
-            expected[target_role].append({"receiver": target_role, "id": mid, "input": data})
-            for role in roles:
-                for suffix in ("entries", "effects"):
-                    assert records(lab.root / f"{role}-{suffix}.jsonl") == expected[role], (role, suffix, mid)
-            ledger = state(lab.db, mid)
-            assert not ledger["live"] and not ledger["outbox"], ledger
-            assert len(ledger["audit"]) == 1, ledger
-            status, payload = ledger["audit"][0]
-            assert status == "completed" and json.loads(payload) == reply["data"], ledger
-            evidence.append({"issuer": issuer, "receiver": receiver, "target": target, "id": mid,
-                             "status": status, "data": reply["data"], "entry_count": 1, "effect_count": 1})
+    for issuer, receiver in combinations:
+        target_role = receiver + "_target"
+        target = target_role + ".work"
+        data = {"variant": issuer + "-" + receiver, "nested": [None, False, 0, {"value": "\u30c6\u30b9\u30c8"}]}
+        outer = require(lab.call(issuer + "_source.drive", "Drive", {"target": target, "input": data}),
+                        "completed")["data"]
+        mid = outer["sent_id"]
+        reply = outer["result"]
+        assert mid and mid not in ids and reply["message_id"] == mid, outer
+        assert reply["status"] == "completed" and reply["data"] == {"echo": data}, reply
+        ids.add(mid)
+        expected[target_role].append({"receiver": target_role, "id": mid, "input": data})
+        for role in roles:
+            for suffix in ("entries", "effects"):
+                assert records(lab.root / f"{role}-{suffix}.jsonl") == expected[role], (role, suffix, mid)
+        ledger = state(lab.db, mid)
+        assert not ledger["live"] and not ledger["outbox"], ledger
+        assert len(ledger["audit"]) == 1, ledger
+        status, payload = ledger["audit"][0]
+        assert status == "completed" and json.loads(payload) == reply["data"], ledger
+        evidence.append({"issuer": issuer, "receiver": receiver, "target": target, "id": mid,
+                         "status": status, "data": reply["data"], "entry_count": 1, "effect_count": 1})
     return {"pairs": evidence, "node_sdk_canonical_sha256": sdk_sha,
             "node_version": subprocess.check_output([node, "--version"], text=True, timeout=5).strip()}
+
+
+def run(lab):
+    languages = ("python", "node")
+    return run_pairs(lab, languages, [(issuer, receiver) for issuer in languages for receiver in languages])
