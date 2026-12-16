@@ -1324,6 +1324,35 @@
           "75fe055a5b7fe79495ea30f1e2e15e0ef0ebc0fb9233dc59f0746da9a417ad80"
         ]
       }
+    },
+    {
+      "batch": 91,
+      "module": "managed_port_identity",
+      "tested_commit": "d072c82a5f8f23370eb2b977993353eae1247259",
+      "tested_tree": "bf458c87bc23c4d7be4f62235b9b127642e16476",
+      "variants": {
+        "K02.02": [
+          {
+            "endpoint": "internal_only",
+            "query": "public_topology"
+          },
+          {
+            "endpoint": "internal_only",
+            "query": "os_listener"
+          }
+        ]
+      },
+      "limits": "The internal address is present as diagnostic metadata and locally connectable on loopback. This distinguishes configured service and backend socket roles; it does not show access control or network reachability beyond loopback.",
+      "runs": {
+        "linux": [
+          "d3504faa2691b2a58a93c5cf02b2dfa1cf55eb3161f8d657d5d9c0d6c2129352",
+          "d69fd3d9a19fae5fe26c53d85ac5ab4ec85356701d3cc8b1d2b49c1de7448fdb"
+        ],
+        "windows": [
+          "c318b352b5fcf75fe915154d2e4762bdf4443cba517733307713171b9beec003",
+          "16aa7599896dd786d5c46ac3faad7b2a4cf34a6ff88d2431854a6ca545869d87"
+        ]
+      }
     }
   ]
 }

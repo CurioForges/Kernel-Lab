@@ -393,3 +393,12 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test c7adf6848ac4
 
 - Linux: `49a9b1d75ba93f29e15e3e926fe8c3659c6a5de1bd5776b074cb6dd6d5913629` / `97de525546fafdd15f16ed19420b99861d6433732a592dc96a62d9c1fc328ba4`
 - Windows: `65b1baa8de4df76ff215e6aef69cf9cf07f2e5a9ac8c12b1834c7aa15a99dd95` / `75fe055a5b7fe79495ea30f1e2e15e0ef0ebc0fb9233dc59f0746da9a417ad80`
+
+## Batch 91: Configured public endpoints are distinct from diagnostic backends (K02.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test d072c82a5f8f23370eb2b977993353eae1247259 (Windows), a9a090775df490f612635cb5cbd109e41fbf0f0c (Linux patch application), shared tree bf458c87bc23c4d7be4f62235b9b127642e16476; 6 case-source digests match. Two domains each expose two IPv4 loopback bindings. The saved configuration matches both the declared public addresses and the active managed service addresses exactly. None of the internal backend addresses appears in those service address fields. Independent real TCP probes confirm 16 public and 16 direct loopback backend connections, with distinct endpoint roles, correct backend identity, and exact binary echo. The internal address is present as diagnostic metadata and locally connectable on loopback. This distinguishes configured service and backend socket roles; it does not show access control or network reachability beyond loopback.
+
+The initial test tree 4bbe2c982fadad5abedfd5fab6bd8b58ea5bf970 inspected the listener list immediately upon observing the Active process and failed its two-listener assertion on both platforms. The retry restores the existing wait for port publication before asserting both bindings; no product code changed. Initial result digests (Linux / Windows): 7c64e63d6bd6a07715aff847911efde7a4b84423079ec5adee7fbc51dc630fb1 / ee4984623408426e592d4adf4f71771e29f7244cb26cb35902151cef4d10a018.
+
+- Linux: `d3504faa2691b2a58a93c5cf02b2dfa1cf55eb3161f8d657d5d9c0d6c2129352` / `d69fd3d9a19fae5fe26c53d85ac5ab4ec85356701d3cc8b1d2b49c1de7448fdb`
+- Windows: `c318b352b5fcf75fe915154d2e4762bdf4443cba517733307713171b9beec003` / `16aa7599896dd786d5c46ac3faad7b2a4cf34a6ff88d2431854a6ca545869d87`
