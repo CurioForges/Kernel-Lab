@@ -1682,6 +1682,40 @@
           "d105f0fdac2c7324b78bfda457ccf857733be35c3443023917562434c54c4e2c"
         ]
       }
+    },
+    {
+      "batch": 102,
+      "module": "object_python_domain_persistence",
+      "tested_commit": "44b0dff72737a29167846a43de18f399eb82bf8b",
+      "tested_tree": "7d19ae9feee8a2988267fec262f93e41c734b4c9",
+      "variants": {
+        "G07.01": [
+          {
+            "restart": "domain_only",
+            "op": "get"
+          },
+          {
+            "restart": "domain_only",
+            "op": "list"
+          }
+        ],
+        "G07.02": [
+          {
+            "event": "detach"
+          }
+        ]
+      },
+      "limits": "A single explicit detach and attach of the same domain specification while the kernel remains up, on the same lab volume. No kernel restart, history cleanup, or long retention interval.",
+      "runs": {
+        "linux": [
+          "8776e84528c76589f62817cf2ea1c55b3dcd9643737c49b1205b2379e0136399",
+          "55b3f664cf384cbaf28446b6ba33887031991363f0a2a88d3b642b0b87f97d2f"
+        ],
+        "windows": [
+          "c88da1588e5b040feb905ddce04e6b849237a20de29bb5af4a75a6947808f2d9",
+          "ce8b26f594e3fb2b8c521710361e84ad9c09ff7f97ad2b30ece754195802ca4c"
+        ]
+      }
     }
   ]
 }

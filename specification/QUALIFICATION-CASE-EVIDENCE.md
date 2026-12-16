@@ -474,3 +474,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test bc3336a9a3a7
 
 - Linux: `b1b831a91ae123faa55f5e76526bb7447255218f7e37c1e1ca454b3edf8ec0db` / `8a3ca57ee19c2682ff739f7db48483b5fc3b8d77c68a2acbf3309f48efb5252e`
 - Windows: `924ae16302c6598750942bb6ea992eeab71e0c6904b3f2784c92c703a64fe648` / `d105f0fdac2c7324b78bfda457ccf857733be35c3443023917562434c54c4e2c`
+
+## Batch 102: Domain detach and reattach preserves C4 objects (G07.01/.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 44b0dff72737a29167846a43de18f399eb82bf8b (Windows), 5fbba8bae3341f52ca6c043216a4131250f45c35 (Linux patch application), shared tree 7d19ae9feee8a2988267fec262f93e41c734b4c9; seven case-source digests match. The original process exited, the domain and its routes disappeared, and a call while detached was rejected. The three flat files retained their exact bytes and original SQLite index rows. After attaching the same specification, a fresh domain process listed and read all three original objects through the public Python SDK without writing them again. A single explicit detach and attach of the same domain specification while the kernel remains up, on the same lab volume. No kernel restart, history cleanup, or long retention interval.
+
+- Linux: `8776e84528c76589f62817cf2ea1c55b3dcd9643737c49b1205b2379e0136399` / `55b3f664cf384cbaf28446b6ba33887031991363f0a2a88d3b642b0b87f97d2f`
+- Windows: `c88da1588e5b040feb905ddce04e6b849237a20de29bb5af4a75a6947808f2d9` / `ce8b26f594e3fb2b8c521710361e84ad9c09ff7f97ad2b30ece754195802ca4c`
