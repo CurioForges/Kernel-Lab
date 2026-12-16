@@ -18,19 +18,22 @@ CASE = {
 }
 
 
-def run(lab):
+def run(lab, *, verify_attach_rejections=False):
     script = Path(__file__).resolve().parents[2] / "domains/python/port_fixture.py"
     names = ("primary", "secondary")
     roles = ("servicea", "serviceb")
 
-    def attach(role, ports=()):
-        spec = lab.root / (role + ".json")
+    def configuration(role, ports=()):
         config = {"domain_id": role, "command": sys.executable, "working_dir": str(lab.root),
                   "args": [str(script), role], "env": {"PYTHONPATH": str(lab.sdk)}, "auto_restart": False}
         if ports:
             config["ports"] = [{"name": name, "listen": f"127.0.0.1:{port}"}
                                for name, port in zip(names, ports, strict=True)]
-        lab.save(spec, config)
+        return config
+
+    def attach(role, ports=()):
+        spec = lab.root / (role + ".json")
+        lab.save(spec, configuration(role, ports))
         code, reply = lab.ctl("attach", "--spec", str(spec))
         assert code == 0, reply
         lab.names.add(role)
@@ -58,6 +61,23 @@ def run(lab):
         return int(value)
 
     internal, public = {}, {}
+    rejections = {}
+
+    def probe(key, endpoint, item):
+        # Vary payload per connection and include bytes that are not text.
+        payload = (f"{key[0]}|{key[1]}|{endpoint}|{item}:".encode("ascii") + bytes(range(256))) * 4
+        bind = public[key] if endpoint == "service" else internal[key]
+        with socket.create_connection(("127.0.0.1", bind), timeout=5) as sock:
+            assert sock.getpeername() == ("127.0.0.1", bind)
+            sock.sendall(struct.pack("!H", len(payload)) + payload)
+            with sock.makefile("rb") as incoming:
+                length = struct.unpack("!H", incoming.read(2))[0]
+                header = json.loads(incoming.read(length))
+                body = incoming.read(len(payload) + 1)
+        assert header == {"domain": key[0], "binding": key[1], "host": "127.0.0.1", "port": internal[key]}
+        assert body == payload
+        return len(body)
+
     with ExitStack() as stack:
         reservations = [stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_STREAM)) for _ in range(4)]
         for sock in reservations:
@@ -67,6 +87,34 @@ def run(lab):
             endpoints = [sock.getsockname()[1] for sock in slots]
             for sock in slots:
                 sock.close()
+            if verify_attach_rejections and index == 1:
+                owner = roles[0]
+                original = published_topology(owner)
+                assert type(original["pid"]) is int and original["pid"] > 0
+                for name in names:
+                    probe((owner, name), "service", "before")
+                valid = configuration(role, endpoints)
+                a, b = valid["ports"]
+                validation_reason = "port bindings require unique nonempty names and nonzero public ports"
+                for label, ports, reason in (
+                    ("duplicate_name", [a, {**b, "name": a["name"]}], validation_reason),
+                    ("illegal_port", [a, {**b, "listen": "127.0.0.1:0"}], validation_reason),
+                    ("illegal_address", [a, {**b, "listen": "127.0.0.999:12345"}],
+                     "does not match DomainProcessSpec"),
+                ):
+                    path = lab.root / (label + ".json")
+                    lab.save(path, {**valid, "ports": ports})
+                    rc, reply = lab.ctl("attach", "--spec", str(path))
+                    assert rc != 0 and reply.get("error") == "invalid_spec", (label, reply)
+                    assert reason in reply["message"], (label, reply)
+                    rc, state = lab.ctl("list")
+                    assert rc == 0 and role not in {row["domain_id"] for row in state["data"]["domains"]}
+                    assert published_topology(owner) == original
+                    for name in names:
+                        probe((owner, name), "service", label)
+                    rejections[label] = {"verdict": reply["error"], "cause": reason,
+                                         "challenger_absent": True, "original_process_preserved": True,
+                                         "original_public_tcp_bytes_verified": 2}
             attach(role, endpoints)
             process = wait_for(lambda: published_topology(role), role + " active managed endpoints")
             rows = process["active_managed_ports"]
@@ -85,27 +133,16 @@ def run(lab):
                 internal[key] = port(r["internal_bind"])
     assert len(set(public.values()) | set(internal.values())) == 8
 
-    def probe(key, endpoint, item):
-        # Vary payload per connection and include bytes that are not text.
-        payload = (f"{key[0]}|{key[1]}|{endpoint}|{item}:".encode("ascii") + bytes(range(256))) * 4
-        bind = public[key] if endpoint == "service" else internal[key]
-        with socket.create_connection(("127.0.0.1", bind), timeout=5) as sock:
-            assert sock.getpeername() == ("127.0.0.1", bind)
-            sock.sendall(struct.pack("!H", len(payload)) + payload)
-            with sock.makefile("rb") as incoming:
-                length = struct.unpack("!H", incoming.read(2))[0]
-                header = json.loads(incoming.read(length))
-                body = incoming.read(len(payload) + 1)
-        assert header == {"domain": key[0], "binding": key[1], "host": "127.0.0.1", "port": internal[key]}
-        assert body == payload
-        return len(body)
-
     with ThreadPoolExecutor(max_workers=8) as pool:
         calls = [pool.submit(probe, key, endpoint, index) for key in public
                  for endpoint in ("service", "internal") for index in range(4)]
         total = sum(work.result() for work in calls)
-    return {"domains": len(roles), "bindings_per_domain": len(names),
+    result = {"domains": len(roles), "bindings_per_domain": len(names),
             "actual_public_tcp_connections": 16, "actual_loopback_backend_connections": 16,
             "unique_endpoints": 8, "verified_payload_bytes": total,
             "declared_and_active_service_addresses_match_spec": True,
             "backend_addresses_are_distinct_diagnostic_fields": True}
+    if verify_attach_rejections:
+        result["rejections"] = rejections
+        result["same_challenger_corrected_config_positive_control"] = True
+    return result
