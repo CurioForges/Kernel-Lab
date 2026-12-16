@@ -19,7 +19,7 @@ CASE = {
 }
 
 
-def run(lab):
+def run(lab, *, force_kernel_exit=None):
     fixtures = Path(__file__).resolve().parents[2] / "domains/python"
     names = ("primary", "secondary")
     host = "127.0.0.1"
@@ -75,6 +75,33 @@ def run(lab):
         assert row["status"] == "completed", row
         return row["result"]
 
+    def verify_independent_ports():
+        with ExitStack() as stack:
+            for key in names:
+                def claim():
+                    sock = socket.socket()
+                    try:
+                        bind(sock, (host, public[key]))
+                    except OSError as e:
+                        sock.close()
+                        if e.errno == errno.EADDRINUSE or getattr(e, "winerror", 0) in {10013, 10048}:
+                            return None
+                        raise
+                    return sock
+                independent = stack.enter_context(wait_for(claim, "released port accepts independent bind"))
+                with socket.create_connection((host, public[key]), timeout=3) as client:
+                    independent.settimeout(3)
+                    peer, _ = independent.accept()
+                    with peer:
+                        client.sendall(b"lab")
+                        with peer.makefile("rb") as received:
+                            assert received.read(3) == b"lab"
+                        peer.sendall(b"owned")
+                        with client.makefile("rb") as received:
+                            assert received.read(5) == b"owned"
+                        client.shutdown(socket.SHUT_WR)
+                        assert peer.recv(1) == b""
+
     attach("manager", "lifecycle_action_probe.py")
     attach("inspector", "rolling_port_fixture.py", ["inspector", "observer"])
     for route in ("inspector.topology", "manager.action"):
@@ -90,6 +117,11 @@ def run(lab):
     attach("worker0", "rolling_port_fixture.py", ["worker0", "worker0"], ports)
     first, routes = wait_for(lambda: active("worker0"), "initial live worker")
     positive("worker0", first, routes, "initial")
+    if force_kernel_exit is not None:
+        exit_method = force_kernel_exit(lab, "managed relay port release with live backends")
+        verify_independent_ports()
+        return {"exit_method": exit_method, "live_public_routes_before_exit": 2,
+                "independent_rebind_with_bidirectional_tcp_after_exit": 2, "no_detach_before_exit": True}
 
     assert action("stop")["was_running"] is True
     stopped = require(lab.call("inspector.topology", "Topology", {"domain": "worker0"}), "completed")["data"]
@@ -121,28 +153,7 @@ def run(lab):
     code, reply = lab.ctl("detach", "worker0")
     assert code == 0, reply
     lab.names.discard("worker0")
-    with ExitStack() as stack:
-        for key in names:
-            def claim():
-                sock = socket.socket()
-                try:
-                    bind(sock, (host, public[key]))
-                except OSError as e:
-                    sock.close()
-                    if e.errno == errno.EADDRINUSE or getattr(e, "winerror", 0) in {10013, 10048}:
-                        return None
-                    raise
-                return sock
-            independent = stack.enter_context(wait_for(claim, "released port accepts independent bind"))
-            with socket.create_connection((host, public[key]), timeout=3) as client:
-                independent.settimeout(3)
-                peer, _ = independent.accept()
-                with peer:
-                    client.sendall(b"lab")
-                    with peer.makefile("rb") as received:
-                        assert received.read(3) == b"lab"
-                    client.shutdown(socket.SHUT_WR)
-                    assert peer.recv(1) == b""
+    verify_independent_ports()
     attach("freshworker", "rolling_port_fixture.py", ["freshworker", "freshworker"], ports)
     third, routes = wait_for(lambda: active("freshworker"), "new domain published released endpoints")
     positive("freshworker", third, routes, "reattach_new_role")
