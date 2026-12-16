@@ -1610,6 +1610,36 @@
           "69affe2741d3896b7365f6793dcc1ef148a3839f8b89c2a38d222039d28a3867"
         ]
       }
+    },
+    {
+      "batch": 100,
+      "module": "object_python_ordinary_names",
+      "tested_commit": "33b0a4ace141142fc8f20a3efbd5acd9afb79a2b",
+      "tested_tree": "3374e8aedef63c9ea84941a3b3513d8b80e041e6",
+      "variants": {
+        "G04.01": [
+          {
+            "path": "plain"
+          },
+          {
+            "path": "nested"
+          },
+          {
+            "path": "unicode_or_allowed_punctuation"
+          }
+        ]
+      },
+      "limits": "Only three simple literal names, including one Unicode component. No normalization equivalence, malformed path, or general Unicode/punctuation acceptance claim.",
+      "runs": {
+        "linux": [
+          "419acb081211624dc8520883aedcfe15c8c56d61c01c1ec0022075624d82a6e5",
+          "103ba58521b916b3641636a5769191df17bf26e0e4f4677f8a71dbba856fc5a4"
+        ],
+        "windows": [
+          "f27a81a5d9e73d47612cca0834676792be7f250dc5c05075bb207eaff335ad49",
+          "6b2f34177dab460af89edc5dba36b98a2a63f7acc7b3256555ce7b14801dfe63"
+        ]
+      }
     }
   ]
 }

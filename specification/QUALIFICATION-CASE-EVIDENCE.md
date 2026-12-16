@@ -460,3 +460,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test fddafc261b31
 
 - Linux: `8ae4dabcf3eb6be5a8d154f87d2fc67a7c62eb5af166c58461cf10eebccd0452` / `78b6a71ddbfa341ba1b383870c2102f0b8148f6ca2b66fff6783bc5907737d0e`
 - Windows: `99bc9094a77cbefea0012751ba5ef8610f7b7ae9847a6eeef4b02630aab89f4b` / `69affe2741d3896b7365f6793dcc1ef148a3839f8b89c2a38d222039d28a3867`
+
+## Batch 100: Ordinary virtual file names map to unique flat objects (G04.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 33b0a4ace141142fc8f20a3efbd5acd9afb79a2b (Windows), 93daab6c9364637b8958e75c749c8a56aa3d7685 (Linux patch application), shared tree 3374e8aedef63c9ea84941a3b3513d8b80e041e6; seven case-source digests match. A plain, nested, and nested Unicode filename each preserve the submitted virtual name, owner, size, and expected readback digest. The SDK list and get agree with the independent read-only SQLite index and three distinct flat files containing the exact expected bytes. Only three simple literal names, including one Unicode component. No normalization equivalence, malformed path, or general Unicode/punctuation acceptance claim.
+
+- Linux: `419acb081211624dc8520883aedcfe15c8c56d61c01c1ec0022075624d82a6e5` / `103ba58521b916b3641636a5769191df17bf26e0e4f4677f8a71dbba856fc5a4`
+- Windows: `f27a81a5d9e73d47612cca0834676792be7f250dc5c05075bb207eaff335ad49` / `6b2f34177dab460af89edc5dba36b98a2a63f7acc7b3256555ce7b14801dfe63`
