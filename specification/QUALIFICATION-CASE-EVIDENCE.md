@@ -523,3 +523,12 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Windows test c9c6
 
 - Linux: `ae28f65a7deaf369ffc60e2bb8ecf8e7c0188649c19689261b0124d41ff06da1` / `f92933ff16f23643aa5a05848c25c6f50949eb26f225cc2f03d28ec5de3a83f4`
 - Windows: `2e12c128e3db2d56ea11160996b55a4bdbc72d45c14bb52d6a69a4672968654e` / `e6154badb16f59c0b04ef9ffa3ae1d588ec9d2fb0e3ed510116c1a954d58f08a`
+
+## Batch 109: Five native routes involving the Rust SDK (L01.01)
+
+Native Linux x64 and Windows x64 PASS. Tested commit 67fec934568ac2f13f2856013af4b1dae5fa01af (Windows), b29027591b9fb5cf79cd94cadc47e1c2b988cb37 (Linux), shared tree 3c84b91ee09bb55e348caf79ef85832acfbd443e; 11 source digests match for the Rust case and nine for the Python/Node regression case. Python-to-Rust, Node-to-Rust, Rust-to-Python, Rust-to-Node and Rust-to-Rust each passed one successful single-target Durable request per host. The caller's ID, returned payload, terminal audit, and exactly one entry and one effect at the intended receiver agree, with no live or outbox residue. Four Python/Node pairs reran cleanly against the shared oracle, so all nine pairings now have positive evidence. This is not a witness for fanout, failure, other policies or normalization across all wire semantics.
+
+The Rust peers are lab binaries, not distribution artifacts. Both used SDK Git tree `dc07d5de4cafe1671b40d2c8f0573eaa63672ca9` from the frozen candidate and the same standalone offline-resolved dependency lock SHA-256 `03423590e5e95154adf7dc917c89f51ec685bebbf9a7480864375579cf3ccdfe`, seeded by candidate dependency pins. Native peer SHA-256: Linux `551741c80dec080d040f2a82ad11da951b7e98a618e29fab6b114d3be3ddd0ca`, Windows `f9e6ac7105e6927c6e99579027f001780636b7ff8230a91f30e8231199628109`.
+
+- Linux: `78a9d305ba3371f66c5fa198b8c4d33db7baaef0fb543d25d44012fc224a28a1` / `f76c3298506d29846a1b1243847145f35ff2efe48201ee9a14f56b0aa2392940`
+- Windows: `41d1ac8760cd2cf72de4630624620e9177831a3784899f15c8a8608bdadaec91` / `56c4ea4031292a45bb6c3a7dbcc716075f47ee31993b43aca908cd9b5ae506dc`

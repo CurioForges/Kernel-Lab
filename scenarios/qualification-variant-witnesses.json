@@ -1936,6 +1936,47 @@
           "e6154badb16f59c0b04ef9ffa3ae1d588ec9d2fb0e3ed510116c1a954d58f08a"
         ]
       }
+    },
+    {
+      "batch": 109,
+      "module": "rust_sdk_pair_routing",
+      "tested_commit": "67fec934568ac2f13f2856013af4b1dae5fa01af",
+      "tested_tree": "3c84b91ee09bb55e348caf79ef85832acfbd443e",
+      "variants": {
+        "L01.01": [
+          {
+            "issuer": "python",
+            "receiver": "rust"
+          },
+          {
+            "issuer": "node",
+            "receiver": "rust"
+          },
+          {
+            "issuer": "rust",
+            "receiver": "python"
+          },
+          {
+            "issuer": "rust",
+            "receiver": "node"
+          },
+          {
+            "issuer": "rust",
+            "receiver": "rust"
+          }
+        ]
+      },
+      "limits": "Five Rust-involved single-target Durable success pairs on the frozen candidate only. Four Python/Node regression pairs also passed in the same manifests. No fanout, failure, other policy or full normalization coverage.",
+      "runs": {
+        "windows": [
+          "41d1ac8760cd2cf72de4630624620e9177831a3784899f15c8a8608bdadaec91",
+          "56c4ea4031292a45bb6c3a7dbcc716075f47ee31993b43aca908cd9b5ae506dc"
+        ],
+        "linux": [
+          "78a9d305ba3371f66c5fa198b8c4d33db7baaef0fb543d25d44012fc224a28a1",
+          "f76c3298506d29846a1b1243847145f35ff2efe48201ee9a14f56b0aa2392940"
+        ]
+      }
     }
   ]
 }
