@@ -1040,6 +1040,40 @@
           "b4f510956cd7e1d859620e9fbad86c86a8566327b230bbf6f7040f564e7f3d28"
         ]
       }
+    },
+    {
+      "batch": 82,
+      "module": "python_sdk_normal_shutdown",
+      "tested_commit": "049d774b3046c505f0a8bd35db4e72e4c8459ee7",
+      "tested_tree": "29b59d25d0f9e308a61a76064afbf21d496653c1",
+      "variants": {
+        "L05.02": [
+          {
+            "after_close": "send",
+            "sdk": "python"
+          },
+          {
+            "after_close": "request",
+            "sdk": "python"
+          }
+        ],
+        "L05.04": [
+          {
+            "after": "definite_non_submit"
+          }
+        ]
+      },
+      "limits": "Normal public Python SDK shutdown with both calls from on_close. SDK reported submitted=false, no added local result slots, and independent target and terminal audit showed only the two successful controls. No IPC wire capture, in-flight waiter, abrupt EOF, read/write error or other SDK.",
+      "runs": {
+        "linux": [
+          "dcaa87272965bddbb84e70dd9ede0a74fa1e2950897fca3ebdd32f629757d07c",
+          "c1503cb00d67ae90d65bfc44850754b93730987bf4d01cfbffb1329d0b26cc37"
+        ],
+        "windows": [
+          "948c83967b9ca47d8395a7f84378c39567e5c4337d1340bc56b1e4d0ce28625e",
+          "66eb292eacbd1c192ce797f5d9f8e54faaeac82ecb9aebc046c186ee41629e9d"
+        ]
+      }
     }
   ]
 }

@@ -330,3 +330,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test commit 4c12e
 
 - Linux: `19f49b3ebe674af990ad6aaa3756cc4fb530a04ae8ac961d8f7e10f112dc7063` / `f43edf86c1ec0bd055f216285c12998adb9bfb09cc60a81aea2447af02c00315`
 - Windows: `faf4ffd72d1e7a2fbdc05bf96fced1aa64dc435336f9a5a832312f89ea37d9db` / `b4f510956cd7e1d859620e9fbad86c86a8566327b230bbf6f7040f564e7f3d28`
+
+## Batch 82: new Python SDK submissions after normal shutdown (L05.02/.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `049d774b3046c505f0a8bd35db4e72e4c8459ee7` (Windows), `5137be76aa16c69533fe9cb61e4aa0294a90b322` (Linux patch application), shared tree `29b59d25d0f9e308a61a76064afbf21d496653c1`; seven case-source digests match. The subject completed a real request before the controller opened its normal-shutdown gate. In public `on_close`, both `send` and `request` returned local_backpressure with submitted=false and reason sdk closed, before the one-second per-call watchdog, without adding pending/result slots or reporting transport failure. After public discovery showed the subject unregistered, an independent caller completed a new request to the same target. Its independent execution log and the authoritative audit show exactly the two control calls with matching message IDs and no extra live request. No wire trace, interrupted waiter, EOF/transport fault, or non-Python SDK is claimed.
+
+- Linux: `dcaa87272965bddbb84e70dd9ede0a74fa1e2950897fca3ebdd32f629757d07c` / `c1503cb00d67ae90d65bfc44850754b93730987bf4d01cfbffb1329d0b26cc37`
+- Windows: `948c83967b9ca47d8395a7f84378c39567e5c4337d1340bc56b1e4d0ce28625e` / `66eb292eacbd1c192ce797f5d9f8e54faaeac82ecb9aebc046c186ee41629e9d`
