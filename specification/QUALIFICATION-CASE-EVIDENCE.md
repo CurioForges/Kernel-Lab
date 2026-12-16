@@ -2,7 +2,7 @@
 
 本页是公开的脱敏索引摘要，不是原始证据，也不替代验收判决。计划以 [清单](QUALIFICATION-CASE-MATRIX.md) 为准。当前只回填已逐项复核的变体；旧模块还有未复核候选。**一行 PASS 只适用于表内变体，不能标记整条要求或整族通过。**
 
-For incremental machine-readable links (currently batches 56–58 and 60–61), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
+For incremental machine-readable links (currently batches 56–58 and 60–62), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
 
 ## 已复核
 
@@ -128,3 +128,14 @@ For incremental machine-readable links (currently batches 56–58 and 60–61), 
 
 - Linux：`623337414a3781689f27491cc7a430e9acde9c179fe55f27dad6b38de7112da8` / `3f06acac9ae3de1d09cfb0a33a43ed51fda0c1fe7b58bf4e0dd6c98206760924`
 - Windows：`2f2439ea88ce7fdc1d6ce639cc435344dc81a8276abb4454e31967089a84b18b` / `73a3951b662de7c65fd9053fba77da9fa79b09386fb3556298b435a93d3f2f05`
+
+## 第 62 批：实验内核在同样三个业务切点退出（D05）
+
+原生 Linux x64（SIGKILL）、Windows x64（TerminateProcess）各通过三个变体。实际测试提交 `9b4a2d0ce8d5bff634a4c52da461585c234cb89a`，两端测试源树 `9b1d27ce1c7a8ead6dd7383f187a849d79474786` 及源指纹相同；固定候选不变。
+
+D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止实验内核，目标仍被门控且未回包。旧调用非零退出；启动恢复后权威审计归因为 kernel_restarted_with_inflight_delivery、执行结果未知，不把传输失败当作已收到业务回执。D05.03 检查同名目标重新挂接只接到新 ID，原有独立副作用字节和终态审计均不变，旧 live/outbox 清理。强制终止的是实验进程，不是宿主断电或内核 COMMIT 切点。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`b9b27af37c82501a92eedf0835d86577b51f5dae8e8b182aa5735c780a5a1c04` / `0634f4150dd482733a2ec34046eb6f753d7450114cd5939d58154396232d69aa`
+- Windows：`ed6adacbf8a94259561f64cd2d5d9080a404ebbb505284bdcdc48a6099d41f28` / `f2460f78112e20dadc3ece3aac7bfd0b5632ddde544e303f47b85f4f0a316c16`

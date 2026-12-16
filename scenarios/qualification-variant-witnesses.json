@@ -188,6 +188,61 @@
           "73a3951b662de7c65fd9053fba77da9fa79b09386fb3556298b435a93d3f2f05"
         ]
       }
+    },
+    {
+      "batch": 62,
+      "module": "kernel_exit_effects",
+      "tested_commit": "9b4a2d0ce8d5bff634a4c52da461585c234cb89a",
+      "tested_tree": "9b1d27ce1c7a8ead6dd7383f187a849d79474786",
+      "variants": {
+        "D05.01": [
+          {
+            "point": "before_effect",
+            "victim": "kernel"
+          },
+          {
+            "point": "during_effect",
+            "victim": "kernel"
+          },
+          {
+            "point": "after_effect_before_reply",
+            "victim": "kernel"
+          }
+        ],
+        "D05.02": [
+          {
+            "victim": "kernel",
+            "effect": "absent",
+            "delivery": "bound_generation"
+          },
+          {
+            "victim": "kernel",
+            "effect": "partial",
+            "delivery": "bound_generation"
+          },
+          {
+            "victim": "kernel",
+            "effect": "committed",
+            "delivery": "bound_generation"
+          }
+        ],
+        "D05.03": [
+          {
+            "after": "kernel_restart"
+          }
+        ]
+      },
+      "limits": "Only the isolated kernel process was force-terminated; caller transport failure is distinct from the persisted unknown outcome. No power loss, single-write interruption, or kernel transaction-boundary claim.",
+      "runs": {
+        "linux": [
+          "b9b27af37c82501a92eedf0835d86577b51f5dae8e8b182aa5735c780a5a1c04",
+          "0634f4150dd482733a2ec34046eb6f753d7450114cd5939d58154396232d69aa"
+        ],
+        "windows": [
+          "ed6adacbf8a94259561f64cd2d5d9080a404ebbb505284bdcdc48a6099d41f28",
+          "f2460f78112e20dadc3ece3aac7bfd0b5632ddde544e303f47b85f4f0a316c16"
+        ]
+      }
     }
   ]
 }
