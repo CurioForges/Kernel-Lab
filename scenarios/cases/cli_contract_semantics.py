@@ -21,7 +21,7 @@ REQUESTS = (
     ("result", "provider.outgoing", "Run", {"mode": "wrong_result"}, "response_contract_invalid",
      {"mode": "wrong_result"}),
     ("control", "provider.incoming", "Object", {"value": "text"}, "completed",
-     {"type": "Object", "value": "text"}),
+     {"type": "Object", "value": {"value": "text"}}),
 )
 
 
