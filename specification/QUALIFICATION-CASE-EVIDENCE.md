@@ -446,3 +446,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate, reusing the previ
 
 - Linux: `880a74aa59ac4c886c3a67d689985cf2b525495c9f133a39e99679126a319f0b` / `fae98af7a23fb881dfc04509f666a5474d950b42aeed194fd6d08ccab434192c`
 - Windows: `e0754c139bb854ae1240dd779bff33f298183eec435408bdc8d6e10824cf4b20` / `14322d490b423901d7290b7e922841661e8c89b2bbd2861e85bb700cb03e44c8`
+
+## Batch 98: Owner-local replacement of a shared virtual filename (G04.03/.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 0b13eb66538db28bf2a81ac3d25e930495bb6fbc (Windows), d2a5c576456fda28fc7a3bae3da3765b343b406f (Linux patch application), shared tree e7a4e2c9f6d8be16a9bf5f2d52cf8ae00b6c5cca; five case-source digests match. The reused G08 case starts two owners with distinct bytes at the same name. Only the sender overwrites its file, twice. After each close, current sender bytes yield the expected version-specific SHA-256; the receiver bytes, owner, virtual name and size remain unchanged. Each owner independently gets its metadata and lists exactly one current entry at that name; the nested cross-domain reference also resolves to the current sender file and leaves the receiver's local resolution unchanged. Sequential owner-local writes to one ordinary virtual filename. Not path normalization, API authorization, concurrent overwrite, or crash consistency.
+
+- Linux: `056036fe0a2130af99d676fc85ed4877a59a8241f133ffe102d820c016c53e8f` / `eb40dfe377dadf7a124fa85617b83b0499410d23a1bd9e4263f7182ebbd0cc73`
+- Windows: `b2d37b4335aed70477db77a35c11d4d5b0840b32d4254b4428fd5a52563649a9` / `9d2bbc1c3eb1746ff325c9cdfa48f094705d19810f91269ba6facc1c80f0b489`

@@ -1546,6 +1546,37 @@
           "14322d490b423901d7290b7e922841661e8c89b2bbd2861e85bb700cb03e44c8"
         ]
       }
+    },
+    {
+      "batch": 98,
+      "module": "object_python_reference_roundtrip",
+      "tested_commit": "0b13eb66538db28bf2a81ac3d25e930495bb6fbc",
+      "tested_tree": "e7a4e2c9f6d8be16a9bf5f2d52cf8ae00b6c5cca",
+      "variants": {
+        "G04.03": [
+          {
+            "name": "same",
+            "owners": "two_distinct"
+          }
+        ],
+        "G04.04": [
+          {
+            "overwrite_count": "two_or_more",
+            "version": "different_contents"
+          }
+        ]
+      },
+      "limits": "Sequential owner-local writes to one ordinary virtual filename. Not path normalization, API authorization, concurrent overwrite, or crash consistency.",
+      "runs": {
+        "linux": [
+          "056036fe0a2130af99d676fc85ed4877a59a8241f133ffe102d820c016c53e8f",
+          "eb40dfe377dadf7a124fa85617b83b0499410d23a1bd9e4263f7182ebbd0cc73"
+        ],
+        "windows": [
+          "b2d37b4335aed70477db77a35c11d4d5b0840b32d4254b4428fd5a52563649a9",
+          "9d2bbc1c3eb1746ff325c9cdfa48f094705d19810f91269ba6facc1c80f0b489"
+        ]
+      }
     }
   ]
 }
