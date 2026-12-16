@@ -3,6 +3,7 @@ import asyncio
 import json
 import struct
 import sys
+from pathlib import Path
 
 from atelier_sdk import AtelierDomain
 
@@ -55,6 +56,16 @@ async def start():
         for name, endpoint in domain.bindings.items():
             assert endpoint["host"] == "127.0.0.1"
             servers.append(await asyncio.start_server(handle(name), endpoint["host"], endpoint["port"]))
+        if len(sys.argv) > 2 and sys.argv[2] == "hold-ready":
+            pending = Path("backend-bound.tmp")
+            pending.write_text(json.dumps(domain.bindings), encoding="utf8")
+            pending.replace("backend-bound.json")
+            for _ in range(900):
+                if Path("release-ready").exists():
+                    break
+                await asyncio.sleep(.01)
+            else:
+                raise RuntimeError("Lab Ready gate not released")
 
 
 async def close():
