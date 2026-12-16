@@ -434,6 +434,107 @@
           "7945123a49d00b46415e3039447316d9ecc263a71e3a5cbaf8ce10dc4357a4d4"
         ]
       }
+    },
+    {
+      "batch": 68,
+      "module": "system_stream_subscription_lifecycle",
+      "tested_commit": "0ba012709186789f1ceb61a0daa04e18fad88a36",
+      "tested_tree": "2df5ccbf3b94ccdc6b321a8937e42133a90b5ae3",
+      "variants": {
+        "H07.01": [
+          {
+            "stream": "logs",
+            "operation": "subscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "logs",
+            "operation": "subscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "logs",
+            "operation": "unsubscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "logs",
+            "operation": "unsubscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "notifications",
+            "operation": "subscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "notifications",
+            "operation": "subscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "notifications",
+            "operation": "unsubscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "notifications",
+            "operation": "unsubscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "telemetry",
+            "operation": "subscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "telemetry",
+            "operation": "subscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "telemetry",
+            "operation": "unsubscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "telemetry",
+            "operation": "unsubscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "observer",
+            "operation": "subscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "observer",
+            "operation": "subscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "observer",
+            "operation": "unsubscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "observer",
+            "operation": "unsubscribe",
+            "callback": "registered_late"
+          }
+        ]
+      },
+      "limits": "Python SDK. All four stream kinds, two initial callback registration orders, separate unsubscribe and resubscribe with other streams and peer delivery as controls; bounded sample, not isolated system-only traffic or disconnect.",
+      "runs": {
+        "linux": [
+          "0b0db16c85f4cf507cc2245c5d8615df6534872be8bead7766b06e3c4a0746cf",
+          "0421ea53769bd90cda92d1499b15e1d05a94fa9fae2c318bd541119027e57250"
+        ],
+        "windows": [
+          "6c39403afae1fcc77229a827e7bb9c9658e7fd0d8d0837601f2ac7634b824129",
+          "5b26729bd4723ea327dc53aadbde402a7d78437fa4cbf38126cc5607b64792d9"
+        ]
+      }
     }
   ]
 }
