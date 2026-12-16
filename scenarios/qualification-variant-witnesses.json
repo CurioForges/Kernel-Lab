@@ -1074,6 +1074,37 @@
           "66eb292eacbd1c192ce797f5d9f8e54faaeac82ecb9aebc046c186ee41629e9d"
         ]
       }
+    },
+    {
+      "batch": 83,
+      "module": "python_wheel_documented_example",
+      "tested_commit": "dc269f20be7b8e16ed221fdc6129921d8b2229a0",
+      "tested_tree": "01f317c4a1f328460fa1477d03df8d5d6ccab045",
+      "variants": {
+        "L08.01": [
+          {
+            "package": "wheel",
+            "install": "clean_local_environment"
+          }
+        ],
+        "L08.02": [
+          {
+            "sdk": "python",
+            "input": "documented_sample"
+          }
+        ]
+      },
+      "limits": "Matching Python wheel verified by digest and installed offline to a fresh target. Isolated interpreter verified package metadata, installed import provenance and wheel member bytes. The pinned README example registered and executed one legal request against the independent candidate kernel. No released binary claim, Node or Rust packages, static/rolling compatibility or older versions.",
+      "runs": {
+        "linux": [
+          "5591be369371cea3a3b61dff99a30ea671d72535977446a85fd98da0c40ed36b",
+          "02f3e00220ae3b6b0f8165054eb1e964ffcfa3360b34911e42a9796b4575d886"
+        ],
+        "windows": [
+          "4a88bbdbb44b9884e16db5dfb687d12991ab5d4ebe64c04d0d38ad34ed64c522",
+          "6cc0d33079d65a8cc4837059f0a1639aebb660767b5f9fb4b7bc7019437dc8c2"
+        ]
+      }
     }
   ]
 }

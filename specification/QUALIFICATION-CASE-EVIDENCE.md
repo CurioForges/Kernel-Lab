@@ -337,3 +337,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `049d774b304
 
 - Linux: `dcaa87272965bddbb84e70dd9ede0a74fa1e2950897fca3ebdd32f629757d07c` / `c1503cb00d67ae90d65bfc44850754b93730987bf4d01cfbffb1329d0b26cc37`
 - Windows: `948c83967b9ca47d8395a7f84378c39567e5c4337d1340bc56b1e4d0ce28625e` / `66eb292eacbd1c192ce797f5d9f8e54faaeac82ecb9aebc046c186ee41629e9d`
+
+## Batch 83: isolated Python wheel installation and README example (L08.01/.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `dc269f20be7b8e16ed221fdc6129921d8b2229a0` (Windows), `20a7dcd606328f46e3692615ea2519b166f4604c` (Linux patch application), shared tree `01f317c4a1f328460fa1477d03df8d5d6ccab045`; seven case-source digests match. The controller checked the wheel digest before installing it offline into a fresh directory. An isolated Python invocation reported metadata version 0.0.9, verified import provenance, and matched the installed module bytes to that platform's wheel. Windows wheel module line endings were CRLF; normalizing them yielded the same Python source SHA-256 as Linux. The README example at candidate `ab9780cb` was verified by digest and run unchanged as its own domain with environment and site-package imports disabled. One real CreateOrder request returned the documented result, and independent SQLite queries found the order in the domain's storage and the matching successful durable receipt. The wheel metadata version does not label the frozen kernel a public release. Node, Rust, and mismatched-version startup/update are not covered.
+
+- Linux: `5591be369371cea3a3b61dff99a30ea671d72535977446a85fd98da0c40ed36b` / `02f3e00220ae3b6b0f8165054eb1e964ffcfa3360b34911e42a9796b4575d886`
+- Windows: `4a88bbdbb44b9884e16db5dfb687d12991ab5d4ebe64c04d0d38ad34ed64c522` / `6cc0d33079d65a8cc4837059f0a1639aebb660767b5f9fb4b7bc7019437dc8c2`
