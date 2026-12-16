@@ -481,3 +481,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 44b0dff72737
 
 - Linux: `8776e84528c76589f62817cf2ea1c55b3dcd9643737c49b1205b2379e0136399` / `55b3f664cf384cbaf28446b6ba33887031991363f0a2a88d3b642b0b87f97d2f`
 - Windows: `c88da1588e5b040feb905ddce04e6b849237a20de29bb5af4a75a6947808f2d9` / `ce8b26f594e3fb2b8c521710361e84ad9c09ff7f97ad2b30ece754195802ca4c`
+
+## Batch 103: C4 objects survive replacement of the kernel process (G07.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test b852cdad4002952258a0f868cd0d06462ee8de6c (Windows), 41ad5c51a21b87d4fdbdba19e4d8217058b9ae2b (Linux patch application), shared tree 497146ad7fa47ef2c7431b3af7a17c92ce1b480d; twelve case-source digests match. After all three writes were acknowledged and the domain explicitly detached, the owned lab kernel was force-terminated (Linux SIGKILL, Windows TerminateProcess). A new kernel booted with no domains, using the same database and object root. Before and after the restart, direct file readback and SQLite snapshots agreed; after reattach, public Python SDK get and list returned the original three names and bytes without another write. The domain is explicitly detached before the kernel is force-terminated; the same lab paths and volume are reused. Not a graceful shutdown, crash during write or with an attached domain, power interruption, history cleanup, or time-based retention test.
+
+- Linux: `fbb50d2748a3ac59abc71844b5577c2baa1a4c1affaf8fa2fb0d16630e03e500` / `9fb895275872a535c1704d807899cb9d9ebd38801d277372449a4760fcb72ea5`
+- Windows: `7705abd17d166912a0c2577c73951545eb2bac5e59666d386b6e1f361b05cb58` / `0ed417a7951a2c4ea5d388ead3d5e15b0da1dd6de0dd667b82bb42d7310bde02`

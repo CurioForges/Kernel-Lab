@@ -1716,6 +1716,35 @@
           "ce8b26f594e3fb2b8c521710361e84ad9c09ff7f97ad2b30ece754195802ca4c"
         ]
       }
+    },
+    {
+      "batch": 103,
+      "module": "object_python_kernel_persistence",
+      "tested_commit": "b852cdad4002952258a0f868cd0d06462ee8de6c",
+      "tested_tree": "497146ad7fa47ef2c7431b3af7a17c92ce1b480d",
+      "variants": {
+        "G07.01": [
+          {
+            "restart": "kernel",
+            "op": "get"
+          },
+          {
+            "restart": "kernel",
+            "op": "list"
+          }
+        ]
+      },
+      "limits": "The domain is explicitly detached before the kernel is force-terminated; the same lab paths and volume are reused. Not a graceful shutdown, crash during write or with an attached domain, power interruption, history cleanup, or time-based retention test.",
+      "runs": {
+        "linux": [
+          "fbb50d2748a3ac59abc71844b5577c2baa1a4c1affaf8fa2fb0d16630e03e500",
+          "9fb895275872a535c1704d807899cb9d9ebd38801d277372449a4760fcb72ea5"
+        ],
+        "windows": [
+          "7705abd17d166912a0c2577c73951545eb2bac5e59666d386b6e1f361b05cb58",
+          "0ed417a7951a2c4ea5d388ead3d5e15b0da1dd6de0dd667b82bb42d7310bde02"
+        ]
+      }
     }
   ]
 }
