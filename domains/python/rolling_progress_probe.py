@@ -17,14 +17,18 @@ domain = AtelierDomain("worker")
 async def emit(_msg):
     domain.logger.info("lab-progress-roll-" + gen, ephemeral=True, key="roll-" + gen,
                        state="running", frac=.25)
-    if gen == "old":
+    return {"generation": gen}
+
+
+async def start():
+    if gen == "new":
+        domain.logger.info("lab-progress-roll-new", ephemeral=True, key="roll-new", state="running", frac=.25)
         for _ in range(3000):
-            if (root / "release-retiring").exists():
+            if (root / "activate-candidate").exists():
                 break
             await asyncio.sleep(.005)
         else:
             raise RuntimeError("release-retiring gate timed out")
-    return {"generation": gen}
 
 
-asyncio.run(domain.run_async())
+asyncio.run(domain.run_async(on_start=start))

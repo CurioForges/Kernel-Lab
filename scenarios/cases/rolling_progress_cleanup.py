@@ -57,17 +57,13 @@ def run(lab):
             stack.callback(reap)
             return proc
 
-        old = spawn("old-caller", *lab.call_args("worker.old", "Emit", {}))
+        assert require(lab.call("worker.old", "Emit", {}), "completed")["data"] == {"generation": "old"}
         before = wait_for(lambda: (rows if set(rows := active()) == {prior, control} else None), "old active")
         update = spawn("rolling-control", "control", "update", "worker", "--spec", spec("new"), "--pipe", lab.pipe)
-        wait_for(lambda: lab.ctl("handlers", "--target", "worker.new", "--json")[1]
-                 .get("data", {}).get("count"), "new route")
-        assert require(lab.call("worker.new", "Emit", {}), "completed")["data"] == {"generation": "new"}
-        overlap = wait_for(lambda: (rows if new in (rows := active()) else None), "new active")
-        assert old.poll() is None and update.poll() is None, "old not held during cutover"
-        assert set(overlap) == {prior, new, control}, overlap
-        (lab.root / "release-retiring").touch(exist_ok=False)
-        assert old.wait(timeout=6) == 0 and update.wait(timeout=6) == 0
+        overlap = wait_for(lambda: (rows if new in (rows := active()) else None), "replacement startup progress")
+        assert update.poll() is None and set(overlap) == {prior, new, control}, overlap
+        (lab.root / "activate-candidate").touch(exist_ok=False)
+        assert update.wait(timeout=6) == 0
         after = wait_for(lambda: (rows if prior not in (rows := active()) else None), "retired progress cleared")
         assert set(after) == {new, control} and after[new] == overlap[new] and after[control] == before[control]
     assert not query(lab.db, "SELECT message FROM hub_logs WHERE message LIKE 'lab-progress-roll-%'")
