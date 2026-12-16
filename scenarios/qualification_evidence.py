@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CROSSWALK = ROOT / "scenarios/qualification-evidence-crosswalk.json"
+WITNESSES = ROOT / "scenarios/qualification-variant-witnesses.json"
 ORACLES = ROOT / "scenarios/qualification-variant-oracles.json"
 PLAN = ROOT / "scenarios/qualification-plan.json"
 OUT = ROOT / "specification/QUALIFICATION-EVIDENCE-CROSSWALK.md"
@@ -55,6 +56,30 @@ def validate(plan, crosswalk, oracles):
     return rows
 
 
+def validate_witnesses(index, oracles, modules):
+    """Check index pointers and scoped axes, without grading whole atoms."""
+    require(index["candidate"] == "ab9780cb1f42c665a1dec819b45ff2c82da157d9", "wrong witness candidate")
+    batches = [b["batch"] for b in index["batches"]]
+    require(batches == sorted(set(batches)), "batches must be ordered and unique")
+    seen = set()
+    for b in index["batches"]:
+        require(b["module"] in modules and b["limits"] and b["variants"], "missing witness scope")
+        require(all(re.fullmatch(r"[a-f0-9]{40}", b[k]) for k in ("tested_commit", "tested_tree")),
+                "bad witness revision")
+        require(set(b["runs"]) == {"linux", "windows"}, "expected two native platforms")
+        for pair in b["runs"].values():
+            require(len(pair) == 2 and all(re.fullmatch(r"[a-f0-9]{64}", h) for h in pair), "bad run pair")
+            require(tuple(pair) not in seen, "duplicate run pair")
+            seen.add(tuple(pair))
+        for atom, variants in b["variants"].items():
+            axes = oracles["rows"].get(atom, {}).get("axes")
+            require(axes and variants, f"unknown atom or empty variant: {atom}")
+            for v in variants:
+                require(set(v) == set(axes) and all(value in axes[k] for k, value in v.items()),
+                        f"bad indexed variant: {atom}")
+    return index["batches"]
+
+
 def summary(rows, oracles):
     lines = ["# 参数变体、判据和既有测试证据索引", "",
              "每行说明模块的候选断言、实际变体边界、已找回运行和可绑定的见证。匹配运行的 manifest/result 摘要对在机器可读索引中按平台保存。",
@@ -85,11 +110,26 @@ def main():
     mode=p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
+    p.add_argument("--atom", help="Print bounded witness links and tuples not listed in the incremental index")
     args=p.parse_args()
     plan=json.loads(PLAN.read_text(encoding="utf-8"))
     cross=json.loads(CROSSWALK.read_text(encoding="utf-8"))
     oracles=json.loads(ORACLES.read_text(encoding="utf-8"))
     rows=validate(plan,cross,oracles)
+    index = json.loads(WITNESSES.read_text(encoding="utf-8"))
+    records = validate_witnesses(index, oracles, {r["module"] for r in rows})
+    if args.atom:
+        require(args.atom in oracles["rows"], "unknown requirement")
+        matching = [r for r in records if args.atom in r["variants"]]
+        linked = [v for r in matching for v in r["variants"][args.atom]]
+        axes = oracles["rows"][args.atom]["axes"]
+        import itertools
+        unlisted = [v for values in itertools.product(*axes.values())
+                    if (v := dict(zip(axes, values))) not in linked]
+        print(json.dumps({"atom": args.atom, "indexed_bounded_witnesses": matching,
+                          "tuples_not_listed_in_incremental_index": unlisted,
+                          "qualification": "NOT_EVALUATED"}, ensure_ascii=True))
+        return
     text=summary(rows,oracles)
     if args.write:
         OUT.write_text(text,encoding="utf-8",newline="\n")

@@ -2,6 +2,8 @@
 
 本页是公开的脱敏索引摘要，不是原始证据，也不替代验收判决。计划以 [清单](QUALIFICATION-CASE-MATRIX.md) 为准。当前只回填已逐项复核的变体；旧模块还有未复核候选。**一行 PASS 只适用于表内变体，不能标记整条要求或整族通过。**
 
+For incremental machine-readable links (currently batches 56 through 58), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
+
 ## 已复核
 
 | 用例 | 原子要求 | 本次变体与独立判据 | 原生 Linux x64 | 原生 Windows x64 |

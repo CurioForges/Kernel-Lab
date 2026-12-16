@@ -1,0 +1,114 @@
+{
+  "candidate": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
+  "batches": [
+    {
+      "batch": 56,
+      "module": "outbox_write_failure",
+      "tested_commit": "5397a072f8bf5e38726509ec95eb99d531cd42fc",
+      "tested_tree": "260568e4073cb43d68258e2dd49867f37745e981",
+      "variants": {
+        "D01.01": [
+          {
+            "point": "before_outbox_insert",
+            "fault": "statement_abort"
+          }
+        ],
+        "D01.02": [
+          {
+            "commit": "not_reached"
+          }
+        ],
+        "D01.03": [
+          {
+            "commit": "aborted"
+          }
+        ]
+      },
+      "limits": "No independent submission index or transient Sent observation; no commit or crash cutpoint.",
+      "runs": {
+        "linux": [
+          "07fb8c1cb5a56c282608abdb22e1cb52626fc37522746e73f995576f69e6e433",
+          "6c1900f34bc14dbd93c7f884bd24c290a2114cfe5fc21f9f97cdad3ff3ab4c97"
+        ],
+        "windows": [
+          "1b8fba11747cf609c7fdba0f50cd861d995092fa42c773fc741676cb1f56cb35",
+          "a145de1a2914b4d15f19869866d2c498aef8fce0b93cf162c2aa879c5aa3866c"
+        ]
+      }
+    },
+    {
+      "batch": 57,
+      "module": "source_disconnect",
+      "tested_commit": "a88b8f1e574e351a9653ee03054f33d66e9146f8",
+      "tested_tree": "2efcf7ea701259c3281a62218dd4c4e063a17462",
+      "variants": {
+        "D02.02": [
+          {
+            "source_only": "disconnect",
+            "target": "received_and_gated"
+          }
+        ],
+        "C09.01": [
+          {
+            "source": "disconnect_after_target_received",
+            "target": "gated"
+          }
+        ]
+      },
+      "limits": "Source detachment only, no host exit or sender delivery claim.",
+      "runs": {
+        "linux": [
+          "88eac037a07f429245a293e06b00f002000951c6a4d4073dd89d4ae14b01c1fd",
+          "050650fbde01237b7b3c38f8aa440af1374a865f452ff747beed55004d2eb233"
+        ],
+        "windows": [
+          "e4defa1d039a94dd533d01e51ac5651faa36bce11c55a73f1b1e620815c4dc95",
+          "b51161779b47c9c3b4d403376db69267c1b76d9601a4f36f450dde3f55bbfa5f"
+        ]
+      }
+    },
+    {
+      "batch": 58,
+      "module": "crash",
+      "tested_commit": "73b866b0b0ed3b1760632b391cb766297af8e254",
+      "tested_tree": "6ed6409d0a33ba0264a6846fe5d25eea389fc34a",
+      "variants": {
+        "D08.01": [
+          {
+            "setup": "started_and_real_outbox",
+            "exit": "forced_kernel_only"
+          }
+        ],
+        "D08.02": [
+          {
+            "restart": "first",
+            "old_delivery": "known_id"
+          },
+          {
+            "restart": "second",
+            "old_delivery": "known_id"
+          }
+        ],
+        "D08.04": [
+          {
+            "baseline": "previously_completed"
+          },
+          {
+            "baseline": "failed_in_recovery"
+          }
+        ]
+      },
+      "limits": "No orphaned delivery, external business effect or SQLite commit-boundary witness.",
+      "runs": {
+        "linux": [
+          "432ba2b552c21280d5f457abb5be5aec14558def88e3fb5ff12a4fa522cee1fb",
+          "5099281563ba9387a5713e81ecfddb5d95f9e90ac1648ac67e8f4ba55631e5cf"
+        ],
+        "windows": [
+          "a2dd88b2b937c62b510717a6b6b3365832ae819f7b319945992e5a6d20be106f",
+          "8621da6b0c7068a44b6a8616f424128928ed49b12f2785f75d5f5aabb3545464"
+        ]
+      }
+    }
+  ]
+}
