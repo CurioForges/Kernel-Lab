@@ -20,7 +20,7 @@ CASE = {
 }
 
 
-def run(lab):
+def run(lab, *, relay_recovery=None):
     script = Path(__file__).resolve().parents[2] / "domains/python/rolling_port_fixture.py"
     names = ("primary", "secondary")
     host = "127.0.0.1"
@@ -71,7 +71,11 @@ def run(lab):
 
     def receive(sock, name, body):
         with sock.makefile("rb") as incoming:
-            size = struct.unpack("!H", incoming.read(2))[0]
+            prefix = incoming.read(2)
+            if not prefix:
+                raise EOFError("TCP relay closed before returning an application header")
+            assert len(prefix) == 2, prefix
+            size = struct.unpack("!H", prefix)[0]
             header = json.loads(incoming.read(size))
             assert incoming.read(len(body)) == body
         assert len(header.pop("connection")) == 32
@@ -86,6 +90,8 @@ def run(lab):
 
     for name in names:
         positive(name, "healthy")
+    if relay_recovery is not None:
+        return relay_recovery(lab, host, public, topology, original, send, receive, positive)
     held = b"lab-hold-single-response"
     gate = lab.root / "release-tcp-response"
     with socket.create_connection((host, public["primary"]), timeout=3) as sock:
