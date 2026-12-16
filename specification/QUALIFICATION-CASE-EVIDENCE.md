@@ -488,3 +488,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test b852cdad4002
 
 - Linux: `fbb50d2748a3ac59abc71844b5577c2baa1a4c1affaf8fa2fb0d16630e03e500` / `9fb895275872a535c1704d807899cb9d9ebd38801d277372449a4760fcb72ea5`
 - Windows: `7705abd17d166912a0c2577c73951545eb2bac5e59666d386b6e1f361b05cb58` / `0ed417a7951a2c4ea5d388ead3d5e15b0da1dd6de0dd667b82bb42d7310bde02`
+
+## Batch 104: Flushed but unclosed staging stays unpublished after domain exit (G05.02/.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f35e2c1c5a996e7991cea4b5de15608c6e159f34 (Windows), ad47267fffd97460496b3120a5f67651a11e48f6 (Linux patch application), shared tree c4ef5e9769d85bc9db5d613ae6ce0619165483c1; seven source digests match. A public Python VFS writer flushed 2,816 bytes and held its handle open. An independent file read confirmed the exact staging bytes before the fixture exited without running writer finalizers. A separate, continuously live domain saw object_not_found and listed only the closed positive control before and after exit. The same SQLite row and same flat positive-control file remained; the unclosed bytes stayed solely in staging. First attempts on both hosts were retained as infrastructure/fixture errors: the test incorrectly indexed the controller's tuple. The native retest used the ordinary response validator. One Python fixture self-exits without closing the staged file. The observed staging remainder is not public; no claim about delayed cleanup, write failure, index commit cutpoints, or kernel/power loss.
+
+- Linux: `31975541a5c8e5e985b2e18a93f63e3626ee0a0652b664f30822bf029c2658a5` / `f8a83bc3190fe99659e31d624a963112ff3cd8168787673d000955f6c0d02867`
+- Windows: `46ddf00f829ee139e5d96a2c3f038bfc763c9b20ac269fd6416513dd685d4526` / `63197e9585abca368cc6d8cec3e1ef4aef10473f6982c504e3153c5225a0ec28`

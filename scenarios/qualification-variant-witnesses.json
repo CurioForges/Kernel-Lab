@@ -1745,6 +1745,42 @@
           "0ed417a7951a2c4ea5d388ead3d5e15b0da1dd6de0dd667b82bb42d7310bde02"
         ]
       }
+    },
+    {
+      "batch": 104,
+      "module": "object_python_unclosed_writer_exit",
+      "tested_commit": "f35e2c1c5a996e7991cea4b5de15608c6e159f34",
+      "tested_tree": "c4ef5e9769d85bc9db5d613ae6ce0619165483c1",
+      "variants": {
+        "G05.02": [
+          {
+            "point": "flushed_before_close",
+            "exit": "isolated_domain_termination"
+          }
+        ],
+        "G05.04": [
+          {
+            "location": "staging"
+          },
+          {
+            "location": "domain_root"
+          },
+          {
+            "location": "index"
+          }
+        ]
+      },
+      "limits": "One Python fixture self-exits without closing the staged file. The observed staging remainder is not public; no claim about delayed cleanup, write failure, index commit cutpoints, or kernel/power loss.",
+      "runs": {
+        "linux": [
+          "31975541a5c8e5e985b2e18a93f63e3626ee0a0652b664f30822bf029c2658a5",
+          "f8a83bc3190fe99659e31d624a963112ff3cd8168787673d000955f6c0d02867"
+        ],
+        "windows": [
+          "46ddf00f829ee139e5d96a2c3f038bfc763c9b20ac269fd6416513dd685d4526",
+          "63197e9585abca368cc6d8cec3e1ef4aef10473f6982c504e3153c5225a0ec28"
+        ]
+      }
     }
   ]
 }
