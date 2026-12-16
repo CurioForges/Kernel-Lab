@@ -1811,6 +1811,57 @@
           "1719c9e1370545a4ff3c3227d8571f4c773a932c751307b1e2982d0d8b999cd2"
         ]
       }
+    },
+    {
+      "batch": 106,
+      "module": "delivery_policy_trajectories",
+      "tested_commit": "a52bf87ea824a2f842710495b68acf3fc67ff690",
+      "tested_tree": "29414cae8235be460a44443234e8010bed9e0dba",
+      "variants": {
+        "L01.01": [
+          {
+            "issuer": "python",
+            "receiver": "python"
+          }
+        ],
+        "L01.02": [
+          {
+            "policy": "durable",
+            "result": "success"
+          },
+          {
+            "policy": "durable",
+            "result": "handler_failure"
+          },
+          {
+            "policy": "volatile",
+            "result": "success"
+          },
+          {
+            "policy": "volatile",
+            "result": "handler_failure"
+          },
+          {
+            "policy": "ephemeral",
+            "result": "success"
+          },
+          {
+            "policy": "ephemeral",
+            "result": "handler_failure"
+          }
+        ]
+      },
+      "limits": "Frozen candidate and Python to Python only, one receiver per message. Missing targets are negative controls, not handler failures. No fanout, other SDK pairs or cross-language normalization; no claim about other releases.",
+      "runs": {
+        "linux": [
+          "5a1859fd34af1eb9c892f853d0e0a56ef104ba22de2185a5f4cf9ae368043ad9",
+          "1d8c2a95f1215d733dd10cd5ff7794f3d3463c3e13d365141652716b183d53b9"
+        ],
+        "windows": [
+          "27484b01c97ef02ed1b23ae88510a0f58a15e6c706c48a50252e981215100e97",
+          "f324d3594b89cbcb510c6614243009b1d36e8667467c874887a2e5478c710f64"
+        ]
+      }
     }
   ]
 }

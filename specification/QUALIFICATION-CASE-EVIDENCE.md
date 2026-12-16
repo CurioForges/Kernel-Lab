@@ -502,3 +502,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test e1c705b41709
 
 - Linux: `bf3967e4e718b8e085fbb5c99b009cf28d03ed42de5dbc1b73a2ef6ee02519dd` / `800e61d786886ef1d6a66c3ed66b46866c8b279cc6b8807e85ecff99bfd7ff9c`
 - Windows: `df4789c69973adc6a4dfccfdac7cb397430e275d6a3b276fe8ce5dd5f496c2fb` / `1719c9e1370545a4ff3c3227d8571f4c773a932c751307b1e2982d0d8b999cd2`
+
+## Batch 106: Python SDK sender and receiver agree on terminal delivery (L01.01/.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test a52bf87ea824a2f842710495b68acf3fc67ff690 (Windows), e5654895655519e32d3c89d4afccd6d1afb479bd (Linux patch application), shared tree 29414cae8235be460a44443234e8010bed9e0dba; six source digests match. The existing C01 case also witnesses L01: one Python SDK sender routes to one Python SDK handler under each of the three policies. The six routed cases correlate the sent, received, started and terminal receipts against the sender result and independent target entry/effect records. Each policy has a correct success payload and a distinct deliberate handler failure payload; only Durable leaves business audit. Three missing-target controls execute no handler and are not counted as handler failures. No fanout, other SDK languages, cross-language equivalence or claim about other releases.
+
+- Linux: `5a1859fd34af1eb9c892f853d0e0a56ef104ba22de2185a5f4cf9ae368043ad9` / `1d8c2a95f1215d733dd10cd5ff7794f3d3463c3e13d365141652716b183d53b9`
+- Windows: `27484b01c97ef02ed1b23ae88510a0f58a15e6c706c48a50252e981215100e97` / `f324d3594b89cbcb510c6614243009b1d36e8667467c874887a2e5478c710f64`
