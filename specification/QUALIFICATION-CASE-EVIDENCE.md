@@ -425,3 +425,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f5c93245b8f9
 
 - Linux: `41d35a7cb6c6c5b58e845a31f983d5a8b9665c5352d642803c24e801171a137f` / `8ee46a64a8090d9d1726084db79641a36f856297854c42389240c36de824dfbe`
 - Windows: `a42aff46319ace7e8962bf4ff78c7e0c38ec8cd924a0d7f3d52209758e2e6934` / `7ba977c026ba1640b44d9b608853610aef5f4769eea5f7b872c9ba7a305d6798`
+
+## Batch 95: Owned relay exit preserves backend identity and restores service for new connections (K05.01/.02/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f661cdef5ce4f85f7ce8fc21b32d8679407b155d (Windows), 58cdd22cba95361f78327c69345c32e7fa333cfa (Linux patch application), shared tree 27fde7adc8674edc201c73d6050543f780101512; 7 case-source digests match. The terminated relay was a validated direct child of the running test kernel, matched to the exact executable and loopback address, and signaled through a native process handle (Linux pidfd/SIGKILL, Windows TerminateProcess). Independent process observation confirmed a different relay PID for the affected address and the same relay for the other address. The original backend's PID, instance and mapping remained unchanged. The established socket disconnected (Linux eof, Windows reset); a fresh connection then exchanged exact application bytes with the original backend inside the predeclared 8-second envelope (Linux 70.6 ms, Windows 102.4 ms, single observed samples). The other listener passed its fresh control. One deliberately terminated owned IPv4 relay with a healthy original backend. No multi-relay fault, retry-budget exhaustion, OS-network disturbance, reconnection of the old application session, or production availability SLA is established.
+
+- Linux: `501c3bc32e8f38ed2f12f510212499c33d7d9fe9ed51bb81480e4371e5ce66cb` / `33bca39d766ad1f2ed2a50f5c0709e428b4378d9a487acdd14bf826c1fa2a7db`
+- Windows: `725f03a22cb296e315ae803d047eb60ff15617ddf6f384ff24352fd30886cc3c` / `97b58e7432c1481e6eff0022667942defdac793073b74ec1638ce27a8965a7f4`

@@ -1448,6 +1448,43 @@
           "7ba977c026ba1640b44d9b608853610aef5f4769eea5f7b872c9ba7a305d6798"
         ]
       }
+    },
+    {
+      "batch": 95,
+      "module": "managed_port_relay_recovery",
+      "tested_commit": "f661cdef5ce4f85f7ce8fc21b32d8679407b155d",
+      "tested_tree": "27fde7adc8674edc201c73d6050543f780101512",
+      "variants": {
+        "K05.01": [
+          {
+            "fault": "lab_relay_exit",
+            "backend": "healthy_original"
+          }
+        ],
+        "K05.02": [
+          {
+            "phase": "after_relay_recovery",
+            "connection": "new"
+          }
+        ],
+        "K05.03": [
+          {
+            "connection": "preexisting",
+            "fault": "relay_exit"
+          }
+        ]
+      },
+      "limits": "One deliberately terminated owned IPv4 relay with a healthy original backend. No multi-relay fault, retry-budget exhaustion, OS-network disturbance, reconnection of the old application session, or production availability SLA is established.",
+      "runs": {
+        "linux": [
+          "501c3bc32e8f38ed2f12f510212499c33d7d9fe9ed51bb81480e4371e5ce66cb",
+          "33bca39d766ad1f2ed2a50f5c0709e428b4378d9a487acdd14bf826c1fa2a7db"
+        ],
+        "windows": [
+          "725f03a22cb296e315ae803d047eb60ff15617ddf6f384ff24352fd30886cc3c",
+          "97b58e7432c1481e6eff0022667942defdac793073b74ec1638ce27a8965a7f4"
+        ]
+      }
     }
   ]
 }
