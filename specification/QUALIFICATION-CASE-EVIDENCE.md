@@ -402,3 +402,10 @@ The initial test tree 4bbe2c982fadad5abedfd5fab6bd8b58ea5bf970 inspected the lis
 
 - Linux: `d3504faa2691b2a58a93c5cf02b2dfa1cf55eb3161f8d657d5d9c0d6c2129352` / `d69fd3d9a19fae5fe26c53d85ac5ab4ec85356701d3cc8b1d2b49c1de7448fdb`
 - Windows: `c318b352b5fcf75fe915154d2e4762bdf4443cba517733307713171b9beec003` / `16aa7599896dd786d5c46ac3faad7b2a4cf34a6ff88d2431854a6ca545869d87`
+
+## Batch 92: Invalid attach configurations preserve the original TCP service (K02.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 3348e0ff2ca6920d535fe2fd29355415ce0ba9fc (Windows), ce0a3c1062592f6495e8fd84f900ea1718023012 (Linux patch application), shared tree bb7dcdc980b762f75da84ed98899268675f5f7c7; 7 case-source digests match. A second domain's otherwise valid spec was varied once per request. Duplicate binding name, zero port and invalid IPv4 address returned the expected invalid_spec and validation/deserialization cause, with no challenger in the live domain list. The original domain's process and published port topology remained unchanged; each negative request was followed by successful exact binary TCP echo on both original service addresses. The same challenger's corrected spec subsequently attached and both domains' addresses and binary traffic were verified. Only duplicate names on distinct addresses, a zero public port, and one invalid IPv4 address at attach. Public address collisions and unrelated validation paths are not covered by this run.
+
+- Linux: `7b93b177258c137067b487ecdb6adb9f98d36121d6a966b7fbac685ec1ea7ad8` / `3913bfdff9486679e241c08ed1ff292b7f2735b6918b1ad95d6be18f2591eb5a`
+- Windows: `34a66946f556f0e7a88d4afcc9ca6f548dac67043872135f392444d730e3bb2d` / `6418c7bc799cd3f19395f639f8eb76382871cd42abbcecdccc10abb8fb0a3a14`

@@ -1353,6 +1353,39 @@
           "16aa7599896dd786d5c46ac3faad7b2a4cf34a6ff88d2431854a6ca545869d87"
         ]
       }
+    },
+    {
+      "batch": 92,
+      "module": "managed_port_config_rejections",
+      "tested_commit": "3348e0ff2ca6920d535fe2fd29355415ce0ba9fc",
+      "tested_tree": "bb7dcdc980b762f75da84ed98899268675f5f7c7",
+      "variants": {
+        "K02.01": [
+          {
+            "invalid": "duplicate_name",
+            "control": "valid"
+          },
+          {
+            "invalid": "illegal_port",
+            "control": "valid"
+          },
+          {
+            "invalid": "illegal_address",
+            "control": "valid"
+          }
+        ]
+      },
+      "limits": "Only duplicate names on distinct addresses, a zero public port, and one invalid IPv4 address at attach. Public address collisions and unrelated validation paths are not covered by this run.",
+      "runs": {
+        "linux": [
+          "7b93b177258c137067b487ecdb6adb9f98d36121d6a966b7fbac685ec1ea7ad8",
+          "3913bfdff9486679e241c08ed1ff292b7f2735b6918b1ad95d6be18f2591eb5a"
+        ],
+        "windows": [
+          "34a66946f556f0e7a88d4afcc9ca6f548dac67043872135f392444d730e3bb2d",
+          "6418c7bc799cd3f19395f639f8eb76382871cd42abbcecdccc10abb8fb0a3a14"
+        ]
+      }
     }
   ]
 }
