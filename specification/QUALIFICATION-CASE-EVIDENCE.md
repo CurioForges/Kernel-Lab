@@ -205,3 +205,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`0b0db16c85f4cf507cc2245c5d8615df6534872be8bead7766b06e3c4a0746cf` / `0421ea53769bd90cda92d1499b15e1d05a94fa9fae2c318bd541119027e57250`
 - Windows：`6c39403afae1fcc77229a827e7bb9c9658e7fd0d8d0837601f2ac7634b824129` / `5b26729bd4723ea327dc53aadbde402a7d78437fa4cbf38126cc5607b64792d9`
+
+## 第 69 批：系统推送不产生业务回执（H07.02）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `c6d7b25c1e068905bf2918c7bbcce48a56bafb86` / tree `9453d1ba5078056bd0891d0839ce5b967727df1d`；两端八个源码指纹一致。
+
+在专用订阅域的同一连接上，用两次独立真实业务调用夹住观测窗口：前次收到 Completed 后，外部发布域驱动四类系统流；确认专用域收到八条带标记的系统回调，再发起后一次真实调用。前次 Completed 与后次 Sent 之间的回调记录恰有这八条系统回调，零回执。前后两次各见完整真实业务四阶段，且独立查证各自审计成功。观察流由其他域执行的业务触发，不把那条业务当作观察方的业务回执。证据限于已观察的连接与窗口，不代表传输无丢失或断线回收。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`71f40c51cda7b8b8a5339aad0836bded9708d20995cc967463ff513edbcbdea1` / `43904c238ab0a8a699c06f3166e18d9325506cc06416765c9be4b8051254628f`
+- Windows：`931fc62ae11e21d6bc95c170e003a1078057ff8482f7bc5ab8c73d10adba5bbb` / `e4ace0e7ddf3961f69fdb55b02664ccbe0013e8ec22af60bacedd215d9d0ec67`

@@ -535,6 +535,31 @@
           "5b26729bd4723ea327dc53aadbde402a7d78437fa4cbf38126cc5607b64792d9"
         ]
       }
+    },
+    {
+      "batch": 69,
+      "module": "system_push_no_business_receipts",
+      "tested_commit": "c6d7b25c1e068905bf2918c7bbcce48a56bafb86",
+      "tested_tree": "9453d1ba5078056bd0891d0839ce5b967727df1d",
+      "variants": {
+        "H07.02": [
+          {
+            "traffic": "system_event_only",
+            "observed": "business_receipts"
+          }
+        ]
+      },
+      "limits": "Python SDK. A bounded subscriber-connection window with four real system streams and no receipts; external source drives observations. Same subscriber receives genuine four-stage business control receipts before and after.",
+      "runs": {
+        "linux": [
+          "71f40c51cda7b8b8a5339aad0836bded9708d20995cc967463ff513edbcbdea1",
+          "43904c238ab0a8a699c06f3166e18d9325506cc06416765c9be4b8051254628f"
+        ],
+        "windows": [
+          "931fc62ae11e21d6bc95c170e003a1078057ff8482f7bc5ab8c73d10adba5bbb",
+          "e4ace0e7ddf3961f69fdb55b02664ccbe0013e8ec22af60bacedd215d9d0ec67"
+        ]
+      }
     }
   ]
 }
