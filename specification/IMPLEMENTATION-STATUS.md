@@ -6,8 +6,8 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 
 - Required families: 136
 - Discovered executable modules: 84
-- Families with partial samples: 78
-- Families without any executable sample: 58
+- Families with partial samples: 80
+- Families without any executable sample: 56
 - Families with complete qualification: 0
 
 | Family | Implementation | Executable modules | Required scenario |
@@ -130,11 +130,11 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 | K09 | UNIMPLEMENTED | — | 业务 CLI/HTTP 调用（按当前发布版启用方式），非法目标/类型/请求/结果，客户端中途断开 |
 | K10 | UNIMPLEMENTED | — | 多实例 CLI、实例 DB/config 错误、控制端点不存在；并发 update 及查询 |
 | L01 | UNIMPLEMENTED | — | 3×3 SDK 源→目标组合，正常、扇出、失败与三投递策略 |
-| L02 | UNIMPLEMENTED | — | 本地 timeout/cancel：尚未提交、提交后未获 ID、已获 ID、终态前后 |
+| L02 | PARTIAL | [python_result_slots](../scenarios/cases/python_result_slots.py) | 本地 timeout/cancel：尚未提交、提交后未获 ID、已获 ID、终态前后 |
 | L03 | PARTIAL | [python_result_slots](../scenarios/cases/python_result_slots.py) | request 自有结果槽与 send/wait 已知 ID；并发等待、超时后再等、forget、消费失败终态 |
 | L04 | UNIMPLEMENTED | — | 初始回执迟到、孤儿关联 4096 前后、未匹配回执、未知状态、坏帧 |
 | L05 | UNIMPLEMENTED | — | shutdown/EOF/读写故障、关闭后再 send/request、传输中断 |
-| L06 | UNIMPLEMENTED | — | 无默认时限的正常长请求、显式短超时、目标恢复 |
+| L06 | PARTIAL | [python_result_slots](../scenarios/cases/python_result_slots.py) | 无默认时限的正常长请求、显式短超时、目标恢复 |
 | L07 | UNIMPLEMENTED | — | 大量回调、慢同步回调、回调异常、日志/观察订阅、SDK 生命周期钩子 |
 | L08 | UNIMPLEMENTED | — | 使用 wheel/tgz/crate 实际安装后独立启动；文档示例、版本不匹配/旧 SDK 注册 |
 | M01 | UNIMPLEMENTED | — | Durable 负载 + 目标慢读 + 主库锁 + 观察饱和 + 无关探针 |

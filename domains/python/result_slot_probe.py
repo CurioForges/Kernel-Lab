@@ -65,8 +65,10 @@ else:
         entry = root / (label + "-entered.json")
         release = root / (label + "-release")
         requested = None
-        if mode == "request":
-            requested = asyncio.create_task(outcome(domain.request(*arguments, timeout=8)))
+        request_modes = {"request", "request_timeout", "request_cancel"}
+        if mode in request_modes:
+            requested = asyncio.create_task(outcome(domain.request(
+                *arguments, timeout=1.25 if mode == "request_timeout" else 8)))
         else:
             mid = await domain.send(*arguments, timeout=8)
         await until(entry.exists)
@@ -85,6 +87,42 @@ else:
         if mode == "request":
             release.touch(exist_ok=False)
             values = [await requested]
+        elif mode in {"request_timeout", "request_cancel", "manual_cancel"}:
+            if mode == "manual_cancel":
+                joined = asyncio.Event()
+
+                async def pending_wait():
+                    joined.set()
+                    return await domain.wait_result(mid, timeout=8)
+
+                held = asyncio.create_task(pending_wait())
+                await joined.wait()
+            else:
+                held = requested
+            assert not held.done()
+            if mode != "request_timeout":
+                held.cancel()
+            try:
+                await held
+            except asyncio.TimeoutError:
+                assert mode == "request_timeout"
+                local.append("timeout")
+            except asyncio.CancelledError:
+                assert mode in {"request_cancel", "manual_cancel"}
+                local.append("cancel")
+            else:
+                raise AssertionError("business outcome appeared before gate")
+            owned_by_caller = mode == "manual_cancel"
+            assert domain.stats()["results"] == baseline + int(owned_by_caller)
+            assert [r["status"] for r in stages[mid]] == ["sent", "received", "started"]
+            if not owned_by_caller:
+                assert (await outcome(domain.wait_result(mid, timeout=.01)))["status"] == "unknown_message"
+            # Controller independently reads the live and audit tables before
+            # opening the target gate. Local wait outcome is not its oracle.
+            (root / (label + "-local-stop")).touch(exist_ok=False)
+            await until(release.exists)
+            if owned_by_caller:
+                values = [await outcome(domain.wait_result(mid, timeout=8))]
         elif mode in {"parallel", "in_use"}:
             started = [asyncio.Event(), asyncio.Event()]
 
@@ -134,7 +172,7 @@ else:
         assert [r["status"] for r in stages[mid]] == ["sent", "received", "started", expected["status"]]
         assert stages[mid][-1]["data"] == expected["data"]
         assert values == ([expected] * (2 if mode in {"parallel", "in_use"} else 1)
-                          if mode != "forget" else [])
+                          if mode not in {"forget", "request_timeout", "request_cancel"} else [])
         gone = await outcome(domain.wait_result(mid, timeout=.01))
         assert gone["status"] == "unknown_message" and gone["id"] == mid
         assert domain.stats()["results"] == baseline

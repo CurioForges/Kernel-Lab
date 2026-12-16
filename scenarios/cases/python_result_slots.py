@@ -1,6 +1,7 @@
 """Independent business audit plus public Python SDK wait/result ownership."""
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 from oracles.ledger import jsonl, query
@@ -9,12 +10,41 @@ from scenarios.cases.delivery_policy_trajectories import wait_for
 
 CASE = {
     "id": "python_result_slots", "title": "Python result slots survive local timeout and return to baseline",
-    "families": ["L03"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["L02", "L03", "L06"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/result_slot_probe.py", "oracles/ledger.py",
                 "scenarios/common.py", "scenarios/cases/delivery_policy_trajectories.py"],
 }
 MODES = (("request", False), ("request", True), ("manual", False), ("manual", True),
-         ("parallel", False), ("in_use", False), ("timeout", False), ("forget", False))
+         ("parallel", False), ("in_use", False), ("timeout", False), ("forget", False),
+         ("request_timeout", False), ("request_cancel", True), ("manual_cancel", False))
+LOCAL_CUTS = ("request_timeout", "request_cancel", "manual_cancel")
+
+
+def exercise(lab, mode, fail, label):
+    data = {"case": label, "mode": mode, "fail": fail}
+    if mode not in LOCAL_CUTS:
+        return require(lab.call("source.test", "Test", data), "completed")["data"]
+    caller = subprocess.Popen([str(lab.args.kernel), *lab.call_args("source.test", "Test", data)],
+                              cwd=lab.root, env=lab.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        def observe_cut():
+            if caller.poll() is not None:
+                stdout, _ = caller.communicate(timeout=2)
+                raise AssertionError(f"caller exited before local stop checkpoint: {stdout}")
+            return (lab.root / (label + "-local-stop")).exists()
+
+        wait_for(observe_cut, label + " local wait ended")
+        mid = json.loads((lab.root / (label + "-entered.json")).read_text(encoding="utf8"))["id"]
+        assert query(lab.db, "SELECT status FROM messages WHERE message_id=?", (mid,)) == [("started",)]
+        assert query(lab.db, "SELECT count(*) FROM kernel_outbox WHERE delivery_id=?", (mid,)) == [(1,)]
+        assert not query(lab.db, "SELECT status FROM audit WHERE message_id=?", (mid,))
+        (lab.root / (label + "-release")).touch(exist_ok=False)
+        stdout, _ = caller.communicate(timeout=10)
+        return require((caller.returncode, json.loads(stdout)), "completed")["data"]
+    finally:
+        if caller.poll() is None:
+            caller.kill()
+            caller.communicate(timeout=5)
 
 
 def run(lab):
@@ -33,8 +63,7 @@ def run(lab):
     executions = []
     for mode, fail in MODES:
         label = f"{mode}-{'bad' if fail else 'ok'}"
-        result = require(lab.call("source.test", "Test", {"case": label, "mode": mode, "fail": fail}),
-                         "completed")["data"]
+        result = exercise(lab, mode, fail, label)
         ident = json.loads((lab.root / (label + "-entered.json")).read_text(encoding="utf8"))
         mid = ident["id"]
         status, data = ("execution_failed" if fail else "completed"), {"label": label, "accept": not fail}
@@ -44,8 +73,10 @@ def run(lab):
         assert result["expected"] == {"id": mid, "status": status, "data": data}
         assert result["slots_before"] == result["slots_after"] == 0
         assert result["local"] == {"in_use": ["result_in_use"], "timeout": ["timeout"],
-                                   "forget": ["forgotten"]}.get(mode, [])
-        assert result["consumers"] == {"parallel": 2, "in_use": 2, "forget": 0}.get(mode, 1)
+                                   "forget": ["forgotten"], "request_timeout": ["timeout"],
+                                   "request_cancel": ["cancel"], "manual_cancel": ["cancel"]}.get(mode, [])
+        assert result["consumers"] == {"parallel": 2, "in_use": 2, "forget": 0,
+                                       "request_timeout": 0, "request_cancel": 0}.get(mode, 1)
         rows = query(lab.db, "SELECT source_domain,target,status,data FROM audit WHERE message_id=?", (mid,))
         assert len(rows) == 1 and (*rows[0][:3], json.loads(rows[0][3])) == ("source", "target.work", status, data)
         assert not query(lab.db, "SELECT status FROM messages WHERE message_id=?", (mid,))
@@ -53,4 +84,5 @@ def run(lab):
         cases.append({"mode": mode, "business": status, "local": result["local"],
                       "consumers": result["consumers"], "slots_after": result["slots_after"]})
     assert jsonl(lab.root / "result-target-executions.jsonl") == executions
-    return {"cases": cases, "verified_unique_terminal_rows": len(ids), "sdk": "python"}
+    return {"cases": cases, "verified_unique_terminal_rows": len(ids), "sdk": "python",
+            "independently_observed_live_cut_after_local_stop": list(LOCAL_CUTS)}
