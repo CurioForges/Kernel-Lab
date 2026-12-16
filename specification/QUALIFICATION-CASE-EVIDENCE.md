@@ -227,3 +227,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`e72de0bce32e18948b11a910a5b095eb1d99ae070ae03fae73e48b6334c2dd1c` / `45aab757524daf9da5936565bc12a83c9dff72d667bede290adea5623380a982`
 - Windows：`007087f447ddf7f539126006958200f44d33de9249979c1e21960248f2745f6a` / `f895fff00a7ac926d33b7229a5aae19f0de513affcafc1d56d130dadeb394d00`
+
+## 第 71 批：Python SDK 等待、遗忘与结果槽清理（L03.01–.03）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `ab65ed42b2f79b46d3679d407f6a94299196bd92` / tree `d7a50ead49c3a20574cbee00dfe055bf0f0be1be`；两端测试源码指纹一致。
+
+每个平台执行八个门控请求。分别核验 request 和手动 send/wait 的成功与业务拒绝；两个并行等待者都获取同一结果；等待时显式遗忘报 result_in_use；本地超时不取消请求，保留已知 ID，重等获得真实结果；无等待者时显式遗忘只清本地槽，目标仍完成并留审计。消费成功或失败、以及显式遗忘后，公开 SDK 结果计数均回到 0，再等原 ID 都报 unknown_message。独立核对八次目标各执行一次、每个 ID 唯一审计且无活动／待投递残留。不覆盖连接关闭后的清理或其他 SDK。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`4f5d89ca86a85b02a17e6eb53149c5316308f2c09394ed454e1ca8690eb15d86` / `d0d9baf3e51275db360e708e1d3a53cf8ad04e8dad3c99e552c0eb81a6df3411`
+- Windows：`c1ff84f290ceef7956ee6e882ae605c6f2fa801c3d21406f8d1070b3ce484c69` / `0594f5ef23f79ded143ab97ef4fe98ab87935d365bb986c61cac818671d9f11a`

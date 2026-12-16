@@ -585,6 +585,65 @@
           "f895fff00a7ac926d33b7229a5aae19f0de513affcafc1d56d130dadeb394d00"
         ]
       }
+    },
+    {
+      "batch": 71,
+      "module": "python_result_slots",
+      "tested_commit": "ab65ed42b2f79b46d3679d407f6a94299196bd92",
+      "tested_tree": "d7a50ead49c3a20574cbee00dfe055bf0f0be1be",
+      "variants": {
+        "L03.01": [
+          {
+            "api": "request_owned_slot",
+            "outcome": "success"
+          },
+          {
+            "api": "request_owned_slot",
+            "outcome": "failure"
+          },
+          {
+            "api": "send_wait_manual_id",
+            "outcome": "success"
+          },
+          {
+            "api": "send_wait_manual_id",
+            "outcome": "failure"
+          }
+        ],
+        "L03.02": [
+          {
+            "operation": "parallel_wait"
+          },
+          {
+            "operation": "timeout_then_wait"
+          },
+          {
+            "operation": "forget_while_waiting"
+          },
+          {
+            "operation": "consume_error"
+          }
+        ],
+        "L03.03": [
+          {
+            "phase": "after_consumption"
+          },
+          {
+            "phase": "after_explicit_forget"
+          }
+        ]
+      },
+      "limits": "Python SDK only. Eight separately gated requests including both terminal outcomes; local stats and same-ID retry after release. Does not cover closing the SDK, cross-connection or cross-language ownership.",
+      "runs": {
+        "linux": [
+          "4f5d89ca86a85b02a17e6eb53149c5316308f2c09394ed454e1ca8690eb15d86",
+          "d0d9baf3e51275db360e708e1d3a53cf8ad04e8dad3c99e552c0eb81a6df3411"
+        ],
+        "windows": [
+          "c1ff84f290ceef7956ee6e882ae605c6f2fa801c3d21406f8d1070b3ce484c69",
+          "0594f5ef23f79ded143ab97ef4fe98ab87935d365bb986c61cac818671d9f11a"
+        ]
+      }
     }
   ]
 }
