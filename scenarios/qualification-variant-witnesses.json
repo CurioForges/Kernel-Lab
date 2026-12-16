@@ -809,6 +809,43 @@
           "ef8c2c8188f6a4c6cf1f8f275a6526cff6b3f8022c40b9159ea795f11eb0461d"
         ]
       }
+    },
+    {
+      "batch": 76,
+      "module": "managed_port_drain_budget",
+      "tested_commit": "8951b80a0dbef2223c12d9828295dda371b252e6",
+      "tested_tree": "679c7900bae1165250249cc3857ddb46ffec90d1",
+      "variants": {
+        "K03.02": [
+          {
+            "connection": "new",
+            "drain_boundary": "below_30s"
+          },
+          {
+            "connection": "preexisting",
+            "drain_boundary": "below_30s"
+          },
+          {
+            "connection": "preexisting",
+            "drain_boundary": "at_limit"
+          },
+          {
+            "connection": "new",
+            "drain_boundary": "above_limit_if_contract"
+          }
+        ]
+      },
+      "limits": "Bounded real N=2 per platform, monotonic observation from Ready release with the retirement start bracketed by the update reply (10 ms observed). At-limit evidence means EOF observed near the documented budget, not exact internal deadline or universal upper latency. Fresh traffic verified after observed retirement. No hard real-time or simultaneous per-port cutoff claim.",
+      "runs": {
+        "linux": [
+          "c4d1b637a3bb087fd0e8c117202c4453eedd437864f1928caf819f5440b79012",
+          "9546869e5429ed84140b107b0f34edfb51b618b98bc0591de441a045076bd47c"
+        ],
+        "windows": [
+          "adf08da708ca7be95920ee7556e3aee47a6b051817c23322b2fcdfca81677834",
+          "82c9245950c07a2c63ef608336275ca3a60d4c16003d5de637e0dbb2a7b21c04"
+        ]
+      }
     }
   ]
 }

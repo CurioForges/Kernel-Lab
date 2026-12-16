@@ -282,3 +282,12 @@ Evidence pair (manifest SHA-256, results SHA-256):
 
 - Linux: `6a88d52ce92d70027c76d10273045fa6a0c21294c54da3c6ffe378708592a995` / `eab4cce96838642153cd9b57f4682f8a7e18ab80be8d49ad8ed018e3be46a794`
 - Windows: `2cc52366303c236fe96cc8442ef33a3bf0aedbf513922f4885da60d658aa6c59` / `ef8c2c8188f6a4c6cf1f8f275a6526cff6b3f8022c40b9159ea795f11eb0461d`
+
+## Batch 76: managed TCP drain budget (K03.02)
+
+Native Linux x64 and Windows x64 PASS on the same frozen candidate. Test `8951b80a0dbef2223c12d9828295dda371b252e6`, tree `679c7900bae1165250249cc3857ddb46ffec90d1`; seven case-source digests match. The fixed candidate's public port-bindings contract documents a 30-second old-backend drain budget. On each host the original two accepted sockets still returned their old-generation IDs and exact payloads at 29.005 seconds while fresh sockets reached the replacement. The original sockets, intentionally held open on the client, returned EOF at 30.029/30.030 seconds on Linux and 30.038/30.038 seconds on Windows; new connections still worked at both public listeners after the EOFs.
+
+Elapsed time is relative to Ready gate release, not a claimed internal timestamp. The update reply bracketed retirement enqueue within 10 ms of that release on both hosts. The check allows up to three seconds of observer/monitor/transport delay on top of the documented budget; observed EOFs did not need most of that allowance. This is bounded evidence around the drain deadline, not a hard real-time guarantee or an assertion of simultaneous two-port cutoff.
+
+- Linux: `c4d1b637a3bb087fd0e8c117202c4453eedd437864f1928caf819f5440b79012` / `9546869e5429ed84140b107b0f34edfb51b618b98bc0591de441a045076bd47c`
+- Windows: `adf08da708ca7be95920ee7556e3aee47a6b051817c23322b2fcdfca81677834` / `82c9245950c07a2c63ef608336275ca3a60d4c16003d5de637e0dbb2a7b21c04`
