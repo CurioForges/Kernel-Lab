@@ -509,3 +509,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test a52bf87ea824
 
 - Linux: `5a1859fd34af1eb9c892f853d0e0a56ef104ba22de2185a5f4cf9ae368043ad9` / `1d8c2a95f1215d733dd10cd5ff7794f3d3463c3e13d365141652716b183d53b9`
 - Windows: `27484b01c97ef02ed1b23ae88510a0f58a15e6c706c48a50252e981215100e97` / `f324d3594b89cbcb510c6614243009b1d36e8667467c874887a2e5478c710f64`
+
+## Batch 107: Native CLI and Python SDK agree on contract rejections (K09.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 5fbde24ba325b99d6b15312ec1b5b02b2c5bd6a0 (Windows), a44a397ba5c33ff20efcb48982a94eac43f52fba (Linux patch application), shared tree 5d5b91835be1c443c779ebb8f73f2040fa39b423; nine source digests match. Direct CLI and Python SDK produced identical terminal statuses and structured details for unknown target, unregistered type, invalid input and invalid handler output. Independent provider records showed zero entries for pre-dispatch rejections, one entry per adapter for invalid output, and one per adapter for the valid positive control. Distinct request IDs tied admitted calls to matching audit rows, and the independent effect log remained empty. The first run on both hosts reached the valid control but failed its fixture oracle, which expected only the nested scalar where the provider intentionally records the whole input object. Those attempts are retained; no product change was needed. The external adapter under test is CLI; Python SDK is the comparison path, not a claim about HTTP or another deployment profile. No authentication behavior or effect-then-invalid-result is asserted.
+
+- Linux: `a28b6416963339f5845d857d46873f6d9a7436d5e1b479cf319a19bc45aa35ac` / `f2b5b4afea7a86761e32eaf949a39a329ad648764d4656539b70ae22d79ddf9c`
+- Windows: `635b80cf86b86601ca34a0e6b453aa3ee92f4bb78f8b49574489cad4323bcdff` / `1ce0a109dd3d1983c77d2ae4f4684aeb615ce516a2f58de3df527ecf130c7f74`

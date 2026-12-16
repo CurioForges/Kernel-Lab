@@ -1862,6 +1862,43 @@
           "f324d3594b89cbcb510c6614243009b1d36e8667467c874887a2e5478c710f64"
         ]
       }
+    },
+    {
+      "batch": 107,
+      "module": "cli_contract_semantics",
+      "tested_commit": "5fbde24ba325b99d6b15312ec1b5b02b2c5bd6a0",
+      "tested_tree": "5d5b91835be1c443c779ebb8f73f2040fa39b423",
+      "variants": {
+        "K09.02": [
+          {
+            "invalid": "target",
+            "entry": "each_enabled_adapter"
+          },
+          {
+            "invalid": "type",
+            "entry": "each_enabled_adapter"
+          },
+          {
+            "invalid": "input",
+            "entry": "each_enabled_adapter"
+          },
+          {
+            "invalid": "result",
+            "entry": "each_enabled_adapter"
+          }
+        ]
+      },
+      "limits": "CLI is the only external adapter exercised/enabled in this isolated lab profile; Python SDK is the native comparator. No HTTP or other entry adapter, authentication behavior, or handler side effect before invalid result.",
+      "runs": {
+        "linux": [
+          "a28b6416963339f5845d857d46873f6d9a7436d5e1b479cf319a19bc45aa35ac",
+          "f2b5b4afea7a86761e32eaf949a39a329ad648764d4656539b70ae22d79ddf9c"
+        ],
+        "windows": [
+          "635b80cf86b86601ca34a0e6b453aa3ee92f4bb78f8b49574489cad4323bcdff",
+          "1ce0a109dd3d1983c77d2ae4f4684aeb615ce516a2f58de3df527ecf130c7f74"
+        ]
+      }
     }
   ]
 }
