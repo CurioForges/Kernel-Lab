@@ -1,0 +1,30 @@
+"""Two rolling producer generations, independently gated before retirement."""
+import asyncio
+import sys
+from pathlib import Path
+
+from atelier_sdk import AtelierDomain
+
+gen = sys.argv[1]
+root = Path.cwd()
+domain = AtelierDomain("worker")
+
+
+@domain.handler(gen, {"purpose": "Lab generation progress", "version": 1, "messages": [{
+    "message_type": "Emit", "params_schema": {"const": {}}, "data_schema": {"const": {}},
+    "result_schema": {"type": "object"}, "example": {"params": {}, "data": {}, "result": {}},
+}]})
+async def emit(_msg):
+    domain.logger.info("lab-progress-roll-" + gen, ephemeral=True, key="roll-" + gen,
+                       state="running", frac=.25)
+    if gen == "old":
+        for _ in range(3000):
+            if (root / "release-retiring").exists():
+                break
+            await asyncio.sleep(.005)
+        else:
+            raise RuntimeError("release-retiring gate timed out")
+    return {"generation": gen}
+
+
+asyncio.run(domain.run_async())
