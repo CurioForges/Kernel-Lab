@@ -18,7 +18,7 @@ CASE = {
 }
 
 
-def run(lab, *, verify_attach_rejections=False):
+def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
     script = Path(__file__).resolve().parents[2] / "domains/python/port_fixture.py"
     names = ("primary", "secondary")
     roles = ("servicea", "serviceb")
@@ -62,6 +62,7 @@ def run(lab, *, verify_attach_rejections=False):
 
     internal, public = {}, {}
     rejections = {}
+    conflict = None
 
     def probe(key, endpoint, item):
         # Vary payload per connection and include bytes that are not text.
@@ -115,6 +116,37 @@ def run(lab, *, verify_attach_rejections=False):
                     rejections[label] = {"verdict": reply["error"], "cause": reason,
                                          "challenger_absent": True, "original_process_preserved": True,
                                          "original_public_tcp_bytes_verified": 2}
+            if verify_public_conflict and index == 1:
+                owner = roles[0]
+                original = published_topology(owner)
+                assert type(original["pid"]) is int and original["pid"] > 0
+                for name in names:
+                    probe((owner, name), "service", "before_conflict")
+                candidate = configuration(role, endpoints)
+                candidate["ports"][0]["listen"] = f"127.0.0.1:{public[(owner, names[0])]}"
+                path = lab.root / "public-address-conflict.json"
+                lab.save(path, candidate)
+                log = lab.root / "kernel.log"
+                offset = log.stat().st_size
+                rc, reply = lab.ctl("attach", "--spec", str(path))
+                assert rc != 0 and reply.get("error") == "spawn_failed", reply
+                assert f"failed to spawn process for domain '{role}'" in reply["message"], reply
+                # The control error is generic. Require OS evidence in the isolated run's
+                # new log bytes, not merely an attach failure or an elapsed timeout.
+                code = 10048 if sys.platform == "win32" else 98
+                def bind_refusal():
+                    with log.open("rb") as stream:
+                        stream.seek(offset)
+                        return f"code: {code},".encode() in stream.read()
+                wait_for(bind_refusal, "OS address already in use")
+                rc, state = lab.ctl("list")
+                assert rc == 0 and role not in {row["domain_id"] for row in state["data"]["domains"]}
+                assert published_topology(owner) == original
+                for name in names:
+                    probe((owner, name), "service", "after_conflict")
+                conflict = {"verdict": "spawn_failed", "os_address_in_use": code,
+                            "challenger_absent": True, "original_process_preserved": True,
+                            "original_public_tcp_bytes_verified": 2}
             attach(role, endpoints)
             process = wait_for(lambda: published_topology(role), role + " active managed endpoints")
             rows = process["active_managed_ports"]
@@ -144,5 +176,9 @@ def run(lab, *, verify_attach_rejections=False):
             "backend_addresses_are_distinct_diagnostic_fields": True}
     if verify_attach_rejections:
         result["rejections"] = rejections
+        result["same_challenger_corrected_config_positive_control"] = True
+    if verify_public_conflict:
+        assert conflict is not None
+        result["public_conflict"] = conflict
         result["same_challenger_corrected_config_positive_control"] = True
     return result
