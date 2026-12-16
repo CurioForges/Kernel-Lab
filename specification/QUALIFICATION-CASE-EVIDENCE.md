@@ -467,3 +467,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 33b0a4ace141
 
 - Linux: `419acb081211624dc8520883aedcfe15c8c56d61c01c1ec0022075624d82a6e5` / `103ba58521b916b3641636a5769191df17bf26e0e4f4677f8a71dbba856fc5a4`
 - Windows: `f27a81a5d9e73d47612cca0834676792be7f250dc5c05075bb207eaff335ad49` / `6b2f34177dab460af89edc5dba36b98a2a63f7acc7b3256555ce7b14801dfe63`
+
+## Batch 101: Missing physical C4 file retains its index entry (G06.02/.03/.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test bc3336a9a3a7fb829113123f3113c435f14d4b82 (Windows), 168f18be88597e5ba9957e84818c0aacbc6778a9 (Linux patch application), shared tree 2077836734230c761bc88434d622aef07c664587; seven case-source digests match. One independently checked flat lab file is temporarily moved outside the lab object directory. The public SDK get fails with object_file_missing, the list still shows the virtual name, and the read-only index retains all three entries with their original identities. The two neighboring files are still readable with exact contents, and the directory has no unexpected artifacts. The test restores the original file, after which the SDK get and read return the original data and all indexed files reconcile. Single isolated physical-file absence and manual restoration of the original bytes. No automatic recovery, process restart, full volume, permissions, or other filesystem failure injection.
+
+- Linux: `b1b831a91ae123faa55f5e76526bb7447255218f7e37c1e1ca454b3edf8ec0db` / `8a3ca57ee19c2682ff739f7db48483b5fc3b8d77c68a2acbf3309f48efb5252e`
+- Windows: `924ae16302c6598750942bb6ea992eeab71e0c6904b3f2784c92c703a64fe648` / `d105f0fdac2c7324b78bfda457ccf857733be35c3443023917562434c54c4e2c`

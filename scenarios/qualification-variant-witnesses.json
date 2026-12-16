@@ -1640,6 +1640,48 @@
           "6b2f34177dab460af89edc5dba36b98a2a63f7acc7b3256555ce7b14801dfe63"
         ]
       }
+    },
+    {
+      "batch": 101,
+      "module": "object_python_missing_file",
+      "tested_commit": "bc3336a9a3a7fb829113123f3113c435f14d4b82",
+      "tested_tree": "2077836734230c761bc88434d622aef07c664587",
+      "variants": {
+        "G06.02": [
+          {
+            "fault": "missing_file",
+            "phase": "failed"
+          },
+          {
+            "fault": "missing_file",
+            "phase": "recovered"
+          }
+        ],
+        "G06.03": [
+          {
+            "state": "index_entry_present_file_missing"
+          }
+        ],
+        "G06.04": [
+          {
+            "phase": "after_failure"
+          },
+          {
+            "phase": "after_recovery"
+          }
+        ]
+      },
+      "limits": "Single isolated physical-file absence and manual restoration of the original bytes. No automatic recovery, process restart, full volume, permissions, or other filesystem failure injection.",
+      "runs": {
+        "linux": [
+          "b1b831a91ae123faa55f5e76526bb7447255218f7e37c1e1ca454b3edf8ec0db",
+          "8a3ca57ee19c2682ff739f7db48483b5fc3b8d77c68a2acbf3309f48efb5252e"
+        ],
+        "windows": [
+          "924ae16302c6598750942bb6ea992eeab71e0c6904b3f2784c92c703a64fe648",
+          "d105f0fdac2c7324b78bfda457ccf857733be35c3443023917562434c54c4e2c"
+        ]
+      }
     }
   ]
 }
