@@ -260,3 +260,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`ff561f1cf29e6d2122ded4b3ef6c76827d744f6caec0708872cd6934163387c3` / `5bdc2c98197608e2dfc9d7b067fb990cfbe0bab99ef6951da94215c0e1371b02`
 - Windows：`edbcdb1a7bbdb167da77339001101ba5a4b348ff27594e85345ce41f6c38ca7e` / `c1adb545aa7bdae29f958bb3dba597c88333ca392b95de536987ecc3d4cdb980`
+
+## 第 74 批：应用 Ready 前不转发托管端口（K01.03）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `2f0387a1c0799e663991880fc13c7cc93b873b5b` / tree `e19e72d4d519531e7204edd80ba44bb0feab2259`，两端源码指纹一致。
+
+应用启动钩子先绑定两个真实内部 TCP 端点，两端均验证可以直连，随后卡在门控上尚未声明 Ready。QueryDomainAssembly 内 IPC 注册都已显示 Active，但托管端口映射为空，服务入口均未返回业务数据（Linux EOF，Windows 连接重置）。打开门后观察到同一进程代际的真实映射，两个新 TCP 连接分别到正确后端。初测把 IPC Active 当作托管端口已 Ready，双端保留 FAIL；复测还发现 Windows 在 attach 命令返回时快照仍空，保留该 FAIL，最终通过公开拓扑确认转发实际生效后才验证新连接。没有修改产品，不把命令返回当成端口已切换或全端口原子切换的证据。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`5f1c354c53d55da2a52f62e5e0524abee0f7fd184276444832befb6a69340b72` / `5f9ff48d4759a526d5ad3bb6aed90aa9111525bd31ca21d78a8506494d1d49a5`
+- Windows：`e4a797029a862c3f8b83b4cdef197c3366efaf2a0bdb31a9b40c6b2fb6b63f94` / `b75b91eb9c6b64390ad4b064f5a7c5ae4996286e6cf92ce7aa2f751b1140583d`

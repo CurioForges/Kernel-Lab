@@ -729,6 +729,35 @@
           "c1adb545aa7bdae29f958bb3dba597c88333ca392b95de536987ecc3d4cdb980"
         ]
       }
+    },
+    {
+      "batch": 74,
+      "module": "managed_port_readiness",
+      "tested_commit": "2f0387a1c0799e663991880fc13c7cc93b873b5b",
+      "tested_tree": "e19e72d4d519531e7204edd80ba44bb0feab2259",
+      "variants": {
+        "K01.03": [
+          {
+            "readiness": "held",
+            "attempt": "before"
+          },
+          {
+            "readiness": "released",
+            "attempt": "after_bind_switch"
+          }
+        ]
+      },
+      "limits": "Fresh attach, two IPv4 loopback ports. Backend answers internally before Ready while public active topology is empty. Does not assert IPC inactive, publish synchronous with attach reply, or cross-port atomic cutover.",
+      "runs": {
+        "linux": [
+          "5f1c354c53d55da2a52f62e5e0524abee0f7fd184276444832befb6a69340b72",
+          "5f9ff48d4759a526d5ad3bb6aed90aa9111525bd31ca21d78a8506494d1d49a5"
+        ],
+        "windows": [
+          "e4a797029a862c3f8b83b4cdef197c3366efaf2a0bdb31a9b40c6b2fb6b63f94",
+          "b75b91eb9c6b64390ad4b064f5a7c5ae4996286e6cf92ce7aa2f751b1140583d"
+        ]
+      }
     }
   ]
 }
