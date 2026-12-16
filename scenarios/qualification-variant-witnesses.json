@@ -685,6 +685,50 @@
           "f6f9be0955633f75c75ccc3f3723b354c3706ccd45632b13ca31ccc4961cc5af"
         ]
       }
+    },
+    {
+      "batch": 73,
+      "module": "managed_port_identity",
+      "tested_commit": "430f645b1398c2a9ecd1b3b48018ab588518213b",
+      "tested_tree": "3183fd885aeafa8095386403040732aa3a380b5b",
+      "variants": {
+        "K01.01": [
+          {
+            "domains": "two",
+            "public_ports_per_domain": "two",
+            "traffic": "real_local_tcp"
+          }
+        ],
+        "K01.02": [
+          {
+            "endpoint": "external_listener",
+            "observer": "os_bindings"
+          },
+          {
+            "endpoint": "external_listener",
+            "observer": "control_topology"
+          },
+          {
+            "endpoint": "internal_loopback",
+            "observer": "os_bindings"
+          },
+          {
+            "endpoint": "internal_loopback",
+            "observer": "control_topology"
+          }
+        ]
+      },
+      "limits": "Local-only ingress and internal loopback; TCP payload/peer/socket identity and QueryDomainAssembly. No LAN reachability, additional aliases, readiness held/cutover or relay fault coverage.",
+      "runs": {
+        "linux": [
+          "ff561f1cf29e6d2122ded4b3ef6c76827d744f6caec0708872cd6934163387c3",
+          "5bdc2c98197608e2dfc9d7b067fb990cfbe0bab99ef6951da94215c0e1371b02"
+        ],
+        "windows": [
+          "edbcdb1a7bbdb167da77339001101ba5a4b348ff27594e85345ce41f6c38ca7e",
+          "c1adb545aa7bdae29f958bb3dba597c88333ca392b95de536987ecc3d4cdb980"
+        ]
+      }
     }
   ]
 }

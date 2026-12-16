@@ -249,3 +249,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`fb2c2e1a372588e71836cebc3362deacbf8cad9e561b48b54a35d8da6868044f` / `c303a1f1a4cd0223691617960511340fc6517ff95fa72744c4acb21a4051ca6b`
 - Windows：`102116d00c64b0c7059e135a97201d85b0a76682d591a19b43c5491b543feea0` / `f6f9be0955633f75c75ccc3f3723b354c3706ccd45632b13ca31ccc4961cc5af`
+
+## 第 73 批：两域四个内核托管 TCP 入口（K01.01–.02）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `430f645b1398c2a9ecd1b3b48018ab588518213b` / tree `3183fd885aeafa8095386403040732aa3a380b5b`；两端测试源码指纹一致。
+
+两个独立业务域各声明两个仅绑定 127.0.0.1 的服务入口。每端做 16 次服务入口连接和 16 次内部环回正对照，所有调用按字节返回各自的负载；后端上报实际接受连接的域名、绑定名、套接字地址和端口，客户端记录真实 peer，逐项对照独立 QueryDomainAssembly 的入口及当前后端映射。八个端点均不重合。只验证本机路径，不验证局域网可达性或滚动切换。初始实验夹具未注册处理器，被候选按契约拒绝而得 INFRA_ERROR，另修正拓扑读取应为 Active；保留原始两端结果，只改夹具。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`ff561f1cf29e6d2122ded4b3ef6c76827d744f6caec0708872cd6934163387c3` / `5bdc2c98197608e2dfc9d7b067fb990cfbe0bab99ef6951da94215c0e1371b02`
+- Windows：`edbcdb1a7bbdb167da77339001101ba5a4b348ff27594e85345ce41f6c38ca7e` / `c1adb545aa7bdae29f958bb3dba597c88333ca392b95de536987ecc3d4cdb980`
