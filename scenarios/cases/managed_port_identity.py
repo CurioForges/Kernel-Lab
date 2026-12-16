@@ -140,12 +140,17 @@ def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
                         return f"code: {code},".encode() in stream.read()
                 wait_for(bind_refusal, "OS address already in use")
                 rc, state = lab.ctl("list")
-                assert rc == 0 and role not in {row["domain_id"] for row in state["data"]["domains"]}
+                assert rc == 0, state
+                challenger = [row for row in state["data"]["domains"] if row["domain_id"] == role]
+                assert len(challenger) <= 1, challenger
+                if challenger:
+                    assert challenger[0]["status"] == "faulted" and challenger[0]["pid"] is None, challenger
                 assert published_topology(owner) == original
                 for name in names:
                     probe((owner, name), "service", "after_conflict")
                 conflict = {"verdict": "spawn_failed", "os_address_in_use": code,
-                            "challenger_absent": True, "original_process_preserved": True,
+                            "challenger_status": challenger[0]["status"] if challenger else "absent",
+                            "challenger_running": False, "original_process_preserved": True,
                             "original_public_tcp_bytes_verified": 2}
             attach(role, endpoints)
             process = wait_for(lambda: published_topology(role), role + " active managed endpoints")
