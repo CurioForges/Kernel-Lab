@@ -386,3 +386,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `18488eaee1b
 
 - Linux: `051a6aaf694c75bfae2225c9aeaca26a3d7b72bf9066bd27ea150042787f879c` / `d847e2ef873b802fb800f43bce055f387003260e655d91d015b02a696d2608cf`
 - Windows: `1f5eb43e5a77897ee065c158d4a728c49727945ad650091201c21ce2e9d66508` / `1a5d3e98bd8d85e7e3ce567ba7411e3b3d2b6d7881db6d90ce92ff0064168de1`
+
+## Batch 90: Live public binding changes are rejected without disturbing the old generation (K02.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test c7adf6848ac49531a5b68a38e1980fddf4103f3a (Windows), 73d490f8fe04af9c4f4e9b1a73b10569fbe1ac19 (Linux patch application), shared tree 048d62ff54a5a294d07ad529a8e0f2d100aa705f; 7 case-source digests match. Adding, removing, and changing a live public address each returned update_failed with the explicit binding-migration cause. The existing PID, instance and topology stayed the same; fresh and previously connected clients still exchanged exact bytes on both original ports, retaining the original socket identities for held streams. The proposed unused port refused a real connection before and after the changes. A positive rolling update with identical bindings subsequently switched new connections to the new PID and instance while existing streams still spoke to the old generation. Only live rolling add, remove and address change on IPv4 loopback. The legal unchanged-bindings control started a new generation. Does not cover invalid syntax, duplicate names, public-port conflicts or host binding migrations.
+
+- Linux: `49a9b1d75ba93f29e15e3e926fe8c3659c6a5de1bd5776b074cb6dd6d5913629` / `97de525546fafdd15f16ed19420b99861d6433732a592dc96a62d9c1fc328ba4`
+- Windows: `65b1baa8de4df76ff215e6aef69cf9cf07f2e5a9ac8c12b1834c7aa15a99dd95` / `75fe055a5b7fe79495ea30f1e2e15e0ef0ebc0fb9233dc59f0746da9a417ad80`

@@ -1291,6 +1291,39 @@
           "1a5d3e98bd8d85e7e3ce567ba7411e3b3d2b6d7881db6d90ce92ff0064168de1"
         ]
       }
+    },
+    {
+      "batch": 90,
+      "module": "live_public_binding_immutability",
+      "tested_commit": "c7adf6848ac49531a5b68a38e1980fddf4103f3a",
+      "tested_tree": "048d62ff54a5a294d07ad529a8e0f2d100aa705f",
+      "variants": {
+        "K02.01": [
+          {
+            "invalid": "live_add",
+            "control": "valid"
+          },
+          {
+            "invalid": "live_remove",
+            "control": "valid"
+          },
+          {
+            "invalid": "live_change",
+            "control": "valid"
+          }
+        ]
+      },
+      "limits": "Only live rolling add, remove and address change on IPv4 loopback. The legal unchanged-bindings control started a new generation. Does not cover invalid syntax, duplicate names, public-port conflicts or host binding migrations.",
+      "runs": {
+        "linux": [
+          "49a9b1d75ba93f29e15e3e926fe8c3659c6a5de1bd5776b074cb6dd6d5913629",
+          "97de525546fafdd15f16ed19420b99861d6433732a592dc96a62d9c1fc328ba4"
+        ],
+        "windows": [
+          "65b1baa8de4df76ff215e6aef69cf9cf07f2e5a9ac8c12b1834c7aa15a99dd95",
+          "75fe055a5b7fe79495ea30f1e2e15e0ef0ebc0fb9233dc59f0746da9a417ad80"
+        ]
+      }
     }
   ]
 }
