@@ -50,6 +50,8 @@ def run(lab):
     (root / "package.json").write_text('{"name":"qualification-fixture","version":"1.0.0","private":true}', encoding="utf-8")
     npmrc = root / "empty-npmrc"
     npmrc.touch()
+    global_npmrc = root / "empty-global-npmrc"
+    global_npmrc.touch()
     node = shutil.which("node")
     assert node, "Node is required on this qualification host"
     if os.name == "nt":
@@ -62,10 +64,12 @@ def run(lab):
         npm = [npm_path]
     overrides = {"NODE_OPTIONS": "", "NODE_PATH": ""}
     env = {k: v for k, v in lab.env.items() if not k.lower().startswith(("npm_config_", "node_"))}
-    subprocess.run([*npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund",
+    installation = subprocess.run([*npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund",
                     "--no-package-lock", "--cache", str(root / "cache"), "--userconfig", str(npmrc),
-                    "--globalconfig", str(npmrc), str(tgz)], cwd=root, env=env,
-                   capture_output=True, check=True, timeout=45)
+                    "--globalconfig", str(global_npmrc), str(tgz)], cwd=root, env=env,
+                   capture_output=True, text=True, timeout=45)
+    if installation.returncode:
+        raise RuntimeError(f"offline npm install failed: {installation.stderr}")
     args = ["--no-global-search-paths"]
     probe = subprocess.run([node, *args, "-e", PROBE], cwd=root, env=env, capture_output=True,
                            text=True, check=True, timeout=10)
