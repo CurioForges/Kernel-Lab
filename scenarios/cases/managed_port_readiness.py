@@ -64,7 +64,8 @@ def run(lab):
         internal = {name: row["port"] for name, row in json.loads(marker.read_bytes()).items()}
         assert set(internal) == set(names) and len(set(internal.values()) | set(public.values())) == 4
         held = topology()
-        assert held["status"] == "Spawning" and held["process"]["active_managed_ports"] == []
+        # Registered IPC handlers can be Active before managed TCP becomes ready.
+        assert held["process"]["active_managed_ports"] == []
         negative = {}
         for name in names:
             assert_route(internal[name], name, b"backend-already-answering")
