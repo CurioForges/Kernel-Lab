@@ -333,6 +333,33 @@
           "076673aabbc678e7eb677f88bd7725260de4c3143b0d135411b1186e1e90c173"
         ]
       }
+    },
+    {
+      "batch": 65,
+      "module": "rolling_progress_cleanup",
+      "tested_commit": "c325770469818c7e5a0ba62a068cd5b322142267",
+      "tested_tree": "10ff8f5b3664c7cf347cbfd4eec42192126b39b7",
+      "variants": {
+        "H06.05": [
+          {
+            "transition": "rolling_old_cleanup"
+          },
+          {
+            "transition": "new_generation_active"
+          }
+        ]
+      },
+      "limits": "Distinct keys; two simultaneous generation-owned entries before candidate activation. Does not probe reuse of the same key or claim H06.04.",
+      "runs": {
+        "linux": [
+          "9b4d94da90a8869af8052f5e70483c196985fd195f69837f16b329da2b335ced",
+          "74982310343add79583efcd88a344f65bab283ea805bfa874338a5a9ed75c356"
+        ],
+        "windows": [
+          "0558d0eeaac9f4f97f88e189bdb5695cdb3a8e325aaf8f67147901ca8884a2ad",
+          "fff4289eb829707855b14d8954c2521008b244f46e7d2c2342499d2367c370fa"
+        ]
+      }
     }
   ]
 }
