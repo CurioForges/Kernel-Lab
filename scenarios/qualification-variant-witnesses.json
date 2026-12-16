@@ -644,6 +644,47 @@
           "0594f5ef23f79ded143ab97ef4fe98ab87935d365bb986c61cac818671d9f11a"
         ]
       }
+    },
+    {
+      "batch": 72,
+      "module": "python_result_slots",
+      "tested_commit": "7293d89fc6c258affe644b6d94a0cc0bae8e59ab",
+      "tested_tree": "42adde720898e9a9c37a7ddcd99a5f294a276b40",
+      "variants": {
+        "L02.01": [
+          {
+            "local_event": "timeout",
+            "span": "known_id_before_terminal"
+          },
+          {
+            "local_event": "cancel",
+            "span": "known_id_before_terminal"
+          }
+        ],
+        "L06.02": [
+          {
+            "timeout": "short_explicit",
+            "target": "gated_for_longer"
+          }
+        ],
+        "L06.03": [
+          {
+            "id": "known",
+            "followup": "wait_again_after_recovery"
+          }
+        ]
+      },
+      "limits": "Python SDK only; timeout and task cancellation with known ID and non-terminal execution. No pre-submission edges, initial-receipt gaps, wire counts, process restart or claim of no default timeout.",
+      "runs": {
+        "linux": [
+          "fb2c2e1a372588e71836cebc3362deacbf8cad9e561b48b54a35d8da6868044f",
+          "c303a1f1a4cd0223691617960511340fc6517ff95fa72744c4acb21a4051ca6b"
+        ],
+        "windows": [
+          "102116d00c64b0c7059e135a97201d85b0a76682d591a19b43c5491b543feea0",
+          "f6f9be0955633f75c75ccc3f3723b354c3706ccd45632b13ca31ccc4961cc5af"
+        ]
+      }
     }
   ]
 }

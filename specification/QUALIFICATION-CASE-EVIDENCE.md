@@ -238,3 +238,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`4f5d89ca86a85b02a17e6eb53149c5316308f2c09394ed454e1ca8690eb15d86` / `d0d9baf3e51275db360e708e1d3a53cf8ad04e8dad3c99e552c0eb81a6df3411`
 - Windows：`c1ff84f290ceef7956ee6e882ae605c6f2fa801c3d21406f8d1070b3ce484c69` / `0594f5ef23f79ded143ab97ef4fe98ab87935d365bb986c61cac818671d9f11a`
+
+## 第 72 批：已获 ID 后停止本地等待不取消业务（L02.01、L06.02–.03）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `7293d89fc6c258affe644b6d94a0cc0bae8e59ab` / tree `42adde720898e9a9c37a7ddcd99a5f294a276b40`；两端测试源码指纹一致。
+
+两端各运行十一例，其中三例有独立的停止等待切点。request 超时或取消后释放自有结果槽，再等原 ID 返回 unknown_message；手动 send 后取消等待则保留结果槽，按同一 ID 继续等待拿到最终结果。三例在放开目标前均从 SQLite 独立看到 Started、恰好一行待投递且尚无终态审计，之后各执行一次并留下唯一终态；request 超时后业务成功、request 被取消后业务拒绝，两者都不由本地结果替代。保留手动短超时后按原 ID 重等正对照；不是故障重启，也未覆盖未取得 ID 或任何默认时限。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`fb2c2e1a372588e71836cebc3362deacbf8cad9e561b48b54a35d8da6868044f` / `c303a1f1a4cd0223691617960511340fc6517ff95fa72744c4acb21a4051ca6b`
+- Windows：`102116d00c64b0c7059e135a97201d85b0a76682d591a19b43c5491b543feea0` / `f6f9be0955633f75c75ccc3f3723b354c3706ccd45632b13ca31ccc4961cc5af`
