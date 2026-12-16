@@ -365,3 +365,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `e05bf3e029c
 
 - Linux: `1974d277f7535f27a3245687137658516790999bc68ce506aa68fde04dc6257a` / `dcab57f4d8876b7e26c7f58dd910fc017f9ca545c478973027f24a9121903ccf`
 - Windows: `decb340e74f5538b5c2aacbddb2bb7be5ec358205f9c1b1f5b90c5b949510bd6` / `a1d05f2181b141b40117b037a0564b75a501b427789cc0c918587742aa326dbf`
+
+## Batch 87: Full handler discovery response budget (B10.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `785999df9ece49d40f091792701d56e2debfed3a` (Windows), `86954dcb98f024127fd9a643bf1e64e48b57752b` (Linux patch application), shared tree `9af967827a972e54469bdf605e34dd855f01b707`; 6 case-source digests match. Four valid Python SDK domains each published a contract with one complete large example. Full business discovery admitted the two- and three-domain projections (conservative accounting 2,096,976 and 3,145,464 bytes, the latter 264 bytes below 3 MiB); no examples were truncated. The four-domain projection accounts for 4,193,952 bytes and returned handler_discovery_limit without a partial listing. The directory still listed all four routes, exact-target full discovery worked, and the selected handler answered a real call. These numbers are the candidate's conservative descriptor accounting, not measured wire lengths.
+
+- Linux: `6e25e320bbd4e89468980ccdee3a2556569c421b6d1d064b464d20e34c85fc53` / `e67baed58535c4d0c900cc403ec8bc2c1e579175c433111289fae189c2b22220`
+- Windows: `94891eb935aa1bbac91667b7a6303c5e69649780450ed0268a9649bede7cfa87` / `d19eb40e300ef38e5e0416b6a172d29b3cfb4f7c5ec6075809617f00999400df`

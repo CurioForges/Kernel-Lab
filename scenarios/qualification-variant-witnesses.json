@@ -1190,6 +1190,39 @@
           "a1d05f2181b141b40117b037a0564b75a501b427789cc0c918587742aa326dbf"
         ]
       }
+    },
+    {
+      "batch": 87,
+      "module": "handler_discovery_response_budget",
+      "tested_commit": "785999df9ece49d40f091792701d56e2debfed3a",
+      "tested_tree": "9af967827a972e54469bdf605e34dd855f01b707",
+      "variants": {
+        "B10.03": [
+          {
+            "response_bytes": "below_3MiB",
+            "followup": "narrow_filter"
+          },
+          {
+            "response_bytes": "near_3MiB",
+            "followup": "narrow_filter"
+          },
+          {
+            "response_bytes": "above_3MiB",
+            "followup": "narrow_filter"
+          }
+        ]
+      },
+      "limits": "One bounded native sample of the conservative full business discovery budget. These sizes are accounting estimates from complete published descriptors, not IPC frame lengths. No exact-at-limit case, alternative projection boundary, saturation or throughput claim.",
+      "runs": {
+        "linux": [
+          "6e25e320bbd4e89468980ccdee3a2556569c421b6d1d064b464d20e34c85fc53",
+          "e67baed58535c4d0c900cc403ec8bc2c1e579175c433111289fae189c2b22220"
+        ],
+        "windows": [
+          "94891eb935aa1bbac91667b7a6303c5e69649780450ed0268a9649bede7cfa87",
+          "d19eb40e300ef38e5e0416b6a172d29b3cfb4f7c5ec6075809617f00999400df"
+        ]
+      }
     }
   ]
 }
