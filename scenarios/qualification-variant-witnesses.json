@@ -1899,6 +1899,43 @@
           "1ce0a109dd3d1983c77d2ae4f4684aeb615ce516a2f58de3df527ecf130c7f74"
         ]
       }
+    },
+    {
+      "batch": 108,
+      "module": "sdk_pair_routing",
+      "tested_commit": "c9c68dd04dcf569dcb4f961c1fb6719db97c8f09",
+      "tested_tree": "e1bcef50a14552e32764ae19d68f2843b01f8264",
+      "variants": {
+        "L01.01": [
+          {
+            "issuer": "python",
+            "receiver": "python"
+          },
+          {
+            "issuer": "python",
+            "receiver": "node"
+          },
+          {
+            "issuer": "node",
+            "receiver": "python"
+          },
+          {
+            "issuer": "node",
+            "receiver": "node"
+          }
+        ]
+      },
+      "limits": "One successful single-target Durable request per pair per platform on the frozen candidate; no fanout, failure equivalence, complete normalization, non-Durable or Rust pair coverage.",
+      "runs": {
+        "linux": [
+          "ae28f65a7deaf369ffc60e2bb8ecf8e7c0188649c19689261b0124d41ff06da1",
+          "f92933ff16f23643aa5a05848c25c6f50949eb26f225cc2f03d28ec5de3a83f4"
+        ],
+        "windows": [
+          "2e12c128e3db2d56ea11160996b55a4bdbc72d45c14bb52d6a69a4672968654e",
+          "e6154badb16f59c0b04ef9ffa3ae1d588ec9d2fb0e3ed510116c1a954d58f08a"
+        ]
+      }
     }
   ]
 }

@@ -516,3 +516,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 5fbde24ba325
 
 - Linux: `a28b6416963339f5845d857d46873f6d9a7436d5e1b479cf319a19bc45aa35ac` / `f2b5b4afea7a86761e32eaf949a39a329ad648764d4656539b70ae22d79ddf9c`
 - Windows: `635b80cf86b86601ca34a0e6b453aa3ee92f4bb78f8b49574489cad4323bcdff` / `1ce0a109dd3d1983c77d2ae4f4684aeb615ce516a2f58de3df527ecf130c7f74`
+
+## Batch 108: Native Python/Node SDK route and return correlation (L01.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Windows test c9c68dd04dcf569dcb4f961c1fb6719db97c8f09; Linux patch application 99ca2aed4fd085b83ca9cb7268e6516417f9e982; shared tree e1bcef50a14552e32764ae19d68f2843b01f8264 and nine identical source digests. Python-to-Python and Node-to-Node serve as controls alongside Python-to-Node and Node-to-Python. Each pair used one successful single-target Durable call on each host. Sent ID, terminal receipt and independent receiver entry/effect records match, no other receiver executes, and each message has one matching completed audit with neither live nor outbox residue. Null, false, zero, and nested Unicode survive the round trip. The frozen Node entry digest is identical on both hosts (Node v22.22.1 Linux and v24.13.0 Windows). This is four of nine pairs; Rust pairs, fanout, failure equivalence, non-Durable and broad semantic normalization are not claimed.
+
+- Linux: `ae28f65a7deaf369ffc60e2bb8ecf8e7c0188649c19689261b0124d41ff06da1` / `f92933ff16f23643aa5a05848c25c6f50949eb26f225cc2f03d28ec5de3a83f4`
+- Windows: `2e12c128e3db2d56ea11160996b55a4bdbc72d45c14bb52d6a69a4672968654e` / `e6154badb16f59c0b04ef9ffa3ae1d588ec9d2fb0e3ed510116c1a954d58f08a`
