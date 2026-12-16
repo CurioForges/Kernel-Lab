@@ -10,7 +10,7 @@ from scenarios.recovery_fixture import state
 
 CASE = {
     "id": "delivery_policy_trajectories", "title": "SDK delivery stages, execution and persistence by policy",
-    "families": ["C01"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["C01", "L01"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/delivery_policy_probe.py", "oracles/ledger.py",
                 "scenarios/recovery_fixture.py"],
 }
@@ -96,6 +96,8 @@ def run(lab):
             for field in ("target", "seq", "logical_id"):
                 values = {r[field] for r in seen}
                 assert len(values) == 1 and None not in values, seen
+            expected_target = "missing.work" if outcome == "absent" else "target.work"
+            assert all(r["target"] == expected_target for r in seen), seen
             assert seen[-1]["data"] == result["data"], (seen, result)
             if outcome == "success":
                 assert result["data"] == {"marker": label}
@@ -108,7 +110,11 @@ def run(lab):
                 assert json.loads(stored["audit"][0][1]) == result["data"], stored
             else:
                 assert not stored["audit"], stored
-            checks[label] = {"stages": stages, "message_id": mid, "audit": bool(stored["audit"])}
+            checks[label] = {
+                "stages": stages, "message_id": mid, "logical_id": seen[-1]["logical_id"],
+                "target": expected_target, "result": result["data"],
+                "executed": outcome != "absent", "audit": bool(stored["audit"]),
+            }
             lab.save(lab.root / "delivery-policy-checks.json", checks)
     assert records("entries") == records("effects") == expected_execution
     observed = records("observed")

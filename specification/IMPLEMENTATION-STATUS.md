@@ -6,8 +6,8 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 
 - Required families: 136
 - Discovered executable modules: 110
-- Families with partial samples: 97
-- Families without any executable sample: 39
+- Families with partial samples: 98
+- Families without any executable sample: 38
 - Families with complete qualification: 0
 
 | Family | Implementation | Executable modules | Required scenario |
@@ -129,7 +129,7 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 | K08 | PARTIAL | [invalid_attach](../scenarios/cases/invalid_attach.py) | Control Pipe 4 MiB 界值、坏 JSON、无换行超限、未知 op、错误 spec/ID |
 | K09 | PARTIAL | [cli_business_waiter_disconnect](../scenarios/cases/cli_business_waiter_disconnect.py) | 业务 CLI/HTTP 调用（按当前发布版启用方式），非法目标/类型/请求/结果，客户端中途断开 |
 | K10 | PARTIAL | [cli_instance_selectors](../scenarios/cases/cli_instance_selectors.py), [rolling_generation_contracts](../scenarios/cases/rolling_generation_contracts.py) | 多实例 CLI、实例 DB/config 错误、控制端点不存在；并发 update 及查询 |
-| L01 | UNIMPLEMENTED | — | 3×3 SDK 源→目标组合，正常、扇出、失败与三投递策略 |
+| L01 | PARTIAL | [delivery_policy_trajectories](../scenarios/cases/delivery_policy_trajectories.py) | 3×3 SDK 源→目标组合，正常、扇出、失败与三投递策略 |
 | L02 | PARTIAL | [python_result_slots](../scenarios/cases/python_result_slots.py) | 本地 timeout/cancel：尚未提交、提交后未获 ID、已获 ID、终态前后 |
 | L03 | PARTIAL | [python_result_slots](../scenarios/cases/python_result_slots.py) | request 自有结果槽与 send/wait 已知 ID；并发等待、超时后再等、forget、消费失败终态 |
 | L04 | UNIMPLEMENTED | — | 初始回执迟到、孤儿关联 4096 前后、未匹配回执、未知状态、坏帧 |
