@@ -12,7 +12,7 @@ from scenarios.common import require
 
 CASE = {
     "id": "managed_port_identity", "title": "Two domains expose independent managed TCP ports",
-    "families": ["K01"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["K01", "K02"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/port_fixture.py", "scenarios/common.py",
                 "scenarios/cases/delivery_policy_trajectories.py"],
 }
@@ -46,7 +46,7 @@ def run(lab):
         if row["status"] != "Active":
             return None
         assert row["domain_id"] == role
-        return row["process"]["active_managed_ports"]
+        return row["process"]
 
     def port(address):
         host, sep, value = address.partition(":")
@@ -64,9 +64,16 @@ def run(lab):
             for sock in slots:
                 sock.close()
             attach(role, endpoints)
-            rows = wait_for(lambda: topology(role), role + " active managed endpoints")
+            process = wait_for(lambda: topology(role), role + " active managed endpoints")
+            rows = process["active_managed_ports"]
             assert len(rows) == 2 and {r["name"] for r in rows} == set(names)
             configured = dict(zip(names, endpoints, strict=True))
+            declared = process["ports"]
+            assert len(declared) == len(configured)
+            expected = {k: f"127.0.0.1:{p}" for k, p in configured.items()}
+            assert {binding["name"]: binding["listen"] for binding in declared} == expected
+            assert {binding["name"]: binding["service_listen"] for binding in rows} == expected
+            assert not {binding["internal_bind"] for binding in rows} & set(expected.values())
             for r in rows:
                 key = (role, r["name"])
                 assert port(r["service_listen"]) == configured[r["name"]]
@@ -95,4 +102,6 @@ def run(lab):
         total = sum(work.result() for work in calls)
     return {"domains": len(roles), "bindings_per_domain": len(names),
             "actual_public_tcp_connections": 16, "actual_loopback_backend_connections": 16,
-            "unique_endpoints": 8, "verified_payload_bytes": total}
+            "unique_endpoints": 8, "verified_payload_bytes": total,
+            "declared_and_active_service_addresses_match_spec": True,
+            "backend_addresses_are_distinct_diagnostic_fields": True}
