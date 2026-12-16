@@ -45,6 +45,14 @@ def handle(name):
                 if size > 4096:
                     return
                 body = await reader.readexactly(size)
+                if generation == "gated" and body == b"lab-hold-single-response":
+                    Path("held-tcp-request").touch(exist_ok=False)
+                    for _ in range(800):
+                        if Path("release-tcp-response").exists():
+                            break
+                        await asyncio.sleep(.01)
+                    else:
+                        raise RuntimeError("Lab TCP response gate was not released")
                 host, port = writer.get_extra_info("sockname")
                 header = json.dumps({"binding": name, "host": host, "port": port,
                                      "generation": generation, "connection": connection}).encode("ascii")
