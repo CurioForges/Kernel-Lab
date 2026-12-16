@@ -80,3 +80,21 @@
 
 - Linux：`88eac037a07f429245a293e06b00f002000951c6a4d4073dd89d4ae14b01c1fd` / `050650fbde01237b7b3c38f8aa440af1374a865f452ff747beed55004d2eb233`
 - Windows：`e4defa1d039a94dd533d01e51ac5651faa36bce11c55a73f1b1e620815c4dc95` / `b51161779b47c9c3b4d403376db69267c1b76d9601a4f36f450dde3f55bbfa5f`
+
+## 第 58 批：Started 强制退出后，两次重启保留终态审计
+
+复用 `crash`，原生 Linux x64（SIGKILL）和 Windows x64（TerminateProcess）各 PASS。测试提交 `73b866b0b0ed3b1760632b391cb766297af8e254`，两端测试源树 `6ed6409d0a33ba0264a6846fe5d25eea389fc34a` 与十项源指纹一致，候选不变。
+
+| 原子要求 | 双平台实测范围 |
+|---|---|
+| D08.01 | 独立记录看见目标处理器进入，按同一消息 ID 查到 Started 与真实 outbox 行，再强制终止实验内核。 |
+| D08.02 | 第一次、第二次重启分别验证旧 outbox 已清、旧处理器进入总计一次、新请求能完成。 |
+| D08.04 | 旧已完成消息原始审计状态与载荷在两次重启均不变；旧在途消息第一次被审计为 execution_failed / unknown，第二次原样保留。 |
+| D05.02 | 仅覆盖处理器已进入、等候期间内核退出的恢复归因及无重新进入；没有独立业务副作用记录。 |
+
+未模拟 D08.03 的半残孤立投递，不把已完成的正常审计保留当作 CP06/CP07 提交边界或历史公开接口验证。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`432ba2b552c21280d5f457abb5be5aec14558def88e3fb5ff12a4fa522cee1fb` / `5099281563ba9387a5713e81ecfddb5d95f9e90ac1648ac67e8f4ba55631e5cf`
+- Windows：`a2dd88b2b937c62b510717a6b6b3365832ae819f7b319945992e5a6d20be106f` / `8621da6b0c7068a44b6a8616f424128928ed49b12f2785f75d5f5aabb3545464`
