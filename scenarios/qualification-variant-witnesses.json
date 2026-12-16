@@ -1136,6 +1136,31 @@
           "55a3c984974b350f4591d28e730aa4c2d30f8bb628d14387ddbca284df363f76"
         ]
       }
+    },
+    {
+      "batch": 85,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "cc4a243590e1f1eee45561f9531f8627c41b93cd",
+      "tested_tree": "3ce63f515accc9c7bc269752078713c50c63c313",
+      "variants": {
+        "A05.03": [
+          {
+            "transition": "rolling_cutover",
+            "old_task": "prebound_inflight"
+          }
+        ]
+      },
+      "limits": "Reuse of the existing B08 case, not a second test mechanism. Old request was durably Started before update, a new-generation handler ran and released the old request, and the old message ID completed with the old schema and its own single durable audit row. No retired endpoint revocation, duplicate attach, or endpoint uniqueness claim.",
+      "runs": {
+        "linux": [
+          "ea61406c922290c98d0fed7fa40c791cbbbec7942c868e8c7644b49f0597bdcb",
+          "63587d4e23c06f7726108eee469de9790b6c3e0833863e45861b8a1d84034c15"
+        ],
+        "windows": [
+          "4d7348bac77f88457d214d474705e1869249df86e7353e120176a62102129b25",
+          "ffce2fa4fc1eb0b323da02f9193a025d2b82360a310573ab96f4480c142365af"
+        ]
+      }
     }
   ]
 }

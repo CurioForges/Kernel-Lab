@@ -351,3 +351,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `6cb9c7ce505
 
 - Linux: `0717df1d45216e460e380e9b03ef8e1c32f2cb940e6c3d32366c0aa7d810da50` / `da82a0388d298d26149e0a692fae46a322a26b8e62af5e33ee0d919c29f47abd`
 - Windows: `9e20794fcf358cf3ec1f3adfe8120d209f886315a0fb6ba4e5e1a20844168dcf` / `55a3c984974b350f4591d28e730aa4c2d30f8bb628d14387ddbca284df363f76`
+
+## Batch 85: prebound request across rolling cutover (A05.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `cc4a243590e1f1eee45561f9531f8627c41b93cd` (Windows), `53d45f8d8962e20de5b982ded2b52013be725cf1` (Linux patch application), shared tree `3ce63f515accc9c7bc269752078713c50c63c313`; seven source digests match. The existing B08 case was reused without changing its assertions. The held request reached durable Started before the update. Before candidate Ready, the new schema was rejected and a separate old-schema request succeeded. After Ready, the new handler executed and released the original request, which completed under the old schema and original message ID. Each of the three successful calls had its expected generation, a single effect, and its own durable terminal row. This maps only the prebound in-flight cutover variant: it does not establish retired endpoint revocation, duplicate attach behavior, or endpoint uniqueness.
+
+- Linux: `ea61406c922290c98d0fed7fa40c791cbbbec7942c868e8c7644b49f0597bdcb` / `63587d4e23c06f7726108eee469de9790b6c3e0833863e45861b8a1d84034c15`
+- Windows: `4d7348bac77f88457d214d474705e1869249df86e7353e120176a62102129b25` / `ffce2fa4fc1eb0b323da02f9193a025d2b82360a310573ab96f4480c142365af`
