@@ -49,13 +49,15 @@ if role in {"early", "late"}:
             out.write(json.dumps({"target": row.get("target"), "status": row.get("status"),
                                   "message_id": row.get("message_id")}) + "\n")
 
-    async def toggle(enable):
+    async def toggle(enable, kind=None):
+        actions = STREAMS if kind is None else (kind,)
+        assert all(action in STREAMS for action in actions)
         key = "subscribe_" if enable else "unsubscribe_"
-        return [await getattr(domain, key + kind)() for kind in STREAMS]
+        return [await getattr(domain, key + action)() for action in actions]
 
     @domain.handler("toggle", contract("Toggle"))
     async def change(msg):
-        return {"receipts": await toggle(msg.data["enabled"])}
+        return {"receipts": await toggle(msg.data["enabled"], msg.data.get("stream"))}
 
     async def start():
         if role == "early":
