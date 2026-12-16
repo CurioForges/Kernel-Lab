@@ -1010,6 +1010,36 @@
           "f9e0df6a519d16d1dfd7e918a01c0fc138ba204dcee2a1bbf297f85de95c29eb"
         ]
       }
+    },
+    {
+      "batch": 81,
+      "module": "python_sync_callback_slow",
+      "tested_commit": "4c12e963c5c99b20897c61f426fbda6df8f91e1b",
+      "tested_tree": "72b1dad4d0c9c8b05103ec677bb786fe33b4b087",
+      "variants": {
+        "L07.01": [
+          {
+            "callback": "slow",
+            "sdk": "python"
+          }
+        ],
+        "L07.03": [
+          {
+            "condition": "slow_callback"
+          }
+        ]
+      },
+      "limits": "One bounded, genuinely synchronous Python log callback held at a file gate. Independent peer and producer progress while subject is blocked; subject catches up in order after release, then deliberate cancel and resubscribe with independent log history. No same-process progress while blocked, arbitrary load, async behavior, retry or generic replay guarantee.",
+      "runs": {
+        "linux": [
+          "19f49b3ebe674af990ad6aaa3756cc4fb530a04ae8ac961d8f7e10f112dc7063",
+          "f43edf86c1ec0bd055f216285c12998adb9bfb09cc60a81aea2447af02c00315"
+        ],
+        "windows": [
+          "faf4ffd72d1e7a2fbdc05bf96fced1aa64dc435336f9a5a832312f89ea37d9db",
+          "b4f510956cd7e1d859620e9fbad86c86a8566327b230bbf6f7040f564e7f3d28"
+        ]
+      }
     }
   ]
 }

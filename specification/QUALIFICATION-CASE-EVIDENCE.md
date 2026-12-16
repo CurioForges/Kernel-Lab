@@ -323,3 +323,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `42fbb27fbbd
 
 - Linux: `4e3c747f8d4e52fc89bd6e772877e48474f263552212c39f8ec1ecaea7ce2d4f` / `a64a2da584049099692e3005bf84b31d5aecb2d1402e6921618fd2a03c05e4be`
 - Windows: `c8ed49ca45c07be3e2c4a0cf9389cdbf74aa0310d836a53f1c5cc717a6b919fc` / `f9e0df6a519d16d1dfd7e918a01c0fc138ba204dcee2a1bbf297f85de95c29eb`
+
+## Batch 81: slow synchronous Python callback (L07.01/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test commit 4c12e963c5c99b20897c61f426fbda6df8f91e1b (Windows), 4d37748bd0d0017bca4cbe33261eec757139c607 (Linux patch application), tree 72b1dad4d0c9c8b05103ec677bb786fe33b4b087. Seven case-source digests match. An actual synchronous callback acknowledged entry and then waited for a test-owned file gate, without yielding to its SDK event loop. While gated, an independent subscriber received the same event and a subsequent event, and the producer handled another successful business call. Release let the blocked callback finish once and the subject caught up in order. Canceling the subscription excluded one newly emitted event on the subject but not the control; resubscribing restored new delivery. Five distinct SQLite log rows independently corroborated the sends. This is not evidence of progress inside the blocked SDK, async callback behavior, high-load capacity, callback retry or guaranteed replay.
+
+- Linux: `19f49b3ebe674af990ad6aaa3756cc4fb530a04ae8ac961d8f7e10f112dc7063` / `f43edf86c1ec0bd055f216285c12998adb9bfb09cc60a81aea2447af02c00315`
+- Windows: `faf4ffd72d1e7a2fbdc05bf96fced1aa64dc435336f9a5a832312f89ea37d9db` / `b4f510956cd7e1d859620e9fbad86c86a8566327b230bbf6f7040f564e7f3d28`
