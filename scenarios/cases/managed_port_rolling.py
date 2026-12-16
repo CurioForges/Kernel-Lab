@@ -6,6 +6,7 @@ import socket
 import struct
 import subprocess
 import sys
+import time
 
 from scenarios.cases.delivery_policy_trajectories import wait_for
 from scenarios.common import require
@@ -18,7 +19,7 @@ CASE = {
 }
 
 
-def run(lab):
+def run(lab, verify_drain=None):
     script = Path(__file__).resolve().parents[2] / "domains/python/rolling_port_fixture.py"
     role = "rollingservice"
     names = ("primary", "secondary")
@@ -115,11 +116,21 @@ def run(lab):
             public_checks("during", "old", old)
             gate = lab.root / "release-ready"
             assert not gate.exists() and topology() == old
+            released_at = time.monotonic()
             gate.touch(exist_ok=False)
             out, err = proc.communicate(timeout=6)
+            returned_at = time.monotonic()
             assert proc.returncode == 0, (out, err)
             wait_for(lambda: topology() == new, "actual replacement topology", seconds=4)
             public_checks("after_update", "new", new)
+            if verify_drain is not None:
+                def fresh_after_close():
+                    assert topology() == new
+                    for k in names:
+                        fresh(public[k], k, "new", new, "after_retirement")
+                phases["drain"] = verify_drain(released_at, returned_at, existing, names,
+                                               lambda: public_checks("near_budget", "new", new),
+                                               fresh_after_close)
         finally:
             if proc.poll() is None:
                 proc.kill()
