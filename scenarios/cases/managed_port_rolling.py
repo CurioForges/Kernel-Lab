@@ -19,7 +19,7 @@ CASE = {
 }
 
 
-def run(lab, verify_drain=None, *, exit_before_ready=False):
+def run(lab, verify_drain=None, *, exit_before_ready=False, verify_binding_changes=False):
     script = Path(__file__).resolve().parents[2] / "domains/python/rolling_port_fixture.py"
     role = "rollingservice"
     names = ("primary", "secondary")
@@ -35,20 +35,25 @@ def run(lab, verify_drain=None, *, exit_before_ready=False):
     lab.names.add("inspector")
     wait_for(lambda: lab.ctl("handlers", "--target", "inspector.topology", "--json")[1]
              .get("data", {}).get("count"), "independent topology reader")
-    with socket.socket() as a, socket.socket() as b:
-        for sock in (a, b):
+    with socket.socket() as a, socket.socket() as b, socket.socket() as spare:
+        for sock in (a, b, spare):
             sock.bind(("127.0.0.1", 0))
         public = {name: sock.getsockname()[1] for name, sock in zip(names, (a, b), strict=True)}
+        unused = spare.getsockname()[1]
     ports = [{"name": k, "listen": f"127.0.0.1:{v}"} for k, v in public.items()]
     assert lab.ctl("attach", "--spec", spec(role, "old", ports))[0] == 0
     lab.names.add(role)
 
     old_identity = None
 
-    def topology():
-        nonlocal old_identity
+    def assembly():
         row = require(lab.call("inspector.topology", "Topology", {"domain": role}), "completed")["data"]
         assert row["domain_id"] == role
+        return row
+
+    def topology():
+        nonlocal old_identity
+        row = assembly()
         if exit_before_ready and row["process"]["active_managed_ports"]:
             identity = (row["instance_id"], row["process"]["pid"])
             assert row["status"] == "Active" and all(isinstance(n, int) and n > 0 for n in identity)
@@ -109,6 +114,42 @@ def run(lab, verify_drain=None, *, exit_before_ready=False):
             phases[phase] = {"fresh": generation, "preexisting": "old", "ports": len(names)}
 
         public_checks("before", "old", old)
+        rejected = {}
+        if verify_binding_changes:
+            def active_identity():
+                row = assembly()
+                assert row["status"] == "Active"
+                values = (row["instance_id"], row["process"]["pid"])
+                assert all(type(n) is int and n > 0 for n in values)
+                return values
+
+            def unused_listener():
+                # A timeout is not evidence of an unbound listener.
+                try:
+                    with socket.create_connection(("127.0.0.1", unused), timeout=3):
+                        raise AssertionError("unconfigured public endpoint accepted a real connection")
+                except ConnectionRefusedError:
+                    pass
+
+            assert unused not in set(old.values()) | set(public.values())
+            original_identity = active_identity()
+            unused_listener()
+            moved = {"name": names[1], "listen": f"127.0.0.1:{unused}"}
+            for variant, bindings in (
+                ("live_add", [*ports, {**moved, "name": "third"}]),
+                ("live_remove", ports[:1]),
+                ("live_change", [ports[0], moved]),
+            ):
+                rc, reply = lab.ctl("update", role, "--spec", spec(role, variant, bindings))
+                assert rc != 0 and reply.get("error") == "update_failed", (variant, reply)
+                cause = "public binding changes require host binding migration; existing process retained"
+                assert cause in json.dumps(reply), (variant, reply)
+                assert active_identity() == original_identity and topology() == old
+                public_checks(variant, "old", old)
+                unused_listener()
+                rejected[variant] = {"error": reply["error"], "cause": cause, "same_pid_and_instance": True,
+                                     "original_tcp_echo_and_socket_ids": True, "unused_listener_refused": True}
+
         new_spec = spec(role, "new", ports)
         proc = subprocess.Popen([str(lab.args.kernel), "control", "update", role, "--spec", new_spec,
                                  "--pipe", lab.pipe], cwd=lab.root, env=lab.env,
@@ -153,6 +194,12 @@ def run(lab, verify_drain=None, *, exit_before_ready=False):
             assert proc.returncode == 0, (out, err)
             wait_for(lambda: topology() == new, "actual replacement topology", seconds=4)
             public_checks("after_update", "new", new)
+            if verify_binding_changes:
+                new_identity = active_identity()
+                assert all(a != b for a, b in zip(new_identity, original_identity, strict=True))
+                unused_listener()
+                return {"rejections": rejected, "phases": phases, "unchanged_bindings_positive_control": True,
+                        "new_pid_and_instance": True, "candidate_loopback_controls": 2}
             if verify_drain is not None:
                 def fresh_after_close():
                     assert topology() == new
