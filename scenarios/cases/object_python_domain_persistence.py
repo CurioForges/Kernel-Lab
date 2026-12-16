@@ -16,6 +16,10 @@ CASE = {
 
 
 def run(lab):
+    return measure(lab)
+
+
+def measure(lab, *, restart_kernel=None):
     import psutil
 
     owner = "objectnames"
@@ -78,13 +82,29 @@ def run(lab):
     require(lab.call(owner + ".inspect", "ObjectInspect", {"name": "plain.bin"}), "target_invalid")
     assert index() == baseline
     detached = actual_files(index())
+    shutdown = None
+    if restart_kernel is not None:
+        old_kernel = lab.p
+        db_path = lab.db.resolve(strict=True)
+        old_root = root.resolve(strict=True)
+        method = restart_kernel(lab, "after committed C4 writes and explicit domain detach")
+        assert old_kernel.returncode is not None and old_kernel.returncode != 0
+        assert index() == baseline and actual_files(index()) == before
+        lab.start()
+        assert lab.p is not old_kernel and lab.p.poll() is None and not domains()
+        assert lab.db.resolve(strict=True) == db_path and root.resolve(strict=True) == old_root
+        assert index() == baseline and actual_files(index()) == before
+        shutdown = {"method": method, "exit": old_kernel.returncode, "old_pid": old_kernel.pid,
+                    "new_pid": lab.p.pid, "same_paths": True, "empty_boot": True}
     new_instance, new_process = attach()
-    assert new_instance > old_instance and new_process.is_running() and not old_process.is_running()
+    if restart_kernel is None:
+        assert new_instance > old_instance
+    assert new_process.is_running() and not old_process.is_running()
     observed = {name: require(lab.call(owner + ".inspect", "ObjectInspect", {"name": name}),
                              "completed")["data"] for name in files}
     assert observed == expected
     assert index() == baseline
-    return {"instances": [old_instance, new_instance], "domain_pids": [old_process.pid, new_process.pid],
+    return {"kernel_restart": shutdown, "instances": [old_instance, new_instance], "domain_pids": [old_process.pid, new_process.pid],
             "detached_routes": [], "removed_process_exited": True,
             "physical_sha256": {"before": before, "detached": detached, "reattached": actual_files(index())},
             "cold_sdk_reads": observed, "original_index_identities_retained": True}
