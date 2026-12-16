@@ -243,6 +243,67 @@
           "f2460f78112e20dadc3ece3aac7bfd0b5632ddde544e303f47b85f4f0a316c16"
         ]
       }
+    },
+    {
+      "batch": 63,
+      "module": "log_history_row_limit",
+      "tested_commit": "dd8bb2d4384affa61ba96bac3fd42427cece134c",
+      "tested_tree": "ccc8d963db1bb8e39ff260d140862e7271bf682d",
+      "variants": {
+        "H05.01": [
+          {
+            "limit": "0",
+            "cursor": "before_id",
+            "payload": "small"
+          },
+          {
+            "limit": "0",
+            "cursor": "initial",
+            "payload": "small"
+          },
+          {
+            "limit": "1",
+            "cursor": "before_id",
+            "payload": "small"
+          },
+          {
+            "limit": "1",
+            "cursor": "initial",
+            "payload": "small"
+          },
+          {
+            "limit": "2000",
+            "cursor": "before_id",
+            "payload": "small"
+          },
+          {
+            "limit": "2000",
+            "cursor": "initial",
+            "payload": "small"
+          },
+          {
+            "limit": "2001",
+            "cursor": "before_id",
+            "payload": "small"
+          },
+          {
+            "limit": "2001",
+            "cursor": "initial",
+            "payload": "small"
+          }
+        ]
+      },
+      "limits": "Python SDK, short logs, no page-byte or filter-change qualification.",
+      "runs": {
+        "linux": [
+          "089ed388ccdc6d28424cd07a04722469e9f46e4599baf03f31c5a8b9088a5401",
+          "72126eef2b97c0821ece635a0ad8a98c73708287fc33505a3868814d4078d6be"
+        ],
+        "windows": [
+          "49e92b16dac3c6deb8976aa073004b99d438a516ca7670735104d9e079ba8f53",
+          "5173ac438487a6d9836a74f839c0a6e1491adde08be3230e7163971ac77723bb"
+        ]
+      }
     }
   ]
 }

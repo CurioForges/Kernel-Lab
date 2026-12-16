@@ -2,7 +2,7 @@
 
 本页是公开的脱敏索引摘要，不是原始证据，也不替代验收判决。计划以 [清单](QUALIFICATION-CASE-MATRIX.md) 为准。当前只回填已逐项复核的变体；旧模块还有未复核候选。**一行 PASS 只适用于表内变体，不能标记整条要求或整族通过。**
 
-For incremental machine-readable links (currently batches 56–58 and 60–62), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
+For incremental machine-readable links (currently batches 56–58 and 60–63), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
 
 ## 已复核
 
@@ -139,3 +139,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`b9b27af37c82501a92eedf0835d86577b51f5dae8e8b182aa5735c780a5a1c04` / `0634f4150dd482733a2ec34046eb6f753d7450114cd5939d58154396232d69aa`
 - Windows：`ed6adacbf8a94259561f64cd2d5d9080a404ebbb505284bdcdc48a6099d41f28` / `f2460f78112e20dadc3ece3aac7bfd0b5632ddde544e303f47b85f4f0a316c16`
+
+## 第 63 批：日志历史的独立行数边界（H05.01）
+
+原生 Linux x64、Windows x64 正式复测各 PASS。测试提交 `dd8bb2d4384affa61ba96bac3fd42427cece134c`，两端测试源树 `ccc8d963db1bb8e39ff260d140862e7271bf682d` 和源码指纹一致，候选不变。保留首次失败：测试把错误类别误当成内层错误码；更正断言以匹配公开的参数拒绝行为，不修改产品。
+
+实际写入 2003 条短日志，独立 SQLite 证实每条已导入。首页和带排他 before_id 的页各查 0、1、2000、2001：0 返回 contract_invalid / invalid_log_query，1 返回一条，2000 与 2001 均返回 2000 条。续页按独立 SQL 的降序 ID 逐条核对，未重复或漏掉边界；最大 SDK 页的紧凑 JSON 约 0.5 MB，明显未触及 2 MiB，不能把本批当作字节门槛验收。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`089ed388ccdc6d28424cd07a04722469e9f46e4599baf03f31c5a8b9088a5401` / `72126eef2b97c0821ece635a0ad8a98c73708287fc33505a3868814d4078d6be`
+- Windows：`49e92b16dac3c6deb8976aa073004b99d438a516ca7670735104d9e079ba8f53` / `5173ac438487a6d9836a74f839c0a6e1491adde08be3230e7163971ac77723bb`
