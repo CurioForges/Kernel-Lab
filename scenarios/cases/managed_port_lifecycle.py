@@ -77,6 +77,9 @@ def run(lab):
 
     attach("manager", "lifecycle_action_probe.py")
     attach("inspector", "rolling_port_fixture.py", ["inspector", "observer"])
+    for route in ("inspector.topology", "manager.action"):
+        wait_for(lambda: lab.ctl("handlers", "--target", route, "--json")[1]
+                 .get("data", {}).get("count"), route)
     with ExitStack() as stack:
         public = {}
         for k in names:
@@ -136,7 +139,8 @@ def run(lab):
                 peer, _ = independent.accept()
                 with peer:
                     client.sendall(b"lab")
-                    assert peer.makefile("rb").read(3) == b"lab"
+                    with peer.makefile("rb") as received:
+                        assert received.read(3) == b"lab"
                     client.shutdown(socket.SHUT_WR)
                     assert peer.recv(1) == b""
     attach("freshworker", "rolling_port_fixture.py", ["freshworker", "freshworker"], ports)
