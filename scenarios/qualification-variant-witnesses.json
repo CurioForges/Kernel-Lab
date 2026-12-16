@@ -404,6 +404,36 @@
           "e6fc1f5658d8fe43ccf8a349d0535f53f0a817db61ee5303e800e8a61f4a5c00"
         ]
       }
+    },
+    {
+      "batch": 67,
+      "module": "progress_business_outcome",
+      "tested_commit": "42f47a906bfef49083d45173ec4b9410731216dd",
+      "tested_tree": "7d5b7d0862985760dd8a2406688f57d8a3d11406",
+      "variants": {
+        "H06.06": [
+          {
+            "observer": "persistent_log"
+          },
+          {
+            "observer": "active_query"
+          },
+          {
+            "observer": "terminal_message_status"
+          }
+        ]
+      },
+      "limits": "Python SDK. Positive live and active controls, then completed progress with business refusal and failed progress with business success. No terminal inference from the observer alone.",
+      "runs": {
+        "linux": [
+          "39c4a1ddd51e6f298685ccd74c0c8a227cfe4ef527d5aea04e8600e172f478b9",
+          "f379e40d1175e38afe3a3b70511b1420f66087b7381749734d397a2f61575595"
+        ],
+        "windows": [
+          "83dd362695c2ba59320dd00ec0e0035f29d7803a7289d5f0af591d127664436b",
+          "7945123a49d00b46415e3039447316d9ecc263a71e3a5cbaf8ce10dc4357a4d4"
+        ]
+      }
     }
   ]
 }

@@ -183,3 +183,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`4cceb1256237318c4384a77bf4c27b4ffef5dea59e2ee17132b948451bbe6bb1` / `6e5bda0b7015ea6d1a16a023cf90bdaa6b5bc9be758cfba22ee7b1a9847055c9`
 - Windows：`2f26b7fa743805801cebce5323b2dfa171b8c5ffbf0542983fb259b792db45fe` / `e6fc1f5658d8fe43ccf8a349d0535f53f0a817db61ee5303e800e8a61f4a5c00`
+
+## 第 67 批：进度终态不等于业务结果（H06.06）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `42f47a906bfef49083d45173ec4b9410731216dd` / tree `7d5b7d0862985760dd8a2406688f57d8a3d11406`；两端八个测试源码指纹一致。
+
+两端各跑两次门控请求。先确认进行中事件确实出现在实时订阅与活动快照；释放第一道门后，明确收到 `completed` 或 `failed` 进度，活动记录已移除，但按同一消息 ID 独立查询 SQLite，业务仍在 `started`，没有终态审计，调用也未结束。释放业务门后，`completed` 进度对应业务拒绝、`failed` 进度对应业务成功；公开回执与同一 ID 的唯一持久审计在状态和载荷上都一致。独立检查没有进度条目进入持久日志。此用例验证两套事实的边界，不把订阅当账本或进度当成功。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`39c4a1ddd51e6f298685ccd74c0c8a227cfe4ef527d5aea04e8600e172f478b9` / `f379e40d1175e38afe3a3b70511b1420f66087b7381749734d397a2f61575595`
+- Windows：`83dd362695c2ba59320dd00ec0e0035f29d7803a7289d5f0af591d127664436b` / `7945123a49d00b46415e3039447316d9ecc263a71e3a5cbaf8ce10dc4357a4d4`
