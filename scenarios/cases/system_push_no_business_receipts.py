@@ -1,5 +1,6 @@
 """An observing connection receives real system pushes without business receipts."""
 from collections import Counter
+import json
 from pathlib import Path
 import sys
 
@@ -41,16 +42,29 @@ def run(lab):
         except ValueError:
             return []
 
-    def positive(label):
-        reply = require(lab.call("watch.control", "Control", {"marker": label}), "completed")["data"]
-        assert reply["payload"] == {"marker": label, "kind": "LogEvent"}
-        assert query(lab.db, "SELECT status FROM audit WHERE message_id=?", (reply["id"],)) == [("completed",)]
-        return reply["id"]
+    controls = {}
+    expected_exec = []
 
-    before = positive("positive-before")
+    def positive(label, kind):
+        receipt = require(lab.call("watch.control", "Control", {"marker": label, "kind": kind}), "completed")["data"]
+        mid, payload = receipt["id"], receipt["payload"]
+        assert mid not in controls and payload == {"marker": label, "kind": kind}
+        rows = query(lab.db, "SELECT logical_id,seq,source_domain,target,message_type,policy,status,data "
+                            "FROM audit WHERE message_id=?", (mid,))
+        assert len(rows) == 1, (kind, rows)
+        logical, seq, source, target, recorded_kind, policy, status, data = rows[0]
+        assert (source, target, recorded_kind, policy, status, json.loads(data)) == (
+            "watch", "worker.probe", kind, "durable", "completed", payload)
+        assert not query(lab.db, "SELECT status FROM messages WHERE message_id=?", (mid,))
+        assert not query(lab.db, "SELECT delivery_id FROM kernel_outbox WHERE delivery_id=?", (mid,))
+        controls[mid] = (logical, seq, target, payload)
+        expected_exec.append({"id": mid, "type": kind, "marker": label})
+        return mid
+
+    before = [positive("positive-before-" + kind, kind) for kind in KINDS]
     sent = require(lab.call("publisher.fire", "Fire", {"label": "isolated"}), "completed")["data"]
     external_ids = [x["id"] for x in sent["business"]]
-    assert len(set(external_ids)) == 4 and before not in external_ids
+    assert len(set(external_ids)) == 4 and not set(before).intersection(external_ids)
 
     def tags():
         delivered = []
@@ -72,21 +86,28 @@ def run(lab):
                         **{("observer", PREFIX + "isolated-" + x): 1 for x in KINDS}})
     wait_for(lambda: sum(tags().values()) >= sum(expected.values()), "system-only positive callbacks")
     assert tags() == expected
-    after = positive("positive-after")
-    assert after != before and after not in external_ids
+    after = [positive("positive-after-" + kind, kind) for kind in KINDS]
+    assert len(set(before + after + external_ids)) == 12
     final = trace()
     assert tags() == expected
     business_phases = ["sent", "received", "started", "completed"]
-    for mid in (before, after):
-        assert [x["row"]["status"] for x in final if x["kind"] == "receipt" and
-                x["row"].get("message_id") == mid] == business_phases
-    terminal_before = next(i for i,x in enumerate(final) if x["kind"] == "receipt" and
-                           x["row"].get("message_id") == before and x["row"].get("status") == "completed")
-    sent_after = next(i for i,x in enumerate(final) if x["kind"] == "receipt" and
-                      x["row"].get("message_id") == after and x["row"].get("status") == "sent")
+    for mid, (logical, seq, target, payload) in controls.items():
+        rows = [x["row"] for x in final if x["kind"] == "receipt" and x["row"].get("message_id") == mid]
+        assert [r["status"] for r in rows] == business_phases
+        assert all((r.get("target"), r.get("logical_id"), r.get("seq")) == (target, logical, seq)
+                   for r in rows)
+        assert rows[-1]["data"] == payload
+    terminal_before = next(i for i, x in enumerate(final) if x["kind"] == "receipt" and
+                           x["row"].get("message_id") == before[-1] and x["row"].get("status") == "completed")
+    sent_after = next(i for i, x in enumerate(final) if x["kind"] == "receipt" and
+                      x["row"].get("message_id") == after[0] and x["row"].get("status") == "sent")
     window = final[terminal_before + 1 : sent_after]
     assert len(window) == sum(expected.values()) and all(x["kind"] != "receipt" for x in window), window
-    assert all(x["row"].get("message_id") in {before, after} or
+    assert all(x["row"].get("message_id") in controls or
                str(x["row"].get("target", "")).startswith("kernel.") for x in final if x["kind"] == "receipt")
+    executions = jsonl(lab.root / "same-name-executions.jsonl")
+    assert [x for x in executions if x["id"] not in external_ids] == expected_exec
+    assert len(executions) == 12 and len({x["id"] for x in executions}) == 12
     return {"isolated_window_callbacks": len(window), "streams": 4, "business_receipts_in_window": 0,
-            "same_listener_control_business_phases": [business_phases, business_phases]}
+            "same_label_durable_business_types": list(KINDS), "direct_business_controls": len(controls),
+            "business_control_phases": business_phases, "unique_worker_executions": len(executions)}

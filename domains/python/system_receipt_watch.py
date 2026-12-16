@@ -54,7 +54,8 @@ def on_observation(row):
 }]})
 async def control(msg):
     marker = msg.data["marker"]
-    reply = await domain.request("worker.probe", "LogEvent", {}, {"marker": marker})
+    kind = msg.data["kind"]
+    reply = await domain.request("worker.probe", kind, {}, {"marker": marker})
     return {"id": reply["message_id"], "payload": reply["data"]}
 
 
