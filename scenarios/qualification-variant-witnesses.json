@@ -1485,6 +1485,42 @@
           "97b58e7432c1481e6eff0022667942defdac793073b74ec1638ce27a8965a7f4"
         ]
       }
+    },
+    {
+      "batch": 96,
+      "module": "cli_instance_selectors",
+      "tested_commit": "28902f51f4356e0834b50e9d32749f9de9cca20a",
+      "tested_tree": "cd05b05ff982916947930e757aa323f96b585b52",
+      "variants": {
+        "K10.01": [
+          {
+            "selector": "valid_a"
+          },
+          {
+            "selector": "valid_b"
+          },
+          {
+            "selector": "bad_db"
+          },
+          {
+            "selector": "bad_config"
+          },
+          {
+            "selector": "unknown_control_endpoint"
+          }
+        ]
+      },
+      "limits": "Existing empty file with no live kernel, malformed JSON, and unused control name with ping. No control mutation, access-scope failure, or concurrent update.",
+      "runs": {
+        "linux": [
+          "6a2d69866480d0b8ff9914a98383df99ef6a232f3cdd0d47e6d85cf9f7476188",
+          "182f2270a54c68d125ec719f4143101afc70a1b1878c2a938eb65362a8d3f7cf"
+        ],
+        "windows": [
+          "e1c5c7a9f5140fad54eb7b10c93959c4d76711d574d73e18ec868e1638b06572",
+          "ed5698a27310cc75edf1525c0779076cdfc0f4ae34035e18eac879f58b604134"
+        ]
+      }
     }
   ]
 }

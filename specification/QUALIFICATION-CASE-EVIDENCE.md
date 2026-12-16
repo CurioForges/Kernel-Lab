@@ -432,3 +432,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f661cdef5ce4
 
 - Linux: `501c3bc32e8f38ed2f12f510212499c33d7d9fe9ed51bb81480e4371e5ce66cb` / `33bca39d766ad1f2ed2a50f5c0709e428b4378d9a487acdd14bf826c1fa2a7db`
 - Windows: `725f03a22cb296e315ae803d047eb60ff15617ddf6f384ff24352fd30886cc3c` / `97b58e7432c1481e6eff0022667942defdac793073b74ec1638ce27a8965a7f4`
+
+## Batch 96: Explicit CLI instance selection and isolation (K10.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 28902f51f4356e0834b50e9d32749f9de9cca20a (Windows), b547352f128d17709cfbfe0a596215941450d09f (Linux patch application), shared tree cd05b05ff982916947930e757aa323f96b585b52; seven case-source digests match. Two running instances expose the same handler with distinct generation markers. The database and boot-config selectors direct the same valid envelope only to their respective instance, before and after checking three rejected selections. An unserved ledger path fails connection, malformed JSON fails configuration parsing, and a fresh unused control name fails connection while both real control endpoints answer. Execution logs and independent SQLite ledgers stay unchanged after each rejection and record exactly two completed calls per instance with four distinct IDs overall. No control mutation, access-scope failure, or concurrent update.
+
+- Linux: `6a2d69866480d0b8ff9914a98383df99ef6a232f3cdd0d47e6d85cf9f7476188` / `182f2270a54c68d125ec719f4143101afc70a1b1878c2a938eb65362a8d3f7cf`
+- Windows: `e1c5c7a9f5140fad54eb7b10c93959c4d76711d574d73e18ec868e1638b06572` / `ed5698a27310cc75edf1525c0779076cdfc0f4ae34035e18eac879f58b604134`
