@@ -271,3 +271,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`5f1c354c53d55da2a52f62e5e0524abee0f7fd184276444832befb6a69340b72` / `5f9ff48d4759a526d5ad3bb6aed90aa9111525bd31ca21d78a8506494d1d49a5`
 - Windows：`e4a797029a862c3f8b83b4cdef197c3366efaf2a0bdb31a9b40c6b2fb6b63f94` / `b75b91eb9c6b64390ad4b064f5a7c5ae4996286e6cf92ce7aa2f751b1140583d`
+
+## Batch 75: managed TCP connection identity during rolling update (K03.01/.03)
+
+Native Linux x64 and Windows x64 PASS on frozen candidate `ab9780cb`. Test commit `a40aa8f2fa7dd982cc3d621399eccf584429cd7d`, tree `1e7be90c7c957811e8a826103654dbcc5169f7c3`; all six test-source digests match across hosts.
+
+Two real loopback listeners, six fresh public connections and two original persistent sockets per platform. Before and during the held-Ready update, both kinds of client reach the old generation. During the hold, both new backends already independently answer on their private loopback bindings while public topology remains old. Once the replacement topology is observed, fresh sockets reach the new generation; the same original sockets still exchange distinct byte payloads with the same two old backend accept IDs. This does not measure the drain timeout, failed update behavior, LAN reachability or cross-port atomic switching.
+
+Evidence pair (manifest SHA-256, results SHA-256):
+
+- Linux: `6a88d52ce92d70027c76d10273045fa6a0c21294c54da3c6ffe378708592a995` / `eab4cce96838642153cd9b57f4682f8a7e18ab80be8d49ad8ed018e3be46a794`
+- Windows: `2cc52366303c236fe96cc8442ef33a3bf0aedbf513922f4885da60d658aa6c59` / `ef8c2c8188f6a4c6cf1f8f275a6526cff6b3f8022c40b9159ea795f11eb0461d`

@@ -758,6 +758,57 @@
           "b75b91eb9c6b64390ad4b064f5a7c5ae4996286e6cf92ce7aa2f751b1140583d"
         ]
       }
+    },
+    {
+      "batch": 75,
+      "module": "managed_port_rolling",
+      "tested_commit": "a40aa8f2fa7dd982cc3d621399eccf584429cd7d",
+      "tested_tree": "1e7be90c7c957811e8a826103654dbcc5169f7c3",
+      "variants": {
+        "K03.01": [
+          {
+            "connection": "short_new",
+            "phase": "before"
+          },
+          {
+            "connection": "short_new",
+            "phase": "during"
+          },
+          {
+            "connection": "short_new",
+            "phase": "after_update"
+          },
+          {
+            "connection": "long_preexisting",
+            "phase": "before"
+          },
+          {
+            "connection": "long_preexisting",
+            "phase": "during"
+          },
+          {
+            "connection": "long_preexisting",
+            "phase": "after_update"
+          }
+        ],
+        "K03.03": [
+          {
+            "connection": "old_established",
+            "update": "success"
+          }
+        ]
+      },
+      "limits": "Two IPv4 loopback ports; byte echo and immutable backend accepted-socket identity. Real preexisting connections survive observed cutover; no timing threshold, failed update, LAN or cross-port atomicity claim.",
+      "runs": {
+        "linux": [
+          "6a88d52ce92d70027c76d10273045fa6a0c21294c54da3c6ffe378708592a995",
+          "eab4cce96838642153cd9b57f4682f8a7e18ab80be8d49ad8ed018e3be46a794"
+        ],
+        "windows": [
+          "2cc52366303c236fe96cc8442ef33a3bf0aedbf513922f4885da60d658aa6c59",
+          "ef8c2c8188f6a4c6cf1f8f275a6526cff6b3f8022c40b9159ea795f11eb0461d"
+        ]
+      }
     }
   ]
 }
