@@ -418,3 +418,10 @@ The initial test tree c881744f7f744a395374ae214064d60af376fc4d failed on both pl
 
 - Linux: `fc29aaa0c12b49b731809c64e708effcb3cdc9a05f5c260d2578f489586d668e` / `f128e5efcdf7d523c9c15cf44e8492b6c2afe4e9324349d35bf198f44cf8d2f0`
 - Windows: `057ebb78afef1f67f2c84c8945b71c5409e0f74da62b9b6e873679a00e019bcb` / `ba63d018e0518412f3d309a6a6ac38ba5619072420c8ddaa66384caa22d1a73c`
+
+## Batch 94: Configured managed topology is not proof of a healthy TCP response (K05.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f5c93245b8f987f0dcd5bfac28627ceed3cccae6 (Windows), c04e980c3a7711f5c2a0f5244da8ed5b81cd4547 (Linux patch application), shared tree 146a14987bbeb988bd7e15dea6486023d2018ca2; 6 case-source digests match. Both original managed listeners returned correct binary bytes before gating. The first listener accepted an exact test request, and the fixture recorded receipt but withheld its response. The observer's active instance, PID and configured target stayed unchanged; a fresh request on the second listener succeeded while the held first socket timed out after 250 ms without receiving a byte. When explicitly released, the held connection returned exact bytes and a new first-listener probe succeeded. One deliberately gated application response while the process and the second listener remain healthy. Not a relay failure, whole-process hang, monitoring SLA, or proof that the configured topology detects unhealthy application responses.
+
+- Linux: `41d35a7cb6c6c5b58e845a31f983d5a8b9665c5352d642803c24e801171a137f` / `8ee46a64a8090d9d1726084db79641a36f856297854c42389240c36de824dfbe`
+- Windows: `a42aff46319ace7e8962bf4ff78c7e0c38ec8cd924a0d7f3d52209758e2e6934` / `7ba977c026ba1640b44d9b608853610aef5f4769eea5f7b872c9ba7a305d6798`

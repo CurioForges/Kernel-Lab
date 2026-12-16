@@ -1411,6 +1411,43 @@
           "ba63d018e0518412f3d309a6a6ac38ba5619072420c8ddaa66384caa22d1a73c"
         ]
       }
+    },
+    {
+      "batch": 94,
+      "module": "managed_port_topology_not_health",
+      "tested_commit": "f5c93245b8f987f0dcd5bfac28627ceed3cccae6",
+      "tested_tree": "146a14987bbeb988bd7e15dea6486023d2018ca2",
+      "variants": {
+        "K05.04": [
+          {
+            "observer": "topology",
+            "backend": "healthy"
+          },
+          {
+            "observer": "topology",
+            "backend": "unresponsive_control"
+          },
+          {
+            "observer": "real_traffic",
+            "backend": "healthy"
+          },
+          {
+            "observer": "real_traffic",
+            "backend": "unresponsive_control"
+          }
+        ]
+      },
+      "limits": "One deliberately gated application response while the process and the second listener remain healthy. Not a relay failure, whole-process hang, monitoring SLA, or proof that the configured topology detects unhealthy application responses.",
+      "runs": {
+        "linux": [
+          "41d35a7cb6c6c5b58e845a31f983d5a8b9665c5352d642803c24e801171a137f",
+          "8ee46a64a8090d9d1726084db79641a36f856297854c42389240c36de824dfbe"
+        ],
+        "windows": [
+          "a42aff46319ace7e8962bf4ff78c7e0c38ec8cd924a0d7f3d52209758e2e6934",
+          "7ba977c026ba1640b44d9b608853610aef5f4769eea5f7b872c9ba7a305d6798"
+        ]
+      }
     }
   ]
 }
