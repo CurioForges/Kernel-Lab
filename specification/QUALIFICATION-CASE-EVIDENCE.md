@@ -2,7 +2,7 @@
 
 本页是公开的脱敏索引摘要，不是原始证据，也不替代验收判决。计划以 [清单](QUALIFICATION-CASE-MATRIX.md) 为准。当前只回填已逐项复核的变体；旧模块还有未复核候选。**一行 PASS 只适用于表内变体，不能标记整条要求或整族通过。**
 
-For incremental machine-readable links (currently batches 56 through 58), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
+For incremental machine-readable links (currently batches 56–58 and 60), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
 
 ## 已复核
 
@@ -100,3 +100,14 @@ For incremental machine-readable links (currently batches 56 through 58), see [t
 
 - Linux：`432ba2b552c21280d5f457abb5be5aec14558def88e3fb5ff12a4fa522cee1fb` / `5099281563ba9387a5713e81ecfddb5d95f9e90ac1648ac67e8f4ba55631e5cf`
 - Windows：`a2dd88b2b937c62b510717a6b6b3365832ae819f7b319945992e5a6d20be106f` / `8621da6b0c7068a44b6a8616f424128928ed49b12f2785f75d5f5aabb3545464`
+
+## 第 60 批：清除已有终态审计的孤立投递（D08.03）
+
+原生 Linux x64、Windows x64 各 PASS。实际测试提交 `15f810b2af7549ad9bcc36c523ccc53323cf35f5`，两端测试源树 `a9f5872358de072f32f0f545d2e3389124f74f17` 及八项源码指纹一致，候选不变。
+
+捕获本次实验真实请求的原始 outbox 行；请求成功且终态审计落盘后停机，仅向隔离实验库回填该条原始行。重启前独立查询确认「有成功 audit、无 live、有一条 outbox」；启动后、挂接新域前已清掉该行。旧成功审计载荷不变，旧处理器及独立副作用各只有一次；同名新代际仅执行新请求。回填只构造可控存储状态，不证明真实进程崩溃能制造该状态。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`a8698b89a6fe7fde8a2553cf26912441932c9448297df61e89bdff7c66190b6b` / `c669a06a20f732e73b72762f8fc1cb0051939f9cc3fba6a2e4ffe7153e6c6631`
+- Windows：`36b03190d82bd8eb4f5e0d54d126f5bfa39ac6cb3e6e7e86608c26d6b31b7b09` / `0c805034277597cca7e5473bfa7be1ba81db9bf2676d48d34414a36a9d7725c7`

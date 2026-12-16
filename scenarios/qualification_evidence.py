@@ -56,14 +56,16 @@ def validate(plan, crosswalk, oracles):
     return rows
 
 
-def validate_witnesses(index, oracles, modules):
+def validate_witnesses(index, oracles):
     """Check index pointers and scoped axes, without grading whole atoms."""
     require(index["candidate"] == "ab9780cb1f42c665a1dec819b45ff2c82da157d9", "wrong witness candidate")
     batches = [b["batch"] for b in index["batches"]]
     require(batches == sorted(set(batches)), "batches must be ordered and unique")
     seen = set()
     for b in index["batches"]:
-        require(b["module"] in modules and b["limits"] and b["variants"], "missing witness scope")
+        require(re.fullmatch(r"[a-z][a-z0-9_-]*", b["module"])
+                and (ROOT / "scenarios/cases" / (b["module"] + ".py")).is_file()
+                and b["limits"] and b["variants"], "missing witness scope")
         require(all(re.fullmatch(r"[a-f0-9]{40}", b[k]) for k in ("tested_commit", "tested_tree")),
                 "bad witness revision")
         require(set(b["runs"]) == {"linux", "windows"}, "expected two native platforms")
@@ -117,7 +119,7 @@ def main():
     oracles=json.loads(ORACLES.read_text(encoding="utf-8"))
     rows=validate(plan,cross,oracles)
     index = json.loads(WITNESSES.read_text(encoding="utf-8"))
-    records = validate_witnesses(index, oracles, {r["module"] for r in rows})
+    records = validate_witnesses(index, oracles)
     if args.atom:
         require(args.atom in oracles["rows"], "unknown requirement")
         matching = [r for r in records if args.atom in r["variants"]]

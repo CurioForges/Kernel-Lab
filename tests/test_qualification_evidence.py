@@ -40,18 +40,17 @@ class EvidenceCrosswalkTest(unittest.TestCase):
 
     def test_incremental_index_reuses_same_run_without_closing_unlisted_variants(self):
         index = json.loads(qe.WITNESSES.read_text(encoding="utf-8"))
-        modules = {row["module"] for row in self.cross["modules"]}
-        records = qe.validate_witnesses(index, self.variants, modules)
+        records = qe.validate_witnesses(index, self.variants)
         detach = next(b for b in records if b["batch"] == 57)
         self.assertEqual(set(detach["variants"]), {"D02.02", "C09.01"})
         self.assertEqual(set(detach["runs"]), {"linux", "windows"})
         self.assertFalse(any("D08.03" in b["variants"] for b in records if b["batch"] <= 58))
         detach["variants"]["D02.02"][0]["target"] = "never_received"
         with self.assertRaisesRegex(ValueError, "bad indexed variant"):
-            qe.validate_witnesses(index, self.variants, modules)
+            qe.validate_witnesses(index, self.variants)
 
     def test_incremental_run_pair_cannot_be_counted_twice(self):
         index = json.loads(qe.WITNESSES.read_text(encoding="utf-8"))
         index["batches"][1]["runs"]["linux"] = index["batches"][0]["runs"]["linux"]
         with self.assertRaisesRegex(ValueError, "duplicate run pair"):
-            qe.validate_witnesses(index, self.variants, {r["module"] for r in self.cross["modules"]})
+            qe.validate_witnesses(index, self.variants)

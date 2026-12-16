@@ -109,6 +109,30 @@
           "8621da6b0c7068a44b6a8616f424128928ed49b12f2785f75d5f5aabb3545464"
         ]
       }
+    },
+    {
+      "batch": 60,
+      "module": "recover_audited_outbox",
+      "tested_commit": "15f810b2af7549ad9bcc36c523ccc53323cf35f5",
+      "tested_tree": "a9f5872358de072f32f0f545d2e3389124f74f17",
+      "variants": {
+        "D08.03": [
+          {
+            "fixture": "audit_terminal_without_live_with_outbox"
+          }
+        ]
+      },
+      "limits": "Offline restoration of one genuine outbox row in the isolated lab database; not evidence that a live crash creates this state.",
+      "runs": {
+        "linux": [
+          "a8698b89a6fe7fde8a2553cf26912441932c9448297df61e89bdff7c66190b6b",
+          "c669a06a20f732e73b72762f8fc1cb0051939f9cc3fba6a2e4ffe7153e6c6631"
+        ],
+        "windows": [
+          "36b03190d82bd8eb4f5e0d54d126f5bfa39ac6cb3e6e7e86608c26d6b31b7b09",
+          "0c805034277597cca7e5473bfa7be1ba81db9bf2676d48d34414a36a9d7725c7"
+        ]
+      }
     }
   ]
 }
