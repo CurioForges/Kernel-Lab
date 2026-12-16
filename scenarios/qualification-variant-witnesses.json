@@ -560,6 +560,31 @@
           "e4ace0e7ddf3961f69fdb55b02664ccbe0013e8ec22af60bacedd215d9d0ec67"
         ]
       }
+    },
+    {
+      "batch": 70,
+      "module": "system_push_no_business_receipts",
+      "tested_commit": "282871aa039973e8dfc93f0219a162aab79492bd",
+      "tested_tree": "8844e70ff6b1be28c44b6ff5821b79cee1abce62",
+      "variants": {
+        "H07.03": [
+          {
+            "traffic": "business_type_same_label",
+            "policy": "declared"
+          }
+        ]
+      },
+      "limits": "Four explicitly registered business message types on a business route, all using the kernel's documented Durable default; no caller policy override. Direct SDK receipt callback and independent single audit + execution per ID.",
+      "runs": {
+        "linux": [
+          "e72de0bce32e18948b11a910a5b095eb1d99ae070ae03fae73e48b6334c2dd1c",
+          "45aab757524daf9da5936565bc12a83c9dff72d667bede290adea5623380a982"
+        ],
+        "windows": [
+          "007087f447ddf7f539126006958200f44d33de9249979c1e21960248f2745f6a",
+          "f895fff00a7ac926d33b7229a5aae19f0de513affcafc1d56d130dadeb394d00"
+        ]
+      }
     }
   ]
 }

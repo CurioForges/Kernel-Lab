@@ -216,3 +216,14 @@ D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止�
 
 - Linux：`71f40c51cda7b8b8a5339aad0836bded9708d20995cc967463ff513edbcbdea1` / `43904c238ab0a8a699c06f3166e18d9325506cc06416765c9be4b8051254628f`
 - Windows：`931fc62ae11e21d6bc95c170e003a1078057ff8482f7bc5ab8c73d10adba5bbb` / `e4ace0e7ddf3961f69fdb55b02664ccbe0013e8ec22af60bacedd215d9d0ec67`
+
+## 第 70 批：同名业务仍按公开契约完整执行（H07.03）
+
+原生 Linux x64 和 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `282871aa039973e8dfc93f0219a162aab79492bd` / tree `8844e70ff6b1be28c44b6ff5821b79cee1abce62`；两端八个源码指纹一致。
+
+显式注册与四类系统事件同名的业务类型，在订阅窗口前后各发送四笔真实调用。每笔核对原始 SDK 回执四阶段、消息/逻辑 ID 与序号、目标、最终载荷、业务处理器恰执行一次，以及唯一持久审计的类型、结果和 `durable` 策略；完结后无活动记录和待投递行。策略由固定候选对自定义业务类型的公开默认规则决定，不是 SDK 逐请求覆盖。窗口依然有八条系统回调、零业务回执，不为第 69 批重复计算同一要求。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`e72de0bce32e18948b11a910a5b095eb1d99ae070ae03fae73e48b6334c2dd1c` / `45aab757524daf9da5936565bc12a83c9dff72d667bede290adea5623380a982`
+- Windows：`007087f447ddf7f539126006958200f44d33de9249979c1e21960248f2745f6a` / `f895fff00a7ac926d33b7229a5aae19f0de513affcafc1d56d130dadeb394d00`
