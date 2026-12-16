@@ -64,12 +64,15 @@ def run(lab):
             role, "shared", state, done, waiting, fields["frac"]), row
         sent.append(label)
 
-    def active():
+    def active_rows():
         reply = require(lab.call("listener.snapshot", "Snapshot", {}), "completed")["data"]
         assert reply["count"] == len(reply["progress"])
         rows = [r for r in reply["progress"] if r["message"].startswith(PREFIX)]
         assert len({(r["source_domain"], r["key"]) for r in rows}) == len(rows)
-        return {r["source_domain"]: r["message"].removeprefix(PREFIX) for r in rows}
+        return {r["source_domain"]: r for r in rows}
+
+    def active():
+        return {role: row["message"].removeprefix(PREFIX) for role, row in active_rows().items()}
 
     assert active() == {}
     emit("alpha", "alpha-running", ("running", False, True), state="running", done=True, waiting=True, frac=.25)
@@ -81,9 +84,24 @@ def run(lab):
     emit("beta", "beta-failed", ("failed", True, False), state="failed", waiting=True, frac=.625)
     assert active() == {}
     emit("alpha", "alpha-cancellable", ("running", False, False), frac=.75)
-    emit("alpha", "alpha-invalid", state="invalid", frac=.875)
+    emit("beta", "beta-invalid-control", ("running", False, True), frac=.625, waiting=True)
+    before_invalid = active_rows()
+    assert {role: row["message"] for role, row in before_invalid.items()} == {
+        "alpha": PREFIX + "alpha-cancellable", "beta": PREFIX + "beta-invalid-control",
+    }
+    # The same producer sends the log before its business reply. Query after each
+    # reply, before any positive update could overwrite a wrongly accepted record.
+    # Conflicting legacy fields would terminate the key if invalid state fell back.
+    for label, state in (
+        ("alpha-invalid", "invalid"),
+        ("alpha-invalid-empty", ""),
+        ("alpha-invalid-type", 1),
+    ):
+        emit("alpha", label, state=state, done=True, waiting=True, frac=.9375)
+        assert active_rows() == before_invalid, label
+    # Following same-source live event bounds the previously submitted invalid frames.
     emit("alpha", "alpha-cancelled", ("cancelled", True, False), state="cancelled", waiting=True, frac=.875)
-    assert active() == {}
+    assert active_rows() == {"beta": before_invalid["beta"]}
     emit("alpha", "alpha-reused", ("running", False, False), frac=.125)
     emit("beta", "beta-retained", ("running", False, False), frac=.25)
     assert active() == {"alpha": "alpha-reused", "beta": "beta-retained"}
@@ -98,5 +116,6 @@ def run(lab):
     assert [r["message"].removeprefix(PREFIX) for r in stream()] == sent
     assert not query(lab.db, "SELECT message FROM hub_logs WHERE message LIKE ?", (PREFIX + "%",))
     return {"verified_live_updates": len(sent), "explicit_states": 4, "legacy_done": True,
-            "bad_state_not_delivered": True, "same_key_distinct_domains": True,
+            "bad_state_not_delivered": True, "invalid_variants": ["unknown_string", "empty_string", "integer"],
+            "invalid_active_rows_unchanged": ["source", "other_domain"], "same_key_distinct_domains": True,
             "detach_cleared_only_owner": True, "persisted_progress_rows": 0}
