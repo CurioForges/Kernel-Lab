@@ -379,3 +379,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `21582db711d
 
 - Linux: `c888f3c50b06d2c8619a32cd411e869a961236d7878aba2488958c76a8ab9b32` / `4ca12f68040f3a9aa1603ea3aaf137662e974bb5b30b46dcefecbeae50d51d60`
 - Windows: `dd3f7edd0d49a4aec95b6e86fd89613b9001d1ce81390ef5f1e5dc2dbeab82cc` / `259346498d24fffc4c3bd07238d4015e21e70d53b9ef33595d1842cb67e399f5`
+
+## Batch 89: Unrelated domain probes during a held business handler (E07.02/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `18488eaee1bb5fbf0d18bf4330f05a06db38176b` (Windows), `616a4863e383fc81bcd6791b2c15325cdc05f446` (Linux patch application), shared tree `c0f6f4f8b09fc7dd403bf047791617c2e5c1b78d`; 9 case-source digests match. A real request was durably Started and held by its fixture for at least 1.25 seconds. While still held, an unrelated worker remained discoverable, completed a business call, detached and reattached, and completed a new call after reattachment. Baseline and overlap probes were measured independently with a predefined 2-second envelope. The slowest overlapping probe (detach/reattach) took about 127 ms on Linux and 209 ms on Windows. File execution evidence and durable rows corroborated the peer calls; the held request completed once when released. This tests a cooperative long-running handler only, with no conclusion about synchronous blocking, CPU pressure, fault mixtures or production latency.
+
+- Linux: `051a6aaf694c75bfae2225c9aeaca26a3d7b72bf9066bd27ea150042787f879c` / `d847e2ef873b802fb800f43bce055f387003260e655d91d015b02a696d2608cf`
+- Windows: `1f5eb43e5a77897ee065c158d4a728c49727945ad650091201c21ce2e9d66508` / `1a5d3e98bd8d85e7e3ce567ba7411e3b3d2b6d7881db6d90ce92ff0064168de1`

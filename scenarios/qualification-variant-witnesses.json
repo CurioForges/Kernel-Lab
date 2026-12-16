@@ -1253,6 +1253,44 @@
           "259346498d24fffc4c3bd07238d4015e21e70d53b9ef33595d1842cb67e399f5"
         ]
       }
+    },
+    {
+      "batch": 89,
+      "module": "long_handler_peer_isolation",
+      "tested_commit": "18488eaee1bb5fbf0d18bf4330f05a06db38176b",
+      "tested_tree": "c0f6f4f8b09fc7dd403bf047791617c2e5c1b78d",
+      "variants": {
+        "E07.02": [
+          {
+            "probe": "query",
+            "target": "unrelated_domain"
+          },
+          {
+            "probe": "business_call",
+            "target": "unrelated_domain"
+          },
+          {
+            "probe": "lifecycle",
+            "target": "unrelated_domain"
+          }
+        ],
+        "E07.03": [
+          {
+            "measurement": "probe_latency"
+          }
+        ]
+      },
+      "limits": "One cooperative, gated long-running handler, not an event-loop block, CPU saturation, exception flood, or declared stress mix. Probe times are end-to-end harness observations against the predeclared envelope, not dispatch times or a production SLA.",
+      "runs": {
+        "linux": [
+          "051a6aaf694c75bfae2225c9aeaca26a3d7b72bf9066bd27ea150042787f879c",
+          "d847e2ef873b802fb800f43bce055f387003260e655d91d015b02a696d2608cf"
+        ],
+        "windows": [
+          "1f5eb43e5a77897ee065c158d4a728c49727945ad650091201c21ce2e9d66508",
+          "1a5d3e98bd8d85e7e3ce567ba7411e3b3d2b6d7881db6d90ce92ff0064168de1"
+        ]
+      }
     }
   ]
 }
