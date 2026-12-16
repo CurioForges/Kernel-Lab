@@ -439,3 +439,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 28902f51f435
 
 - Linux: `6a2d69866480d0b8ff9914a98383df99ef6a232f3cdd0d47e6d85cf9f7476188` / `182f2270a54c68d125ec719f4143101afc70a1b1878c2a938eb65362a8d3f7cf`
 - Windows: `e1c5c7a9f5140fad54eb7b10c93959c4d76711d574d73e18ec868e1638b06572` / `ed5698a27310cc75edf1525c0779076cdfc0f4ae34035e18eac879f58b604134`
+
+## Batch 97: Business lookup during a rolling update (K10.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate, reusing the previously implemented rolling generation test rather than adding another module. Test 938d0036f2e4308a73c290ce26776eaeec9a1fbb (Windows), 26cf75a61e49f6b30688969d5b57ad44322f2089 (Linux patch application), shared tree f3aefad8b4ecf32600a27cba32c350a901e53a07; eight case-source digests match. With the new candidate blocked before Ready, the old business handler answers under its old contract and the new contract is rejected. Once the new generation becomes active, a new call completes under its new contract while the pre-bound old call remains Started, eventually completing under the old contract after release. Public SDK discovery agrees with the active business generation and the audit and side-effect evidence independently tie the three executions to their generation. Control-state lookup while updating is not covered.
+
+- Linux: `880a74aa59ac4c886c3a67d689985cf2b525495c9f133a39e99679126a319f0b` / `fae98af7a23fb881dfc04509f666a5474d950b42aeed194fd6d08ccab434192c`
+- Windows: `e0754c139bb854ae1240dd779bff33f298183eec435408bdc8d6e10824cf4b20` / `14322d490b423901d7290b7e922841661e8c89b2bbd2861e85bb700cb03e44c8`

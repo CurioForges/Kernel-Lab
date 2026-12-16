@@ -1521,6 +1521,31 @@
           "ed5698a27310cc75edf1525c0779076cdfc0f4ae34035e18eac879f58b604134"
         ]
       }
+    },
+    {
+      "batch": 97,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "938d0036f2e4308a73c290ce26776eaeec9a1fbb",
+      "tested_tree": "f3aefad8b4ecf32600a27cba32c350a901e53a07",
+      "variants": {
+        "K10.02": [
+          {
+            "overlap": "update_and_lookup",
+            "query": "business_handler"
+          }
+        ]
+      },
+      "limits": "Shared gated rolling-update case. Business CLI and public SDK discovery are observed; control-state lookup during update is not established.",
+      "runs": {
+        "linux": [
+          "880a74aa59ac4c886c3a67d689985cf2b525495c9f133a39e99679126a319f0b",
+          "fae98af7a23fb881dfc04509f666a5474d950b42aeed194fd6d08ccab434192c"
+        ],
+        "windows": [
+          "e0754c139bb854ae1240dd779bff33f298183eec435408bdc8d6e10824cf4b20",
+          "14322d490b423901d7290b7e922841661e8c89b2bbd2861e85bb700cb03e44c8"
+        ]
+      }
     }
   ]
 }
