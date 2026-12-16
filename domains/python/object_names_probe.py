@@ -3,7 +3,7 @@ import asyncio
 import hashlib
 import sys
 
-from atelier_sdk import AtelierDomain
+from atelier_sdk import AtelierDomain, DomainRequestError
 
 domain = AtelierDomain(sys.argv[1])
 FILES = {"plain.bin": b"one", "reports/daily.bin": b"two-two", "reports/\u96ea-01.bin": b"three-three"}
@@ -26,6 +26,25 @@ async def exercise(_):
                          hashlib.sha256(file.read()).hexdigest()]
     listed = [[r["owner"], r["virtual_path"], r["size"]] for r in (await domain.list_objects())["objects"]]
     return {"get_and_read": got, "list": listed}
+
+
+@domain.handler("inspect", {"purpose": "Read an existing fixture object by name", "version": 1, "messages": [{
+    "message_type": "ObjectInspect", "params_schema": {"const": {}},
+    "data_schema": {"enum": [{"name": name} for name in FILES]},
+    "result_schema": SHAPE, "example": {"params": {}, "data": {"name": "plain.bin"}, "result": {}},
+}]})
+async def inspect(msg):
+    name = msg.data["name"]
+    try:
+        item = await domain.get_object(name)
+    except DomainRequestError as exc:
+        outcome = {"status": exc.status, "error": exc.data["error"]}
+    else:
+        with open("vfs://" + name, "rb") as file:
+            outcome = {"status": "completed", "owner": item["owner"], "path": item["virtual_path"],
+                       "size": item["size"], "sha256": hashlib.sha256(file.read()).hexdigest()}
+    outcome["listed"] = sorted(r["virtual_path"] for r in (await domain.list_objects())["objects"])
+    return outcome
 
 
 async def start():
