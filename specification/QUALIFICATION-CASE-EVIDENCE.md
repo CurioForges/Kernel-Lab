@@ -358,3 +358,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `cc4a243590e
 
 - Linux: `ea61406c922290c98d0fed7fa40c791cbbbec7942c868e8c7644b49f0597bdcb` / `63587d4e23c06f7726108eee469de9790b6c3e0833863e45861b8a1d84034c15`
 - Windows: `4d7348bac77f88457d214d474705e1869249df86e7353e120176a62102129b25` / `ffce2fa4fc1eb0b323da02f9193a025d2b82360a310573ab96f4480c142365af`
+
+## Batch 86: valid duplicate attach preserves the original worker (A05.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `e05bf3e029cac5280d6293e4f6aa507fcb2f98c3` (Windows), `1244436eab600851300d263571e28885919bd0ea` (Linux patch application), shared tree `a669e6123f922af88e8d9d569edd3ba819319208`; 8 case-source digests match. A legitimate same-name attach returned already_attached. The original PID remained the only listed worker and handled real calls before and after refusal. The duplicate candidate did not reach its instrumented entry point during the rejection or before the original detached. The exact same spec subsequently entered, registered and answered on its own once the name was free. An independent execution log and SQLite audit matched the three positive calls. This is a lifecycle observation, not a wire trace, endpoint identity comparison, or revocation test.
+
+- Linux: `1974d277f7535f27a3245687137658516790999bc68ce506aa68fde04dc6257a` / `dcab57f4d8876b7e26c7f58dd910fc017f9ca545c478973027f24a9121903ccf`
+- Windows: `decb340e74f5538b5c2aacbddb2bb7be5ec358205f9c1b1f5b90c5b949510bd6` / `a1d05f2181b141b40117b037a0564b75a501b427789cc0c918587742aa326dbf`

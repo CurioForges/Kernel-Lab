@@ -1161,6 +1161,35 @@
           "ffce2fa4fc1eb0b323da02f9193a025d2b82360a310573ab96f4480c142365af"
         ]
       }
+    },
+    {
+      "batch": 86,
+      "module": "duplicate_attach_preserves_worker",
+      "tested_commit": "e05bf3e029cac5280d6293e4f6aa507fcb2f98c3",
+      "tested_tree": "a669e6123f922af88e8d9d569edd3ba819319208",
+      "variants": {
+        "A05.02": [
+          {
+            "operation": "duplicate_attach",
+            "endpoint": "old_active"
+          },
+          {
+            "operation": "duplicate_attach",
+            "endpoint": "new_candidate"
+          }
+        ]
+      },
+      "limits": "A valid duplicate attach returned already_attached. The old worker retained its PID and handled real calls before and after; the candidate entry marker stayed absent. The identical candidate spec then started, registered and served after old detach. This shows observable refusal and no second registration, not a wire trace or endpoint-name/revocation evidence.",
+      "runs": {
+        "linux": [
+          "1974d277f7535f27a3245687137658516790999bc68ce506aa68fde04dc6257a",
+          "dcab57f4d8876b7e26c7f58dd910fc017f9ca545c478973027f24a9121903ccf"
+        ],
+        "windows": [
+          "decb340e74f5538b5c2aacbddb2bb7be5ec358205f9c1b1f5b90c5b949510bd6",
+          "a1d05f2181b141b40117b037a0564b75a501b427789cc0c918587742aa326dbf"
+        ]
+      }
     }
   ]
 }
