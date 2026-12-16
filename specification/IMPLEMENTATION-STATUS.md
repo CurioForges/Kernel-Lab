@@ -128,7 +128,7 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 | K07 | PARTIAL | [control_auth](../scenarios/cases/control_auth.py) | Control Pipe 无/错误 token、未 hello、合法 token；第二连接竞争、断开重连 |
 | K08 | PARTIAL | [invalid_attach](../scenarios/cases/invalid_attach.py) | Control Pipe 4 MiB 界值、坏 JSON、无换行超限、未知 op、错误 spec/ID |
 | K09 | UNIMPLEMENTED | — | 业务 CLI/HTTP 调用（按当前发布版启用方式），非法目标/类型/请求/结果，客户端中途断开 |
-| K10 | PARTIAL | [cli_instance_selectors](../scenarios/cases/cli_instance_selectors.py) | 多实例 CLI、实例 DB/config 错误、控制端点不存在；并发 update 及查询 |
+| K10 | PARTIAL | [cli_instance_selectors](../scenarios/cases/cli_instance_selectors.py), [rolling_generation_contracts](../scenarios/cases/rolling_generation_contracts.py) | 多实例 CLI、实例 DB/config 错误、控制端点不存在；并发 update 及查询 |
 | L01 | UNIMPLEMENTED | — | 3×3 SDK 源→目标组合，正常、扇出、失败与三投递策略 |
 | L02 | PARTIAL | [python_result_slots](../scenarios/cases/python_result_slots.py) | 本地 timeout/cancel：尚未提交、提交后未获 ID、已获 ID、终态前后 |
 | L03 | PARTIAL | [python_result_slots](../scenarios/cases/python_result_slots.py) | request 自有结果槽与 send/wait 已知 ID；并发等待、超时后再等、forget、消费失败终态 |
