@@ -44,8 +44,6 @@ async def work(msg):
     if generation == "old" and msg.data[key] == "held":
         await gate("release-old")
     record("effect", msg)
-    if generation == "new" and msg.data[key] == "new-positive":
-        (root / "release-old").touch(exist_ok=False)
     return {generation + "_result": msg.data[key]}
 
 

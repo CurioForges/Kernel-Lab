@@ -12,7 +12,7 @@ from scenarios.recovery_fixture import state
 
 CASE = {
     "id": "rolling_generation_contracts", "title": "Old in-flight result and new calls use their own generation schemas",
-    "families": ["A05", "B08"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["A05", "B08", "B10"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/rolling_contract_probe.py", "scenarios/common.py",
                 "scenarios/recovery_fixture.py", "oracles/ledger.py"],
 }
@@ -71,6 +71,26 @@ def run(lab):
     lab.names.add("worker")
     wait_for(lambda: lab.ctl("handlers", "--target", "worker.work", "--json")[1].get("data", {}).get("count"),
              "old contract visible")
+    def visible_contract(generation):
+        key = "legacy" if generation == "old" else "current"
+        contract = None
+        for options in ((), ("--include-inactive",)):
+            rc, result = lab.ctl("handlers", "--view", "full", "--scope", "business",
+                                 "--target", "worker.work", "--json", *options)
+            assert rc == 0, result
+            data = result["data"]
+            assert data["count"] == 1 and data["routes"] == ["worker.work"], data
+            row, = data["handlers"]
+            message, = row["contract"]["messages"]
+            assert row["status"] == "active" and row["target"] == "worker.work", row
+            assert message["data_schema"]["required"] == [key], message
+            assert message["result_schema"]["required"] == [generation + "_result"], message
+            if contract is not None:
+                assert row == contract, (row, contract)
+            contract = row
+        return contract["instance_id"]
+
+    old_instance = visible_contract("old")
     with ExitStack() as stack:
         held, held_path = spawn(stack, "held-caller", *lab.call_args("worker.work", "Work", {"legacy": "held"}))
         entered = wait_for(lambda: rows("old", "entered"), "old handler entered")
@@ -79,13 +99,13 @@ def run(lab):
         update, update_path = spawn(stack, "update", "control", "update", "worker", "--spec",
                                     spec(lab, "new"), "--pipe", lab.pipe)
         wait_for((lab.root / "candidate-at-start").exists, "candidate on_start")
+        assert visible_contract("old") == old_instance
         require(call({"current": "too-early"}), "contract_invalid")
         assert rows("new", "entered") == [] and rows("old", "effect") == [] and held.poll() is None
         during_id = complete(call({"legacy": "while-candidate"}), {"old_result": "while-candidate"})
         assert held.poll() is None and update.poll() is None
 
-        # Control update acknowledges only after old-generation draining. Release the
-        # old call from the new handler, not by waiting on that control response.
+        # Cut over with the old business call held independently of the new request.
         (lab.root / "candidate-ready").touch(exist_ok=False)
         deadline = time.monotonic() + 5
         for attempt in range(100):
@@ -99,9 +119,15 @@ def run(lab):
         else:
             raise RuntimeError("fixture deadline: new contract did not become callable")
         new_id = complete(result, {"new_result": "new-positive"})
+        assert held.poll() is None and rows("old", "effect")[-1]["id"] == during_id
+        assert [r[0] for r in state(lab.db, old_id)["live"]] == ["started"]
+        new_instance = visible_contract("new")
+        assert new_instance != old_instance
+        (lab.root / "release-old").touch(exist_ok=False)
         rc = held.wait(timeout=5)
         assert complete((rc, json.loads(held_path.read_text(encoding="utf-8"))), {"old_result": "held"}) == old_id
         assert update.wait(timeout=5) == 0, update_path.read_text(encoding="utf-8")
+        assert visible_contract("new") == new_instance
         require(call({"legacy": "too-late"}), "contract_invalid")
         expected_old = [{"id": old_id, "generation": "old", "input": "held"},
                         {"id": during_id, "generation": "old", "input": "while-candidate"}]
@@ -113,5 +139,7 @@ def run(lab):
     assert ledger["integrity"] == [("ok",)] and not ledger["duplicate_terminal"], ledger
     assert ledger["live"] == ledger["outbox"] == 0, ledger
     return {"old_started_before_update": old_id, "old_success_while_candidate_waited": during_id,
-            "new_handler_released_old_after_cutover": new_id, "candidate_rejected_before_ready": True,
+            "new_call_completed_while_old_held": new_id, "candidate_rejected_before_ready": True,
+            "public_full_discovery": {"candidate": "old_active_only", "draining": "new_active_only",
+                                      "active": "new_active_only", "include_inactive": "same_projection"},
             "old_schema_rejected_after_update": True, "effects": 3, "ledger": ledger}
