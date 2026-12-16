@@ -1105,6 +1105,37 @@
           "6cc0d33079d65a8cc4837059f0a1639aebb660767b5f9fb4b7bc7019437dc8c2"
         ]
       }
+    },
+    {
+      "batch": 84,
+      "module": "node_tgz_documented_example",
+      "tested_commit": "6cb9c7ce505519b4e8a6679881d0e82637b0e9fe",
+      "tested_tree": "cde8fcf4274fa996852694dbcc9cc49f00bfde60",
+      "variants": {
+        "L08.01": [
+          {
+            "package": "tgz",
+            "install": "clean_local_environment"
+          }
+        ],
+        "L08.02": [
+          {
+            "sdk": "node",
+            "input": "documented_sample"
+          }
+        ]
+      },
+      "limits": "One candidate-matched Node archive installed offline in fresh local projects, with scripts disabled. The pinned README example executed a real request and left independently verified business and audit rows. No registry, release, Rust, or mismatched-version coverage.",
+      "runs": {
+        "linux": [
+          "0717df1d45216e460e380e9b03ef8e1c32f2cb940e6c3d32366c0aa7d810da50",
+          "da82a0388d298d26149e0a692fae46a322a26b8e62af5e33ee0d919c29f47abd"
+        ],
+        "windows": [
+          "9e20794fcf358cf3ec1f3adfe8120d209f886315a0fb6ba4e5e1a20844168dcf",
+          "55a3c984974b350f4591d28e730aa4c2d30f8bb628d14387ddbca284df363f76"
+        ]
+      }
     }
   ]
 }

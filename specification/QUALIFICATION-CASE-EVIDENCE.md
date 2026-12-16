@@ -344,3 +344,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `dc269f20be7
 
 - Linux: `5591be369371cea3a3b61dff99a30ea671d72535977446a85fd98da0c40ed36b` / `02f3e00220ae3b6b0f8165054eb1e964ffcfa3360b34911e42a9796b4575d886`
 - Windows: `4a88bbdbb44b9884e16db5dfb687d12991ab5d4ebe64c04d0d38ad34ed64c522` / `6cc0d33079d65a8cc4837059f0a1639aebb660767b5f9fb4b7bc7019437dc8c2`
+
+## Batch 84: isolated Node SDK archive installation and README example (L08.01/.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `6cb9c7ce505519b4e8a6679881d0e82637b0e9fe` (Windows), `a70703ed49c3ce4ba138385d324c9f9b851b420f` (Linux patch application), shared tree `cde8fcf4274fa996852694dbcc9cc49f00bfde60`; seven case-source digests match. Both hosts installed the same candidate-source tgz (SHA-256 `79a405e29140d6f5e8dcc8ba0bb7c6fa029889a5f0fd9cb2be68c75bd9ebaad6`) in fresh local npm projects with offline mode and lifecycle scripts disabled. The probe verified version 0.0.9, actual local module resolution and byte equality with the archive. The unchanged candidate README order example ran against the real kernel: CreateOrder returned the documented result, and independent SQLite reads found exactly one business record and the successful durable audit record. Initial tree `449b7d37ded396ef2916412bc0d7144103e962a2` failed before domain startup on both hosts because npm refuses the same file as both user and global configuration; retained as INFRA_ERROR. The fixture retry separated those files, with no product changes. No registry artifact, Rust package, or mismatched-version compatibility is covered.
+
+- Linux: `0717df1d45216e460e380e9b03ef8e1c32f2cb940e6c3d32366c0aa7d810da50` / `da82a0388d298d26149e0a692fae46a322a26b8e62af5e33ee0d919c29f47abd`
+- Windows: `9e20794fcf358cf3ec1f3adfe8120d209f886315a0fb6ba4e5e1a20844168dcf` / `55a3c984974b350f4591d28e730aa4c2d30f8bb628d14387ddbca284df363f76`
