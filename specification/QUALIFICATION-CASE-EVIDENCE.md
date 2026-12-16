@@ -409,3 +409,12 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 3348e0ff2ca6
 
 - Linux: `7b93b177258c137067b487ecdb6adb9f98d36121d6a966b7fbac685ec1ea7ad8` / `3913bfdff9486679e241c08ed1ff292b7f2735b6918b1ad95d6be18f2591eb5a`
 - Windows: `34a66946f556f0e7a88d4afcc9ca6f548dac67043872135f392444d730e3bb2d` / `6418c7bc799cd3f19395f639f8eb76382871cd42abbcecdccc10abb8fb0a3a14`
+
+## Batch 93: Competing managed listener is rejected while the original still exchanges bytes (K02.01)
+
+Native Linux x64 and Windows x64 PASS for the binding rejection criterion on the frozen candidate. Test f4628fc2433946bb7e6f7c397f250cf8f337e0d6 (Windows), a59bf2a03486d9faba8bb212f456bccf84ed4e1a (Linux patch application), shared tree 60dc5e46d0625fee7f956bc96a0b060f3972dfe7; 7 case-source digests match. The challenger requested the other lab domain's exact active IPv4 loopback address as its first managed binding. Attach returned spawn_failed; the newly appended local log independently recorded address-in-use (Linux 98, Windows 10048). The challenger remained faulted with no PID. The original process and topology were unchanged and both original public listeners echoed exact application bytes before and after the collision. Changing the challenger to its two unoccupied configured addresses let the same domain start and serve real TCP traffic. An exact IPv4 loopback address clash on the first candidate binding, not an overlap with a wildcard, IPv6, a partial multi-bind failure, or a test of automatically removing failed specs. The rejected domain is observable as faulted with no child PID.
+
+The initial test tree c881744f7f744a395374ae214064d60af376fc4d failed on both platforms because it additionally required the rejected domain to be absent. That observation is retained: the domain is visible as faulted and the test does not claim absence. The retry checked the defined rejection/no-running-candidate criterion and the original application traffic; no product code changed. Initial result digests (Linux / Windows): 1a052939f143bf0f5c9a8b29381917f6f1cfd1c86c853d82f42f1eddaf827c6c / ad09a89b5fa637aa806a74f96c8658d9939c65e75ee36963616ef0beb94dc924.
+
+- Linux: `fc29aaa0c12b49b731809c64e708effcb3cdc9a05f5c260d2578f489586d668e` / `f128e5efcdf7d523c9c15cf44e8492b6c2afe4e9324349d35bf198f44cf8d2f0`
+- Windows: `057ebb78afef1f67f2c84c8945b71c5409e0f74da62b9b6e873679a00e019bcb` / `ba63d018e0518412f3d309a6a6ac38ba5619072420c8ddaa66384caa22d1a73c`

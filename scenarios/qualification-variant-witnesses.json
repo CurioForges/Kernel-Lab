@@ -1386,6 +1386,31 @@
           "6418c7bc799cd3f19395f639f8eb76382871cd42abbcecdccc10abb8fb0a3a14"
         ]
       }
+    },
+    {
+      "batch": 93,
+      "module": "managed_port_config_rejections",
+      "tested_commit": "f4628fc2433946bb7e6f7c397f250cf8f337e0d6",
+      "tested_tree": "60dc5e46d0625fee7f956bc96a0b060f3972dfe7",
+      "variants": {
+        "K02.01": [
+          {
+            "invalid": "public_conflict",
+            "control": "valid"
+          }
+        ]
+      },
+      "limits": "An exact IPv4 loopback address clash on the first candidate binding, not an overlap with a wildcard, IPv6, a partial multi-bind failure, or a test of automatically removing failed specs. The rejected domain is observable as faulted with no child PID.",
+      "runs": {
+        "linux": [
+          "fc29aaa0c12b49b731809c64e708effcb3cdc9a05f5c260d2578f489586d668e",
+          "f128e5efcdf7d523c9c15cf44e8492b6c2afe4e9324349d35bf198f44cf8d2f0"
+        ],
+        "windows": [
+          "057ebb78afef1f67f2c84c8945b71c5409e0f74da62b9b6e873679a00e019bcb",
+          "ba63d018e0518412f3d309a6a6ac38ba5619072420c8ddaa66384caa22d1a73c"
+        ]
+      }
     }
   ]
 }
