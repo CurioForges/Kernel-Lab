@@ -980,6 +980,36 @@
           "d9d2d09d84c39dd8d25878cadcf2ae831b17a16f3f7ed866945ce0c620321cc5"
         ]
       }
+    },
+    {
+      "batch": 80,
+      "module": "python_sync_callback_exception",
+      "tested_commit": "42fbb27fbbddfc05195b511482d3313cc8285c6c",
+      "tested_tree": "68e0c7f25e8aca114c42088bc4d205cbf2e62e72",
+      "variants": {
+        "L07.01": [
+          {
+            "callback": "exception",
+            "sdk": "python"
+          }
+        ],
+        "L07.03": [
+          {
+            "condition": "callback_exception"
+          }
+        ]
+      },
+      "limits": "Real structured log events, Python synchronous callback only. Two intentional exceptions, normal controls, cancellation/resubscription relative to independent listener and SQLite history. No coroutine, other SDK, durable callback delivery, guaranteed replay, retry or cross-stream claim.",
+      "runs": {
+        "linux": [
+          "4e3c747f8d4e52fc89bd6e772877e48474f263552212c39f8ec1ecaea7ce2d4f",
+          "a64a2da584049099692e3005bf84b31d5aecb2d1402e6921618fd2a03c05e4be"
+        ],
+        "windows": [
+          "c8ed49ca45c07be3e2c4a0cf9389cdbf74aa0310d836a53f1c5cc717a6b919fc",
+          "f9e0df6a519d16d1dfd7e918a01c0fc138ba204dcee2a1bbf297f85de95c29eb"
+        ]
+      }
     }
   ]
 }

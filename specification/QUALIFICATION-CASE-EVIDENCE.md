@@ -316,3 +316,10 @@ Native Linux x64 and Windows x64 PASS on frozen candidate `ab9780cb`. Test `41c2
 
 - Linux: `c0cfa645b9cffff85f5d09f2c0fdaef827d044bc2bd0db393cd23b970f4bb7e8` / `55d743dcdce769843ad794e3d755e70018ec4584eabb1c7312f432165ff2aa2c`
 - Windows: `1bc6f12150a196c9e3337299f83208886567c180a8c940ddd2499db4e0554b4a` / `d9d2d09d84c39dd8d25878cadcf2ae831b17a16f3f7ed866945ce0c620321cc5`
+
+## Batch 80: synchronous Python callback exceptions on real log events (L07.01/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `42fbb27fbbddfc05195b511482d3313cc8285c6c`, tree `68e0c7f25e8aca114c42088bc4d205cbf2e62e72`; seven case-source digests match. At each host, the subject's first registered callback deliberately raised on two of five observed structured logs; the second still received the identical event payload once in each case. Two logs sent while the subject subscription was canceled reached only the independent peer; resubscribing restored new event delivery without replay of those two in this run. Successful business calls, the peer's seven events, and seven distinct SQLite history records provide independent controls. The observation concerns synchronous Python log callbacks only; no asynchronous exception, callback retry, general replay or delivery guarantee is inferred.
+
+- Linux: `4e3c747f8d4e52fc89bd6e772877e48474f263552212c39f8ec1ecaea7ce2d4f` / `a64a2da584049099692e3005bf84b31d5aecb2d1402e6921618fd2a03c05e4be`
+- Windows: `c8ed49ca45c07be3e2c4a0cf9389cdbf74aa0310d836a53f1c5cc717a6b919fc` / `f9e0df6a519d16d1dfd7e918a01c0fc138ba204dcee2a1bbf297f85de95c29eb`
