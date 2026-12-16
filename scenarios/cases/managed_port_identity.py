@@ -48,6 +48,10 @@ def run(lab):
         assert row["domain_id"] == role
         return row["process"]
 
+    def published_topology(role):
+        process = topology(role)
+        return process if process and process["active_managed_ports"] else None
+
     def port(address):
         host, sep, value = address.partition(":")
         assert host == "127.0.0.1" and sep and 0 < int(value) <= 65535
@@ -64,7 +68,7 @@ def run(lab):
             for sock in slots:
                 sock.close()
             attach(role, endpoints)
-            process = wait_for(lambda: topology(role), role + " active managed endpoints")
+            process = wait_for(lambda: published_topology(role), role + " active managed endpoints")
             rows = process["active_managed_ports"]
             assert len(rows) == 2 and {r["name"] for r in rows} == set(names)
             configured = dict(zip(names, endpoints, strict=True))
