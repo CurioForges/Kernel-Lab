@@ -894,6 +894,61 @@
           "3342f73b154a65a00629ef953e8b9da8b1d3f7325af58a2f7a487f3d2808cd70"
         ]
       }
+    },
+    {
+      "batch": 78,
+      "module": "managed_port_lifecycle",
+      "tested_commit": "bc07e0c0f1f91f54a2edaa38d1e16aaff8b6fe7a",
+      "tested_tree": "716b0643bb6ea71254a9606ebbd4feb8074767ee",
+      "variants": {
+        "K06.01": [
+          {
+            "operation": "stop",
+            "call": "new_tcp"
+          },
+          {
+            "operation": "restart",
+            "call": "new_tcp"
+          },
+          {
+            "operation": "detach",
+            "call": "new_tcp"
+          }
+        ],
+        "K06.02": [
+          {
+            "backend": "none",
+            "public_binding": "still_owned"
+          }
+        ],
+        "K06.03": [
+          {
+            "operation": "stop",
+            "rebind": "independent_fixture"
+          },
+          {
+            "operation": "detach",
+            "rebind": "independent_fixture"
+          }
+        ],
+        "K06.04": [
+          {
+            "transition": "rebind_released_then_attach_new_domain",
+            "connection": "new"
+          }
+        ]
+      },
+      "limits": "Two IPv4 loopback ports. Restart from explicit stopped state, followed by detach and real independent ownership/traffic before attaching a different domain. No whole-kernel exit, hot restart directly from Active, LAN reachability or timing guarantee.",
+      "runs": {
+        "linux": [
+          "0911ace863e4b1fe7c28e375786c7ea20c3c0262b5d0c10469ce5687bd255f1f",
+          "5b4b9867d43e19accc9e2aed4e9165ce94237d94b04c21e6cb65c6bb047f78b9"
+        ],
+        "windows": [
+          "101d1b0592c62736312fd8ffb0e68ae7d650028468a98268c94b9087056f6a88",
+          "dd9c8563087fea32164da59a65038f669f8e578516bdaa0a98c0f7a7b3211bea"
+        ]
+      }
     }
   ]
 }

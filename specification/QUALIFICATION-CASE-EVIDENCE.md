@@ -300,3 +300,12 @@ Initial commit `6478b925fb5a232252f8cd26e24352036f2dcf69` passed Linux but produ
 
 - Linux: `15ee2168f77076425790d7ba05b8659d04898216c9bbb5944db1c8ab96c30af2` / `d8ce27b51db38360a844fd89d3bd01ee8e9cb7064ce10c3bf8f35c75cbc5ff4a`
 - Windows: `df7370d211e9356a37ae67d6a6d831f6ff12b897bf9aba7178f3d461251e8a3f` / `3342f73b154a65a00629ef953e8b9da8b1d3f7325af58a2f7a487f3d2808cd70`
+
+## Batch 78: managed TCP ownership during domain stop, restart and detach (K06.01–.04)
+
+Native Linux x64 and Windows x64 PASS on frozen candidate `ab9780cb`. Test `bc07e0c0f1f91f54a2edaa38d1e16aaff8b6fe7a`, tree `716b0643bb6ea71254a9606ebbd4feb8074767ee`; seven case-source digests match. After explicit stop, topology had no active backend, both listeners accepted TCP handshakes but then returned no application bytes (Linux EOF; Windows reset), and a competing bind was refused for each port. Restart from the stopped state established a different instance; fresh TCP echoed exact bytes from the two mapped backend sockets. After detach, an independent listener actually bound each public endpoint and exchanged bytes. After it released both, a different domain attached on those same ports and handled new TCP connections. Whole-kernel exit was not exercised.
+
+The initial attempt `29e4ddf19e34059ac516e3c1e78a4ff01d5fa575` recorded FAIL on both hosts at fixture startup, before any lifecycle operation: the first call targeted an inspector before its handler was registered. Both failures were retained; the fixture now waits for both public helper registrations. No product change.
+
+- Linux: `0911ace863e4b1fe7c28e375786c7ea20c3c0262b5d0c10469ce5687bd255f1f` / `5b4b9867d43e19accc9e2aed4e9165ce94237d94b04c21e6cb65c6bb047f78b9`
+- Windows: `101d1b0592c62736312fd8ffb0e68ae7d650028468a98268c94b9087056f6a88` / `dd9c8563087fea32164da59a65038f669f8e578516bdaa0a98c0f7a7b3211bea`
