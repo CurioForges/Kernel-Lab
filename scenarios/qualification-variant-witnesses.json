@@ -133,6 +133,61 @@
           "0c805034277597cca7e5473bfa7be1ba81db9bf2676d48d34414a36a9d7725c7"
         ]
       }
+    },
+    {
+      "batch": 61,
+      "module": "target_exit_effects",
+      "tested_commit": "9e918d38d8e6b3ab33dffee3ad7afc38e338ba07",
+      "tested_tree": "c63bb60339bbc54f077ca4b03b6f25215b4e6b06",
+      "variants": {
+        "D05.01": [
+          {
+            "point": "before_effect",
+            "victim": "target"
+          },
+          {
+            "point": "during_effect",
+            "victim": "target"
+          },
+          {
+            "point": "after_effect_before_reply",
+            "victim": "target"
+          }
+        ],
+        "D05.02": [
+          {
+            "victim": "target",
+            "effect": "absent",
+            "delivery": "bound_generation"
+          },
+          {
+            "victim": "target",
+            "effect": "partial",
+            "delivery": "bound_generation"
+          },
+          {
+            "victim": "target",
+            "effect": "committed",
+            "delivery": "bound_generation"
+          }
+        ],
+        "D05.03": [
+          {
+            "after": "target_replacement"
+          }
+        ]
+      },
+      "limits": "Only a gated target self-exit; partial effect is between two durable business steps, not mid-write. No kernel exit or power loss.",
+      "runs": {
+        "linux": [
+          "623337414a3781689f27491cc7a430e9acde9c179fe55f27dad6b38de7112da8",
+          "3f06acac9ae3de1d09cfb0a33a43ed51fda0c1fe7b58bf4e0dd6c98206760924"
+        ],
+        "windows": [
+          "2f2439ea88ce7fdc1d6ce639cc435344dc81a8276abb4454e31967089a84b18b",
+          "73a3951b662de7c65fd9053fba77da9fa79b09386fb3556298b435a93d3f2f05"
+        ]
+      }
     }
   ]
 }

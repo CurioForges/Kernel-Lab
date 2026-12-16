@@ -2,7 +2,7 @@
 
 本页是公开的脱敏索引摘要，不是原始证据，也不替代验收判决。计划以 [清单](QUALIFICATION-CASE-MATRIX.md) 为准。当前只回填已逐项复核的变体；旧模块还有未复核候选。**一行 PASS 只适用于表内变体，不能标记整条要求或整族通过。**
 
-For incremental machine-readable links (currently batches 56–58 and 60), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
+For incremental machine-readable links (currently batches 56–58 and 60–61), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
 
 ## 已复核
 
@@ -111,3 +111,20 @@ For incremental machine-readable links (currently batches 56–58 and 60), see [
 
 - Linux：`a8698b89a6fe7fde8a2553cf26912441932c9448297df61e89bdff7c66190b6b` / `c669a06a20f732e73b72762f8fc1cb0051939f9cc3fba6a2e4ffe7153e6c6631`
 - Windows：`36b03190d82bd8eb4f5e0d54d126f5bfa39ac6cb3e6e7e86608c26d6b31b7b09` / `0c805034277597cca7e5473bfa7be1ba81db9bf2676d48d34414a36a9d7725c7`
+
+## 第 61 批：目标在业务副作用三处退出（D05）
+
+原生 Linux x64、Windows x64 各通过三个变体。固定候选不变；测试提交 `9e918d38d8e6b3ab33dffee3ad7afc38e338ba07`，两端测试源树 `c63bb60339bbc54f077ca4b03b6f25215b4e6b06` 及源指纹一致。
+
+| 原子要求 | 实测范围 |
+|---|---|
+| D05.01 | Started 和 outbox 落盘后，分别在副作用前、两步副作用之间、两步完成但未回包时开闸；仅实验目标进程自行退出。 |
+| D05.02 | 独立文件分别读到零步、一步、两步；同 ID 的 CLI 与持久审计均明确失败、执行结果未知，不根据文件把请求冒认成功。 |
+| D05.03 | 同名新目标仅接收新 ID，旧请求只进入一次，旧副作用文件和终态审计均不变，没有旧待投递。 |
+
+第三个变体的“完成”是合成业务的两次持久写入，不是内核提交；第二个是业务步骤之间，不是单次物理写途中。未验证内核退出、断电或其他业务实现。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`623337414a3781689f27491cc7a430e9acde9c179fe55f27dad6b38de7112da8` / `3f06acac9ae3de1d09cfb0a33a43ed51fda0c1fe7b58bf4e0dd6c98206760924`
+- Windows：`2f2439ea88ce7fdc1d6ce639cc435344dc81a8276abb4454e31967089a84b18b` / `73a3951b662de7c65fd9053fba77da9fa79b09386fb3556298b435a93d3f2f05`
