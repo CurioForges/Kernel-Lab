@@ -495,3 +495,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f35e2c1c5a99
 
 - Linux: `31975541a5c8e5e985b2e18a93f63e3626ee0a0652b664f30822bf029c2658a5` / `f8a83bc3190fe99659e31d624a963112ff3cd8168787673d000955f6c0d02867`
 - Windows: `46ddf00f829ee139e5d96a2c3f038bfc763c9b20ac269fd6416513dd685d4526` / `63197e9585abca368cc6d8cec3e1ef4aef10473f6982c504e3153c5225a0ec28`
+
+## Batch 105: A durably started business call survives native CLI exit (K09.01/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test e1c705b417097a4d1c324bfc306e217ca129b91a (Windows), e561fff074a59a70e163dfa7aee674d665270ffa (Linux patch application), shared tree b9af15e4279ca93a7fa43a493b5edbdb980bddfb; eight source digests match. After independently witnessing handler entry, a Durable Started ledger row, and a retained outbox before side effect, the controller ends only its own blocked CLI process. The target remains registered and the ledger is unchanged while gated. After release, the original message has one recorded business effect and exactly one authoritative Completed audit row, with no live/outbox residual. A fresh authorized CLI call to the same target returns the contract payload under a distinct message ID and produces its own effect. Native CLI only. The business request is already durably Started and the target is held before its effect; only the lab CLI process is ended. No HTTP, other delivery policy, authentication or malformed envelope, pre-acceptance loss, or kernel/domain restart.
+
+- Linux: `bf3967e4e718b8e085fbb5c99b009cf28d03ed42de5dbc1b73a2ef6ee02519dd` / `800e61d786886ef1d6a66c3ed66b46866c8b279cc6b8807e85ecff99bfd7ff9c`
+- Windows: `df4789c69973adc6a4dfccfdac7cb397430e275d6a3b276fe8ce5dd5f496c2fb` / `1719c9e1370545a4ff3c3227d8571f4c773a932c751307b1e2982d0d8b999cd2`
