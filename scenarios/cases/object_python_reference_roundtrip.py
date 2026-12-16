@@ -9,7 +9,7 @@ from scenarios.common import require
 CASE = {
     "id": "object_python_reference_roundtrip",
     "title": "Nested Python object references keep owners distinct across domains",
-    "families": ["G04", "G08"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["G03", "G04", "G08"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/object_reference_probe.py", "scenarios/common.py"],
 }
 
@@ -59,7 +59,24 @@ def run(lab):
         assert actual == {"remote": changed, "own": receiver}, actual
         versions.append(changed["sha256"])
     assert len(set(versions)) == 3
+    def peer(op):
+        return require(lab.call("filereceiver.peer_object", "PeerObject", {"op": op}), "completed")["data"]
+
+    sender_dir = lab.root / "objects" / "filesender"
+    stored, = sender_dir.iterdir()
+    assert stored.is_file() and hashlib.sha256(stored.read_bytes()).hexdigest() == versions[-1]
+    entry = ["filesender", "shared.bin", changed["size"]]
+    assert peer("get") == {"entry": entry}
+    assert peer("list") == {"entries": [entry]}
+    assert peer("delete") == {"deleted": True}
+    assert peer("get") == {"status": "execution_failed", "error": "object_not_found"}
+    assert peer("list") == {"entries": []}
+    assert list(sender_dir.iterdir()) == []
+    assert peer("delete") == {"deleted": False, "reason": "object_not_found"}
+    inspect("filereceiver", receiver)
     return {"file_bytes": sender["size"], "nested_reference_resolved": True,
             "identical_virtual_paths_distinguished_by_owner": True, "sender_overwrites": 2,
             "sender_version_hashes": versions, "receiver_unchanged_after_each_overwrite": True,
-            "only_one_listed_entry_per_owner": True}
+            "only_one_listed_entry_per_owner": True,
+            "peer_owner_get_list_delete": True, "peer_delete_removes_physical_file": True,
+            "peer_delete_idempotent_and_receiver_unchanged": True}

@@ -3,7 +3,7 @@ import asyncio
 import hashlib
 import sys
 
-from atelier_sdk import AtelierDomain
+from atelier_sdk import AtelierDomain, DomainRequestError
 
 role = sys.argv[1]
 domain = AtelierDomain(role)
@@ -69,6 +69,23 @@ async def inspect(_):
     rows = (await domain.list_objects(owner=role))["objects"]
     return {"file": actual, "index": [meta["owner"], meta["virtual_path"], meta["size"]],
             "listed": [[entry["owner"], entry["virtual_path"], entry["size"]] for entry in rows]}
+
+
+@domain.handler("peer_object", contract("PeerObject", {"op": "get"}))
+async def peer_object(msg):
+    assert role == "filereceiver"
+    op = msg.data["op"]
+    if op == "get":
+        try:
+            meta = await domain.get_object(path, owner="filesender")
+        except DomainRequestError as exc:
+            return {"status": exc.status, "error": exc.data["error"]}
+        return {"entry": [meta["owner"], meta["virtual_path"], meta["size"]]}
+    if op == "list":
+        rows = (await domain.list_objects(owner="filesender"))["objects"]
+        return {"entries": [[row["owner"], row["virtual_path"], row["size"]] for row in rows]}
+    assert op == "delete"
+    return await domain.delete_object(path, owner="filesender")
 
 
 async def start():
