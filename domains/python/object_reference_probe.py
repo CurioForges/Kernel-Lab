@@ -51,6 +51,26 @@ async def transfer(_):
     return receipt["data"]
 
 
+@domain.handler("replace", contract("Replace", {"version": 1}))
+async def replace(msg):
+    assert role == "filesender"
+    version = msg.data["version"]
+    assert version in (1, 2)
+    with open("vfs://" + path, "wb") as handle:
+        handle.write({1: b"sender-second-version", 2: b"sender-final"}[version])
+    return {"version": version}
+
+
+@domain.handler("inspect", contract("Inspect", {}))
+async def inspect(_):
+    with open("vfs://" + path, "rb") as handle:
+        actual = digest(handle)
+    meta = await domain.get_object(path)
+    rows = (await domain.list_objects(owner=role))["objects"]
+    return {"file": actual, "index": [meta["owner"], meta["virtual_path"], meta["size"]],
+            "listed": [[entry["owner"], entry["virtual_path"], entry["size"]] for entry in rows]}
+
+
 async def start():
     domain.enable_file_interception()
 

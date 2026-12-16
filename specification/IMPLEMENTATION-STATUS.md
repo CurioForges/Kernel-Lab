@@ -6,8 +6,8 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 
 - Required families: 136
 - Discovered executable modules: 104
-- Families with partial samples: 92
-- Families without any executable sample: 44
+- Families with partial samples: 93
+- Families without any executable sample: 43
 - Families with complete qualification: 0
 
 | Family | Implementation | Executable modules | Required scenario |
@@ -85,7 +85,7 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 | G01 | PARTIAL | [object_python_lifecycle](../scenarios/cases/object_python_lifecycle.py) | 各 SDK 正常创建、覆盖、get/list/delete；0 字节、小文件、8 MiB、256 MiB 分档 |
 | G02 | PARTIAL | [object_python_lifecycle](../scenarios/cases/object_python_lifecycle.py) | Python/Node vfs 拦截关闭归档；Rust 显式 staging/put；Rust Drop 未 put |
 | G03 | UNIMPLEMENTED | — | A 域创建，B 域跨域 get/list/delete；B 尝试以 A 身份 put |
-| G04 | UNIMPLEMENTED | — | 路径规范、非法路径、同名不同 owner、重复覆盖、特殊字符 |
+| G04 | PARTIAL | [object_python_reference_roundtrip](../scenarios/cases/object_python_reference_roundtrip.py) | 路径规范、非法路径、同名不同 owner、重复覆盖、特殊字符 |
 | G05 | UNIMPLEMENTED | — | CP14 staging 写失败/半写、关闭前域异常退出、索引提交前后宿主退出 |
 | G06 | UNIMPLEMENTED | — | rename/stat/unlink 故障、缺物理文件、磁盘满、权限拒绝，随后恢复 |
 | G07 | PARTIAL | [objects](../scenarios/cases/objects.py) | put 成功后重启域/内核，重复 get/list；域卸载、历史消息清理 |

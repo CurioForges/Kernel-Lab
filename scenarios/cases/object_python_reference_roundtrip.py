@@ -9,7 +9,7 @@ from scenarios.common import require
 CASE = {
     "id": "object_python_reference_roundtrip",
     "title": "Nested Python object references keep owners distinct across domains",
-    "families": ["G08"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["G04", "G08"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/object_reference_probe.py", "scenarios/common.py"],
 }
 
@@ -40,5 +40,26 @@ def run(lab):
     receiver = expected("filereceiver", b"receiver-file")
     actual = require(lab.call("filesender.transfer", "Transfer", {}), "completed")["data"]
     assert actual == {"remote": sender, "own": receiver}, actual
+    def inspect(role, value):
+        result = require(lab.call(role + ".inspect", "Inspect", {}), "completed")["data"]
+        row = [role, "shared.bin", value["size"]]
+        assert result == {"file": value, "index": row, "listed": [row]}, result
+
+    inspect("filesender", sender)
+    inspect("filereceiver", receiver)
+    versions = [sender["sha256"]]
+    for version, contents in enumerate((b"sender-second-version", b"sender-final"), 1):
+        assert require(lab.call("filesender.replace", "Replace", {"version": version}), "completed")[
+            "data"] == {"version": version}
+        changed = {"owner": "filesender", "path": "shared.bin", "size": len(contents),
+                   "sha256": hashlib.sha256(contents).hexdigest()}
+        inspect("filesender", changed)
+        inspect("filereceiver", receiver)
+        actual = require(lab.call("filesender.transfer", "Transfer", {}), "completed")["data"]
+        assert actual == {"remote": changed, "own": receiver}, actual
+        versions.append(changed["sha256"])
+    assert len(set(versions)) == 3
     return {"file_bytes": sender["size"], "nested_reference_resolved": True,
-            "identical_virtual_paths_distinguished_by_owner": True}
+            "identical_virtual_paths_distinguished_by_owner": True, "sender_overwrites": 2,
+            "sender_version_hashes": versions, "receiver_unchanged_after_each_overwrite": True,
+            "only_one_listed_entry_per_owner": True}
