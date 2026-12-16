@@ -14,7 +14,7 @@ CASE = {
     "id": "rolling_generation_contracts", "title": "Old in-flight result and new calls use their own generation schemas",
     "families": ["A05", "B08", "B10"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/rolling_contract_probe.py", "scenarios/common.py",
-                "scenarios/recovery_fixture.py", "oracles/ledger.py"],
+                "scenarios/recovery_fixture.py", "oracles/ledger.py", "domains/python/discovery_client.py"],
 }
 
 
@@ -71,13 +71,24 @@ def run(lab):
     lab.names.add("worker")
     wait_for(lambda: lab.ctl("handlers", "--target", "worker.work", "--json")[1].get("data", {}).get("count"),
              "old contract visible")
+    file = lab.root / "rolling-discovery-client.json"
+    fixture = Path(__file__).resolve().parents[2] / "domains/python/discovery_client.py"
+    lab.save(file, {"domain_id": "observer", "command": sys.executable, "working_dir": str(lab.root),
+                    "args": [str(fixture), "observer"], "env": {"PYTHONPATH": str(lab.sdk)},
+                    "auto_restart": False})
+    assert lab.ctl("attach", "--spec", str(file))[0] == 0
+    lab.names.add("observer")
+    wait_for(lambda: lab.ctl("handlers", "--target", "observer.inspect", "--json")[1]
+             .get("data", {}).get("count") == 1, "SDK discovery client ready")
+
     def visible_contract(generation):
         key = "legacy" if generation == "old" else "current"
         contract = None
-        for options in ((), ("--include-inactive",)):
-            rc, result = lab.ctl("handlers", "--view", "full", "--scope", "business",
-                                 "--target", "worker.work", "--json", *options)
-            assert rc == 0, result
+        for inactive in (False, True):
+            result = require(lab.call("observer.inspect", "Inspect",
+                                       {"view": "full", "scope": "business", "target": "worker.work",
+                                        "include_inactive": inactive}), "completed")["data"]
+            assert result["status"] == "completed", result
             data = result["data"]
             assert data["count"] == 1 and data["routes"] == ["worker.work"], data
             row, = data["handlers"]
