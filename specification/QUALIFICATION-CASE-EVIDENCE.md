@@ -595,3 +595,10 @@ Native Linux x64 and Windows x64 PASS. Windows 77bacf331d698fb493cc7c268d46109b0
 
 - Linux: da3ed6706823f79b9e7a1cda7984f9c81b82b8b8ff4ade79e36ce4c470a4b73a / 1260686ffbd42c933db009cae11c18083ab9adba64250039693851d3f24e58aa
 - Windows: 3b0c281b296ea87f5dd8a5600b8e87677a70504eaef19292c00e62a42bf491a5 / 1471862bc33aa4d4b3c107f4259881316e071fe6b6882002c690e879297114ac
+
+## Batch 119: Paired source and target disconnect from one gate (C11.01)
+
+Native Linux x64 and Windows x64 PASS. Windows a7923e97fad173d8cf4de5df0962825b022602b2, Linux 5d674f012827ded2ddde8c3da9244b43da922a56, shared tree d484bb8deb0dd3330b627a7130425cf00cc38358, 10 matching case-source digests. An ordinary call enters the source, which sends a real Durable request to the target. Both handlers independently publish their gate-armed IDs; both requests have actual Started and outbox rows before a common release. Both operating-system processes and both routes disappear. Independent SQLite checks find exactly one execution_failed/unknown terminal per original ID and no live or outbox residue; the original CLI also sees failure, and unrelated requests before and after succeed on the same kernel. Both processes independently self-exit after observing the same release gate while both requests are already Started. The sample does not assert simultaneous OS exit timestamps, both possible exit orders, self-issued supervisor operations, or reciprocal lifecycle calls.
+
+- Linux: 326356f0d094aeda2a430a1872761eec81bbcbf36700394b0cac40c2fe24a7b7 / 0b4d97478dc4300ccb3822beef543bd44f3bcbf89e96634346eefcf55a7c4695
+- Windows: fd536d9d907fb8bf6ec0266de482011d43c98ca237bc3650effa9672f875b4af / 736069d4d9a170b1be7c7c6e69368e3a28cb737f263709f1aaf24ce93f39464e

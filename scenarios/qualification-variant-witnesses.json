@@ -2271,6 +2271,30 @@
           "1260686ffbd42c933db009cae11c18083ab9adba64250039693851d3f24e58aa"
         ]
       }
+    },
+    {
+      "batch": 119,
+      "module": "source_target_common_gate_exit",
+      "tested_commit": "a7923e97fad173d8cf4de5df0962825b022602b2",
+      "tested_tree": "d484bb8deb0dd3330b627a7130425cf00cc38358",
+      "variants": {
+        "C11.01": [
+          {
+            "disconnect": "source_and_target_overlapping"
+          }
+        ]
+      },
+      "limits": "Both processes independently self-exit after observing the same release gate while both requests are already Started. The sample does not assert simultaneous OS exit timestamps, both possible exit orders, self-issued supervisor operations, or reciprocal lifecycle calls.",
+      "runs": {
+        "windows": [
+          "fd536d9d907fb8bf6ec0266de482011d43c98ca237bc3650effa9672f875b4af",
+          "736069d4d9a170b1be7c7c6e69368e3a28cb737f263709f1aaf24ce93f39464e"
+        ],
+        "linux": [
+          "326356f0d094aeda2a430a1872761eec81bbcbf36700394b0cac40c2fe24a7b7",
+          "0b4d97478dc4300ccb3822beef543bd44f3bcbf89e96634346eefcf55a7c4695"
+        ]
+      }
     }
   ]
 }
