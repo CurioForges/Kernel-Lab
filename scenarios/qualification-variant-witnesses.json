@@ -3743,6 +3743,31 @@
           "954a812ca6a9a7fed696a82689fcc173d85d844c0a9ffb4eec8bc47c6d917cd7"
         ]
       }
+    },
+    {
+      "batch": 154,
+      "module": "object_node_bounded_stream",
+      "tested_commit": "27de3b9e4e2296de3bf8f353d8b0553dbfb85eac",
+      "tested_tree": "0f05aef2353b7bdff5c975fec9abdb8b704c5784",
+      "variants": {
+        "G01.01": [
+          {
+            "sdk": "node",
+            "size_bytes": "268435456"
+          }
+        ]
+      },
+      "limits": "One ordinary 256 MiB Node VFS object, 256 KiB test chunks, full independent byte and index check. Not memory use, throughput, concurrent operations, or a maximum-size claim.",
+      "runs": {
+        "windows": [
+          "1909994c9a34d283c24849c957ad8a7497a4dfce832ec505367383d8f19b4ee3",
+          "db063ee3fc2ac4f755792d55dc5846f68d89a3b646ea78244f0bfdafb7f44582"
+        ],
+        "linux": [
+          "4d749c7dfd4c84fcba29aa368c81aa92503c30e0a0ab1a76639580a724dc4e06",
+          "e5c91013a9e7a73d7eafdae30e4186b6484cff1829a832129f39cc94b0fe6eb9"
+        ]
+      }
     }
   ]
 }
