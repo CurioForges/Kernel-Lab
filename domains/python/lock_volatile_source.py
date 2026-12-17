@@ -8,6 +8,14 @@ from atelier_sdk import AtelierDomain
 domain = AtelierDomain("locksource")
 
 
+@domain.handler("ready", {"purpose": "Lab source readiness", "version": 1, "messages": [{
+    "message_type": "Health", "params_schema": {"const": {}}, "data_schema": {"const": {}},
+    "result_schema": {"type": "object"}, "example": {"params": {}, "data": {}, "result": {}},
+}]})
+async def ready(_msg):
+    return {"ready": True}
+
+
 async def send_when_armed():
     for label in ("baseline", "during", "after"):
         gate = Path("emit-" + label)

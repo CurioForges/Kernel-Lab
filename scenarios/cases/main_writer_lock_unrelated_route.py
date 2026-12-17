@@ -32,6 +32,8 @@ def run(lab):
     if rc:
         raise RuntimeError(f"source attach failed: {reply}")
     lab.names.add("locksource")
+    wait_for(lambda: lab.ctl("handlers", "--target", "locksource.ready", "--json")[1]
+             .get("data", {}).get("count") == 1, "Volatile driver registered")
 
     def execute(label):
         (lab.root / ("release-" + label)).touch(exist_ok=False)
