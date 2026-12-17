@@ -602,3 +602,10 @@ Native Linux x64 and Windows x64 PASS. Windows a7923e97fad173d8cf4de5df0962825b0
 
 - Linux: 326356f0d094aeda2a430a1872761eec81bbcbf36700394b0cac40c2fe24a7b7 / 0b4d97478dc4300ccb3822beef543bd44f3bcbf89e96634346eefcf55a7c4695
 - Windows: fd536d9d907fb8bf6ec0266de482011d43c98ca237bc3650effa9672f875b4af / 736069d4d9a170b1be7c7c6e69368e3a28cb737f263709f1aaf24ce93f39464e
+
+## Batch 120: Public SDK self-stop and self-restart (C11.02)
+
+Native Linux x64 and Windows x64 PASS. Windows 4ed1a10a26c87b5930e779e6e67e8ee46deae4f3, Linux 632f8fbdb152c7ee7e43747ef63c9b434b4cd1af, shared tree 40cfa715b2f6408ad38b7fb40e66a6b06ca81fc1, 9 matching case-source digests. A disposable domain invokes the real supervisor operation on itself. The original process exits; the stopped route is absent and rejects a call, while the restarted route answers from the new PID reported by the completed observation. The independent observer identifies the original source and operation, and unrelated work succeeds after each action. Only normal public SDK StopDomain and RestartDomain on the caller itself. Independent observation confirms command completion; the interrupted outer business request fails, not a management receipt delivered to the old process. No self-detach or reciprocal commands, and no latency SLA.
+
+- Linux: bfd167a176edaa3fdb4a41ee3ee1373ce876b2fc3fc1b5ca9203908752bb1a4b / 9c2b3bda11415155d93a7399151dbcac608b1ba46ebb6863fbddcbd2b22b049f
+- Windows: fb963bfa9079f77fe00caa781398514fd3c811decdc9ee6b079587fba1c2e6ee / f8ca59ca162ed0f89dd5e5968268ff6cc3a4e584024f47bbb8b6e173b464c004
