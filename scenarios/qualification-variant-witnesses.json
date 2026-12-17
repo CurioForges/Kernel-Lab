@@ -2480,6 +2480,33 @@
           "536a93d1be6e1fd3f62e508ca807f576d780d5a9dd1da8c56c37ee7ab2a2eedd"
         ]
       }
+    },
+    {
+      "batch": 125,
+      "module": "python_node_rolling_delivery",
+      "tested_commit": "851d0450b424290f6888ce6a740efbe35d8c28f8",
+      "tested_tree": "3a948aad4b1c6d3070a9a169bc8b52457d63d58d",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "python",
+            "sdk_target": "peer_declared",
+            "rolling": "ready_hold_then_success",
+            "delayed": "old_receipt"
+          }
+        ]
+      },
+      "limits": "One successful, gated cutover for Python-to-Node only; no candidate failure, Rust, or timed SLA.",
+      "runs": {
+        "windows": [
+          "95a62b6395cfb23dedcb4b2bd4883dfe74ba8ca0b8716226e1bc458aace7c62a",
+          "7f4a4259cee88d40423103431e16b9e34bbca83c177f3f564a4778e47715c6d4"
+        ],
+        "linux": [
+          "a863b99ee495023d99655951857f21a3d245fa81cfa358a5138145676d4a195a",
+          "1b8b23fcec8a2100784f3ef8e1b6f87b7a039b6511afd76ab082bd70c0f5b835"
+        ]
+      }
     }
   ]
 }

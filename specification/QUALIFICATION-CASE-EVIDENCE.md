@@ -637,3 +637,10 @@ Native Linux x64 and Windows x64 PASS. Windows 96ca5bd99b8b1b42e8cb5b207a0cb0667
 
 - Linux: 906ea9c9428dee4b4731a7705735cb96c9d868685cbe2aff4827bc873635be50 / 536a93d1be6e1fd3f62e508ca807f576d780d5a9dd1da8c56c37ee7ab2a2eedd
 - Windows: 0ddc5d7a5ac233fe15394924edbdb698877a05eb305cc915d25e0ab784afeddf / 132c94a48de9910b11c07a081727749941bd5513b705257338265dd90fb8088d
+
+## Batch 125: Python-to-Node SDK delivery across a gated rolling update (M02.01)
+
+Native Linux x64 and Windows x64 PASS. Windows 851d0450b424290f6888ce6a740efbe35d8c28f8, Linux 55812857f5b0c39849a4c0114020c3580c1ae25f, shared tree 3a948aad4b1c6d3070a9a169bc8b52457d63d58d, 11 matching case-source digests. A real Python SDK caller's original request is Started at the old Node worker. Another call completes under the old contract while the candidate is held before Ready. After public discovery shows the new instance and schema, a fresh Python-to-Node call succeeds while the original request is still Started with an outbox entry and no audit. Only then is the original worker released; the original Python SDK receives the old-schema response. Independent handler logs and SQLite audit match all three requests exactly once. One successful, gated cutover for Python-to-Node only; no candidate failure, Rust, or timed SLA.
+
+- Linux: a863b99ee495023d99655951857f21a3d245fa81cfa358a5138145676d4a195a / 1b8b23fcec8a2100784f3ef8e1b6f87b7a039b6511afd76ab082bd70c0f5b835
+- Windows: 95a62b6395cfb23dedcb4b2bd4883dfe74ba8ca0b8716226e1bc458aace7c62a / 7f4a4259cee88d40423103431e16b9e34bbca83c177f3f564a4778e47715c6d4
