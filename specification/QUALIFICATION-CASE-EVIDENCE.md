@@ -658,3 +658,7 @@ Native Linux x64 and Windows x64 PASS. Windows fa8b8ba827bae4db25bea19474fbfaf99
 
 - Linux: 4aa4a533722ac1bd322a4f5caedae908da129ff53acd7dfcd9c1d544cda2d5b1 / 686500ae60735095f79f5bf7d92cb0a7e0b7dd2e38f3061cef6554ab72633517
 - Windows: 771d3b73b4b35e5735f51ae45dc1c203613b134f135c00b3c1c8299b306a75b8 / f23643b141160470eb89811f5c51ef26fd2a9a809d5f203636dce4d9a0ac0880
+
+## Batch 128: documented Windows host shutdown while a handler is active (J11.01)
+
+Native Windows x64 PASS on fixed candidate ab9780cb. Test 795c38de83ba5d93f5db2f094b2058ff469e3c1a, tree a8ab70f7facd7ea6e5e096da66768e4f82d30b43; all seven case-source fingerprints match the Git blobs. Before signaling the documented host event, the original worker handle was live and a real Durable request was Started, with outbox and no audit, behind a closed fixture gate. After the event, the host returned exit 0 without a forced kill; the original worker handle was signaled when checked after observing host exit. The caller did not report success, the handler entered once and never reached its effect, and the isolated ledger held one execution_failed/unknown audit with no live or outbox row. Only J11.01 normal/windows_x64 is indexed; no Linux result, new lifecycle admission during drain, retained-reference handling, or guaranteed ordering between the actual kernel and worker exit instants. The fixed Linux CLI control-host path has no corresponding orderly stop signal; forced exit is not a substitute.

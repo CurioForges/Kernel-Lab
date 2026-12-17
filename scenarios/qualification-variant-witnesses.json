@@ -2558,6 +2558,27 @@
           "686500ae60735095f79f5bf7d92cb0a7e0b7dd2e38f3061cef6554ab72633517"
         ]
       }
+    },
+    {
+      "batch": 128,
+      "module": "windows_orderly_shutdown_active_work",
+      "tested_commit": "795c38de83ba5d93f5db2f094b2058ff469e3c1a",
+      "tested_tree": "a8ab70f7facd7ea6e5e096da66768e4f82d30b43",
+      "variants": {
+        "J11.01": [
+          {
+            "shutdown": "normal",
+            "platform": "windows_x64"
+          }
+        ]
+      },
+      "limits": "Windows documented headless host event only. Original worker handle was signaled at observed host exit with a durable handler interrupted. Linux CLI graceful shutdown and admission during drain were not tested.",
+      "runs": {
+        "windows": [
+          "8ba1ba1a55f680d1b24540e5393a82f2e3fae0a1cbdb55c8bf12419fb3b3570f",
+          "f73234d6de2d7baa0860a182193b64cc53dfe86e1de34ff75887aa227a1888a2"
+        ]
+      }
     }
   ]
 }

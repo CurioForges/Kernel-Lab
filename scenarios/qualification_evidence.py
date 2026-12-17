@@ -68,7 +68,8 @@ def validate_witnesses(index, oracles):
                 and b["limits"] and b["variants"], "missing witness scope")
         require(all(re.fullmatch(r"[a-f0-9]{40}", b[k]) for k in ("tested_commit", "tested_tree")),
                 "bad witness revision")
-        require(set(b["runs"]) == {"linux", "windows"}, "expected two native platforms")
+        native = set(b["runs"])
+        require(native and native <= {"linux", "windows"}, "invalid native run platforms")
         for pair in b["runs"].values():
             require(len(pair) == 2 and all(re.fullmatch(r"[a-f0-9]{64}", h) for h in pair), "bad run pair")
             require(tuple(pair) not in seen, "duplicate run pair")
@@ -79,6 +80,10 @@ def validate_witnesses(index, oracles):
             for v in variants:
                 require(set(v) == set(axes) and all(value in axes[k] for k, value in v.items()),
                         f"bad indexed variant: {atom}")
+                if len(native) == 1:
+                    platform = next(iter(native))
+                    require(v.get("platform") == platform + "_x64",
+                            f"single-platform witness needs matching explicit platform: {atom}")
     return index["batches"]
 
 

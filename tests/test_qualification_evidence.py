@@ -54,3 +54,18 @@ class EvidenceCrosswalkTest(unittest.TestCase):
         index["batches"][1]["runs"]["linux"] = index["batches"][0]["runs"]["linux"]
         with self.assertRaisesRegex(ValueError, "duplicate run pair"):
             qe.validate_witnesses(index, self.variants)
+
+    def test_platform_specific_witness_does_not_count_for_other_host(self):
+        index = json.loads(qe.WITNESSES.read_text(encoding="utf-8"))
+        record = next(b for b in index["batches"] if b["batch"] == 128)
+        self.assertEqual(set(record["runs"]), {"windows"})
+        qe.validate_witnesses(index, self.variants)
+        record["variants"]["J11.01"][0]["platform"] = "linux_x64"
+        with self.assertRaisesRegex(ValueError, "matching explicit platform"):
+            qe.validate_witnesses(index, self.variants)
+
+    def test_portable_variant_still_requires_both_native_runs(self):
+        index = json.loads(qe.WITNESSES.read_text(encoding="utf-8"))
+        del index["batches"][0]["runs"]["windows"]
+        with self.assertRaisesRegex(ValueError, "matching explicit platform"):
+            qe.validate_witnesses(index, self.variants)
