@@ -3142,6 +3142,39 @@
           "e40f2214427356c0ff7dd647e6dc725015fbfae75a13ce18a4a8cbac2dc337d1"
         ]
       }
+    },
+    {
+      "batch": 144,
+      "module": "storage_filter_fixed_index_states",
+      "tested_commit": "429b62bf2b64b1e24a7e9a9be1fba9105691f4d6",
+      "tested_tree": "c94f154c3af77e267d160bf181d9b0afb96607d9",
+      "variants": {
+        "F04.05": [
+          {
+            "index": "absent"
+          },
+          {
+            "index": "built"
+          },
+          {
+            "index": "removed"
+          },
+          {
+            "index": "known_one_column_only"
+          }
+        ]
+      },
+      "limits": "One unchanged five-row fixture and equality field with limits 1/10 through four verified index states; no planner or full-family claim.",
+      "runs": {
+        "windows": [
+          "a7a60b4e391722af83d2fa7454c6358522c73c869a48f552f399217013fcfa1c",
+          "47e9badf32596a0e5e0c821ad2723ff27df221a3e55bac9b031d83d0c7cdbf7c"
+        ],
+        "linux": [
+          "dd3527bbe72268dfd17d4e3cab7131d97b4b39bb3f0bba4753471c78334b7e59",
+          "920883d5034b6aa134a0c051d7db9854eed0ec52f8ff2060d63437c79ca56347"
+        ]
+      }
     }
   ]
 }
