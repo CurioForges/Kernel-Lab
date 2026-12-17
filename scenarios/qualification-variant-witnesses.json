@@ -3069,6 +3069,79 @@
           "0b5225c99e2c9709ee11ed788463fed1c20725280485ec26702225effd08418d"
         ]
       }
+    },
+    {
+      "batch": 143,
+      "module": "storage_filter_typed_equality",
+      "tested_commit": "530ce9ace2ac66717d74887bcea36f0f7f6d9b82",
+      "tested_tree": "fb25e1ddf05fe485db79170004f2b6cbf56694d3",
+      "variants": {
+        "F04.01": [
+          {
+            "json_type": "missing",
+            "equality": "different"
+          },
+          {
+            "json_type": "null",
+            "equality": "exact"
+          },
+          {
+            "json_type": "null",
+            "equality": "different"
+          },
+          {
+            "json_type": "bool",
+            "equality": "exact"
+          },
+          {
+            "json_type": "bool",
+            "equality": "different"
+          },
+          {
+            "json_type": "int",
+            "equality": "exact"
+          },
+          {
+            "json_type": "int",
+            "equality": "different"
+          },
+          {
+            "json_type": "float",
+            "equality": "exact"
+          },
+          {
+            "json_type": "float",
+            "equality": "different"
+          },
+          {
+            "json_type": "object",
+            "equality": "exact"
+          },
+          {
+            "json_type": "object",
+            "equality": "different"
+          },
+          {
+            "json_type": "array",
+            "equality": "exact"
+          },
+          {
+            "json_type": "array",
+            "equality": "different"
+          }
+        ]
+      },
+      "limits": "One bounded fixture through public Python SDK with independently named positive and negative controls; missing is not null, no raw missing-key predicate, float/integer numeric equivalence, alternate SDK, or full-family conclusion.",
+      "runs": {
+        "windows": [
+          "8bb54d9bb0a386576b0c60fcba02c18b67a6c864073bef407b7ab899926de0a4",
+          "50a7773bd097b18d62e032f7d629c63401226f150afe7202645b08e9a34e0cd7"
+        ],
+        "linux": [
+          "0d5d2cac74b4b018c67c03972fe2c30b91ea2c67a1ae03846f47da9b776881f8",
+          "e40f2214427356c0ff7dd647e6dc725015fbfae75a13ce18a4a8cbac2dc337d1"
+        ]
+      }
     }
   ]
 }
