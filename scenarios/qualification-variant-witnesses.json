@@ -1977,6 +1977,39 @@
           "f76c3298506d29846a1b1243847145f35ff2efe48201ee9a14f56b0aa2392940"
         ]
       }
+    },
+    {
+      "batch": 110,
+      "module": "sdk_fanout_policy",
+      "tested_commit": "76f1954e0801fa6a06c9882d90d28c4be143b748",
+      "tested_tree": "adf4fe7b8ff5f719eafdafbeceaf1c9ead835aae",
+      "variants": {
+        "L01.02": [
+          {
+            "policy": "durable",
+            "result": "fanout"
+          },
+          {
+            "policy": "volatile",
+            "result": "fanout"
+          },
+          {
+            "policy": "ephemeral",
+            "result": "fanout"
+          }
+        ]
+      },
+      "limits": "Python SDK only. One send to two active compatible targets per policy; mixed success and handled failure. No distributed atomicity, missing target, duplicate target, scale, or other SDK evidence.",
+      "runs": {
+        "windows": [
+          "0fbe2a62169c32e93b60a37403f118156b65ec00f2c89e37b2aadeca1c202a9c",
+          "db9706e52a8d82cf1dac064d36349a23ac368f672ee2da9f2373fb2016744a8a"
+        ],
+        "linux": [
+          "0d8bd39ca78ca292af0ebee090c626ac650c5da9ae3ca1181a19e494599ee7ed",
+          "9412ced1926d322d043afec400ca157bd2d243a95c06e3607f244b9ef98b3cb0"
+        ]
+      }
     }
   ]
 }

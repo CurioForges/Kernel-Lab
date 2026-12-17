@@ -532,3 +532,10 @@ The Rust peers are lab binaries, not distribution artifacts. Both used SDK Git t
 
 - Linux: `78a9d305ba3371f66c5fa198b8c4d33db7baaef0fb543d25d44012fc224a28a1` / `f76c3298506d29846a1b1243847145f35ff2efe48201ee9a14f56b0aa2392940`
 - Windows: `41d1ac8760cd2cf72de4630624620e9177831a3784899f15c8a8608bdadaec91` / `56c4ea4031292a45bb6c3a7dbcc716075f47ee31993b43aca908cd9b5ae506dc`
+
+## Batch 110: Mixed two-target SDK fan-out for three policies (L01.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Tested commit 76f1954e0801fa6a06c9882d90d28c4be143b748 on Windows and 8f9aa554fc4942bff74046ed20376dbb36cb47bd on Linux, shared tree adf4fe7b8ff5f719eafdafbeceaf1c9ead835aae, eight identical source digests. For each Durable, Volatile and Ephemeral fan-out, one Python SDK send uses two active compatible targets. The two child IDs differ but share a logical ID and sequence. Each separately traverses sent/received/started to its own result: one succeeds and produces the business effect, the other returns a handled rejection and produces no effect. Each handler enters once per policy. The two Durable children each retain matching audit; Volatile and Ephemeral do not. No child has remaining live/outbox state. This is not evidence of all-or-nothing behavior, absent/duplicate targets, scale, or other SDKs.
+
+- Linux: `0d8bd39ca78ca292af0ebee090c626ac650c5da9ae3ca1181a19e494599ee7ed` / `9412ced1926d322d043afec400ca157bd2d243a95c06e3607f244b9ef98b3cb0`
+- Windows: `0fbe2a62169c32e93b60a37403f118156b65ec00f2c89e37b2aadeca1c202a9c` / `db9706e52a8d82cf1dac064d36349a23ac368f672ee2da9f2373fb2016744a8a`
