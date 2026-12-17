@@ -2,6 +2,92 @@
   "candidate": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
   "batches": [
     {
+      "batch": 48,
+      "module": "storage_page_row_limit_boundaries",
+      "tested_commit": "f4fbbc914ceed2ba1b8637cc8abe65e66a3bb79b",
+      "tested_tree": "79555a76ea6c32f90fa97057f147f4d78cfb65d3",
+      "variants": {
+        "F08.01": [
+          {
+            "limit": "0",
+            "fixture": "2001_small_rows"
+          },
+          {
+            "limit": "1",
+            "fixture": "2001_small_rows"
+          },
+          {
+            "limit": "2000",
+            "fixture": "2001_small_rows"
+          },
+          {
+            "limit": "2001",
+            "fixture": "2001_small_rows"
+          }
+        ],
+        "F08.03": [
+          {
+            "stop_reason": "row_budget",
+            "position": "lookahead_record"
+          }
+        ]
+      },
+      "limits": "Retained dual-native traces; 2,001 small records with exact 2,000+1 and 1+2,000 traversal. The 2,000-row response remains below 1 MiB.",
+      "runs": {
+        "windows": [
+          "9428148d5f90eb16278621d366b23e68222d32746df76b7d8a8d99cd6577ac45",
+          "90b10be4cd0c0f854005d24c8decbf062211c2cbbb0a2571b0bf3939eb0a8ede"
+        ],
+        "linux": [
+          "d71b85a45b4d095c83c0a841fba4ac195ef54d5d2ba4c30f3b1dc6c734bcf28c",
+          "70de32ae28368771ae24af74a7bf67a000f7ceb89fe561579a3b522d65ad920a"
+        ]
+      }
+    },
+    {
+      "batch": 49,
+      "module": "storage_page_byte_limit_boundaries",
+      "tested_commit": "527d8b04ca9a89f69bc4c7f08c859eb111616491",
+      "tested_tree": "848ef7936f9a85b31d9d09130f21a1223c1f0b25",
+      "variants": {
+        "F08.02": [
+          {
+            "serialized_bytes": "below_cap_including_cursor",
+            "cap": "2097152"
+          },
+          {
+            "serialized_bytes": "above_cap",
+            "cap": "2097152"
+          }
+        ],
+        "F08.03": [
+          {
+            "stop_reason": "byte_budget",
+            "position": "lookahead_record"
+          }
+        ],
+        "F08.04": [
+          {
+            "row": "one_oversize_item"
+          },
+          {
+            "row": "normal_control"
+          }
+        ]
+      },
+      "limits": "Retained dual-native traces; above_cap is the candidate whole-row set, not a returned oversized response. The 2+1 traversal preserves every full body. Separate oversize row rejects explicitly, normal control still reads.",
+      "runs": {
+        "windows": [
+          "2b079ce82b917ac6ca80d9bdda55a4c0929ad0655647d126c631519c9900baab",
+          "27225870fc24bd50797ad249d14a271ed7f401cbe50dccd8cf954350d69cb874"
+        ],
+        "linux": [
+          "500c35f453f747da46c1b1a4ae15ef11382f7cfa6d431cd0bec2c0e46ef3ecee",
+          "b4fc6555915b4ef5935369fa6d8ccaab10b9f3b7d979eaa39a4f46f0b2d7b99b"
+        ]
+      }
+    },
+    {
       "batch": 56,
       "module": "outbox_write_failure",
       "tested_commit": "5397a072f8bf5e38726509ec95eb99d531cd42fc",
@@ -3334,6 +3420,32 @@
         "linux": [
           "81857edb34ab2417750d9fd362e32f9878de6658ef6fa6449e465e3685da0ab6",
           "3865f35816e8e55685fd6b139578061d5ab47532f92054ab440b74f026509ff0"
+        ]
+      }
+    },
+    {
+      "batch": 148,
+      "module": "storage_large_nonpaged_response",
+      "tested_commit": "f13c6f76241d83d1ccd53fcb4d9369553caa4060",
+      "tested_tree": "60e91b66ca2e66e7d69d8044e26a25a33eec8c5f",
+      "variants": {
+        "E03.01": [
+          {
+            "response_bytes": "12582912",
+            "page": "disabled",
+            "control": "small_reply"
+          }
+        ]
+      },
+      "limits": "One public Python SDK nonpaged result, 12 MiB exact in canonicalized response data, compared with a 6,860-byte control. Independent isolated SQLite fixture; not a raw IPC frame size, large write, backlog or saturation test.",
+      "runs": {
+        "windows": [
+          "a1695fe15132e4aaed0ef2242bf4213f532d1e9aee142cd069bb59af5fc803bd",
+          "8e6c36a2be2fc2cbaf180e8691de6aedc9ab72d1bcb85b93879e2e3312df2c46"
+        ],
+        "linux": [
+          "f02da345050e6e756cf04be15805f89a7bd43e0aa3e92d1af99e582970d2b869",
+          "1c7e0849d391d64a6fba80b95bc198b73d9b2c7c34d7086c649532ba1986dd0b"
         ]
       }
     }
