@@ -4164,6 +4164,31 @@
           "a578c78f959fa6e471d32b16da9069421a3d438983b0e78bfb89cf0ab9f53782"
         ]
       }
+    },
+    {
+      "batch": 167,
+      "module": "observer_transient_audit_boundary",
+      "tested_commit": "c073231a85382f7e508c190ffa19abd5b74a42a9",
+      "tested_tree": "c8629a13a2390f1b730c6b2648bb4a31f9234ed9",
+      "variants": {
+        "H08.04": [
+          {
+            "flow": "observer",
+            "observer": "persisted_vs_realtime"
+          }
+        ]
+      },
+      "limits": "Ordinary QueryObserver calls only. Twelve query IDs shown in live process history; all sixteen actual query IDs are absent from durable audit, separately from sixteen legitimately durable wrapper calls and two business IDs. Restart empties sampled transient history and preserves business audit. Does not test Notify, realtime subscription saturation, drop counters or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "d5596711c60ce120a1b5109169bf7bab716502b0e532ac5debf740367f07d219",
+          "45a905b9df421ebfd21b18737bbd1488c02510445d71049bd31631b4aa4d38cd"
+        ],
+        "linux": [
+          "beb64cefa89be8c339f0d78640376a9cf83120fdf9ac7ef1b5f4c6be80d6a10d",
+          "5e57a132b7eeeae4fc3290dee0907bd761571982d3694ee47256d53a339bfa54"
+        ]
+      }
     }
   ]
 }
