@@ -3540,6 +3540,85 @@
           "ea82eaa0a0e1ca339d29444b9eeaab3899fe4bc2a4d78d5f6644ff223325b2ab"
         ]
       }
+    },
+    {
+      "batch": 151,
+      "module": "object_node_confirmed_close",
+      "tested_commit": "3a62dcfeec6d84fc9ac70d2345e5ff9facbaee95",
+      "tested_tree": "a667b44c149413bbbed73e07e328d0cf9cd4f000",
+      "variants": {
+        "G01.01": [
+          {
+            "sdk": "node",
+            "size_bytes": "0"
+          },
+          {
+            "sdk": "node",
+            "size_bytes": "1024"
+          },
+          {
+            "sdk": "node",
+            "size_bytes": "8388608"
+          }
+        ],
+        "G01.02": [
+          {
+            "op": "get",
+            "fact": "size"
+          },
+          {
+            "op": "get",
+            "fact": "virtual_path"
+          },
+          {
+            "op": "get",
+            "fact": "owner"
+          },
+          {
+            "op": "list",
+            "fact": "size"
+          },
+          {
+            "op": "list",
+            "fact": "virtual_path"
+          },
+          {
+            "op": "list",
+            "fact": "owner"
+          }
+        ],
+        "G01.03": [
+          {
+            "write": "initial",
+            "content": "distinct"
+          },
+          {
+            "write": "overwrite_same_virtual_path",
+            "content": "distinct"
+          }
+        ],
+        "G02.01": [
+          {
+            "sdk": "node",
+            "phase": "open_written_flushed"
+          },
+          {
+            "sdk": "node",
+            "phase": "close_confirmed"
+          }
+        ]
+      },
+      "limits": "One frozen Node SDK entry. Successful confirmed file-handle close only; 0 bytes, 1 KiB, 8 MiB and a distinct 1 KiB overwrite. Public get/list size/path/owner, not type; no 256 MiB, concurrency, writer death or other SDKs.",
+      "runs": {
+        "windows": [
+          "4f61989a313c99315be3f491a1099d5a59fdf40a54e86f68a9129772c84e7c12",
+          "140040f2f8e04725121aa0b2d83bb90cb3fa94cef4fb2b0460a0c27d8263f1ad"
+        ],
+        "linux": [
+          "f6392f6492bed6ef4ebfe917a6577252b54e2711534898e64a088b39290c6a89",
+          "93ffcce7b6026c0bc7c78a264817242b0f5691a5e5e2fa25578dd0c1de6ff255"
+        ]
+      }
     }
   ]
 }
