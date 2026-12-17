@@ -2604,6 +2604,50 @@
           "81c221a985317d9eb1580f45da8818cf0c3a69e4cdec335d53dadf573a0e2821"
         ]
       }
+    },
+    {
+      "batch": 130,
+      "module": "seeded_call_storage_lifecycle",
+      "tested_commit": "13135a59719b0ddd33cbdd8b3b547271711c594e",
+      "tested_tree": "329d4757d241e63ba5cbfdc0f86f3b1e95835d1e",
+      "variants": {
+        "M06.01": [
+          {
+            "sequence": "call",
+            "seed": "predeclared_repeatable"
+          },
+          {
+            "sequence": "storage",
+            "seed": "predeclared_repeatable"
+          },
+          {
+            "sequence": "lifecycle",
+            "seed": "predeclared_repeatable"
+          }
+        ],
+        "M06.03": [
+          {
+            "oracle": "reference_model"
+          },
+          {
+            "oracle": "external_execution_log"
+          },
+          {
+            "oracle": "resource_snapshot"
+          }
+        ]
+      },
+      "limits": "Two bounded no-fault schedules; resource snapshot limited to original child PIDs/control routes, queues and persisted records after quiescence. No subscription or object variants, single-fault cutpoint, concurrency, or resource-leak rate.",
+      "runs": {
+        "windows": [
+          "1f8c64dcfcab08b6cefa0c2d53f86621ce414d8af5d3de12bb54fb6fc9b6b4a8",
+          "de40eba8178d23a5df0f34daa3b1509e7bddb496905f912e717ed1385388fc06"
+        ],
+        "linux": [
+          "68b4c1acb67a71e0ed6374e0e29465e13f25edf4f3af85a6e6a2a1ed5b72c08c",
+          "c21c1154fa5d4c7c5145c2caf41984eeb809d9f73fab5791df20b1047ca5a16a"
+        ]
+      }
     }
   ]
 }
