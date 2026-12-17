@@ -4254,6 +4254,39 @@
           "b0637907a8548872ddf29e52ba1feb000ca85294fc9b59ec6e5852611b8697c6"
         ]
       }
+    },
+    {
+      "batch": 170,
+      "module": "detached_source_terminal_persistence_fault",
+      "tested_commit": "7fc968c3001526faca398657fb8b3bbe66b724d7",
+      "tested_tree": "9e9ff64cc9d6c17e3878b9731b4c03c9cdc1fc29",
+      "variants": {
+        "D13.01": [
+          {
+            "fault": "persistence_failed",
+            "source": "receipt_unreachable"
+          }
+        ],
+        "D13.03": [
+          {
+            "visibility": "local_feedback"
+          },
+          {
+            "visibility": "restart_audit"
+          }
+        ]
+      },
+      "limits": "Public Observer diagnostic was not delivered to the original SDK source. Fault is exact-ID audit INSERT statement abort, not COMMIT, volume failure, or same-session retry. Restart writes a distinct durable unknown outcome, not the live diagnostic. No whole-family qualification.",
+      "runs": {
+        "windows": [
+          "fc8539ed6671e036e2dfe0b707cf6babb2c0325684a9dddaa9adcecd32d6a825",
+          "d363fb3aab1055fe6da0861517ee3458b8c98de89824d5c919cf4cd0f108bac9"
+        ],
+        "linux": [
+          "4c036245302ff9decddfd8a7ac3dff0c01c2c66777cff3394e37497130d0e2fc",
+          "e7989b072352d1ddd4f43bfe28dea2fb6d0f8329342681b22553e4bf9dc3b3cb"
+        ]
+      }
     }
   ]
 }
