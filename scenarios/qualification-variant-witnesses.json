@@ -2968,6 +2968,30 @@
           "e25a0a4a660957f97c47de032c2668a91b0aeaa8d5f7762f9f92a0e5148d63a8"
         ]
       }
+    },
+    {
+      "batch": 141,
+      "module": "durable_completion_without_source",
+      "tested_commit": "309fd9089ad53c03320e17850c4836d9fb428dc3",
+      "tested_tree": "a391dc2552059056a6650d9623393769dda94520",
+      "variants": {
+        "D07.02": [
+          {
+            "delivery": "source_disconnected"
+          }
+        ]
+      },
+      "limits": "Source detached after Started, before target release; terminal audit and payload remain unchanged across reattachment and forced kernel restart. Does not sample receipt enqueue/write cutpoints, partial or full frame delivery, or capture of stale frames by a fresh source generation.",
+      "runs": {
+        "windows": [
+          "d9e9842872258c0db96c6cb8644c8e65355519940cc4cd50feb9c52a4336eed8",
+          "e2f62b4061daf343c0ca139851291943b5f861b7faaab65d0ac2ac054c523ef8"
+        ],
+        "linux": [
+          "f046e0b8a945d81ac2dddfb4f68bb91e4db9ddf3f041cfbe32599a9ce8960e8b",
+          "1f4699d1d3b2fe44221b976aeef5197930e4fdfc7434f12a6012ab0f6aaf29e3"
+        ]
+      }
     }
   ]
 }
