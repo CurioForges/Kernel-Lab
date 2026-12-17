@@ -2648,6 +2648,31 @@
           "c21c1154fa5d4c7c5145c2caf41984eeb809d9f73fab5791df20b1047ca5a16a"
         ]
       }
+    },
+    {
+      "batch": 131,
+      "module": "seeded_single_startup_fault",
+      "tested_commit": "baae16535827b54ba1a51dd25d477b1ba0732643",
+      "tested_tree": "0f778c625c2f45e18783e591d210a98849092b1c",
+      "variants": {
+        "M06.02": [
+          {
+            "fault_count": "one",
+            "class": "declared_supported_cutpoint"
+          }
+        ]
+      },
+      "limits": "Only synthetic on_start rejection at one fixed position with a healthy original worker; no crash during an admitted handler, concurrent fault, alternate fault class, or family acceptance.",
+      "runs": {
+        "windows": [
+          "aa962eea1d56297f5694ec706803eb1aa80849b21c85f56b0b256ebfd1f27645",
+          "984b8e6cd5b4a191f0c6a2842a9be84457b63eb6c66769d83d52f9170cabc7c6"
+        ],
+        "linux": [
+          "ea20becd146a0a352e2688450f4ac4329326b37cef982a0c5f0025b1675772c2",
+          "9cbbc015765651c92ca2ba132ba9268bbd2b6e082a743438f9de040f9e809975"
+        ]
+      }
     }
   ]
 }
