@@ -2673,6 +2673,31 @@
           "9cbbc015765651c92ca2ba132ba9268bbd2b6e082a743438f9de040f9e809975"
         ]
       }
+    },
+    {
+      "batch": 132,
+      "module": "seeded_object_schedule",
+      "tested_commit": "8fab66395a89394c0c97c1bacde596374e92eb2f",
+      "tested_tree": "ba60e64d362b0745217e96c218fa72e59c555336",
+      "variants": {
+        "M06.01": [
+          {
+            "sequence": "object",
+            "seed": "predeclared_repeatable"
+          }
+        ]
+      },
+      "limits": "Two serial no-fault Python object schedules. No concurrent puts, interruption, other SDK, subscription, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "adc5a25d769a3ce108be114ac4e0ec54586e05576335fb38fa517340b3e46fd2",
+          "a377955e5be3c6807b9e4addd61c5bd3ef8f1847d6a34be297a248d5e9a3ed54"
+        ],
+        "linux": [
+          "c7e86e914ba03ca7abb101df5b685f7edeafed432398ab8959a84507a2709277",
+          "093cb8b6da28d0ecc1f7c77796735ace1c3da3d553951baf38a0179d33303224"
+        ]
+      }
     }
   ]
 }
