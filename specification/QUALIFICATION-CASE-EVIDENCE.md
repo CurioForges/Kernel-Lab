@@ -630,3 +630,10 @@ Native Linux x64 and Windows x64 PASS. Windows 59be5758d1a958dd3fd709e5f3170f9fd
 
 - Linux: 81e1f59cd0ea6d5bacbe7cae4efc548fd37707e4f06d32f5e1a5d7ea24d507e8 / 382b8ffd9a1a3dcdcdde0ebc6d487c81d61fe6f5fd7cad3301b5b9c314b4c48c
 - Windows: 58ed0d85d17e1ccff0c39dd8b1d8cbd728a5a6fecbb998bd4ac239e0592b8456 / 2f50b404955bb531a042aeb91cb092b918470bcf8c7983b3b40b91b1e90bccb4
+
+## Batch 124: Cross-SDK requests survive a candidate rejection (M02.01 / M02.02 / M02.03)
+
+Native Linux x64 and Windows x64 PASS. Windows 96ca5bd99b8b1b42e8cb5b207a0cb06672c23db1, Linux 12f7e9f014e682323bf132f1265e0549b6c40cb5, shared tree a18a0f58db0104fbd99276e02ed5e0c1d8ff28e3, 13 matching case-source digests. A Node SDK caller's original Durable request is Started before the Python candidate enters on_start. Releasing the candidate's gate causes the intended exception, the real update command reports update_failed, and the candidate process exits. Independent catalog queries before and after rejection show only the old active instance. A CLI call with candidate-only input returns contract_invalid; the candidate records no business entry. A second Node SDK call then succeeds on the unchanged old route while the original ID is still Started, has one outbox row, and has no audit row. Releasing the original request returns the old-schema result to the original Node waiter. Independent handler traces and SQLite audit prove both business calls completed once each. Only the Node-to-Python pair and an explicit Python on_start exception before Ready. No other startup failure class, unrelated SDK pairing, transient route sampling between checks, or timing SLA. A retained Windows attempt passed its functional assertions but was excluded because the new fixture had CRLF bytes; the same-tree LF rerun matches the Linux source fingerprints.
+
+- Linux: 906ea9c9428dee4b4731a7705735cb96c9d868685cbe2aff4827bc873635be50 / 536a93d1be6e1fd3f62e508ca807f576d780d5a9dd1da8c56c37ee7ab2a2eedd
+- Windows: 0ddc5d7a5ac233fe15394924edbdb698877a05eb305cc915d25e0ab784afeddf / 132c94a48de9910b11c07a081727749941bd5513b705257338265dd90fb8088d
