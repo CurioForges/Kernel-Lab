@@ -2846,6 +2846,35 @@
           "f013a3bd908125989cef3023e2bf969913f84f748e54101880579c415fefda4f"
         ]
       }
+    },
+    {
+      "batch": 138,
+      "module": "log_import_with_paged_scan",
+      "tested_commit": "724f1a12d7dce1030c0b750c186559a9104ebfca",
+      "tested_tree": "0ff47df31f1bda563d8856a8fcef9a55024fe04b",
+      "variants": {
+        "E08.01": [
+          {
+            "driver": "log_import",
+            "schedule": "overlapping_declared_combo"
+          },
+          {
+            "driver": "long_paged_scan",
+            "schedule": "overlapping_declared_combo"
+          }
+        ]
+      },
+      "limits": "One bounded pairing of a real spool drain and public cursor scan per platform; independent cursor transitions are fully bounded inside actual page-call intervals after writer release. No claim of simultaneous internal SQL, a held-writer/commit combination, fault recovery, or general latency.",
+      "runs": {
+        "windows": [
+          "f9253dea93de6fc415c5126184a009304e62090616ace71e18e5a92b1855a2ca",
+          "e4440a22ae425beaa8a71900c92bd86c7b46dd7faaf5d0c4ab3677afe2fc3c0d"
+        ],
+        "linux": [
+          "8b38fb06a4b448ee91fe202a73bf2a5f44317460435552a2763ddf26baedd1a5",
+          "8f2e45c72c30a60856cfbc119a438909e03b948b7f06feebcfeaf00e2d4273b3"
+        ]
+      }
     }
   ]
 }
