@@ -2723,6 +2723,48 @@
           "ed9bc8cb7a435405bf6906fd32e0677b53ff5c1836c0f5b2ed2e2390796732e0"
         ]
       }
+    },
+    {
+      "batch": 134,
+      "module": "ordered_source_target_kernel_restart",
+      "tested_commit": "0f4bfbef194c2fff28b7b03d349870bea49c1e2f",
+      "tested_tree": "7dc9c5f2c742ab3c6722f11741a5e4c542cdd2c3",
+      "variants": {
+        "M05.01": [
+          {
+            "sequence": "source_then_target_then_kernel"
+          }
+        ],
+        "M05.03": [
+          {
+            "observation": "model",
+            "phase": "after_restarts"
+          },
+          {
+            "observation": "execution",
+            "phase": "after_restarts"
+          },
+          {
+            "observation": "ledger",
+            "phase": "after_restarts"
+          },
+          {
+            "observation": "outbox",
+            "phase": "after_restarts"
+          }
+        ]
+      },
+      "limits": "One explicit source and target detach in that order, followed by forced exit of the isolated kernel and one restart. Durable only, with a separate peer request still Started at kernel exit. No reversed order, second restart, or mixed policies.",
+      "runs": {
+        "windows": [
+          "8740007f4a42689a958f26ed8c938fa182bc18e12af6f45c682054db0ae3257c",
+          "8ad6cbf57569d5f4f838d32a2481b1671b959a2bf5b9464a0fd8b4148c64857d"
+        ],
+        "linux": [
+          "1d3488c17d80d5d21f94eb593dc65b9de0389ff781539041d98d93ef59d208e2",
+          "042cd97e1268bf8a1485c20403149b3f0bb490b1cd3bae766ace180d78fa5cb3"
+        ]
+      }
     }
   ]
 }
