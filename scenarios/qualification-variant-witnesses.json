@@ -2207,6 +2207,45 @@
           "a5c5dee4b53ff30b99cd91cb9024662ec84a74808fa4dfb9aaf7619a8aabb459"
         ]
       }
+    },
+    {
+      "batch": 117,
+      "module": "durable_admission_writer_busy",
+      "tested_commit": "b9400ff512446f448af8780a7aee14342d76667b",
+      "tested_tree": "d8bc66c87bf0ae0b8971a5bbdc8fd9bae95145be",
+      "variants": {
+        "D10.01": [
+          {
+            "phase": "admission",
+            "error": "busy"
+          }
+        ],
+        "D10.03": [
+          {
+            "db": "still_failed",
+            "client": "reachable"
+          }
+        ],
+        "D10.04": [
+          {
+            "phase": "before_failure"
+          },
+          {
+            "phase": "after_media_restored"
+          }
+        ]
+      },
+      "limits": "CLI Durable initial persistence under real SQLite writer contention only. No independent observer stream, progress or terminal write fault, media damage, unreachable client, or different SQLite error is claimed.",
+      "runs": {
+        "windows": [
+          "5b897de38deb34c5e23664738fcdd8bd3117d761ad8baf1a2dba413c164bae1f",
+          "1cc21c5806373c22282dab7b4e680e0b2ae569b2251377849af197cfd672fe7d"
+        ],
+        "linux": [
+          "db86ab07e211c3169642ba948192a7d39fa102e4f0f618b36e3578e61e6819e4",
+          "ce21121a7ea36b56a5a753643aa3858b208bb806fc918651e9d4eeb6093370d3"
+        ]
+      }
     }
   ]
 }

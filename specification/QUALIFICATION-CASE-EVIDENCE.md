@@ -581,3 +581,10 @@ Native Linux x64 and Windows x64 PASS. Windows test 010e0a0d67494c8093f2d0d4dec0
 
 - Linux: f4aa52b396e815fe15b9d410d6cc7af2d5c144b8f58e4afef142720f2a6d97be / a5c5dee4b53ff30b99cd91cb9024662ec84a74808fa4dfb9aaf7619a8aabb459
 - Windows: a92e352093d15132c23773ef5991063eede45f41991db6616dc905ab48b07525 / a6b48da99140a5d97d32d6f3244404f10dc0ef410dacfe78d7bfdb2eeecd771f
+
+## Batch 117: Real SQLite writer contention at CLI Durable admission (D10.01, D10.03, D10.04)
+
+Native Linux x64 and Windows x64 PASS. Windows b9400ff512446f448af8780a7aee14342d76667b, Linux 9a18f988138c638c371d64c617d14f0b48f36d8a, shared tree d8bc66c87bf0ae0b8971a5bbdc8fd9bae95145be, 7 matching case-source digests. A separate writer observes SQLITE_BUSY before and after the real Durable call; its caller receives execution_failed with kernel_persistence_failed and persisted=false while the lock is still held. Independent handler trace and SQL show zero failed-request executions and no durable rows for it. The previously completed row remains unchanged across all SQL columns; releasing the writer lets a fresh request complete once on the same instance. Both first runs are retained as FAIL against the original assertion: it expected the SDK ingress error label, whereas this CLI path uses the ledger diagnostic. Only the lab assertion was corrected, not product code. CLI Durable initial persistence under real SQLite writer contention only. No independent observer stream, progress or terminal write fault, media damage, unreachable client, or different SQLite error is claimed.
+
+- Linux: db86ab07e211c3169642ba948192a7d39fa102e4f0f618b36e3578e61e6819e4 / ce21121a7ea36b56a5a753643aa3858b208bb806fc918651e9d4eeb6093370d3
+- Windows: 5b897de38deb34c5e23664738fcdd8bd3117d761ad8baf1a2dba413c164bae1f / 1cc21c5806373c22282dab7b4e680e0b2ae569b2251377849af197cfd672fe7d
