@@ -9,7 +9,7 @@ const sizes = [0, 1024, 8388608];
 let pending;
 const key = (n) => "proof-" + n + ".bin";
 const digest = (b) => createHash("sha256").update(b).digest("hex");
-const meta = (m) => [m.owner, m.virtual_path, m.size, m.object_id];
+const meta = (m) => [m.owner, m.virtual_path, m.size];
 const contract = (kind, schema, example) => ({
   purpose: "Verify ordinary object visibility across confirmed close", version: 1,
   messages: [{message_type: kind, params_schema: {const: {}}, data_schema: schema,

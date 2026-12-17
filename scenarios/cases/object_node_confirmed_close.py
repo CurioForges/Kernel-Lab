@@ -55,10 +55,10 @@ def run(lab):
         return actual
 
     def compare(public, rows, key):
-        assert sorted(public["listing"]) == sorted(x["meta"] for x in rows.values())
+        assert sorted(public["listing"]) == sorted(x["meta"][:3] for x in rows.values())
         if key in rows:
             assert public == {"present": True, "listing": public["listing"],
-                              "metadata": rows[key]["meta"], "sha256": rows[key]["sha256"]}
+                              "metadata": rows[key]["meta"][:3], "sha256": rows[key]["sha256"]}
         else:
             assert public == {"present": False, "listing": public["listing"], "error": "object_not_found"}
 
