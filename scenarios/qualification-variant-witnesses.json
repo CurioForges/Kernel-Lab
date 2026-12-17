@@ -2941,6 +2941,33 @@
           "243e1437c1057b068478fe953ec453718164537c1e39e73d90ffce89ac4f0895"
         ]
       }
+    },
+    {
+      "batch": 140,
+      "module": "storage_payload_presence",
+      "tested_commit": "7b30dfa3300a3d145bab303f4fda50ac06403bd3",
+      "tested_tree": "ca40f2b22c9772ae39f8401e6344d2bf228e27fd",
+      "variants": {
+        "F01.05": [
+          {
+            "payload": "explicit_json_null"
+          },
+          {
+            "payload": "object_control"
+          }
+        ]
+      },
+      "limits": "Public Python SDK only: explicit null round-trips as null, object retains nested null, and actual omission of the SDK argument is normalized to an empty object. No witness for a missing raw transport field or other SDKs.",
+      "runs": {
+        "windows": [
+          "96aca8d7ee94db5974441cebd9e85fdf0501528ee14490dd4de68deece8596f6",
+          "d90ac53aa673478d52990713a1f2dea094ae9215b7a16e2c4fa1f03e2560ebfd"
+        ],
+        "linux": [
+          "be52fba52007ae3d2825be92c58c1e1281376acc46590f79c0d0956f1d542769",
+          "e25a0a4a660957f97c47de032c2668a91b0aeaa8d5f7762f9f92a0e5148d63a8"
+        ]
+      }
     }
   ]
 }
