@@ -3915,6 +3915,69 @@
           "35c1776d555b1b1fd26faf10e7aee6d4712ef42a0d677d98e8800a31e6e1feb9"
         ]
       }
+    },
+    {
+      "batch": 160,
+      "module": "file_boot_effective_specs",
+      "tested_commit": "8635ae484f8e18b8bca1bd91ecaf9d86c6b773b4",
+      "tested_tree": "feb78b41a2adad749a603a184650204095d67eb4",
+      "variants": {
+        "A01.01": [
+          {
+            "entry": "boot_with_valid_spec",
+            "domains": "one"
+          },
+          {
+            "entry": "boot_with_valid_spec",
+            "domains": "multiple"
+          }
+        ],
+        "A01.03": [
+          {
+            "spec": "single",
+            "expected_fields": "command"
+          },
+          {
+            "spec": "single",
+            "expected_fields": "working_dir"
+          },
+          {
+            "spec": "single",
+            "expected_fields": "args"
+          },
+          {
+            "spec": "single",
+            "expected_fields": "env"
+          },
+          {
+            "spec": "multiple",
+            "expected_fields": "command"
+          },
+          {
+            "spec": "multiple",
+            "expected_fields": "working_dir"
+          },
+          {
+            "spec": "multiple",
+            "expected_fields": "args"
+          },
+          {
+            "spec": "multiple",
+            "expected_fields": "env"
+          }
+        ]
+      },
+      "limits": "Positive isolated boot with a single preloaded SDK domain and with two preloaded domains. The configured executable path identity, cwd, arguments and synthetic environment value match each process observation. Scope excludes zero domains, dynamic attach, malformed specs, shutdown and release distribution.",
+      "runs": {
+        "windows": [
+          "3a38c401a8e8da1bdbb9737162e7426bea7a3545b27ec9c81c2b0b58fdcd36d0",
+          "9898243b63f8db7fb54af83ad03e53667383f39162585eba35105d69e7b24569"
+        ],
+        "linux": [
+          "d4e1a09f6101dee9e5b7226c398a4b5f1bb8d3b0dc4c61374ec68b064705f8e3",
+          "048bb18caf9c5cfafc938487f5258455ddb0b2584564d38b705c581e085be2f7"
+        ]
+      }
     }
   ]
 }
