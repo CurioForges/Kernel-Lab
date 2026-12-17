@@ -2041,6 +2041,36 @@
           "9cb761c9f48eac5c65c69476577e03b8663360a4dfefc962014922cbaeff6e90"
         ]
       }
+    },
+    {
+      "batch": 112,
+      "module": "paged_scan_unrelated_query",
+      "tested_commit": "151ee4d4dafdc4e68697fed4d36965b2aa4faeab",
+      "tested_tree": "8037b31fef400411b2a6de00487743f78f69d4a7",
+      "variants": {
+        "E08.01": [
+          {
+            "driver": "long_paged_scan",
+            "schedule": "alone"
+          }
+        ],
+        "E08.03": [
+          {
+            "query": "unrelated_query"
+          }
+        ]
+      },
+      "limits": "Only a cursor-scan driver, observed by unrelated SDK queries. Overlap is between live client call intervals and proves query availability before scan completion, not simultaneous internal SQL statements, a latency SLA, a write-lock variant or same-source serialization.",
+      "runs": {
+        "windows": [
+          "3938e2a4e5a3e761005df07a7ee55f203d08593362e7b925e7417bedf384ce77",
+          "a628db0bd28173c1e889640d6651b4c3e878bb7ff06c663b80964c94d808baab"
+        ],
+        "linux": [
+          "346e9a2a4e56d72723c8865af1cb02a27516b10ba1fc89ad69723dba4019f256",
+          "0b7ff3717e5e3191968502ca49551cd4a89df93b026d52b09b126ac6c1ae7524"
+        ]
+      }
     }
   ]
 }

@@ -546,3 +546,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Test dee08e19a297
 
 - Linux: `3c9cb732ce30d277400364ebeeb2cde29e84db39d9facc74be94a1ff15ab0ac1` / `9cb761c9f48eac5c65c69476577e03b8663360a4dfefc962014922cbaeff6e90`
 - Windows: `a56d3040ee2b67cbb7d7f4d7dc330b75fcb4b890d2bff70ee3d8b048b2114f8e` / `084392ad16bb975d9a6ed7eda75fd92334b8cbc7938a3dcfc690bd6aca22460d`
+
+## Batch 112: Unrelated SDK queries during active cursor scanning (E08.01, E08.03)
+
+Native Linux x64 and Windows x64 PASS. Windows test 151ee4d4dafdc4e68697fed4d36965b2aa4faeab, Linux patch application c7264c4906e5bbd6d9c4f2fdfe51311ddbf187fa, shared tree 8037b31fef400411b2a6de00487743f78f69d4a7 and seven identical source digests. An isolated SDK storage domain scanned 12,288 independently enumerated rows in 32 cursor pages; no skipped or duplicated IDs. An unrelated domain completed all eight correctly scoped queries before the last page started. Each query's monotonic call interval overlapped an actual intermediate page call, rather than only a pause between pages. The oracle proves the unrelated query can complete while the cursor workload is still running, not that internal SQL statements executed simultaneously. No main-write lock, log import, same-source serialization, or latency guarantee is claimed.
+
+- Linux: `346e9a2a4e56d72723c8865af1cb02a27516b10ba1fc89ad69723dba4019f256` / `0b7ff3717e5e3191968502ca49551cd4a89df93b026d52b09b126ac6c1ae7524`
+- Windows: `3938e2a4e5a3e761005df07a7ee55f203d08593362e7b925e7417bedf384ce77` / `a628db0bd28173c1e889640d6651b4c3e878bb7ff06c663b80964c94d808baab`
