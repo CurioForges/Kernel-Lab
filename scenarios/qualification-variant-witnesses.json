@@ -4096,6 +4096,39 @@
           "466862b1b7af308274e0393909bd579e659ded917d5e91f17b5a81c46a17d78e"
         ]
       }
+    },
+    {
+      "batch": 165,
+      "module": "compound_committed_facilities",
+      "tested_commit": "f410bf2a21fe485609477cc4596aa3b707aee8cb",
+      "tested_tree": "dfbb75f9856ea3544abdb380aa8640331bfe714f",
+      "variants": {
+        "M03.02": [
+          {
+            "subsystem": "log",
+            "phase": "post_commit"
+          },
+          {
+            "subsystem": "c4",
+            "phase": "post_commit"
+          },
+          {
+            "subsystem": "durable",
+            "phase": "post_commit"
+          }
+        ]
+      },
+      "limits": "One shared isolated Kernel and cutoff, after all three facilities independently committed and domains detached. Retained log identities and public history, C4 index/physical bytes/SDK cold read, and durable audit/exactly one original business effect checked separately. No in-flight, pre-commit, concurrent workload, power loss or global atomicity conclusion.",
+      "runs": {
+        "windows": [
+          "1cdfe3ba1be58d337ab677bb3694863ade6ac251474e506bd7c250701a72f568",
+          "7b305fbe0bf235a715a75a62e8746d4590cd040b0776fd08324f71f6517735c4"
+        ],
+        "linux": [
+          "73c3a979054b6e8e7b597e031035da71f288d4af3a4f490d9715cfae63b34fca",
+          "fc5afa6e81dd077a5951d78f1b15ac9b18ba4867eef9459dfa84d57d141d3536"
+        ]
+      }
     }
   ]
 }
