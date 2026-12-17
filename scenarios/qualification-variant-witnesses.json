@@ -3448,6 +3448,39 @@
           "1c7e0849d391d64a6fba80b95bc198b73d9b2c7c34d7086c649532ba1986dd0b"
         ]
       }
+    },
+    {
+      "batch": 149,
+      "module": "storage_operation_scope_and_namespace",
+      "tested_commit": "de037840515db78a4a45fd3ae7a70ebd06fc9fb2",
+      "tested_tree": "b017a6def57569934af339beb9f80b0db8db7358",
+      "variants": {
+        "F03.02": [
+          {
+            "id": "different_within_domain"
+          },
+          {
+            "id": "same_across_domains"
+          }
+        ],
+        "F03.04": [
+          {
+            "scope": "one_operation",
+            "group": "uncoordinated_batch_control"
+          }
+        ]
+      },
+      "limits": "Two sequential public operations per group, with success/failure in both orders. Same-ID isolation across two owners and an unaffected sibling. No concurrent replacement, write/read overlap, or cross-domain transactional claim.",
+      "runs": {
+        "windows": [
+          "8fd1f345266deccf01e3c83032592a470b81023208be965a6d7fdd5413bab8e3",
+          "1a911fbcf23d80e343ec4b889f42686fcb0e07fad5ddbe4e11a3f09af5f992cb"
+        ],
+        "linux": [
+          "fa537c2e76210818e5e8640819c45f068021b662e1fa45eb4e82ef57a3154487",
+          "fc3dcd744d2a67fb72c84ba038ed19691463dd2cf0c01926747509c4bca6c9ff"
+        ]
+      }
     }
   ]
 }
