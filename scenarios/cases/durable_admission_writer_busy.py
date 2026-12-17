@@ -36,7 +36,10 @@ def run(lab):
             assert rc != 0 and reply.get("status") == "execution_failed", reply
             data = reply["data"]
             assert reply["policy"] == "durable", reply
-            assert data["error"] == "kernel_admission_failed" and data["persisted"] is False, reply
+            # CLI ingress uses the ledger's initial Durable delivery write.
+            # A failed initial write is reported against the proposed Sent state.
+            assert data["error"] == "kernel_persistence_failed" and data["persisted"] is False, reply
+            assert data["previous_status"] == "sent" and data["execution_outcome"] == "unknown", reply
             assert "database is locked" in data["reason"].lower(), reply
             failed = reply["message_id"]
             assert failed and failed != mid
