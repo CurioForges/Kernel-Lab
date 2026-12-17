@@ -117,6 +117,50 @@
       }
     },
     {
+      "batch": 51,
+      "module": "object_python_lifecycle",
+      "tested_commit": "fda7036cf45d25d5791c0156f5ad532c33511751",
+      "tested_tree": "2935a35340b2601bb2f8395341d262c40d259a66",
+      "variants": {
+        "G01.01": [
+          {
+            "sdk": "python",
+            "size_bytes": "0"
+          },
+          {
+            "sdk": "python",
+            "size_bytes": "8388608"
+          }
+        ],
+        "G02.01": [
+          {
+            "sdk": "python",
+            "phase": "open_written_flushed"
+          },
+          {
+            "sdk": "python",
+            "phase": "close_confirmed"
+          }
+        ],
+        "G02.04": [
+          {
+            "entry": "python_close"
+          }
+        ]
+      },
+      "limits": "Original corrected 51b runs only: 0 bytes, 257 bytes and 8 MiB. Complete content hashes and public listing before/after close, with 257-byte overwrite, not 1 KiB/256 MiB, independent file metadata or new testing.",
+      "runs": {
+        "windows": [
+          "0b8ed6794a5f368fda21a596d8a0c626fc1840e04f32e2a237e3883b2db6cfd6",
+          "5e391c3b42cd7d51a376b53db4dee8c49f499b32cd8d944cc9f4230a065bd96b"
+        ],
+        "linux": [
+          "e37edd4491275b30102652f54e4473f96cc14fb8343771e3023fe4ac71a9e3a1",
+          "5f16e0245574de4ba27e5ff2fc7093c3b23e9b6f7cadbd883fb5ec4c209ddd8c"
+        ]
+      }
+    },
+    {
       "batch": 56,
       "module": "outbox_write_failure",
       "tested_commit": "5397a072f8bf5e38726509ec95eb99d531cd42fc",
@@ -3606,6 +3650,11 @@
             "sdk": "node",
             "phase": "close_confirmed"
           }
+        ],
+        "G02.04": [
+          {
+            "entry": "node_close"
+          }
         ]
       },
       "limits": "One frozen Node SDK entry. Successful confirmed file-handle close only; 0 bytes, 1 KiB, 8 MiB and a distinct 1 KiB overwrite. Public get/list size/path/owner, not type; no 256 MiB, concurrency, writer death or other SDKs.",
@@ -3617,6 +3666,52 @@
         "linux": [
           "f6392f6492bed6ef4ebfe917a6577252b54e2711534898e64a088b39290c6a89",
           "93ffcce7b6026c0bc7c78a264817242b0f5691a5e5e2fa25578dd0c1de6ff255"
+        ]
+      }
+    },
+    {
+      "batch": 152,
+      "module": "object_rust_explicit_put",
+      "tested_commit": "b6504d8eba964bb7b3f14ff6b4ecd1fae185cfb6",
+      "tested_tree": "5c8f3c841a9d9050a8ae6313a9843cb73d214718",
+      "variants": {
+        "G01.01": [
+          {
+            "sdk": "rust",
+            "size_bytes": "1024"
+          }
+        ],
+        "G02.02": [
+          {
+            "sdk": "rust",
+            "phase": "before_put"
+          },
+          {
+            "sdk": "rust",
+            "phase": "after_put"
+          }
+        ],
+        "G02.03": [
+          {
+            "sdk": "rust",
+            "exit": "drop_without_put"
+          }
+        ],
+        "G02.04": [
+          {
+            "entry": "rust_explicit_put"
+          }
+        ]
+      },
+      "limits": "One 1 KiB Rust explicit put and two handle drops without put (new name and prior name). Independent SQLite, direct file and retained staging evidence. No 0/8/256 MiB Rust result, process exit, cleanup timing, or unknown commit result.",
+      "runs": {
+        "windows": [
+          "52e290aeec69b463ba16f7b9b79aa3353b924ed84e43d32fdd69ed919c53da4b",
+          "164e3c9ba42ff5c96dfa963ea11e5f8a16833ae9dc5eaa1114d7bc959d9385b9"
+        ],
+        "linux": [
+          "7cd1318323930facf4ad748a5d6edb51870419449af68ce6cf6eb909c22b09ff",
+          "3d3816f8c80fd5443aba1245713ff250673aaa86ec661832f32dad50078e2f8a"
         ]
       }
     }
