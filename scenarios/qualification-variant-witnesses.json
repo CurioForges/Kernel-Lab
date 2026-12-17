@@ -4287,6 +4287,51 @@
           "e7989b072352d1ddd4f43bfe28dea2fb6d0f8329342681b22553e4bf9dc3b3cb"
         ]
       }
+    },
+    {
+      "batch": 171,
+      "module": "kernel_resource_trend",
+      "tested_commit": "85f768865035bf8ad5c9a1b4dbb691771c789a5c",
+      "tested_tree": "fca7b0dc44ea4ac0edbbbd8dc98c199bf631f517",
+      "variants": {
+        "M08.03": [
+          {
+            "metric": "rss",
+            "samples": "baseline"
+          },
+          {
+            "metric": "rss",
+            "samples": "periodic"
+          },
+          {
+            "metric": "rss",
+            "samples": "drained"
+          },
+          {
+            "metric": "handles_or_fds",
+            "samples": "baseline"
+          },
+          {
+            "metric": "handles_or_fds",
+            "samples": "periodic"
+          },
+          {
+            "metric": "handles_or_fds",
+            "samples": "drained"
+          }
+        ]
+      },
+      "limits": "One warmed Kernel process on each platform; three bounded traffic epochs. The periodic samples were bracketed by independently observed terminal counts. No queue trend, thread trend, CPU saturation, clock change, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "8e08d51821faa477d378300a17cdc9fdca7cb81d2e22046fea21903b67aefb99",
+          "a2897441dfa7ba85e367b9662c9c05a06734e487d044db0c2003a0ae382490a0"
+        ],
+        "linux": [
+          "5820e5402df2a96ba20a3ebaa03965d9685ef289e835b628280841b5e3b5f8d9",
+          "eacb96f5cea2fa1efa27f0753dba0ff116baa698c9db92344d0d1391f9face2e"
+        ]
+      }
     }
   ]
 }
