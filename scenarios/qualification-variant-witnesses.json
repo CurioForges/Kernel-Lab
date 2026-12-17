@@ -2992,6 +2992,83 @@
           "1f4699d1d3b2fe44221b976aeef5197930e4fdfc7434f12a6012ab0f6aaf29e3"
         ]
       }
+    },
+    {
+      "batch": 142,
+      "module": "storage_filter_literal_origins",
+      "tested_commit": "d67d2f6dd7c8014a6366d68b9bc6db212cb3924f",
+      "tested_tree": "96093a2cf2b66ca1dea598add529a64ebded81ff",
+      "variants": {
+        "F04.02": [
+          {
+            "key": "unicode",
+            "value": "unicode"
+          },
+          {
+            "key": "unicode",
+            "value": "ascii_control"
+          },
+          {
+            "key": "dot",
+            "value": "unicode"
+          },
+          {
+            "key": "dot",
+            "value": "ascii_control"
+          },
+          {
+            "key": "bracket",
+            "value": "unicode"
+          },
+          {
+            "key": "bracket",
+            "value": "ascii_control"
+          }
+        ],
+        "F04.03": [
+          {
+            "match_origin": "data"
+          },
+          {
+            "match_origin": "params"
+          },
+          {
+            "match_origin": "both"
+          },
+          {
+            "match_origin": "neither"
+          }
+        ],
+        "F04.04": [
+          {
+            "clauses": "1",
+            "limit": "1"
+          },
+          {
+            "clauses": "1",
+            "limit": "all"
+          },
+          {
+            "clauses": "2_or_more",
+            "limit": "1"
+          },
+          {
+            "clauses": "2_or_more",
+            "limit": "all"
+          }
+        ]
+      },
+      "limits": "Bounded ordinary literal equality and AND checks through public Python SDK, with read-only SQLite row/order verification; no index-maintenance, alternate SDK, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "9ed1a55c4a87db5ee9d48162562bae478239772c26b1a16ab379eae76b552d5a",
+          "709e1f7e380f91c4c7f1a550c40c9041d3340fef5e274595f1a5d5988dba8ee3"
+        ],
+        "linux": [
+          "b66f15e17ab710b898cb7703da73422fbf57bad37bc062e592e5e452074d3119",
+          "0b5225c99e2c9709ee11ed788463fed1c20725280485ec26702225effd08418d"
+        ]
+      }
     }
   ]
 }
