@@ -4040,6 +4040,35 @@
           "0d8e5aceef58c88b6262f2551f907ee0f41e649e05165bc6171a94dc1e7a249d"
         ]
       }
+    },
+    {
+      "batch": 163,
+      "module": "domain_route_owner",
+      "tested_commit": "9117f92d592f9ea1adf1af8581928267f9da217b",
+      "tested_tree": "2bbf838fe049d22d3a3007a160263556f4618d45",
+      "variants": {
+        "A04.03": [
+          {
+            "target": "valid_active",
+            "oracle": "route_owner"
+          },
+          {
+            "target": "inactive_fixture",
+            "oracle": "route_owner"
+          }
+        ]
+      },
+      "limits": "Two ordinary SDK domains register the same handler name with distinct owners and instances. Exact directory entries, independent fixture traces and durable receipts agree. Normal detach removes only the affected route; standard CLI returns target_invalid and neither fixture runs that call. No authentication, forged inputs, policy bypass, endpoint identity assurance or full-family acceptance.",
+      "runs": {
+        "windows": [
+          "c8db45917cf77aeecfb0d1397c705797b096cf98f0345d4561f80149c31c064b",
+          "128f8c74f396f92783423483442a3fd59e5f65e33ba8a0ac40fe7fbac5e431fc"
+        ],
+        "linux": [
+          "c06aaee9e66a326566f164c4f8806fcab5b203d8900d251a4af9417029a81b3f",
+          "fb6ee5520704bb7acf8a6577ba962b6cde2c30cb31a3373aa8616cbe141276d9"
+        ]
+      }
     }
   ]
 }
