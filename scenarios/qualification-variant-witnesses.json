@@ -4392,6 +4392,33 @@
           "67574a928dd4a7de04eb961c3aec9b6a3e175a7677bc1de8f3e07ea9c7aac020"
         ]
       }
+    },
+    {
+      "batch": 174,
+      "module": "object_owner_repeat_delete",
+      "tested_commit": "c01714640dbc2ca4d48260a0f95d549367cb1306",
+      "tested_tree": "5bd5dba0438c3e23b048e07fb8556a2934ea6edb",
+      "variants": {
+        "G01.04": [
+          {
+            "delete": "present"
+          },
+          {
+            "delete": "repeat_absent"
+          }
+        ]
+      },
+      "limits": "Python SDK with implicit current owner, repeat after completion, and a peer holding the same virtual path. No concurrent delete, restart, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "0a4ca56eea99a2bc559605917962b30f3aa05bd20ef9f49a167438927d14c79a",
+          "2083d8b5dbd08c1f2dd31140f3722c6e4ed0656174709eedcf47403dd43d119a"
+        ],
+        "linux": [
+          "60a4aaf7b420eae0bf3742d846dcd025165bf31730688e760e0bdb27186fe173",
+          "ef71fdb0af22d8d566231e66cc430e86bb7fec85359603e16f2d6e8e732f08a7"
+        ]
+      }
     }
   ]
 }
