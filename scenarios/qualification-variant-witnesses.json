@@ -3886,6 +3886,35 @@
           "f22bf2dec132326be4da806e3c50aaf30e3b9737bc1f43241fe036e84869e490"
         ]
       }
+    },
+    {
+      "batch": 159,
+      "module": "sdk_parallel_kernel_sequences",
+      "tested_commit": "3d54fac03c547bb578e7dd872df99ecef5bf4a85",
+      "tested_tree": "efd7ad5a7d5e83a9c685a002900a48b2153d8afe",
+      "variants": {
+        "C06.03": [
+          {
+            "kernel_instance": "original",
+            "seq": "same"
+          },
+          {
+            "kernel_instance": "parallel_if_applicable",
+            "seq": "same"
+          }
+        ]
+      },
+      "limits": "Two simultaneously live independent Kernels with separate databases and control endpoints, both mounting the same Python domain names. Ordinary first requests are issued sequentially. No same-database, concurrent-send, restart, or family verdict.",
+      "runs": {
+        "windows": [
+          "8d8f2c61b7e1621ccf52fcdb25192197c7fb9162b28a3953ed16e7a905c1e75c",
+          "05b77b9a58f9267f835ba432e0e122a29d11eaa84da2ca0c47a02758916ff4a9"
+        ],
+        "linux": [
+          "939bd9ca47b8f8bc1a5d11863200b8a2585f049443b3e11aff280b4031e3eb70",
+          "35c1776d555b1b1fd26faf10e7aee6d4712ef42a0d677d98e8800a31e6e1feb9"
+        ]
+      }
     }
   ]
 }
