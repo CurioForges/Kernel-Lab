@@ -609,3 +609,10 @@ Native Linux x64 and Windows x64 PASS. Windows 4ed1a10a26c87b5930e779e6e67e8ee46
 
 - Linux: bfd167a176edaa3fdb4a41ee3ee1373ce876b2fc3fc1b5ca9203908752bb1a4b / 9c2b3bda11415155d93a7399151dbcac608b1ba46ebb6863fbddcbd2b22b049f
 - Windows: fb963bfa9079f77fe00caa781398514fd3c811decdc9ee6b079587fba1c2e6ee / f8ca59ca162ed0f89dd5e5968268ff6cc3a4e584024f47bbb8b6e173b464c004
+
+## Batch 121: One-way SDK management of a separate peer (C11.03)
+
+Native Linux x64 and Windows x64 PASS. Windows 8d584d92df4c49ffe688b79b95149e366b8bbe17, Linux 263be65b139ad2a078255324baf6cbad0fd31b35, shared tree ac0fcd93de7551fc8a4c99287fa847ac346b0fe7, 9 matching case-source digests. A surviving SDK controller restarts and then stops a separate disposable domain. Each real management receipt matches exactly one completed public observation by original ID, source, operation and details. The first action replaces the old OS PID and restores the route; the second removes the replacement PID and the route. The controller survives both and an unrelated worker still answers. Only one direction, one authorized test controller, and sequential restart then stop of the same peer. No reciprocal or concurrent lifecycle commands, self-management, or latency SLA.
+
+- Linux: 47b73fee1f7f2ccd527dca36f8b3df4b549756f78ac7aa0cca02e90cdf132c49 / 88a505e49ae085f8cfa644425178f95d4e3c25e88d31139223081854c6bb7737
+- Windows: 9231ce006db2ffd77ca90cd3528466fb985241e75ca3f62bf7f1b11b648ec1f4 / a47dba11475773aa170aaf4c01c1c060fcc9d233c28fb03f7aa47c9ee5afdef6

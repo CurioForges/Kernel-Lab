@@ -2324,6 +2324,31 @@
           "9c2b3bda11415155d93a7399151dbcac608b1ba46ebb6863fbddcbd2b22b049f"
         ]
       }
+    },
+    {
+      "batch": 121,
+      "module": "sdk_supervisor_one_way_peer",
+      "tested_commit": "8d584d92df4c49ffe688b79b95149e366b8bbe17",
+      "tested_tree": "ac0fcd93de7551fc8a4c99287fa847ac346b0fe7",
+      "variants": {
+        "C11.03": [
+          {
+            "issuer": "one_domain_controls_other",
+            "reciprocal": "off"
+          }
+        ]
+      },
+      "limits": "Only one direction, one authorized test controller, and sequential restart then stop of the same peer. No reciprocal or concurrent lifecycle commands, self-management, or latency SLA.",
+      "runs": {
+        "windows": [
+          "9231ce006db2ffd77ca90cd3528466fb985241e75ca3f62bf7f1b11b648ec1f4",
+          "a47dba11475773aa170aaf4c01c1c060fcc9d233c28fb03f7aa47c9ee5afdef6"
+        ],
+        "linux": [
+          "47b73fee1f7f2ccd527dca36f8b3df4b549756f78ac7aa0cca02e90cdf132c49",
+          "88a505e49ae085f8cfa644425178f95d4e3c25e88d31139223081854c6bb7737"
+        ]
+      }
     }
   ]
 }
