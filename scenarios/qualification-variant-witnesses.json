@@ -2765,6 +2765,30 @@
           "042cd97e1268bf8a1485c20403149b3f0bb490b1cd3bae766ace180d78fa5cb3"
         ]
       }
+    },
+    {
+      "batch": 135,
+      "module": "ordered_target_source_kernel_restart",
+      "tested_commit": "77609c42464181ed14baf7deb8272f76ed629ff7",
+      "tested_tree": "819d03dbc811e9575f9666d7dba6c3d3d8904219",
+      "variants": {
+        "M05.01": [
+          {
+            "sequence": "target_then_source_then_kernel"
+          }
+        ]
+      },
+      "limits": "Only the reversed explicit detach order, two Durable deliveries and one restart. The target settles before the live source process is detached. No second restart, mixed-policy coverage, or family acceptance.",
+      "runs": {
+        "windows": [
+          "8101da14088ed26e90d4dff979552cda4224d9369b2cbb28ef84601edabc6309",
+          "c09c7c00d16dddc2c79db28a6d80145414d5c8b81275e980a25b63fb5bd21961"
+        ],
+        "linux": [
+          "d14e8aa7adf13c70b86f00e6144099cc652e2d3bd43d5df2800ea5e18c6f0f97",
+          "464b8f503833c3e7211daac100c13001873560cff6de3192256e4c371256b53d"
+        ]
+      }
     }
   ]
 }
