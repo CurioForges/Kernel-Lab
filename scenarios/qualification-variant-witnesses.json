@@ -3175,6 +3175,31 @@
           "920883d5034b6aa134a0c051d7db9854eed0ec52f8ff2060d63437c79ca56347"
         ]
       }
+    },
+    {
+      "batch": 145,
+      "module": "failed_commit_preserves_prior_success",
+      "tested_commit": "ce75fafd8e7c6d97261fb26bde2bfc6bf5b3bc65",
+      "tested_tree": "d23ea7945e1a57a5eb427253fd822e1aa235c5a6",
+      "variants": {
+        "E04.03": [
+          {
+            "commit": "failed",
+            "client_receipt": "not_success"
+          }
+        ]
+      },
+      "limits": "One isolated SQLite deferred foreign-key terminal commit failure with a previously successful unrelated request; does not credit saturated control output, a full volume, or lifetime traffic isolation.",
+      "runs": {
+        "windows": [
+          "f9befe9fe731ca94a344c73e0e051ac11a0d89b818fe02aab42433f1eb3b2053",
+          "3522b3a3455c292a4af18b64b8cb0c9572324a77c5c8e187b7703ca915b343e8"
+        ],
+        "linux": [
+          "c13640e9e2f3ddde21dc19c0006b0999c505a22371fd1cddf097bb3cd586fc72",
+          "87dbf38f40be9944439c30e41beb0709f8e3bab451a9a7efe32c7209861b36ce"
+        ]
+      }
     }
   ]
 }
