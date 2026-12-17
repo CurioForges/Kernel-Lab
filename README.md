@@ -1,6 +1,12 @@
 # Kernel-Lab
 
-Independent black-box reliability qualification laboratory for [Atelier Kernel](https://github.com/CurioForges/Kernel). The controller runs outside the system under test, with synthetic domains and isolated storage. It does not repair or compensate for kernel defects. This repository is **not yet a completed qualification suite**.
+[Atelier Kernel](https://github.com/CurioForges/Kernel)'s public engineering reliability verification laboratory. Kernel-Lab establishes confidence in the Kernel through contract checks, fault injection, stress testing, independent verdicts and sustained operation. The controller runs outside the system under test, with synthetic domains and isolated storage. Review and reproduce the published evidence using the test sources and recorded fingerprints.
+
+**Passing the complete engineering reliability suite (G2) establishes that the Kernel meets the standard for stable, reliable application infrastructure, suitable for software development and production applications.** Continuous and long-duration tests (G3/G4) add evidence of sustained stability.
+
+[View reliability test results](https://curioforges.github.io/Kernel-Lab/) · [Acceptance standard](specification/QUALIFICATION-v1.md) · [Implementation progress](specification/IMPLEMENTATION-STATUS.md). The suite is being implemented incrementally; the dashboard publishes actual results as evidence becomes available.
+
+This construction branch reports the current native Linux and Windows campaign separately from the public standard. Sample results do not establish that G2 has passed; G3/G4 evidence is recorded separately when those stages run.
 
 ## Contract and coverage
 

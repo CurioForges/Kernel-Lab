@@ -1,8 +1,8 @@
-# 原子验证记录：首批证据回填
+# 原子验证记录：逐项证据索引
 
 本页是公开的脱敏索引摘要，不是原始证据，也不替代验收判决。计划以 [清单](QUALIFICATION-CASE-MATRIX.md) 为准。当前只回填已逐项复核的变体；旧模块还有未复核候选。**一行 PASS 只适用于表内变体，不能标记整条要求或整族通过。**
 
-For incremental machine-readable links (currently batches 56–58 and 60–63), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
+For the current incremental machine-readable links, see [the variant witness index](../scenarios/qualification-variant-witnesses.json). The module inventory tracks registered cases, not qualified variants or the remaining G2 work. Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
 
 ## 已复核
 
