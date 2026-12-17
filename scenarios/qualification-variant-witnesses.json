@@ -3304,6 +3304,38 @@
           "aafcaa409fb43ea7ea16d8f69b20255ed1b4ff43b85e95a970a86246a39db860"
         ]
       }
+    },
+    {
+      "batch": 147,
+      "module": "storage_cursor_restart_limit_change",
+      "tested_commit": "1e8ab8a923e10f11a6d9829f69cfd01d2c0167d0",
+      "tested_tree": "1c721ee8481fcc2dc28fee675f0e88b313bf9a43",
+      "variants": {
+        "F09.03": [
+          {
+            "same_db": "restart"
+          }
+        ],
+        "F10.02": [
+          {
+            "limit_change": "1_to_3"
+          },
+          {
+            "limit_change": "3_to_1"
+          }
+        ]
+      },
+      "limits": "Authentic cursors only, seven frozen rows, force-replacement of the owned Kernel on the same database. No changed membership, changed query scope, or copied database.",
+      "runs": {
+        "windows": [
+          "456454398c61829d5b5fcd95a92d92d53ac39664f6ae60a810add9ac718dc792",
+          "7e21488923e8d44ad8b1c6244d746662424e6fa2ae3d657f3460a3abcf2f8905"
+        ],
+        "linux": [
+          "81857edb34ab2417750d9fd362e32f9878de6658ef6fa6449e465e3685da0ab6",
+          "3865f35816e8e55685fd6b139578061d5ab47532f92054ab440b74f026509ff0"
+        ]
+      }
     }
   ]
 }
