@@ -644,3 +644,10 @@ Native Linux x64 and Windows x64 PASS. Windows 851d0450b424290f6888ce6a740efbe35
 
 - Linux: a863b99ee495023d99655951857f21a3d245fa81cfa358a5138145676d4a195a / 1b8b23fcec8a2100784f3ef8e1b6f87b7a039b6511afd76ab082bd70c0f5b835
 - Windows: 95a62b6395cfb23dedcb4b2bd4883dfe74ba8ca0b8716226e1bc458aace7c62a / 7f4a4259cee88d40423103431e16b9e34bbca83c177f3f564a4778e47715c6d4
+
+## Batch 126: Reconcile C4 state after same-name races (G09.04)
+
+Native Linux x64 and Windows x64 PASS. Windows 336406c9c4726dba39cfc33375288d0c35563fdc, Linux 07c5d3a36bfc1ead1f9e769e744eef94a60af4cd, shared tree 124e2acfef0f5610032c53f975028d586474f26c, 7 matching case-source digests. Each platform ran twelve isolated same-name trials with measured overlapping SDK intervals: three each for put/get, put/delete, get/delete and put/get/delete. The put is the public Python VFS close/adoption; get records metadata, not an overlapping read of bytes. After each trial a separate SDK caller lists the namespace. An independent SQLite query and direct comparison of committed files verify the same paths and sizes, unique index IDs, whole fixture bytes, no unindexed committed files, and unchanged control objects. The staging directory is counted separately and had zero remaining entries after each trial on both platforms. Only reconciled post-race state is credited (G09.04 after_race). Client intervals overlap; no claim is made about internal linearization, guaranteed race winner, payload reads during overlap, or unknown put results. The G09.03 ordering guarantee remains SPEC_GAP.
+
+- Linux: 643a8411b0257054e7dd6eac792b2b47e45bd9725a0341b38c3b006fd48193f3 / 06c23363a7061ceb9c30b5be1eb41c56686036ba1e9b87301b5f7763e2fe0927
+- Windows: c8b1aa7d373f0a1c7646861a93bfe7dba19cfda8a97228c470436429ceabc9c7 / 7d0e08509a13a8718139884e3c7392814394a958a4d9a38e4b311805289656d4
