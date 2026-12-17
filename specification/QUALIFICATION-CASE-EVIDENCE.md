@@ -651,3 +651,10 @@ Native Linux x64 and Windows x64 PASS. Windows 336406c9c4726dba39cfc33375288d0c3
 
 - Linux: 643a8411b0257054e7dd6eac792b2b47e45bd9725a0341b38c3b006fd48193f3 / 06c23363a7061ceb9c30b5be1eb41c56686036ba1e9b87301b5f7763e2fe0927
 - Windows: c8b1aa7d373f0a1c7646861a93bfe7dba19cfda8a97228c470436429ceabc9c7 / 7d0e08509a13a8718139884e3c7392814394a958a4d9a38e4b311805289656d4
+
+## Batch 127: Python callers retain the old Node route after startup rejection (M02.01)
+
+Native Linux x64 and Windows x64 PASS. Windows fa8b8ba827bae4db25bea19474fbfaf995f8158a, Linux f7e84a419c4900c0d6a64eabb65ab1684c53d9f6, shared tree ffd782711bb4fd438955eb1f5fb50f57f0b39113, 13 matching case-source digests. The Python SDK's first request remains Started in the old Node worker. A distinct Node candidate enters onStart, receives the release gate, reports its intended startup error and exits; the update reports update_failed. Public discovery still reports the old active instance, and candidate-only data is rejected. A second Python SDK request runs successfully on the old instance before the held request is released. The held Python SDK then receives its original old-schema response. Independent fixture logs and the SQLite ledger verify exactly one effect and one terminal audit per successful ID, and no candidate business execution. Only Python-to-Node with a pre-Ready onStart error; no other candidate failure modes, Rust or timing guarantee.
+
+- Linux: 4aa4a533722ac1bd322a4f5caedae908da129ff53acd7dfcd9c1d544cda2d5b1 / 686500ae60735095f79f5bf7d92cb0a7e0b7dd2e38f3061cef6554ab72633517
+- Windows: 771d3b73b4b35e5735f51ae45dc1c203613b134f135c00b3c1c8299b306a75b8 / f23643b141160470eb89811f5c51ef26fd2a9a809d5f203636dce4d9a0ac0880

@@ -2531,6 +2531,33 @@
           "06c23363a7061ceb9c30b5be1eb41c56686036ba1e9b87301b5f7763e2fe0927"
         ]
       }
+    },
+    {
+      "batch": 127,
+      "module": "python_node_rolling_rejection",
+      "tested_commit": "fa8b8ba827bae4db25bea19474fbfaf995f8158a",
+      "tested_tree": "ffd782711bb4fd438955eb1f5fb50f57f0b39113",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "python",
+            "sdk_target": "peer_declared",
+            "rolling": "failed_control",
+            "delayed": "old_receipt"
+          }
+        ]
+      },
+      "limits": "Only Python-to-Node with a pre-Ready onStart error; no other candidate failure modes, Rust or timing guarantee.",
+      "runs": {
+        "windows": [
+          "771d3b73b4b35e5735f51ae45dc1c203613b134f135c00b3c1c8299b306a75b8",
+          "f23643b141160470eb89811f5c51ef26fd2a9a809d5f203636dce4d9a0ac0880"
+        ],
+        "linux": [
+          "4aa4a533722ac1bd322a4f5caedae908da129ff53acd7dfcd9c1d544cda2d5b1",
+          "686500ae60735095f79f5bf7d92cb0a7e0b7dd2e38f3061cef6554ab72633517"
+        ]
+      }
     }
   ]
 }
