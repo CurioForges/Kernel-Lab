@@ -3978,6 +3978,35 @@
           "048bb18caf9c5cfafc938487f5258455ddb0b2584564d38b705c581e085be2f7"
         ]
       }
+    },
+    {
+      "batch": 161,
+      "module": "empty_control_boot_routes",
+      "tested_commit": "86f8104875f31d329310cbf76055d6d249066a1b",
+      "tested_tree": "ed90208858ebb9f87fdf35b04e1b03481607fce3",
+      "variants": {
+        "A01.04": [
+          {
+            "operation": "attach_after_empty_boot",
+            "state": "before"
+          },
+          {
+            "operation": "attach_after_empty_boot",
+            "state": "ready"
+          }
+        ]
+      },
+      "limits": "Only isolated control-first boot and successful dynamic SDK attach. The empty boot control ping succeeds but the configured object-root directory does not physically exist at ping. Its registration/usability was not tested; do not credit A01.02, file boot, distribution, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "cdabf86e6a672426399239e0a2841d07516ea6a9ee156344c2e22e26033960c8",
+          "cf104d325fc6a8e0159e1ed58a5c99002a4be9c44d8ae390ae9c0bf42854f833"
+        ],
+        "linux": [
+          "99cff07bb2154221e32673255bb5a5451c7f9e8fcb0e18e5f4c8a17407108209",
+          "d5b598d2d85780acbc49a33a00f8c3fae32a88a43d357940782544546d47125a"
+        ]
+      }
     }
   ]
 }
