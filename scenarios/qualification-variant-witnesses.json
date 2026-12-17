@@ -2386,6 +2386,53 @@
           "589110c4997a08c3d3c96db2ff6d038bbd8cb1db4c53ddcca433b490dac94bea"
         ]
       }
+    },
+    {
+      "batch": 123,
+      "module": "node_python_rolling_delivery",
+      "tested_commit": "59be5758d1a958dd3fd709e5f3170f9fd3b0a924",
+      "tested_tree": "0320366fc2daa4f5d41f58818bd99ca46b7a7d1b",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "node",
+            "sdk_target": "peer_declared",
+            "rolling": "ready_hold_then_success",
+            "delayed": "old_receipt"
+          }
+        ],
+        "M02.02": [
+          {
+            "generation": "old_bound",
+            "ra": "fixture_receipt"
+          },
+          {
+            "generation": "new_active",
+            "ra": "fixture_receipt"
+          }
+        ],
+        "M02.03": [
+          {
+            "roll": "success",
+            "outcome": "old_inflight_terminal"
+          },
+          {
+            "roll": "success",
+            "outcome": "new_invocation"
+          }
+        ]
+      },
+      "limits": "One successful, gated cutover for Node-to-Python only. This does not cover candidate failure, the reverse SDK pair, Rust, a delayed raw frame, or a timing guarantee.",
+      "runs": {
+        "windows": [
+          "58ed0d85d17e1ccff0c39dd8b1d8cbd728a5a6fecbb998bd4ac239e0592b8456",
+          "2f50b404955bb531a042aeb91cb092b918470bcf8c7983b3b40b91b1e90bccb4"
+        ],
+        "linux": [
+          "81e1f59cd0ea6d5bacbe7cae4efc548fd37707e4f06d32f5e1a5d7ea24d507e8",
+          "382b8ffd9a1a3dcdcdde0ebc6d487c81d61fe6f5fd7cad3301b5b9c314b4c48c"
+        ]
+      }
     }
   ]
 }

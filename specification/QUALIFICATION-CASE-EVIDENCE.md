@@ -623,3 +623,10 @@ Native Linux x64 and Windows x64 PASS. Windows a1b0f84604b2bbb521080c3b8eb3a0fe3
 
 - Linux: 9451bfccdbd4bae5bf6a8e3fd67e2683d57110dcf1864efc44bb1f5c1c6fc768 / 589110c4997a08c3d3c96db2ff6d038bbd8cb1db4c53ddcca433b490dac94bea
 - Windows: bdfcd23ba9379dbcdce33b30f293491139750c4bba628f9f51f9da0a95bd9f76 / b1c9fde5809e9e1b36c69671a1c97137d789e71388066e6a81aa2b59c25a3ff4
+
+## Batch 123: Node-to-Python SDK delivery across a gated rolling update (M02.01 / M02.02 / M02.03)
+
+Native Linux x64 and Windows x64 PASS. Windows 59be5758d1a958dd3fd709e5f3170f9fd3b0a924, Linux f3712ea92c52da5def2382f653eb2f5443ca4f11, shared tree 0320366fc2daa4f5d41f58818bd99ca46b7a7d1b, 11 matching case-source digests. A real Node SDK source submits a Durable call which enters the old Python worker and remains Started with an outbox row. Another Node source completes a call under the old schema while the candidate is not ready. After the public catalog shows the new instance and schema, a new call through that source completes under the new schema while the original ID is still Started and unaudited. Only then does the test release the old worker: the original Node SDK waiter returns the old-schema result. Independent execution logs and SQLite audits match all three IDs, with exactly one effect and terminal record each. One successful, gated cutover for Node-to-Python only. This does not cover candidate failure, the reverse SDK pair, Rust, a delayed raw frame, or a timing guarantee.
+
+- Linux: 81e1f59cd0ea6d5bacbe7cae4efc548fd37707e4f06d32f5e1a5d7ea24d507e8 / 382b8ffd9a1a3dcdcdde0ebc6d487c81d61fe6f5fd7cad3301b5b9c314b4c48c
+- Windows: 58ed0d85d17e1ccff0c39dd8b1d8cbd728a5a6fecbb998bd4ac239e0592b8456 / 2f50b404955bb531a042aeb91cb092b918470bcf8c7983b3b40b91b1e90bccb4
