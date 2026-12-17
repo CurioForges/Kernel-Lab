@@ -2875,6 +2875,72 @@
           "8f2e45c72c30a60856cfbc119a438909e03b948b7f06feebcfeaf00e2d4273b3"
         ]
       }
+    },
+    {
+      "batch": 139,
+      "module": "storage_record_model_mutations",
+      "tested_commit": "dbe2fc9290a51b4737d3290d1aa495e74c9bc00a",
+      "tested_tree": "6cdf980ac14571dacedd9007c439018384a9c742",
+      "variants": {
+        "F01.01": [
+          {
+            "op": "insert_then_query_existing"
+          },
+          {
+            "op": "query_missing"
+          }
+        ],
+        "F01.02": [
+          {
+            "op": "duplicate_insert"
+          },
+          {
+            "op": "upsert_same_id"
+          }
+        ],
+        "F01.03": [
+          {
+            "op": "patch",
+            "payload": "nonoverlap"
+          },
+          {
+            "op": "patch",
+            "payload": "existing_key"
+          },
+          {
+            "op": "replace",
+            "payload": "nonoverlap"
+          },
+          {
+            "op": "replace",
+            "payload": "existing_key"
+          }
+        ],
+        "F01.04": [
+          {
+            "existing": "yes"
+          },
+          {
+            "existing": "no"
+          }
+        ],
+        "F01.06": [
+          {
+            "stage": "after_each_op"
+          }
+        ]
+      },
+      "limits": "One owner, deterministic ordinary object payloads and exact per-mutation snapshots. Duplicate preserves every recorded column; upsert preserves creation identity. No explicit null/missing payload distinction, concurrency, cross-domain authorization, or full-family acceptance.",
+      "runs": {
+        "windows": [
+          "60198c6f7c88f20d45b9e734073cdc1e5e76b39b29313be5f186095a7363fab7",
+          "6e3ee732cf2c745d07ea17800e9ddd263b78b1f9da5795f1100f965e408ac7d5"
+        ],
+        "linux": [
+          "c8a23ba3bdb9776351801b3014175d9ef5111f05dc3ac5ac914463481e6b5730",
+          "243e1437c1057b068478fe953ec453718164537c1e39e73d90ffce89ac4f0895"
+        ]
+      }
     }
   ]
 }
