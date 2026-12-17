@@ -539,3 +539,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Tested commit 76f
 
 - Linux: `0d8bd39ca78ca292af0ebee090c626ac650c5da9ae3ca1181a19e494599ee7ed` / `9412ced1926d322d043afec400ca157bd2d243a95c06e3607f244b9ef98b3cb0`
 - Windows: `0fbe2a62169c32e93b60a37403f118156b65ec00f2c89e37b2aadeca1c202a9c` / `db9706e52a8d82cf1dac064d36349a23ac368f672ee2da9f2373fb2016744a8a`
+
+## Batch 111: Live control discovery under a real main-DB writer lock (E08.01, E08.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test dee08e19a2978c15e8e45160659c4f6e751d6271 (Windows), ef51648e6acc71360378721849d9f12a4eeff2ac (Linux), tree 3e5d38702c799e5e07ae06879b1a37485fa88a7c; seven identical case source digests. An independent SQLite connection holds BEGIN IMMEDIATE on the isolated main database for about three seconds. A second writer gets SQLITE_BUSY both before and after handler discovery, proving discovery returned before rollback and not after the competing lock was released. The same registered handler is visible throughout; after release another writer can acquire the lock, and a new Durable business call executes and leaves one completed audit. The Durable before/after calls do not prove any business route ran under the lock. No paged scanner, log import, overlapping drivers, queued drain or business latency guarantee was tested.
+
+- Linux: `3c9cb732ce30d277400364ebeeb2cde29e84db39d9facc74be94a1ff15ab0ac1` / `9cb761c9f48eac5c65c69476577e03b8663360a4dfefc962014922cbaeff6e90`
+- Windows: `a56d3040ee2b67cbb7d7f4d7dc330b75fcb4b890d2bff70ee3d8b048b2114f8e` / `084392ad16bb975d9a6ed7eda75fd92334b8cbc7938a3dcfc690bd6aca22460d`

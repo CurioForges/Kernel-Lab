@@ -2010,6 +2010,37 @@
           "9412ced1926d322d043afec400ca157bd2d243a95c06e3607f244b9ef98b3cb0"
         ]
       }
+    },
+    {
+      "batch": 111,
+      "module": "main_writer_lock_control",
+      "tested_commit": "dee08e19a2978c15e8e45160659c4f6e751d6271",
+      "tested_tree": "3e5d38702c799e5e07ae06879b1a37485fa88a7c",
+      "variants": {
+        "E08.01": [
+          {
+            "driver": "long_write_lock",
+            "schedule": "alone"
+          }
+        ],
+        "E08.02": [
+          {
+            "observer": "control",
+            "phase": "lock_held"
+          }
+        ]
+      },
+      "limits": "About three seconds of real main SQLite writer lock, held independently; only control handler discovery ran under the lock. Durable calls after release and before acquisition are controls, not evidence of in-lock route progress. No paged scan, log import, mixed contention, queued drain or business latency guarantee.",
+      "runs": {
+        "windows": [
+          "a56d3040ee2b67cbb7d7f4d7dc330b75fcb4b890d2bff70ee3d8b048b2114f8e",
+          "084392ad16bb975d9a6ed7eda75fd92334b8cbc7938a3dcfc690bd6aca22460d"
+        ],
+        "linux": [
+          "3c9cb732ce30d277400364ebeeb2cde29e84db39d9facc74be94a1ff15ab0ac1",
+          "9cb761c9f48eac5c65c69476577e03b8663360a4dfefc962014922cbaeff6e90"
+        ]
+      }
     }
   ]
 }
