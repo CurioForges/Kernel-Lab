@@ -4189,6 +4189,45 @@
           "5e57a132b7eeeae4fc3290dee0907bd761571982d3694ee47256d53a339bfa54"
         ]
       }
+    },
+    {
+      "batch": 168,
+      "module": "recovery_successive_startup_failures",
+      "tested_commit": "508583b754f124ef1822d6f8ee01692330921cca",
+      "tested_tree": "a2470865b9935ec5280b94e7c5d6ea001ee31781",
+      "variants": {
+        "M07.02": [
+          {
+            "point": "recovery_in_progress",
+            "secondary": "further_failure_then_restore"
+          }
+        ],
+        "M07.03": [
+          {
+            "dependencies": "healthy_after_faults",
+            "check": "safe_and_eventually_progresses"
+          }
+        ],
+        "M07.04": [
+          {
+            "artifact": "exact_fault_parameters"
+          },
+          {
+            "artifact": "timeline"
+          }
+        ]
+      },
+      "limits": "One real owned process exit, then two consecutive isolated SQL statement aborts during recovery of the same Started delivery: audit INSERT and outbox DELETE. Faults do not overlap; does not claim the M07.01 risk matrix, randomized seed, a physical crash during recovery, COMMIT or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "22b9201ecf7b765c591b01ee20835f7b768251996e23aa6c0d05ad51a300f471",
+          "dcc6b4349e51d57f6e80090ba8c169b101c0ca68c2a25c799a38c65755c9ce1a"
+        ],
+        "linux": [
+          "dadda4a038748faffc4bca6d14d093ef6dbfae1126686be7f3e6ad14b7323f03",
+          "2722df371e3465e8f04dba8e1cf37f0306c07e161ab5f46d26bf5bdb9238c446"
+        ]
+      }
     }
   ]
 }
