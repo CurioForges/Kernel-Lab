@@ -1,6 +1,8 @@
 """Compare explicit lifecycle operations with an ordinary fixture's natural exit."""
 import json
 import subprocess
+import sys
+from pathlib import Path
 
 from oracles.ledger import jsonl, snapshot
 from scenarios.cases.source_disconnect import eventually, route_count
@@ -13,9 +15,15 @@ CASE = {
     "title": "Explicit stop and restart resolve owned Started deliveries once",
     "families": ["C10"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "domains/python/exit_effect_probe.py",
-                "oracles/ledger.py", "oracles/target_exit.py", "scenarios/cases/source_disconnect.py",
+                "domains/python/lifecycle_action_probe.py", "oracles/ledger.py", "oracles/target_exit.py", "scenarios/cases/source_disconnect.py",
                 "scenarios/cases/target_exit_effects.py", "scenarios/common.py", "scenarios/recovery_fixture.py"],
 }
+
+
+def action(lab, operation, role):
+    out = require(lab.call("manager.action", "Action", {"domain": role, "op": operation}), "completed")["data"]
+    assert out["status"] == "completed", out
+    return out["result"]
 
 
 def exercise(lab, operation):
@@ -51,8 +59,8 @@ def exercise(lab, operation):
         if natural:
             (lab.root / (role + "-exit-gate")).touch(exist_ok=False)
         else:
-            rc, admin = lab.ctl(operation, role)
-            assert rc == 0, admin
+            admin = action(lab, operation, role)
+            assert (admin["was_running"] is True if operation == "stop" else admin["status"] == "restarted"), admin
         raw, _ = caller.communicate(timeout=15)
         rep = require((caller.returncode, json.loads(raw)), "execution_failed")
     finally:
@@ -82,8 +90,7 @@ def exercise(lab, operation):
             lab.names.remove(role)
             attach(lab, role, "before_effect", "fresh")
         else:
-            rc, out = lab.ctl("start", role)
-            assert rc == 0, out
+            assert action(lab, "start", role)["status"] == "started"
     eventually(lambda: route_count(lab, target) == 1, "fresh route active")
     new, = routes()
     assert new["instance_id"] != old["instance_id"], (old, new)
@@ -97,6 +104,14 @@ def exercise(lab, operation):
 
 
 def run(lab):
+    path = lab.root / "manager.json"
+    fixture = Path(__file__).resolve().parents[2] / "domains/python/lifecycle_action_probe.py"
+    lab.save(path, {"domain_id": "manager", "command": sys.executable, "args": [str(fixture)],
+                    "working_dir": str(lab.root), "env": {"PYTHONPATH": str(lab.sdk)}, "auto_restart": False})
+    rc, reply = lab.ctl("attach", "--spec", str(path))
+    assert rc == 0, reply
+    lab.names.add("manager")
+    eventually(lambda: route_count(lab, "manager.action") == 1, "lifecycle manager registered")
     result = {op: exercise(lab, op) for op in ("natural", "stop", "restart")}
     assert result["stop"]["reason"] == "domain stopped by kernel supervisor", result
     assert result["restart"]["reason"] == "domain restarted", result
