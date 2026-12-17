@@ -2579,6 +2579,31 @@
           "f73234d6de2d7baa0860a182193b64cc53dfe86e1de34ff75887aa227a1888a2"
         ]
       }
+    },
+    {
+      "batch": 129,
+      "module": "python_retains_unconsumed_results",
+      "tested_commit": "fc140874fd38fc89fbb75fb399e094ba57f0fb8b",
+      "tested_tree": "6b4ca2f7a7ccde54b4022ecdc9f3254018ddd610",
+      "variants": {
+        "E06.02": [
+          {
+            "result": "known_not_forgotten",
+            "phase": "pre_disconnect"
+          }
+        ]
+      },
+      "limits": "Only public Python SDK retained terminal results on a connected, reading transport. No reconnect, delayed wire receipts, saturation, SDK shutdown or other SDK result.",
+      "runs": {
+        "windows": [
+          "409b5c4626677215a6a958ec3e48ef8c72e1cf475fb6451641133f137a689302",
+          "670555617fae463985e1bba3c5a1514a0a46ca9a7895a96b75c0a603f4b4f9bc"
+        ],
+        "linux": [
+          "2aa8c3c3a57eea28d8069f70ef098cd54e5941bdb68b4087498087738dd19d58",
+          "81c221a985317d9eb1580f45da8818cf0c3a69e4cdec335d53dadf573a0e2821"
+        ]
+      }
     }
   ]
 }
