@@ -2349,6 +2349,43 @@
           "88a505e49ae085f8cfa644425178f95d4e3c25e88d31139223081854c6bb7737"
         ]
       }
+    },
+    {
+      "batch": 122,
+      "module": "bounded_mixed_delivery",
+      "tested_commit": "a1b0f84604b2bbb521080c3b8eb3a0fe3603d301",
+      "tested_tree": "f998f9c221f8330e165fb488dbaebed036c779c6",
+      "variants": {
+        "E10.01": [
+          {
+            "messages": "10000",
+            "workload": "declared_policy_mix"
+          }
+        ],
+        "E10.03": [
+          {
+            "iteration": "after_first_drain",
+            "probe": "normal_workload"
+          }
+        ],
+        "E10.04": [
+          {
+            "storage": "expected_history",
+            "metric": "records"
+          }
+        ]
+      },
+      "limits": "One 10,000-message seed at eight in flight, followed by one verified 30-message reload. SQL live/outbox rows are zero at each drain; no process, handle, observer or temporary-frame baseline, history bytes, repeated reload, higher volume, SLA or soak is inferred.",
+      "runs": {
+        "windows": [
+          "bdfcd23ba9379dbcdce33b30f293491139750c4bba628f9f51f9da0a95bd9f76",
+          "b1c9fde5809e9e1b36c69671a1c97137d789e71388066e6a81aa2b59c25a3ff4"
+        ],
+        "linux": [
+          "9451bfccdbd4bae5bf6a8e3fd67e2683d57110dcf1864efc44bb1f5c1c6fc768",
+          "589110c4997a08c3d3c96db2ff6d038bbd8cb1db4c53ddcca433b490dac94bea"
+        ]
+      }
     }
   ]
 }

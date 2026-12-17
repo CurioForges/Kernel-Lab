@@ -616,3 +616,10 @@ Native Linux x64 and Windows x64 PASS. Windows 8d584d92df4c49ffe688b79b95149e366
 
 - Linux: 47b73fee1f7f2ccd527dca36f8b3df4b549756f78ac7aa0cca02e90cdf132c49 / 88a505e49ae085f8cfa644425178f95d4e3c25e88d31139223081854c6bb7737
 - Windows: 9231ce006db2ffd77ca90cd3528466fb985241e75ca3f62bf7f1b11b648ec1f4 / a47dba11475773aa170aaf4c01c1c060fcc9d233c28fb03f7aa47c9ee5afdef6
+
+## Batch 122: Bounded 10,000-message mixed policy workload (E10.01 / E10.03 / E10.04)
+
+Native Linux x64 and Windows x64 PASS. Windows a1b0f84604b2bbb521080c3b8eb3a0fe3603d301, Linux 1ab5449b60ff0358e57db245aac24d54274deaaf, shared tree f998f9c221f8330e165fb488dbaebed036c779c6, five matching case-source digests. Each platform exercised 10,000 real SDK requests: 3,334 Durable, 3,333 Volatile, and 3,333 Ephemeral, deterministically selected by index modulo three, with at most eight outstanding. Sender acceptance IDs, independent worker records, and exact terminal data match for every request, without duplicates. SQLite verifies exactly the 3,334 expected business audit rows by ID, policy, status and payload; neither other policy has audit entries. Both platforms then completed 30 fresh requests (10 per policy) on the same instance, with 3,344 total Durable business records. Case-specific counts and concurrency come from the reconciled results, not the generic runner defaults in the manifest. One 10,000-message seed at eight in flight, followed by one verified 30-message reload. SQL live/outbox rows are zero at each drain; no process, handle, observer or temporary-frame baseline, history bytes, repeated reload, higher volume, SLA or soak is inferred.
+
+- Linux: 9451bfccdbd4bae5bf6a8e3fd67e2683d57110dcf1864efc44bb1f5c1c6fc768 / 589110c4997a08c3d3c96db2ff6d038bbd8cb1db4c53ddcca433b490dac94bea
+- Windows: bdfcd23ba9379dbcdce33b30f293491139750c4bba628f9f51f9da0a95bd9f76 / b1c9fde5809e9e1b36c69671a1c97137d789e71388066e6a81aa2b59c25a3ff4
