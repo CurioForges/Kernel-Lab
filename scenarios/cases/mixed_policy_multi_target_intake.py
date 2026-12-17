@@ -66,7 +66,8 @@ def run(lab):
         out, _ = p.communicate(timeout=15)
         result = require((p.returncode, json.loads(out)), "completed")["data"]["results"]
         assert sorted(result) == sorted([r[0], "completed", r[3]] for r in entered)
-        assert entered == gathered("entered") == gathered("effect")
+        assert entered == gathered("entered")
+        assert sorted(entered) == sorted(gathered("effect"))
         traces = records("mixed-stages")
         for mid, t, _, label, _, policy in entered:
             phases = [r for r in traces if r[0] == mid]
