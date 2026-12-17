@@ -588,3 +588,10 @@ Native Linux x64 and Windows x64 PASS. Windows b9400ff512446f448af8780a7aee14342
 
 - Linux: db86ab07e211c3169642ba948192a7d39fa102e4f0f618b36e3578e61e6819e4 / ce21121a7ea36b56a5a753643aa3858b208bb806fc918651e9d4eeb6093370d3
 - Windows: 5b897de38deb34c5e23664738fcdd8bd3117d761ad8baf1a2dba413c164bae1f / 1cc21c5806373c22282dab7b4e680e0b2ae569b2251377849af197cfd672fe7d
+
+## Batch 118: Public observer and ledger agree on a failed admission (D10.02)
+
+Native Linux x64 and Windows x64 PASS. Windows 77bacf331d698fb493cc7c268d46109b04b60866, Linux 05d886baa377d0fd83658a0d38fda747f71afb9d, shared tree 0edcc3e3e10dea7b5f6c90ec708ddcfb927c90ac, 9 matching case-source digests. Under genuine writer contention the original CLI request fails. A separate Python SDK domain queries the public observer history by message ID and sees exactly one execution_failed observation with the same logical ID and details, including persisted=false. Independent SQLite reads under lock and after unlock find no matching live, outbox or audit row; only the two successful controls reach the worker and both show all four observer phases. One CLI Durable admission BUSY attempt per platform. The public observer history is queried after unlock; it is not a live observer subscription. No progress or terminal write failure is claimed.
+
+- Linux: da3ed6706823f79b9e7a1cda7984f9c81b82b8b8ff4ade79e36ce4c470a4b73a / 1260686ffbd42c933db009cae11c18083ab9adba64250039693851d3f24e58aa
+- Windows: 3b0c281b296ea87f5dd8a5600b8e87677a70504eaef19292c00e62a42bf491a5 / 1471862bc33aa4d4b3c107f4259881316e071fe6b6882002c690e879297114ac

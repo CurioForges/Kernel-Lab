@@ -2246,6 +2246,31 @@
           "ce21121a7ea36b56a5a753643aa3858b208bb806fc918651e9d4eeb6093370d3"
         ]
       }
+    },
+    {
+      "batch": 118,
+      "module": "busy_admission_observer",
+      "tested_commit": "77bacf331d698fb493cc7c268d46109b04b60866",
+      "tested_tree": "0edcc3e3e10dea7b5f6c90ec708ddcfb927c90ac",
+      "variants": {
+        "D10.02": [
+          {
+            "phase": "admission",
+            "commit": "no"
+          }
+        ]
+      },
+      "limits": "One CLI Durable admission BUSY attempt per platform. The public observer history is queried after unlock; it is not a live observer subscription. No progress or terminal write failure is claimed.",
+      "runs": {
+        "windows": [
+          "3b0c281b296ea87f5dd8a5600b8e87677a70504eaef19292c00e62a42bf491a5",
+          "1471862bc33aa4d4b3c107f4259881316e071fe6b6882002c690e879297114ac"
+        ],
+        "linux": [
+          "da3ed6706823f79b9e7a1cda7984f9c81b82b8b8ff4ade79e36ce4c470a4b73a",
+          "1260686ffbd42c933db009cae11c18083ab9adba64250039693851d3f24e58aa"
+        ]
+      }
     }
   ]
 }
