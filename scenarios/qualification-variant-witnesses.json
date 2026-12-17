@@ -3714,6 +3714,35 @@
           "3d3816f8c80fd5443aba1245713ff250673aaa86ec661832f32dad50078e2f8a"
         ]
       }
+    },
+    {
+      "batch": 153,
+      "module": "object_python_bounded_stream",
+      "tested_commit": "88b2dcd80f68dd8f62262b4287da54d639e38669",
+      "tested_tree": "9d1c837a60c6dcd24dfc12596e530817c7486684",
+      "variants": {
+        "G01.01": [
+          {
+            "sdk": "python",
+            "size_bytes": "1024"
+          },
+          {
+            "sdk": "python",
+            "size_bytes": "268435456"
+          }
+        ]
+      },
+      "limits": "A single ordinary Python VFS file per size, streamed with 256 KiB test buffers and independently checked on disk. Not a throughput or memory benchmark, multiple-file stress, or a limit claim.",
+      "runs": {
+        "windows": [
+          "12ccbfd6126644ca8edfc8ec44ad5d05451d460f610882ad611a50b7d7c2deb6",
+          "e20350a01316a64df82addeb13f4ed47643a4e415c5994e67ccbc7e89352d571"
+        ],
+        "linux": [
+          "c7639cb76d945e8597d362d25dd2b5fa1bb21bd9ea761ccd93c87758acdf5a98",
+          "954a812ca6a9a7fed696a82689fcc173d85d844c0a9ffb4eec8bc47c6d917cd7"
+        ]
+      }
     }
   ]
 }
