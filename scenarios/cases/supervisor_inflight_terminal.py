@@ -28,7 +28,7 @@ def action(lab, operation, role):
 
 def exercise(lab, operation):
     natural = operation == "natural"
-    role = "naturalcaller" if natural else "worker" + operation
+    role = "naturalcaller" if natural else "worker0"
     if natural:
         attach(lab, role, "before_effect", "original")
         target, kind, data = role + ".apply", "Apply", {}
@@ -39,7 +39,8 @@ def exercise(lab, operation):
     def entries():
         if natural:
             return [r["message_id"] for r in jsonl(lab.root / (role + "-entered.jsonl"))]
-        return [r["message_id"] for r in jsonl(lab.root / (role + "-executions.jsonl"))]
+        return [r["message_id"] for r in jsonl(lab.root / (role + "-executions.jsonl"))
+                if r["id"] in {operation, "fresh-" + operation}]
 
     def routes():
         rc, out = lab.ctl("handlers", "--target", target, "--view", "directory", "--json")
@@ -99,6 +100,9 @@ def exercise(lab, operation):
     assert entries() == [mid, fresh["message_id"]]
     assert terminal() == once
     assert [r[0] for r in state(lab.db, fresh["message_id"])["audit"]] == ["completed"]
+    rc, out = lab.ctl("detach", role)
+    assert rc == 0, out
+    lab.names.remove(role)
     return {"interrupted_id": mid, "fresh_id": fresh["message_id"], "reason": rep["data"]["reason"],
             "old_instance": old["instance_id"], "new_instance": new["instance_id"]}
 
