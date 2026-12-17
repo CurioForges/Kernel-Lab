@@ -4228,6 +4228,32 @@
           "2722df371e3465e8f04dba8e1cf37f0306c07e161ab5f46d26bf5bdb9238c446"
         ]
       }
+    },
+    {
+      "batch": 169,
+      "module": "windows_job_option_boundary",
+      "tested_commit": "8c94f9a5227a38cc4bd790ff783f0807cab3bc6b",
+      "tested_tree": "01da5f73f56cc87b99245376a4035f766b3a23bd",
+      "variants": {
+        "J13.02": [
+          {
+            "os": "windows",
+            "job": "false",
+            "assurance": "documented_limit"
+          }
+        ]
+      },
+      "limits": "Native Windows host had an outer Job; default obtained a nested Job and opt-out remained in the outer Job. Both owned process trees reaped on explicit detach. Native Linux was a configuration control only. No crash or escaped Linux group claim; no whole-family qualification.",
+      "runs": {
+        "windows": [
+          "6a150126b6529490babdbf337e4f92971a0ad82aa1a437873c3de0463861e9dd",
+          "d0ecea7940e7e2c5a47c6e60edac479c9dec0c812a1f253bf9e0fd50837f035f"
+        ],
+        "linux": [
+          "e8367c497cf410e099d778c48d7f0c98948617b624f59cc6da25b77df7ee00c5",
+          "b0637907a8548872ddf29e52ba1feb000ca85294fc9b59ec6e5852611b8697c6"
+        ]
+      }
     }
   ]
 }
