@@ -567,3 +567,10 @@ Native Linux x64 PASS at 1,000,000 audit rows and Windows x64 PASS at 100,000, t
 
 - Linux: 497391de780083a258962412cf814ddbfa0dd90c7a65e46994e4f56e6026d951 / 7614af8a9d302b60a4df32569bd0c5d59b03923f9fc4b4f3ab85ae6b83f709f5
 - Windows: e53020b27f80a72120cd61b751032c92b65fe652e490482166d4784b95ca9fa0 / 0276aa4959b4e98057ace9100b7cf881362b4d531112073436809ba072841620
+
+## Batch 115: Unrelated Volatile business route while a main writer holds SQLite (E08.02)
+
+Native Linux x64 and Windows x64 PASS. Windows test 812a82ab7e466597a93d677f9ed16ee95f3e3496, Linux patch application ea48dc126a4fb2417b4181a8d132b7b1efb1c080, shared tree 534440922ba72a23e7a6eb2bb67d9a13e3c247b7, nine matching case-source digests. An independent SQLite connection holds BEGIN IMMEDIATE in the isolated lab. A separate writer gets SQLITE_BUSY immediately before and after the gated Volatile SDK request. The during-lock request begins and reaches its matching successful terminal receipt entirely before rollback, with one separately logged target entry and effect. Distinct baseline and after-release requests each succeed once. None of the three IDs appears in the durable business audit, live rows or outbox. The test verifies a nonpersistent business route, not large lock duration, a Durable route during lock, log import, overlap of multiple workload drivers, or a queue-drain or latency guarantee. The original two native INFRA_ERROR records are retained: the first source fixture registered no handler, so neither run reached the baseline checkpoint. Only the test fixture was corrected.
+
+- Linux: 7e3ed1b126a44de449df54bebe84acf8b90edf8a837f24ee251ef3cede2e2300 / 300f4dafaae466c2c0f086361ff9a249d0058da925813f457035741d151cf5f8
+- Windows: 6b60b0c172d3d4ecae86c322150ef7f8b45333b5a9272ea370e291c29a2feee2 / 636df8fc60852005c5287c11e59b75db292034bc9d38bdf9044015aa1dc8fc86
