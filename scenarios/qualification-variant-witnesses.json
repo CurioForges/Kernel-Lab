@@ -3768,6 +3768,39 @@
           "e5c91013a9e7a73d7eafdae30e4186b6484cff1829a832129f39cc94b0fe6eb9"
         ]
       }
+    },
+    {
+      "batch": 155,
+      "module": "object_rust_bounded_stream",
+      "tested_commit": "1fff87d927b72fc8144bf95205010199068289f6",
+      "tested_tree": "ccad04ce9f7045eb76c7aa51d7145b83fffa78a5",
+      "variants": {
+        "G01.01": [
+          {
+            "sdk": "rust",
+            "size_bytes": "0"
+          },
+          {
+            "sdk": "rust",
+            "size_bytes": "8388608"
+          },
+          {
+            "sdk": "rust",
+            "size_bytes": "268435456"
+          }
+        ]
+      },
+      "limits": "Three ordinary size variants, one SDK stream at a time; exact Rust SDK read-back and independent SQLite and physical file SHA-256. Not a memory, throughput, stress, concurrency, or maximum-size claim.",
+      "runs": {
+        "windows": [
+          "e0ba05d8ac58067e7b303ab8a7aae442fc63f0599e2d8e3009b954af2de3c16b",
+          "10c887b55ee388b83c4bfe7c669e8b4dda15cbbbb86e098ba178584637ef5240"
+        ],
+        "linux": [
+          "96f2539338a67b9e2b75853e8cb5f5e9dff935b477bbc3b50f15a3b29f8f1f84",
+          "142b7f5ed2b878150d44c7192cfdca1306a14e2a2bb7157fe1f661ae204e4640"
+        ]
+      }
     }
   ]
 }
