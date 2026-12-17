@@ -2813,6 +2813,39 @@
           "72c11cf96b1879419da69361b80574ef491a0c3afc3bd2748484ecd46af1c735"
         ]
       }
+    },
+    {
+      "batch": 137,
+      "module": "mixed_policy_multi_target_intake",
+      "tested_commit": "cc33c38215fc607bc474494c98a5f8659647bb53",
+      "tested_tree": "13b9bb1544455c12c5667539389e94b8cad85470",
+      "variants": {
+        "M05.02": [
+          {
+            "topology": "multiple_domains",
+            "policy": "durable"
+          },
+          {
+            "topology": "multiple_domains",
+            "policy": "volatile"
+          },
+          {
+            "topology": "multiple_domains",
+            "policy": "ephemeral"
+          }
+        ]
+      },
+      "limits": "One nine-message mixed batch across three targets with simultaneous Started observation; no transport interruption, restarts during mix, relative finish order, saturation, or family acceptance.",
+      "runs": {
+        "windows": [
+          "ee110681480b038743886c802196227a56017ab898df1ede20b7224358d84fa2",
+          "58a808a66c55cc51396cc0741ca93133f2cb9916e7dff1eeb6732920c233ea8e"
+        ],
+        "linux": [
+          "9163a1ebe61ab8f4b4247a5aeca0dc0f5fbfa94ef95222c7c829a10f315130ed",
+          "f013a3bd908125989cef3023e2bf969913f84f748e54101880579c415fefda4f"
+        ]
+      }
     }
   ]
 }
