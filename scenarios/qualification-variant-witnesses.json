@@ -3855,6 +3855,37 @@
           "77298422b24f67fb0b2e4071c5b9e86e288d774dda5fc6cbe2ec297f5fb662bb"
         ]
       }
+    },
+    {
+      "batch": 158,
+      "module": "sdk_reattached_source_sequence",
+      "tested_commit": "603f50a56e56cf9c8fa16ebb8218958920e85a1f",
+      "tested_tree": "bdd3d86cc8435a9537273d199786647fba1fee3e",
+      "variants": {
+        "C06.02": [
+          {
+            "source": "same_name",
+            "generation": "old",
+            "seq": "same"
+          },
+          {
+            "source": "same_name",
+            "generation": "new",
+            "seq": "same"
+          }
+        ]
+      },
+      "limits": "Normal detach and reattach of the same source name; one ordinary first Python SDK request per generation, after the preceding request completes. No rolling overlap, forced disconnect, Kernel restart or family verdict.",
+      "runs": {
+        "windows": [
+          "3fa0fd0f8872d7a9cba751f70c3c02a7eead0cb756851ac3feb845923168765b",
+          "01a8946180aa7cf8c91642761ccbff33aa220017081552085725988b7e6d2900"
+        ],
+        "linux": [
+          "a2810aa52d86a1b0016fc5b61eea56bf08217e18744f0fd1c182796be240cc76",
+          "f22bf2dec132326be4da806e3c50aaf30e3b9737bc1f43241fe036e84869e490"
+        ]
+      }
     }
   ]
 }
