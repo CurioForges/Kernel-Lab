@@ -2071,6 +2071,49 @@
           "0b7ff3717e5e3191968502ca49551cd4a89df93b026d52b09b126ac6c1ae7524"
         ]
       }
+    },
+    {
+      "batch": 113,
+      "module": "large_audit_restart_lookup",
+      "tested_commit": "386da63f8b2e3b53a5f36d239c8e52c8f5dc05dd",
+      "tested_tree": "b47b782c39cf39b7e150073efb2f9a39dfd6b65d",
+      "variants": {
+        "D12.01": [
+          {
+            "linux_rows": "100000",
+            "windows_min_rows": "100000",
+            "lookup": "message_id"
+          },
+          {
+            "linux_rows": "100000",
+            "windows_min_rows": "100000",
+            "lookup": "logical_id"
+          }
+        ],
+        "D12.02": [
+          {
+            "linux_rows": "100000",
+            "windows_min_rows": "100000",
+            "restart": "before"
+          },
+          {
+            "linux_rows": "100000",
+            "windows_min_rows": "100000",
+            "restart": "after"
+          }
+        ]
+      },
+      "limits": "Isolated 100,000-row audit includes 99,999 SQL-seeded historical fixtures and one actual completed request. Read-only SQLite is the independent audit oracle, not a public endpoint check. Native forced exit between completed requests, not during commit. No million-row, full execution load, startup memory bound or performance claim.",
+      "runs": {
+        "windows": [
+          "4c7dcd074b82cc287f4eea65d0942d4663656d02f2b42f8a0883e2c97c2e2ad3",
+          "b294b583d0bdc27c88e9e4b95a7154165235dad7d0e28a78bb87f3923b844761"
+        ],
+        "linux": [
+          "6884d3d503989292b1bda056063727c99a04784df87b1a37234498618500da74",
+          "deb8fc5b994258cb11a6174161c9f38a73df3534637b837371a9105a0d67903b"
+        ]
+      }
     }
   ]
 }

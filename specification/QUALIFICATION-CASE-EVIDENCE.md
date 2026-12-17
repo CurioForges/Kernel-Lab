@@ -553,3 +553,10 @@ Native Linux x64 and Windows x64 PASS. Windows test 151ee4d4dafdc4e68697fed4d369
 
 - Linux: `346e9a2a4e56d72723c8865af1cb02a27516b10ba1fc89ad69723dba4019f256` / `0b7ff3717e5e3191968502ca49551cd4a89df93b026d52b09b126ac6c1ae7524`
 - Windows: `3938e2a4e5a3e761005df07a7ee55f203d08593362e7b925e7417bedf384ce77` / `a628db0bd28173c1e889640d6651b4c3e878bb7ff06c663b80964c94d808baab`
+
+## Batch 113: Exact audit lookup and restart at 100,000 rows (D12.01, D12.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Windows test 386da63f8b2e3b53a5f36d239c8e52c8f5dc05dd, Linux patch application 6d065c58e7c1d04d94e9eefed9e81cec563f9a08, shared tree b47b782c39cf39b7e150073efb2f9a39dfd6b65d, eight identical case source digests. The 100,000-row audit baseline contains 99,999 synthetic historical records and one real completed SDK-domain request under that history load. Independent read-only SQLite checks agree before and after native forced exit plus restart (SIGKILL on Linux, TerminateProcess on Windows): first/mid/last fixture messages and the real message retain exact IDs, status and raw stored payload, while logical ID lookups recover exact child sets. The whole seeded history matches the independently generated digest `496150bb8dc6d6c6dacf42730a95cc0335a09c6d57fc5fa3b9ab5d6cff29eff5` on both hosts. A new business call executes once after restart, adds exactly one audit row, and does not alter the audited original result. This is about retained history, not 100,000 actual executions, a public query endpoint, a commit-boundary crash, startup memory or the million-row tier.
+
+- Linux: `6884d3d503989292b1bda056063727c99a04784df87b1a37234498618500da74` / `deb8fc5b994258cb11a6174161c9f38a73df3534637b837371a9105a0d67903b`
+- Windows: `4c7dcd074b82cc287f4eea65d0942d4663656d02f2b42f8a0883e2c97c2e2ad3` / `b294b583d0bdc27c88e9e4b95a7154165235dad7d0e28a78bb87f3923b844761`
