@@ -4357,6 +4357,41 @@
           "533f009eb0e816e4e8725349a1c68bd3c2d6800262bd05b67e80df7212cbd02a"
         ]
       }
+    },
+    {
+      "batch": 173,
+      "module": "database_canonical_owner",
+      "tested_commit": "de5bf890e46f29d61b7fe6d117b0a5ef8f070629",
+      "tested_tree": "06d8d3473c9b8f5ab9c16386f6b76e72a49522b2",
+      "variants": {
+        "A09.01": [
+          {
+            "path": "same",
+            "contender": "active_instance"
+          },
+          {
+            "path": "canonically_equivalent",
+            "contender": "active_instance"
+          }
+        ],
+        "A09.03": [
+          {
+            "termination": "forced_exit",
+            "contender": "after_release"
+          }
+        ]
+      },
+      "limits": "The distinct spelling uses an existing directory and a parent component; OS samefile proved equality. Forced owner exit occurred after the gated request finished, not during recovery. No links, graceful exit or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "d87500c33312793b059201ffdb292886132280f281306ccd34c2118797747813",
+          "57b83f759894ea84d1a3abfb66e4309ee7a5411f896f48e710372f2e241c61c4"
+        ],
+        "linux": [
+          "377945417662d36d0a28586301fad84b956098fd46e2b9c35e9737d9a3514c97",
+          "67574a928dd4a7de04eb961c3aec9b6a3e175a7677bc1de8f3e07ea9c7aac020"
+        ]
+      }
     }
   ]
 }
