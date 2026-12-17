@@ -574,3 +574,10 @@ Native Linux x64 and Windows x64 PASS. Windows test 812a82ab7e466597a93d677f9ed1
 
 - Linux: 7e3ed1b126a44de449df54bebe84acf8b90edf8a837f24ee251ef3cede2e2300 / 300f4dafaae466c2c0f086361ff9a249d0058da925813f457035741d151cf5f8
 - Windows: 6b60b0c172d3d4ecae86c322150ef7f8b45333b5a9272ea370e291c29a2feee2 / 636df8fc60852005c5287c11e59b75db292034bc9d38bdf9044015aa1dc8fc86
+
+## Batch 116: Committed checkpoints during live log import (E08.01)
+
+Native Linux x64 and Windows x64 PASS. Windows test 010e0a0d67494c8093f2d0d4dec0f7a586d4de95, Linux patch application 74e97ad3e6a071ad2c7f788ca492a87a097ed6c7, shared tree 1ee9360c8397061f5e94cf29150d8269e040cb9f, 7 identical case-source digests. A setup writer delays import until all 12,500 real SDK log records are verified in the spool and none appear in main history. After releasing it, an independent reader observes 62 Linux and 61 Windows strictly intermediate committed cursor positions in the accepted range. The cursor then reaches its known watermark; the accepted range leaves the spool and all 12,500 ordered history tuples match exactly on each platform. Only log_import as a single workload driver. The independent SQLite reader observes committed cursor checkpoints before the accepted range finishes draining. Does not establish overlapping workload drivers, observer service during import, fault recovery, or a latency guarantee.
+
+- Linux: f4aa52b396e815fe15b9d410d6cc7af2d5c144b8f58e4afef142720f2a6d97be / a5c5dee4b53ff30b99cd91cb9024662ec84a74808fa4dfb9aaf7619a8aabb459
+- Windows: a92e352093d15132c23773ef5991063eede45f41991db6616dc905ab48b07525 / a6b48da99140a5d97d32d6f3244404f10dc0ef410dacfe78d7bfdb2eeecd771f

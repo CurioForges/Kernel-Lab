@@ -2182,6 +2182,31 @@
           "300f4dafaae466c2c0f086361ff9a249d0058da925813f457035741d151cf5f8"
         ]
       }
+    },
+    {
+      "batch": 116,
+      "module": "log_import_cursor_progress",
+      "tested_commit": "010e0a0d67494c8093f2d0d4dec0f7a586d4de95",
+      "tested_tree": "1ee9360c8397061f5e94cf29150d8269e040cb9f",
+      "variants": {
+        "E08.01": [
+          {
+            "driver": "log_import",
+            "schedule": "alone"
+          }
+        ]
+      },
+      "limits": "Only log_import as a single workload driver. The independent SQLite reader observes committed cursor checkpoints before the accepted range finishes draining. Does not establish overlapping workload drivers, observer service during import, fault recovery, or a latency guarantee.",
+      "runs": {
+        "windows": [
+          "a92e352093d15132c23773ef5991063eede45f41991db6616dc905ab48b07525",
+          "a6b48da99140a5d97d32d6f3244404f10dc0ef410dacfe78d7bfdb2eeecd771f"
+        ],
+        "linux": [
+          "f4aa52b396e815fe15b9d410d6cc7af2d5c144b8f58e4afef142720f2a6d97be",
+          "a5c5dee4b53ff30b99cd91cb9024662ec84a74808fa4dfb9aaf7619a8aabb459"
+        ]
+      }
     }
   ]
 }
