@@ -1,4 +1,4 @@
-"""Isolated Linux black-box runner for real release binaries and SDK wheels."""
+"""Isolated native black-box runner for real release binaries and SDK wheels."""
 import argparse
 import hashlib
 import json
@@ -53,7 +53,7 @@ class Lab:
 
     def cli(self, *args, timeout=30):
         r = subprocess.run([str(self.args.kernel), *args], cwd=self.root, env=self.env,
-                           capture_output=True, text=True, timeout=timeout)
+                           capture_output=True, encoding="utf-8", timeout=timeout)
         try:
             data = json.loads(r.stdout)
         except ValueError:
@@ -66,10 +66,12 @@ class Lab:
 
     def start(self):
         self.names.clear()
+        process_options = ({"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32"
+                           else {"start_new_session": True})
         with (self.root / "kernel.log").open("ab") as log:
             self.p = subprocess.Popen([str(self.args.kernel), "--control-pipe", self.pipe,
                 "--control-token", self.token, "--db", str(self.db), "--root", str(self.root / "objects"),
-                "--headless"], cwd=self.root, env=self.env, stdout=log, stderr=log, start_new_session=True)
+                "--headless"], cwd=self.root, env=self.env, stdout=log, stderr=log, **process_options)
         deadline = time.monotonic() + 15
         while time.monotonic() < deadline:
             if self.p.poll() is not None:
@@ -135,6 +137,21 @@ class Lab:
 
 
 
+def select_cases(cases, requested, native_platform):
+    if native_platform not in {"linux", "windows"}:
+        raise ValueError("bootstrap requires Linux or Windows")
+    supported = [name for name, case in cases.items() if native_platform in case["platforms"]]
+    if requested:
+        selected = list(dict.fromkeys(requested))
+        unsupported = [name for name in selected if name not in supported]
+        if unsupported:
+            raise ValueError(f"not supported on {native_platform}: {', '.join(unsupported)}")
+        return selected
+    if not supported:
+        raise ValueError(f"no executable samples on {native_platform}")
+    return supported
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel", "wheel", "output"):
@@ -145,8 +162,13 @@ def main():
     p.add_argument("--messages", type=int, default=100)
     p.add_argument("--concurrency", type=int, default=16)
     a = p.parse_args()
-    if sys.platform != "linux" or not __debug__:
-        p.error("bootstrap requires Linux and assertions enabled")
+    if not __debug__:
+        p.error("bootstrap requires assertions enabled")
+    native_platform = "windows" if sys.platform == "win32" else sys.platform
+    try:
+        selected = select_cases(CASES, a.case, native_platform)
+    except ValueError as exc:
+        p.error(str(exc))
     if not re.fullmatch(r"[0-9a-fA-F]{40}", a.build_sha) or not (1 <= a.messages <= 10000 and 1 <= a.concurrency <= 128):
         p.error("invalid build SHA, message count or concurrency")
     a.kernel, a.wheel, a.output = (x.resolve() for x in (a.kernel, a.wheel, a.output))
@@ -156,10 +178,10 @@ def main():
     sdk = a.output / "sdk"
     manifest = {"build_sha_declared": a.build_sha, "kernel_sha256": sha(a.kernel), "wheel_sha256": sha(a.wheel),
                 "kernel_version": subprocess.check_output([str(a.kernel), "--version"], text=True).strip(),
-                "platform": platform.platform(), "python": sys.version, "messages": a.messages,
-                "concurrency": a.concurrency, "selected": list(dict.fromkeys(a.case or CASES)), "qualification": "NOT_QUALIFIED",
+                "platform": platform.platform(), "case_platform": native_platform, "python": sys.version, "messages": a.messages,
+                "concurrency": a.concurrency, "selected": selected, "qualification": "NOT_QUALIFIED",
                 "started_at": datetime.now(timezone.utc).isoformat(),
-                "case_sources": {name: CASES[name]["source_hashes"] for name in list(dict.fromkeys(a.case or CASES))}}
+                "case_sources": {name: CASES[name]["source_hashes"] for name in selected}}
     save(a.output / "manifest.json", manifest)
     subprocess.run([sys.executable, "-m", "pip", "install", "--no-deps", "--no-index", "--target", str(sdk), str(a.wheel)], check=True)
     results = []

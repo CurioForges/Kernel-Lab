@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "id": "2026-12-15-durable-backpressure",
+  "recorded_at": "2026-12-14T16:48:35.862386+00:00",
+  "started_at": "2026-12-14T16:47:20.103284+00:00",
+  "finished_at": "2026-12-14T16:47:25.626321+00:00",
+  "state": "COMPLETED",
+  "qualification": "NOT_QUALIFIED",
+  "note": "Linux x64 PR #20 CI artifact; actual paused raw IPC consumer, persistent queue exceeds 2 MiB, exact payload and lifecycle/ledger validation.",
+  "manifest": {
+    "build_sha_declared": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
+    "kernel_sha256": "5f9dd18697684e86be2a3bd50eb28fc356fe2319a3f6204c6b48b6cf4c9f3269",
+    "wheel_sha256": "1ed05c200b0459a7f2f76f9df172dd8bd95e8674ba0400a842903c8a79ef01e2",
+    "kernel_version": "atelier-kernel 0.0.9",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "messages": 100,
+    "concurrency": 16,
+    "selected": [
+      "durable_backpressure"
+    ],
+    "qualification": "NOT_QUALIFIED",
+    "started_at": "2026-12-14T16:47:20.103284+00:00",
+    "case_sources": {
+      "durable_backpressure": {
+        "scenarios/cases/durable_backpressure.py": "aa5d6e6294d885dc856221082b9b0d2119fa9f7313c41b5defda13b4620352c1",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/wire/pressure.py": "1fb58456c57fcdf0e8789256d64ebbed04c5f2334ee04e324a38bd517ecbf66d",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/backpressure.py": "389447052f82acd46b25c8c0f092d1818ed50d5df5ba53c63322d2bb0b25e48d",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "durable_backpressure",
+      "families": [
+        "E01"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "messages": 96,
+        "payload_bytes": 6291456,
+        "paused": {
+          "queued": 96,
+          "bytes": 6328502,
+          "read_count": 0,
+          "probe_completed": true,
+          "probe_seconds": 0.014582976999918174
+        },
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              98
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 3.649,
+      "source_hashes": {
+        "scenarios/cases/durable_backpressure.py": "aa5d6e6294d885dc856221082b9b0d2119fa9f7313c41b5defda13b4620352c1",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/wire/pressure.py": "1fb58456c57fcdf0e8789256d64ebbed04c5f2334ee04e324a38bd517ecbf66d",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/backpressure.py": "389447052f82acd46b25c8c0f092d1818ed50d5df5ba53c63322d2bb0b25e48d",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "durable_backpressure.zip",
+        "sha256": "5ae0475cdfffb1b6979268e7604a05695d2679bc43b4c027a409afa79bdf2d08",
+        "bytes": 23968,
+        "members": {
+          "before-crash.json": {
+            "sha256": "7e88bb7633dd63c7dc87f6a8b807e8bcdfa9d2db06a81ca1b22e2989da7b203e",
+            "bytes": 126
+          },
+          "client.jsonl": {
+            "sha256": "fed3ba0b3e2a311cd93930b2dfaabbd3277ba4bb42d44f6dd152fa685db2abbc",
+            "bytes": 6826
+          },
+          "flood-receipts.jsonl": {
+            "sha256": "3741debdcd072a54f28d66be253c18f16ad5580c36c6fd4597b930802fe2b79b",
+            "bytes": 143094
+          },
+          "kernel.log": {
+            "sha256": "c64b0425fe4566aecc2daef0437786f9d4ff771f14a6757784381a1306fc336e",
+            "bytes": 2657
+          },
+          "ledger-extract.json": {
+            "sha256": "bd0a34cbba4ba2e0520c06cc9642bc737c97154f159bf4094d12b9de1778ed97",
+            "bytes": 55479
+          },
+          "result.json": {
+            "sha256": "d64520d490abcb3a31ec2d36cfec5c0947ac93d561c0f186ead5b0c66879a1c2",
+            "bytes": 624
+          },
+          "slow-executions.jsonl": {
+            "sha256": "8dd5d266e557cef12291409479dfb607f3efcdd51b890461467268309e674ea6",
+            "bytes": 21398
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "b5f08e94ab74b1ac7708fb3a4ad7cd847c6fa27b8567ce1fc6583cd5479136db",
+            "bytes": 342
+          }
+        }
+      }
+    }
+  ],
+  "publication_scope": "Synthetic run. Exact selected log/receipt/fault files, read-only SQL extract, result JSON and hashed test sources. Raw DB/WAL, env and object payloads excluded. Export is not an independent third-party attestation."
+}

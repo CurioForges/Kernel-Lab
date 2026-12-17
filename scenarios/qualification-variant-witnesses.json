@@ -1,0 +1,3341 @@
+{
+  "candidate": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
+  "batches": [
+    {
+      "batch": 56,
+      "module": "outbox_write_failure",
+      "tested_commit": "5397a072f8bf5e38726509ec95eb99d531cd42fc",
+      "tested_tree": "260568e4073cb43d68258e2dd49867f37745e981",
+      "variants": {
+        "D01.01": [
+          {
+            "point": "before_outbox_insert",
+            "fault": "statement_abort"
+          }
+        ],
+        "D01.02": [
+          {
+            "commit": "not_reached"
+          }
+        ],
+        "D01.03": [
+          {
+            "commit": "aborted"
+          }
+        ]
+      },
+      "limits": "No independent submission index or transient Sent observation; no commit or crash cutpoint.",
+      "runs": {
+        "linux": [
+          "07fb8c1cb5a56c282608abdb22e1cb52626fc37522746e73f995576f69e6e433",
+          "6c1900f34bc14dbd93c7f884bd24c290a2114cfe5fc21f9f97cdad3ff3ab4c97"
+        ],
+        "windows": [
+          "1b8fba11747cf609c7fdba0f50cd861d995092fa42c773fc741676cb1f56cb35",
+          "a145de1a2914b4d15f19869866d2c498aef8fce0b93cf162c2aa879c5aa3866c"
+        ]
+      }
+    },
+    {
+      "batch": 57,
+      "module": "source_disconnect",
+      "tested_commit": "a88b8f1e574e351a9653ee03054f33d66e9146f8",
+      "tested_tree": "2efcf7ea701259c3281a62218dd4c4e063a17462",
+      "variants": {
+        "D02.02": [
+          {
+            "source_only": "disconnect",
+            "target": "received_and_gated"
+          }
+        ],
+        "C09.01": [
+          {
+            "source": "disconnect_after_target_received",
+            "target": "gated"
+          }
+        ]
+      },
+      "limits": "Source detachment only, no host exit or sender delivery claim.",
+      "runs": {
+        "linux": [
+          "88eac037a07f429245a293e06b00f002000951c6a4d4073dd89d4ae14b01c1fd",
+          "050650fbde01237b7b3c38f8aa440af1374a865f452ff747beed55004d2eb233"
+        ],
+        "windows": [
+          "e4defa1d039a94dd533d01e51ac5651faa36bce11c55a73f1b1e620815c4dc95",
+          "b51161779b47c9c3b4d403376db69267c1b76d9601a4f36f450dde3f55bbfa5f"
+        ]
+      }
+    },
+    {
+      "batch": 58,
+      "module": "crash",
+      "tested_commit": "73b866b0b0ed3b1760632b391cb766297af8e254",
+      "tested_tree": "6ed6409d0a33ba0264a6846fe5d25eea389fc34a",
+      "variants": {
+        "D08.01": [
+          {
+            "setup": "started_and_real_outbox",
+            "exit": "forced_kernel_only"
+          }
+        ],
+        "D08.02": [
+          {
+            "restart": "first",
+            "old_delivery": "known_id"
+          },
+          {
+            "restart": "second",
+            "old_delivery": "known_id"
+          }
+        ],
+        "D08.04": [
+          {
+            "baseline": "previously_completed"
+          },
+          {
+            "baseline": "failed_in_recovery"
+          }
+        ]
+      },
+      "limits": "No orphaned delivery, external business effect or SQLite commit-boundary witness.",
+      "runs": {
+        "linux": [
+          "432ba2b552c21280d5f457abb5be5aec14558def88e3fb5ff12a4fa522cee1fb",
+          "5099281563ba9387a5713e81ecfddb5d95f9e90ac1648ac67e8f4ba55631e5cf"
+        ],
+        "windows": [
+          "a2dd88b2b937c62b510717a6b6b3365832ae819f7b319945992e5a6d20be106f",
+          "8621da6b0c7068a44b6a8616f424128928ed49b12f2785f75d5f5aabb3545464"
+        ]
+      }
+    },
+    {
+      "batch": 60,
+      "module": "recover_audited_outbox",
+      "tested_commit": "15f810b2af7549ad9bcc36c523ccc53323cf35f5",
+      "tested_tree": "a9f5872358de072f32f0f545d2e3389124f74f17",
+      "variants": {
+        "D08.03": [
+          {
+            "fixture": "audit_terminal_without_live_with_outbox"
+          }
+        ]
+      },
+      "limits": "Offline restoration of one genuine outbox row in the isolated lab database; not evidence that a live crash creates this state.",
+      "runs": {
+        "linux": [
+          "a8698b89a6fe7fde8a2553cf26912441932c9448297df61e89bdff7c66190b6b",
+          "c669a06a20f732e73b72762f8fc1cb0051939f9cc3fba6a2e4ffe7153e6c6631"
+        ],
+        "windows": [
+          "36b03190d82bd8eb4f5e0d54d126f5bfa39ac6cb3e6e7e86608c26d6b31b7b09",
+          "0c805034277597cca7e5473bfa7be1ba81db9bf2676d48d34414a36a9d7725c7"
+        ]
+      }
+    },
+    {
+      "batch": 61,
+      "module": "target_exit_effects",
+      "tested_commit": "9e918d38d8e6b3ab33dffee3ad7afc38e338ba07",
+      "tested_tree": "c63bb60339bbc54f077ca4b03b6f25215b4e6b06",
+      "variants": {
+        "D05.01": [
+          {
+            "point": "before_effect",
+            "victim": "target"
+          },
+          {
+            "point": "during_effect",
+            "victim": "target"
+          },
+          {
+            "point": "after_effect_before_reply",
+            "victim": "target"
+          }
+        ],
+        "D05.02": [
+          {
+            "victim": "target",
+            "effect": "absent",
+            "delivery": "bound_generation"
+          },
+          {
+            "victim": "target",
+            "effect": "partial",
+            "delivery": "bound_generation"
+          },
+          {
+            "victim": "target",
+            "effect": "committed",
+            "delivery": "bound_generation"
+          }
+        ],
+        "D05.03": [
+          {
+            "after": "target_replacement"
+          }
+        ]
+      },
+      "limits": "Only a gated target self-exit; partial effect is between two durable business steps, not mid-write. No kernel exit or power loss.",
+      "runs": {
+        "linux": [
+          "623337414a3781689f27491cc7a430e9acde9c179fe55f27dad6b38de7112da8",
+          "3f06acac9ae3de1d09cfb0a33a43ed51fda0c1fe7b58bf4e0dd6c98206760924"
+        ],
+        "windows": [
+          "2f2439ea88ce7fdc1d6ce639cc435344dc81a8276abb4454e31967089a84b18b",
+          "73a3951b662de7c65fd9053fba77da9fa79b09386fb3556298b435a93d3f2f05"
+        ]
+      }
+    },
+    {
+      "batch": 62,
+      "module": "kernel_exit_effects",
+      "tested_commit": "9b4a2d0ce8d5bff634a4c52da461585c234cb89a",
+      "tested_tree": "9b1d27ce1c7a8ead6dd7383f187a849d79474786",
+      "variants": {
+        "D05.01": [
+          {
+            "point": "before_effect",
+            "victim": "kernel"
+          },
+          {
+            "point": "during_effect",
+            "victim": "kernel"
+          },
+          {
+            "point": "after_effect_before_reply",
+            "victim": "kernel"
+          }
+        ],
+        "D05.02": [
+          {
+            "victim": "kernel",
+            "effect": "absent",
+            "delivery": "bound_generation"
+          },
+          {
+            "victim": "kernel",
+            "effect": "partial",
+            "delivery": "bound_generation"
+          },
+          {
+            "victim": "kernel",
+            "effect": "committed",
+            "delivery": "bound_generation"
+          }
+        ],
+        "D05.03": [
+          {
+            "after": "kernel_restart"
+          }
+        ]
+      },
+      "limits": "Only the isolated kernel process was force-terminated; caller transport failure is distinct from the persisted unknown outcome. No power loss, single-write interruption, or kernel transaction-boundary claim.",
+      "runs": {
+        "linux": [
+          "b9b27af37c82501a92eedf0835d86577b51f5dae8e8b182aa5735c780a5a1c04",
+          "0634f4150dd482733a2ec34046eb6f753d7450114cd5939d58154396232d69aa"
+        ],
+        "windows": [
+          "ed6adacbf8a94259561f64cd2d5d9080a404ebbb505284bdcdc48a6099d41f28",
+          "f2460f78112e20dadc3ece3aac7bfd0b5632ddde544e303f47b85f4f0a316c16"
+        ]
+      }
+    },
+    {
+      "batch": 63,
+      "module": "log_history_row_limit",
+      "tested_commit": "dd8bb2d4384affa61ba96bac3fd42427cece134c",
+      "tested_tree": "ccc8d963db1bb8e39ff260d140862e7271bf682d",
+      "variants": {
+        "H05.01": [
+          {
+            "limit": "0",
+            "cursor": "before_id",
+            "payload": "small"
+          },
+          {
+            "limit": "0",
+            "cursor": "initial",
+            "payload": "small"
+          },
+          {
+            "limit": "1",
+            "cursor": "before_id",
+            "payload": "small"
+          },
+          {
+            "limit": "1",
+            "cursor": "initial",
+            "payload": "small"
+          },
+          {
+            "limit": "2000",
+            "cursor": "before_id",
+            "payload": "small"
+          },
+          {
+            "limit": "2000",
+            "cursor": "initial",
+            "payload": "small"
+          },
+          {
+            "limit": "2001",
+            "cursor": "before_id",
+            "payload": "small"
+          },
+          {
+            "limit": "2001",
+            "cursor": "initial",
+            "payload": "small"
+          }
+        ]
+      },
+      "limits": "Python SDK, short logs, no page-byte or filter-change qualification.",
+      "runs": {
+        "linux": [
+          "089ed388ccdc6d28424cd07a04722469e9f46e4599baf03f31c5a8b9088a5401",
+          "72126eef2b97c0821ece635a0ad8a98c73708287fc33505a3868814d4078d6be"
+        ],
+        "windows": [
+          "49e92b16dac3c6deb8976aa073004b99d438a516ca7670735104d9e079ba8f53",
+          "5173ac438487a6d9836a74f839c0a6e1491adde08be3230e7163971ac77723bb"
+        ]
+      }
+    },
+    {
+      "batch": 64,
+      "module": "observer_history_eviction",
+      "tested_commit": "68c9ab6c70a41604ee605da62c8816f7a6659468",
+      "tested_tree": "9b8d7adfaf8d3ccb62b7473a1ca88f7cc0db4986",
+      "variants": {
+        "H14.04": [
+          {
+            "events": "window_gap",
+            "result": "metadata_only"
+          },
+          {
+            "events": "ordinary_complete",
+            "result": "metadata_only"
+          }
+        ]
+      },
+      "limits": "Python SDK; history eviction across 10413 event IDs, not subscriber queue saturation or throughput qualification.",
+      "runs": {
+        "linux": [
+          "df807e7589167530a0847a38dd2d78aaa98b1fe7ac97f94eddee4e22c4e9acbf",
+          "91c3ccda5136b3d21f5b7d2c7348a2dd5a890580defad56c5d964045c7b9358d"
+        ],
+        "windows": [
+          "b6bbc69c988424b60c002157e2555c00782a1d41340545800c4d8ed1668049fd",
+          "076673aabbc678e7eb677f88bd7725260de4c3143b0d135411b1186e1e90c173"
+        ]
+      }
+    },
+    {
+      "batch": 65,
+      "module": "rolling_progress_cleanup",
+      "tested_commit": "c325770469818c7e5a0ba62a068cd5b322142267",
+      "tested_tree": "10ff8f5b3664c7cf347cbfd4eec42192126b39b7",
+      "variants": {
+        "H06.05": [
+          {
+            "transition": "rolling_old_cleanup"
+          },
+          {
+            "transition": "new_generation_active"
+          }
+        ]
+      },
+      "limits": "Distinct keys; two simultaneous generation-owned entries before candidate activation. Does not probe reuse of the same key or claim H06.04.",
+      "runs": {
+        "linux": [
+          "9b4d94da90a8869af8052f5e70483c196985fd195f69837f16b329da2b335ced",
+          "74982310343add79583efcd88a344f65bab283ea805bfa874338a5a9ed75c356"
+        ],
+        "windows": [
+          "0558d0eeaac9f4f97f88e189bdb5695cdb3a8e325aaf8f67147901ca8884a2ad",
+          "fff4289eb829707855b14d8954c2521008b244f46e7d2c2342499d2367c370fa"
+        ]
+      }
+    },
+    {
+      "batch": 66,
+      "module": "progress_state_isolation",
+      "tested_commit": "6fa4880d1f9815ef9766710a5fc1675e75987a10",
+      "tested_tree": "84d29b9465f8c69454b3251806577596c7327a47",
+      "variants": {
+        "H06.01": [
+          {
+            "status": "running"
+          },
+          {
+            "status": "completed"
+          },
+          {
+            "status": "failed"
+          },
+          {
+            "status": "cancelled"
+          },
+          {
+            "status": "invalid"
+          }
+        ],
+        "H06.02": [
+          {
+            "input": "explicit_state_conflicts_done"
+          },
+          {
+            "input": "done_only"
+          }
+        ]
+      },
+      "limits": "Python SDK. Invalid controls are unknown string, empty string, and integer with conflicting legacy done=true; not an exhaustive invalid-input matrix or a subscriber delivery guarantee.",
+      "runs": {
+        "linux": [
+          "4cceb1256237318c4384a77bf4c27b4ffef5dea59e2ee17132b948451bbe6bb1",
+          "6e5bda0b7015ea6d1a16a023cf90bdaa6b5bc9be758cfba22ee7b1a9847055c9"
+        ],
+        "windows": [
+          "2f26b7fa743805801cebce5323b2dfa171b8c5ffbf0542983fb259b792db45fe",
+          "e6fc1f5658d8fe43ccf8a349d0535f53f0a817db61ee5303e800e8a61f4a5c00"
+        ]
+      }
+    },
+    {
+      "batch": 67,
+      "module": "progress_business_outcome",
+      "tested_commit": "42f47a906bfef49083d45173ec4b9410731216dd",
+      "tested_tree": "7d5b7d0862985760dd8a2406688f57d8a3d11406",
+      "variants": {
+        "H06.06": [
+          {
+            "observer": "persistent_log"
+          },
+          {
+            "observer": "active_query"
+          },
+          {
+            "observer": "terminal_message_status"
+          }
+        ]
+      },
+      "limits": "Python SDK. Positive live and active controls, then completed progress with business refusal and failed progress with business success. No terminal inference from the observer alone.",
+      "runs": {
+        "linux": [
+          "39c4a1ddd51e6f298685ccd74c0c8a227cfe4ef527d5aea04e8600e172f478b9",
+          "f379e40d1175e38afe3a3b70511b1420f66087b7381749734d397a2f61575595"
+        ],
+        "windows": [
+          "83dd362695c2ba59320dd00ec0e0035f29d7803a7289d5f0af591d127664436b",
+          "7945123a49d00b46415e3039447316d9ecc263a71e3a5cbaf8ce10dc4357a4d4"
+        ]
+      }
+    },
+    {
+      "batch": 68,
+      "module": "system_stream_subscription_lifecycle",
+      "tested_commit": "0ba012709186789f1ceb61a0daa04e18fad88a36",
+      "tested_tree": "2df5ccbf3b94ccdc6b321a8937e42133a90b5ae3",
+      "variants": {
+        "H07.01": [
+          {
+            "stream": "logs",
+            "operation": "subscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "logs",
+            "operation": "subscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "logs",
+            "operation": "unsubscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "logs",
+            "operation": "unsubscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "notifications",
+            "operation": "subscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "notifications",
+            "operation": "subscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "notifications",
+            "operation": "unsubscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "notifications",
+            "operation": "unsubscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "telemetry",
+            "operation": "subscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "telemetry",
+            "operation": "subscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "telemetry",
+            "operation": "unsubscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "telemetry",
+            "operation": "unsubscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "observer",
+            "operation": "subscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "observer",
+            "operation": "subscribe",
+            "callback": "registered_late"
+          },
+          {
+            "stream": "observer",
+            "operation": "unsubscribe",
+            "callback": "registered_early"
+          },
+          {
+            "stream": "observer",
+            "operation": "unsubscribe",
+            "callback": "registered_late"
+          }
+        ]
+      },
+      "limits": "Python SDK. All four stream kinds, two initial callback registration orders, separate unsubscribe and resubscribe with other streams and peer delivery as controls; bounded sample, not isolated system-only traffic or disconnect.",
+      "runs": {
+        "linux": [
+          "0b0db16c85f4cf507cc2245c5d8615df6534872be8bead7766b06e3c4a0746cf",
+          "0421ea53769bd90cda92d1499b15e1d05a94fa9fae2c318bd541119027e57250"
+        ],
+        "windows": [
+          "6c39403afae1fcc77229a827e7bb9c9658e7fd0d8d0837601f2ac7634b824129",
+          "5b26729bd4723ea327dc53aadbde402a7d78437fa4cbf38126cc5607b64792d9"
+        ]
+      }
+    },
+    {
+      "batch": 69,
+      "module": "system_push_no_business_receipts",
+      "tested_commit": "c6d7b25c1e068905bf2918c7bbcce48a56bafb86",
+      "tested_tree": "9453d1ba5078056bd0891d0839ce5b967727df1d",
+      "variants": {
+        "H07.02": [
+          {
+            "traffic": "system_event_only",
+            "observed": "business_receipts"
+          }
+        ]
+      },
+      "limits": "Python SDK. A bounded subscriber-connection window with four real system streams and no receipts; external source drives observations. Same subscriber receives genuine four-stage business control receipts before and after.",
+      "runs": {
+        "linux": [
+          "71f40c51cda7b8b8a5339aad0836bded9708d20995cc967463ff513edbcbdea1",
+          "43904c238ab0a8a699c06f3166e18d9325506cc06416765c9be4b8051254628f"
+        ],
+        "windows": [
+          "931fc62ae11e21d6bc95c170e003a1078057ff8482f7bc5ab8c73d10adba5bbb",
+          "e4ace0e7ddf3961f69fdb55b02664ccbe0013e8ec22af60bacedd215d9d0ec67"
+        ]
+      }
+    },
+    {
+      "batch": 70,
+      "module": "system_push_no_business_receipts",
+      "tested_commit": "282871aa039973e8dfc93f0219a162aab79492bd",
+      "tested_tree": "8844e70ff6b1be28c44b6ff5821b79cee1abce62",
+      "variants": {
+        "H07.03": [
+          {
+            "traffic": "business_type_same_label",
+            "policy": "declared"
+          }
+        ]
+      },
+      "limits": "Four explicitly registered business message types on a business route, all using the kernel's documented Durable default; no caller policy override. Direct SDK receipt callback and independent single audit + execution per ID.",
+      "runs": {
+        "linux": [
+          "e72de0bce32e18948b11a910a5b095eb1d99ae070ae03fae73e48b6334c2dd1c",
+          "45aab757524daf9da5936565bc12a83c9dff72d667bede290adea5623380a982"
+        ],
+        "windows": [
+          "007087f447ddf7f539126006958200f44d33de9249979c1e21960248f2745f6a",
+          "f895fff00a7ac926d33b7229a5aae19f0de513affcafc1d56d130dadeb394d00"
+        ]
+      }
+    },
+    {
+      "batch": 71,
+      "module": "python_result_slots",
+      "tested_commit": "ab65ed42b2f79b46d3679d407f6a94299196bd92",
+      "tested_tree": "d7a50ead49c3a20574cbee00dfe055bf0f0be1be",
+      "variants": {
+        "L03.01": [
+          {
+            "api": "request_owned_slot",
+            "outcome": "success"
+          },
+          {
+            "api": "request_owned_slot",
+            "outcome": "failure"
+          },
+          {
+            "api": "send_wait_manual_id",
+            "outcome": "success"
+          },
+          {
+            "api": "send_wait_manual_id",
+            "outcome": "failure"
+          }
+        ],
+        "L03.02": [
+          {
+            "operation": "parallel_wait"
+          },
+          {
+            "operation": "timeout_then_wait"
+          },
+          {
+            "operation": "forget_while_waiting"
+          },
+          {
+            "operation": "consume_error"
+          }
+        ],
+        "L03.03": [
+          {
+            "phase": "after_consumption"
+          },
+          {
+            "phase": "after_explicit_forget"
+          }
+        ]
+      },
+      "limits": "Python SDK only. Eight separately gated requests including both terminal outcomes; local stats and same-ID retry after release. Does not cover closing the SDK, cross-connection or cross-language ownership.",
+      "runs": {
+        "linux": [
+          "4f5d89ca86a85b02a17e6eb53149c5316308f2c09394ed454e1ca8690eb15d86",
+          "d0d9baf3e51275db360e708e1d3a53cf8ad04e8dad3c99e552c0eb81a6df3411"
+        ],
+        "windows": [
+          "c1ff84f290ceef7956ee6e882ae605c6f2fa801c3d21406f8d1070b3ce484c69",
+          "0594f5ef23f79ded143ab97ef4fe98ab87935d365bb986c61cac818671d9f11a"
+        ]
+      }
+    },
+    {
+      "batch": 72,
+      "module": "python_result_slots",
+      "tested_commit": "7293d89fc6c258affe644b6d94a0cc0bae8e59ab",
+      "tested_tree": "42adde720898e9a9c37a7ddcd99a5f294a276b40",
+      "variants": {
+        "L02.01": [
+          {
+            "local_event": "timeout",
+            "span": "known_id_before_terminal"
+          },
+          {
+            "local_event": "cancel",
+            "span": "known_id_before_terminal"
+          }
+        ],
+        "L06.02": [
+          {
+            "timeout": "short_explicit",
+            "target": "gated_for_longer"
+          }
+        ],
+        "L06.03": [
+          {
+            "id": "known",
+            "followup": "wait_again_after_recovery"
+          }
+        ]
+      },
+      "limits": "Python SDK only; timeout and task cancellation with known ID and non-terminal execution. No pre-submission edges, initial-receipt gaps, wire counts, process restart or claim of no default timeout.",
+      "runs": {
+        "linux": [
+          "fb2c2e1a372588e71836cebc3362deacbf8cad9e561b48b54a35d8da6868044f",
+          "c303a1f1a4cd0223691617960511340fc6517ff95fa72744c4acb21a4051ca6b"
+        ],
+        "windows": [
+          "102116d00c64b0c7059e135a97201d85b0a76682d591a19b43c5491b543feea0",
+          "f6f9be0955633f75c75ccc3f3723b354c3706ccd45632b13ca31ccc4961cc5af"
+        ]
+      }
+    },
+    {
+      "batch": 73,
+      "module": "managed_port_identity",
+      "tested_commit": "430f645b1398c2a9ecd1b3b48018ab588518213b",
+      "tested_tree": "3183fd885aeafa8095386403040732aa3a380b5b",
+      "variants": {
+        "K01.01": [
+          {
+            "domains": "two",
+            "public_ports_per_domain": "two",
+            "traffic": "real_local_tcp"
+          }
+        ],
+        "K01.02": [
+          {
+            "endpoint": "external_listener",
+            "observer": "os_bindings"
+          },
+          {
+            "endpoint": "external_listener",
+            "observer": "control_topology"
+          },
+          {
+            "endpoint": "internal_loopback",
+            "observer": "os_bindings"
+          },
+          {
+            "endpoint": "internal_loopback",
+            "observer": "control_topology"
+          }
+        ]
+      },
+      "limits": "Local-only ingress and internal loopback; TCP payload/peer/socket identity and QueryDomainAssembly. No LAN reachability, additional aliases, readiness held/cutover or relay fault coverage.",
+      "runs": {
+        "linux": [
+          "ff561f1cf29e6d2122ded4b3ef6c76827d744f6caec0708872cd6934163387c3",
+          "5bdc2c98197608e2dfc9d7b067fb990cfbe0bab99ef6951da94215c0e1371b02"
+        ],
+        "windows": [
+          "edbcdb1a7bbdb167da77339001101ba5a4b348ff27594e85345ce41f6c38ca7e",
+          "c1adb545aa7bdae29f958bb3dba597c88333ca392b95de536987ecc3d4cdb980"
+        ]
+      }
+    },
+    {
+      "batch": 74,
+      "module": "managed_port_readiness",
+      "tested_commit": "2f0387a1c0799e663991880fc13c7cc93b873b5b",
+      "tested_tree": "e19e72d4d519531e7204edd80ba44bb0feab2259",
+      "variants": {
+        "K01.03": [
+          {
+            "readiness": "held",
+            "attempt": "before"
+          },
+          {
+            "readiness": "released",
+            "attempt": "after_bind_switch"
+          }
+        ]
+      },
+      "limits": "Fresh attach, two IPv4 loopback ports. Backend answers internally before Ready while public active topology is empty. Does not assert IPC inactive, publish synchronous with attach reply, or cross-port atomic cutover.",
+      "runs": {
+        "linux": [
+          "5f1c354c53d55da2a52f62e5e0524abee0f7fd184276444832befb6a69340b72",
+          "5f9ff48d4759a526d5ad3bb6aed90aa9111525bd31ca21d78a8506494d1d49a5"
+        ],
+        "windows": [
+          "e4a797029a862c3f8b83b4cdef197c3366efaf2a0bdb31a9b40c6b2fb6b63f94",
+          "b75b91eb9c6b64390ad4b064f5a7c5ae4996286e6cf92ce7aa2f751b1140583d"
+        ]
+      }
+    },
+    {
+      "batch": 75,
+      "module": "managed_port_rolling",
+      "tested_commit": "a40aa8f2fa7dd982cc3d621399eccf584429cd7d",
+      "tested_tree": "1e7be90c7c957811e8a826103654dbcc5169f7c3",
+      "variants": {
+        "K03.01": [
+          {
+            "connection": "short_new",
+            "phase": "before"
+          },
+          {
+            "connection": "short_new",
+            "phase": "during"
+          },
+          {
+            "connection": "short_new",
+            "phase": "after_update"
+          },
+          {
+            "connection": "long_preexisting",
+            "phase": "before"
+          },
+          {
+            "connection": "long_preexisting",
+            "phase": "during"
+          },
+          {
+            "connection": "long_preexisting",
+            "phase": "after_update"
+          }
+        ],
+        "K03.03": [
+          {
+            "connection": "old_established",
+            "update": "success"
+          }
+        ]
+      },
+      "limits": "Two IPv4 loopback ports; byte echo and immutable backend accepted-socket identity. Real preexisting connections survive observed cutover; no timing threshold, failed update, LAN or cross-port atomicity claim.",
+      "runs": {
+        "linux": [
+          "6a88d52ce92d70027c76d10273045fa6a0c21294c54da3c6ffe378708592a995",
+          "eab4cce96838642153cd9b57f4682f8a7e18ab80be8d49ad8ed018e3be46a794"
+        ],
+        "windows": [
+          "2cc52366303c236fe96cc8442ef33a3bf0aedbf513922f4885da60d658aa6c59",
+          "ef8c2c8188f6a4c6cf1f8f275a6526cff6b3f8022c40b9159ea795f11eb0461d"
+        ]
+      }
+    },
+    {
+      "batch": 76,
+      "module": "managed_port_drain_budget",
+      "tested_commit": "8951b80a0dbef2223c12d9828295dda371b252e6",
+      "tested_tree": "679c7900bae1165250249cc3857ddb46ffec90d1",
+      "variants": {
+        "K03.02": [
+          {
+            "connection": "new",
+            "drain_boundary": "below_30s"
+          },
+          {
+            "connection": "preexisting",
+            "drain_boundary": "below_30s"
+          },
+          {
+            "connection": "preexisting",
+            "drain_boundary": "at_limit"
+          },
+          {
+            "connection": "new",
+            "drain_boundary": "above_limit_if_contract"
+          }
+        ]
+      },
+      "limits": "Bounded real N=2 per platform, monotonic observation from Ready release with the retirement start bracketed by the update reply (10 ms observed). At-limit evidence means EOF observed near the documented budget, not exact internal deadline or universal upper latency. Fresh traffic verified after observed retirement. No hard real-time or simultaneous per-port cutoff claim.",
+      "runs": {
+        "linux": [
+          "c4d1b637a3bb087fd0e8c117202c4453eedd437864f1928caf819f5440b79012",
+          "9546869e5429ed84140b107b0f34edfb51b618b98bc0591de441a045076bd47c"
+        ],
+        "windows": [
+          "adf08da708ca7be95920ee7556e3aee47a6b051817c23322b2fcdfca81677834",
+          "82c9245950c07a2c63ef608336275ca3a60d4c16003d5de637e0dbb2a7b21c04"
+        ]
+      }
+    },
+    {
+      "batch": 77,
+      "module": "managed_port_candidate_exit",
+      "tested_commit": "4dab66dbaa2ab450093378c6d8bafb59233083bb",
+      "tested_tree": "82f1e38b763a293e4a9d2dd31cfb9755d14f9859",
+      "variants": {
+        "K04.01": [
+          {
+            "fault": "candidate_exit",
+            "fixture": "isolated_two_ports"
+          }
+        ],
+        "K04.02": [
+          {
+            "observer": "real_tcp",
+            "phase": "before_fault"
+          },
+          {
+            "observer": "real_tcp",
+            "phase": "after_rollback"
+          },
+          {
+            "observer": "topology",
+            "phase": "before_fault"
+          },
+          {
+            "observer": "topology",
+            "phase": "after_rollback"
+          }
+        ],
+        "K04.03": [
+          {
+            "claim": "per_listener"
+          }
+        ]
+      },
+      "limits": "Gated candidate exits before application Ready or relay switch. Both old mappings and old process identity preserved. No induced failure of one relay after a partial switch, polling proof of every intermediate instant, or cross-listener atomic guarantee.",
+      "runs": {
+        "linux": [
+          "15ee2168f77076425790d7ba05b8659d04898216c9bbb5944db1c8ab96c30af2",
+          "d8ce27b51db38360a844fd89d3bd01ee8e9cb7064ce10c3bf8f35c75cbc5ff4a"
+        ],
+        "windows": [
+          "df7370d211e9356a37ae67d6a6d831f6ff12b897bf9aba7178f3d461251e8a3f",
+          "3342f73b154a65a00629ef953e8b9da8b1d3f7325af58a2f7a487f3d2808cd70"
+        ]
+      }
+    },
+    {
+      "batch": 78,
+      "module": "managed_port_lifecycle",
+      "tested_commit": "bc07e0c0f1f91f54a2edaa38d1e16aaff8b6fe7a",
+      "tested_tree": "716b0643bb6ea71254a9606ebbd4feb8074767ee",
+      "variants": {
+        "K06.01": [
+          {
+            "operation": "stop",
+            "call": "new_tcp"
+          },
+          {
+            "operation": "restart",
+            "call": "new_tcp"
+          },
+          {
+            "operation": "detach",
+            "call": "new_tcp"
+          }
+        ],
+        "K06.02": [
+          {
+            "backend": "none",
+            "public_binding": "still_owned"
+          }
+        ],
+        "K06.03": [
+          {
+            "operation": "stop",
+            "rebind": "independent_fixture"
+          },
+          {
+            "operation": "detach",
+            "rebind": "independent_fixture"
+          }
+        ],
+        "K06.04": [
+          {
+            "transition": "rebind_released_then_attach_new_domain",
+            "connection": "new"
+          }
+        ]
+      },
+      "limits": "Two IPv4 loopback ports. Restart from explicit stopped state, followed by detach and real independent ownership/traffic before attaching a different domain. No whole-kernel exit, hot restart directly from Active, LAN reachability or timing guarantee.",
+      "runs": {
+        "linux": [
+          "0911ace863e4b1fe7c28e375786c7ea20c3c0262b5d0c10469ce5687bd255f1f",
+          "5b4b9867d43e19accc9e2aed4e9165ce94237d94b04c21e6cb65c6bb047f78b9"
+        ],
+        "windows": [
+          "101d1b0592c62736312fd8ffb0e68ae7d650028468a98268c94b9087056f6a88",
+          "dd9c8563087fea32164da59a65038f669f8e578516bdaa0a98c0f7a7b3211bea"
+        ]
+      }
+    },
+    {
+      "batch": 79,
+      "module": "managed_port_kernel_exit",
+      "tested_commit": "41c2bc4e6ac60eca13fb6c5a0bc0d67b0af6cacd",
+      "tested_tree": "dd723a526337bdd43195fed0a351a9d3140d54d8",
+      "variants": {
+        "K06.01": [
+          {
+            "operation": "kernel_exit",
+            "call": "new_tcp"
+          }
+        ],
+        "K06.03": [
+          {
+            "operation": "kernel_exit",
+            "rebind": "independent_fixture"
+          }
+        ]
+      },
+      "limits": "Abrupt exit of the lab-owned process only: Linux SIGKILL, Windows TerminateProcess. Two real IPv4 loopback ports with working backends before exit; no pre-detach. Actual independent bind, accept and byte exchange proves reuse. No graceful shutdown, old socket continuity, exit timing guarantee, or full process-tree census.",
+      "runs": {
+        "linux": [
+          "c0cfa645b9cffff85f5d09f2c0fdaef827d044bc2bd0db393cd23b970f4bb7e8",
+          "55d743dcdce769843ad794e3d755e70018ec4584eabb1c7312f432165ff2aa2c"
+        ],
+        "windows": [
+          "1bc6f12150a196c9e3337299f83208886567c180a8c940ddd2499db4e0554b4a",
+          "d9d2d09d84c39dd8d25878cadcf2ae831b17a16f3f7ed866945ce0c620321cc5"
+        ]
+      }
+    },
+    {
+      "batch": 80,
+      "module": "python_sync_callback_exception",
+      "tested_commit": "42fbb27fbbddfc05195b511482d3313cc8285c6c",
+      "tested_tree": "68e0c7f25e8aca114c42088bc4d205cbf2e62e72",
+      "variants": {
+        "L07.01": [
+          {
+            "callback": "exception",
+            "sdk": "python"
+          }
+        ],
+        "L07.03": [
+          {
+            "condition": "callback_exception"
+          }
+        ]
+      },
+      "limits": "Real structured log events, Python synchronous callback only. Two intentional exceptions, normal controls, cancellation/resubscription relative to independent listener and SQLite history. No coroutine, other SDK, durable callback delivery, guaranteed replay, retry or cross-stream claim.",
+      "runs": {
+        "linux": [
+          "4e3c747f8d4e52fc89bd6e772877e48474f263552212c39f8ec1ecaea7ce2d4f",
+          "a64a2da584049099692e3005bf84b31d5aecb2d1402e6921618fd2a03c05e4be"
+        ],
+        "windows": [
+          "c8ed49ca45c07be3e2c4a0cf9389cdbf74aa0310d836a53f1c5cc717a6b919fc",
+          "f9e0df6a519d16d1dfd7e918a01c0fc138ba204dcee2a1bbf297f85de95c29eb"
+        ]
+      }
+    },
+    {
+      "batch": 81,
+      "module": "python_sync_callback_slow",
+      "tested_commit": "4c12e963c5c99b20897c61f426fbda6df8f91e1b",
+      "tested_tree": "72b1dad4d0c9c8b05103ec677bb786fe33b4b087",
+      "variants": {
+        "L07.01": [
+          {
+            "callback": "slow",
+            "sdk": "python"
+          }
+        ],
+        "L07.03": [
+          {
+            "condition": "slow_callback"
+          }
+        ]
+      },
+      "limits": "One bounded, genuinely synchronous Python log callback held at a file gate. Independent peer and producer progress while subject is blocked; subject catches up in order after release, then deliberate cancel and resubscribe with independent log history. No same-process progress while blocked, arbitrary load, async behavior, retry or generic replay guarantee.",
+      "runs": {
+        "linux": [
+          "19f49b3ebe674af990ad6aaa3756cc4fb530a04ae8ac961d8f7e10f112dc7063",
+          "f43edf86c1ec0bd055f216285c12998adb9bfb09cc60a81aea2447af02c00315"
+        ],
+        "windows": [
+          "faf4ffd72d1e7a2fbdc05bf96fced1aa64dc435336f9a5a832312f89ea37d9db",
+          "b4f510956cd7e1d859620e9fbad86c86a8566327b230bbf6f7040f564e7f3d28"
+        ]
+      }
+    },
+    {
+      "batch": 82,
+      "module": "python_sdk_normal_shutdown",
+      "tested_commit": "049d774b3046c505f0a8bd35db4e72e4c8459ee7",
+      "tested_tree": "29b59d25d0f9e308a61a76064afbf21d496653c1",
+      "variants": {
+        "L05.02": [
+          {
+            "after_close": "send",
+            "sdk": "python"
+          },
+          {
+            "after_close": "request",
+            "sdk": "python"
+          }
+        ],
+        "L05.04": [
+          {
+            "after": "definite_non_submit"
+          }
+        ]
+      },
+      "limits": "Normal public Python SDK shutdown with both calls from on_close. SDK reported submitted=false, no added local result slots, and independent target and terminal audit showed only the two successful controls. No IPC wire capture, in-flight waiter, abrupt EOF, read/write error or other SDK.",
+      "runs": {
+        "linux": [
+          "dcaa87272965bddbb84e70dd9ede0a74fa1e2950897fca3ebdd32f629757d07c",
+          "c1503cb00d67ae90d65bfc44850754b93730987bf4d01cfbffb1329d0b26cc37"
+        ],
+        "windows": [
+          "948c83967b9ca47d8395a7f84378c39567e5c4337d1340bc56b1e4d0ce28625e",
+          "66eb292eacbd1c192ce797f5d9f8e54faaeac82ecb9aebc046c186ee41629e9d"
+        ]
+      }
+    },
+    {
+      "batch": 83,
+      "module": "python_wheel_documented_example",
+      "tested_commit": "dc269f20be7b8e16ed221fdc6129921d8b2229a0",
+      "tested_tree": "01f317c4a1f328460fa1477d03df8d5d6ccab045",
+      "variants": {
+        "L08.01": [
+          {
+            "package": "wheel",
+            "install": "clean_local_environment"
+          }
+        ],
+        "L08.02": [
+          {
+            "sdk": "python",
+            "input": "documented_sample"
+          }
+        ]
+      },
+      "limits": "Matching Python wheel verified by digest and installed offline to a fresh target. Isolated interpreter verified package metadata, installed import provenance and wheel member bytes. The pinned README example registered and executed one legal request against the independent candidate kernel. No released binary claim, Node or Rust packages, static/rolling compatibility or older versions.",
+      "runs": {
+        "linux": [
+          "5591be369371cea3a3b61dff99a30ea671d72535977446a85fd98da0c40ed36b",
+          "02f3e00220ae3b6b0f8165054eb1e964ffcfa3360b34911e42a9796b4575d886"
+        ],
+        "windows": [
+          "4a88bbdbb44b9884e16db5dfb687d12991ab5d4ebe64c04d0d38ad34ed64c522",
+          "6cc0d33079d65a8cc4837059f0a1639aebb660767b5f9fb4b7bc7019437dc8c2"
+        ]
+      }
+    },
+    {
+      "batch": 84,
+      "module": "node_tgz_documented_example",
+      "tested_commit": "6cb9c7ce505519b4e8a6679881d0e82637b0e9fe",
+      "tested_tree": "cde8fcf4274fa996852694dbcc9cc49f00bfde60",
+      "variants": {
+        "L08.01": [
+          {
+            "package": "tgz",
+            "install": "clean_local_environment"
+          }
+        ],
+        "L08.02": [
+          {
+            "sdk": "node",
+            "input": "documented_sample"
+          }
+        ]
+      },
+      "limits": "One candidate-matched Node archive installed offline in fresh local projects, with scripts disabled. The pinned README example executed a real request and left independently verified business and audit rows. No registry, release, Rust, or mismatched-version coverage.",
+      "runs": {
+        "linux": [
+          "0717df1d45216e460e380e9b03ef8e1c32f2cb940e6c3d32366c0aa7d810da50",
+          "da82a0388d298d26149e0a692fae46a322a26b8e62af5e33ee0d919c29f47abd"
+        ],
+        "windows": [
+          "9e20794fcf358cf3ec1f3adfe8120d209f886315a0fb6ba4e5e1a20844168dcf",
+          "55a3c984974b350f4591d28e730aa4c2d30f8bb628d14387ddbca284df363f76"
+        ]
+      }
+    },
+    {
+      "batch": 85,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "cc4a243590e1f1eee45561f9531f8627c41b93cd",
+      "tested_tree": "3ce63f515accc9c7bc269752078713c50c63c313",
+      "variants": {
+        "A05.03": [
+          {
+            "transition": "rolling_cutover",
+            "old_task": "prebound_inflight"
+          }
+        ]
+      },
+      "limits": "Reuse of the existing B08 case, not a second test mechanism. Old request was durably Started before update, a new-generation handler ran and released the old request, and the old message ID completed with the old schema and its own single durable audit row. No retired endpoint revocation, duplicate attach, or endpoint uniqueness claim.",
+      "runs": {
+        "linux": [
+          "ea61406c922290c98d0fed7fa40c791cbbbec7942c868e8c7644b49f0597bdcb",
+          "63587d4e23c06f7726108eee469de9790b6c3e0833863e45861b8a1d84034c15"
+        ],
+        "windows": [
+          "4d7348bac77f88457d214d474705e1869249df86e7353e120176a62102129b25",
+          "ffce2fa4fc1eb0b323da02f9193a025d2b82360a310573ab96f4480c142365af"
+        ]
+      }
+    },
+    {
+      "batch": 86,
+      "module": "duplicate_attach_preserves_worker",
+      "tested_commit": "e05bf3e029cac5280d6293e4f6aa507fcb2f98c3",
+      "tested_tree": "a669e6123f922af88e8d9d569edd3ba819319208",
+      "variants": {
+        "A05.02": [
+          {
+            "operation": "duplicate_attach",
+            "endpoint": "old_active"
+          },
+          {
+            "operation": "duplicate_attach",
+            "endpoint": "new_candidate"
+          }
+        ]
+      },
+      "limits": "A valid duplicate attach returned already_attached. The old worker retained its PID and handled real calls before and after; the candidate entry marker stayed absent. The identical candidate spec then started, registered and served after old detach. This shows observable refusal and no second registration, not a wire trace or endpoint-name/revocation evidence.",
+      "runs": {
+        "linux": [
+          "1974d277f7535f27a3245687137658516790999bc68ce506aa68fde04dc6257a",
+          "dcab57f4d8876b7e26c7f58dd910fc017f9ca545c478973027f24a9121903ccf"
+        ],
+        "windows": [
+          "decb340e74f5538b5c2aacbddb2bb7be5ec358205f9c1b1f5b90c5b949510bd6",
+          "a1d05f2181b141b40117b037a0564b75a501b427789cc0c918587742aa326dbf"
+        ]
+      }
+    },
+    {
+      "batch": 87,
+      "module": "handler_discovery_response_budget",
+      "tested_commit": "785999df9ece49d40f091792701d56e2debfed3a",
+      "tested_tree": "9af967827a972e54469bdf605e34dd855f01b707",
+      "variants": {
+        "B10.03": [
+          {
+            "response_bytes": "below_3MiB",
+            "followup": "narrow_filter"
+          },
+          {
+            "response_bytes": "near_3MiB",
+            "followup": "narrow_filter"
+          },
+          {
+            "response_bytes": "above_3MiB",
+            "followup": "narrow_filter"
+          }
+        ]
+      },
+      "limits": "One bounded native sample of the conservative full business discovery budget. These sizes are accounting estimates from complete published descriptors, not IPC frame lengths. No exact-at-limit case, alternative projection boundary, saturation or throughput claim.",
+      "runs": {
+        "linux": [
+          "6e25e320bbd4e89468980ccdee3a2556569c421b6d1d064b464d20e34c85fc53",
+          "e67baed58535c4d0c900cc403ec8bc2c1e579175c433111289fae189c2b22220"
+        ],
+        "windows": [
+          "94891eb935aa1bbac91667b7a6303c5e69649780450ed0268a9649bede7cfa87",
+          "d19eb40e300ef38e5e0416b6a172d29b3cfb4f7c5ec6075809617f00999400df"
+        ]
+      }
+    },
+    {
+      "batch": 88,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "21582db711db6ce937873a206d891a6435b610be",
+      "tested_tree": "79ff3c3008bd2d4a1dabe39bb478ddd212f12733",
+      "variants": {
+        "B10.04": [
+          {
+            "generation": "candidate"
+          },
+          {
+            "generation": "draining"
+          },
+          {
+            "generation": "active"
+          }
+        ]
+      },
+      "limits": "Public Python SDK full business discovery only. The first control-pipe attempt could not complete a discovery connection during an update; that result is retained separately and not converted into a control-pipe pass. Neither other SDKs nor other discovery views are covered.",
+      "runs": {
+        "linux": [
+          "c888f3c50b06d2c8619a32cd411e869a961236d7878aba2488958c76a8ab9b32",
+          "4ca12f68040f3a9aa1603ea3aaf137662e974bb5b30b46dcefecbeae50d51d60"
+        ],
+        "windows": [
+          "dd3f7edd0d49a4aec95b6e86fd89613b9001d1ce81390ef5f1e5dc2dbeab82cc",
+          "259346498d24fffc4c3bd07238d4015e21e70d53b9ef33595d1842cb67e399f5"
+        ]
+      }
+    },
+    {
+      "batch": 89,
+      "module": "long_handler_peer_isolation",
+      "tested_commit": "18488eaee1bb5fbf0d18bf4330f05a06db38176b",
+      "tested_tree": "c0f6f4f8b09fc7dd403bf047791617c2e5c1b78d",
+      "variants": {
+        "E07.02": [
+          {
+            "probe": "query",
+            "target": "unrelated_domain"
+          },
+          {
+            "probe": "business_call",
+            "target": "unrelated_domain"
+          },
+          {
+            "probe": "lifecycle",
+            "target": "unrelated_domain"
+          }
+        ],
+        "E07.03": [
+          {
+            "measurement": "probe_latency"
+          }
+        ]
+      },
+      "limits": "One cooperative, gated long-running handler, not an event-loop block, CPU saturation, exception flood, or declared stress mix. Probe times are end-to-end harness observations against the predeclared envelope, not dispatch times or a production SLA.",
+      "runs": {
+        "linux": [
+          "051a6aaf694c75bfae2225c9aeaca26a3d7b72bf9066bd27ea150042787f879c",
+          "d847e2ef873b802fb800f43bce055f387003260e655d91d015b02a696d2608cf"
+        ],
+        "windows": [
+          "1f5eb43e5a77897ee065c158d4a728c49727945ad650091201c21ce2e9d66508",
+          "1a5d3e98bd8d85e7e3ce567ba7411e3b3d2b6d7881db6d90ce92ff0064168de1"
+        ]
+      }
+    },
+    {
+      "batch": 90,
+      "module": "live_public_binding_immutability",
+      "tested_commit": "c7adf6848ac49531a5b68a38e1980fddf4103f3a",
+      "tested_tree": "048d62ff54a5a294d07ad529a8e0f2d100aa705f",
+      "variants": {
+        "K02.01": [
+          {
+            "invalid": "live_add",
+            "control": "valid"
+          },
+          {
+            "invalid": "live_remove",
+            "control": "valid"
+          },
+          {
+            "invalid": "live_change",
+            "control": "valid"
+          }
+        ]
+      },
+      "limits": "Only live rolling add, remove and address change on IPv4 loopback. The legal unchanged-bindings control started a new generation. Does not cover invalid syntax, duplicate names, public-port conflicts or host binding migrations.",
+      "runs": {
+        "linux": [
+          "49a9b1d75ba93f29e15e3e926fe8c3659c6a5de1bd5776b074cb6dd6d5913629",
+          "97de525546fafdd15f16ed19420b99861d6433732a592dc96a62d9c1fc328ba4"
+        ],
+        "windows": [
+          "65b1baa8de4df76ff215e6aef69cf9cf07f2e5a9ac8c12b1834c7aa15a99dd95",
+          "75fe055a5b7fe79495ea30f1e2e15e0ef0ebc0fb9233dc59f0746da9a417ad80"
+        ]
+      }
+    },
+    {
+      "batch": 91,
+      "module": "managed_port_identity",
+      "tested_commit": "d072c82a5f8f23370eb2b977993353eae1247259",
+      "tested_tree": "bf458c87bc23c4d7be4f62235b9b127642e16476",
+      "variants": {
+        "K02.02": [
+          {
+            "endpoint": "internal_only",
+            "query": "public_topology"
+          },
+          {
+            "endpoint": "internal_only",
+            "query": "os_listener"
+          }
+        ]
+      },
+      "limits": "The internal address is present as diagnostic metadata and locally connectable on loopback. This distinguishes configured service and backend socket roles; it does not show access control or network reachability beyond loopback.",
+      "runs": {
+        "linux": [
+          "d3504faa2691b2a58a93c5cf02b2dfa1cf55eb3161f8d657d5d9c0d6c2129352",
+          "d69fd3d9a19fae5fe26c53d85ac5ab4ec85356701d3cc8b1d2b49c1de7448fdb"
+        ],
+        "windows": [
+          "c318b352b5fcf75fe915154d2e4762bdf4443cba517733307713171b9beec003",
+          "16aa7599896dd786d5c46ac3faad7b2a4cf34a6ff88d2431854a6ca545869d87"
+        ]
+      }
+    },
+    {
+      "batch": 92,
+      "module": "managed_port_config_rejections",
+      "tested_commit": "3348e0ff2ca6920d535fe2fd29355415ce0ba9fc",
+      "tested_tree": "bb7dcdc980b762f75da84ed98899268675f5f7c7",
+      "variants": {
+        "K02.01": [
+          {
+            "invalid": "duplicate_name",
+            "control": "valid"
+          },
+          {
+            "invalid": "illegal_port",
+            "control": "valid"
+          },
+          {
+            "invalid": "illegal_address",
+            "control": "valid"
+          }
+        ]
+      },
+      "limits": "Only duplicate names on distinct addresses, a zero public port, and one invalid IPv4 address at attach. Public address collisions and unrelated validation paths are not covered by this run.",
+      "runs": {
+        "linux": [
+          "7b93b177258c137067b487ecdb6adb9f98d36121d6a966b7fbac685ec1ea7ad8",
+          "3913bfdff9486679e241c08ed1ff292b7f2735b6918b1ad95d6be18f2591eb5a"
+        ],
+        "windows": [
+          "34a66946f556f0e7a88d4afcc9ca6f548dac67043872135f392444d730e3bb2d",
+          "6418c7bc799cd3f19395f639f8eb76382871cd42abbcecdccc10abb8fb0a3a14"
+        ]
+      }
+    },
+    {
+      "batch": 93,
+      "module": "managed_port_config_rejections",
+      "tested_commit": "f4628fc2433946bb7e6f7c397f250cf8f337e0d6",
+      "tested_tree": "60dc5e46d0625fee7f956bc96a0b060f3972dfe7",
+      "variants": {
+        "K02.01": [
+          {
+            "invalid": "public_conflict",
+            "control": "valid"
+          }
+        ]
+      },
+      "limits": "An exact IPv4 loopback address clash on the first candidate binding, not an overlap with a wildcard, IPv6, a partial multi-bind failure, or a test of automatically removing failed specs. The rejected domain is observable as faulted with no child PID.",
+      "runs": {
+        "linux": [
+          "fc29aaa0c12b49b731809c64e708effcb3cdc9a05f5c260d2578f489586d668e",
+          "f128e5efcdf7d523c9c15cf44e8492b6c2afe4e9324349d35bf198f44cf8d2f0"
+        ],
+        "windows": [
+          "057ebb78afef1f67f2c84c8945b71c5409e0f74da62b9b6e873679a00e019bcb",
+          "ba63d018e0518412f3d309a6a6ac38ba5619072420c8ddaa66384caa22d1a73c"
+        ]
+      }
+    },
+    {
+      "batch": 94,
+      "module": "managed_port_topology_not_health",
+      "tested_commit": "f5c93245b8f987f0dcd5bfac28627ceed3cccae6",
+      "tested_tree": "146a14987bbeb988bd7e15dea6486023d2018ca2",
+      "variants": {
+        "K05.04": [
+          {
+            "observer": "topology",
+            "backend": "healthy"
+          },
+          {
+            "observer": "topology",
+            "backend": "unresponsive_control"
+          },
+          {
+            "observer": "real_traffic",
+            "backend": "healthy"
+          },
+          {
+            "observer": "real_traffic",
+            "backend": "unresponsive_control"
+          }
+        ]
+      },
+      "limits": "One deliberately gated application response while the process and the second listener remain healthy. Not a relay failure, whole-process hang, monitoring SLA, or proof that the configured topology detects unhealthy application responses.",
+      "runs": {
+        "linux": [
+          "41d35a7cb6c6c5b58e845a31f983d5a8b9665c5352d642803c24e801171a137f",
+          "8ee46a64a8090d9d1726084db79641a36f856297854c42389240c36de824dfbe"
+        ],
+        "windows": [
+          "a42aff46319ace7e8962bf4ff78c7e0c38ec8cd924a0d7f3d52209758e2e6934",
+          "7ba977c026ba1640b44d9b608853610aef5f4769eea5f7b872c9ba7a305d6798"
+        ]
+      }
+    },
+    {
+      "batch": 95,
+      "module": "managed_port_relay_recovery",
+      "tested_commit": "f661cdef5ce4f85f7ce8fc21b32d8679407b155d",
+      "tested_tree": "27fde7adc8674edc201c73d6050543f780101512",
+      "variants": {
+        "K05.01": [
+          {
+            "fault": "lab_relay_exit",
+            "backend": "healthy_original"
+          }
+        ],
+        "K05.02": [
+          {
+            "phase": "after_relay_recovery",
+            "connection": "new"
+          }
+        ],
+        "K05.03": [
+          {
+            "connection": "preexisting",
+            "fault": "relay_exit"
+          }
+        ]
+      },
+      "limits": "One deliberately terminated owned IPv4 relay with a healthy original backend. No multi-relay fault, retry-budget exhaustion, OS-network disturbance, reconnection of the old application session, or production availability SLA is established.",
+      "runs": {
+        "linux": [
+          "501c3bc32e8f38ed2f12f510212499c33d7d9fe9ed51bb81480e4371e5ce66cb",
+          "33bca39d766ad1f2ed2a50f5c0709e428b4378d9a487acdd14bf826c1fa2a7db"
+        ],
+        "windows": [
+          "725f03a22cb296e315ae803d047eb60ff15617ddf6f384ff24352fd30886cc3c",
+          "97b58e7432c1481e6eff0022667942defdac793073b74ec1638ce27a8965a7f4"
+        ]
+      }
+    },
+    {
+      "batch": 96,
+      "module": "cli_instance_selectors",
+      "tested_commit": "28902f51f4356e0834b50e9d32749f9de9cca20a",
+      "tested_tree": "cd05b05ff982916947930e757aa323f96b585b52",
+      "variants": {
+        "K10.01": [
+          {
+            "selector": "valid_a"
+          },
+          {
+            "selector": "valid_b"
+          },
+          {
+            "selector": "bad_db"
+          },
+          {
+            "selector": "bad_config"
+          },
+          {
+            "selector": "unknown_control_endpoint"
+          }
+        ]
+      },
+      "limits": "Existing empty file with no live kernel, malformed JSON, and unused control name with ping. No control mutation, access-scope failure, or concurrent update.",
+      "runs": {
+        "linux": [
+          "6a2d69866480d0b8ff9914a98383df99ef6a232f3cdd0d47e6d85cf9f7476188",
+          "182f2270a54c68d125ec719f4143101afc70a1b1878c2a938eb65362a8d3f7cf"
+        ],
+        "windows": [
+          "e1c5c7a9f5140fad54eb7b10c93959c4d76711d574d73e18ec868e1638b06572",
+          "ed5698a27310cc75edf1525c0779076cdfc0f4ae34035e18eac879f58b604134"
+        ]
+      }
+    },
+    {
+      "batch": 97,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "938d0036f2e4308a73c290ce26776eaeec9a1fbb",
+      "tested_tree": "f3aefad8b4ecf32600a27cba32c350a901e53a07",
+      "variants": {
+        "K10.02": [
+          {
+            "overlap": "update_and_lookup",
+            "query": "business_handler"
+          }
+        ]
+      },
+      "limits": "Shared gated rolling-update case. Business CLI and public SDK discovery are observed; control-state lookup during update is not established.",
+      "runs": {
+        "linux": [
+          "880a74aa59ac4c886c3a67d689985cf2b525495c9f133a39e99679126a319f0b",
+          "fae98af7a23fb881dfc04509f666a5474d950b42aeed194fd6d08ccab434192c"
+        ],
+        "windows": [
+          "e0754c139bb854ae1240dd779bff33f298183eec435408bdc8d6e10824cf4b20",
+          "14322d490b423901d7290b7e922841661e8c89b2bbd2861e85bb700cb03e44c8"
+        ]
+      }
+    },
+    {
+      "batch": 98,
+      "module": "object_python_reference_roundtrip",
+      "tested_commit": "0b13eb66538db28bf2a81ac3d25e930495bb6fbc",
+      "tested_tree": "e7a4e2c9f6d8be16a9bf5f2d52cf8ae00b6c5cca",
+      "variants": {
+        "G04.03": [
+          {
+            "name": "same",
+            "owners": "two_distinct"
+          }
+        ],
+        "G04.04": [
+          {
+            "overwrite_count": "two_or_more",
+            "version": "different_contents"
+          }
+        ]
+      },
+      "limits": "Sequential owner-local writes to one ordinary virtual filename. Not path normalization, API authorization, concurrent overwrite, or crash consistency.",
+      "runs": {
+        "linux": [
+          "056036fe0a2130af99d676fc85ed4877a59a8241f133ffe102d820c016c53e8f",
+          "eb40dfe377dadf7a124fa85617b83b0499410d23a1bd9e4263f7182ebbd0cc73"
+        ],
+        "windows": [
+          "b2d37b4335aed70477db77a35c11d4d5b0840b32d4254b4428fd5a52563649a9",
+          "9d2bbc1c3eb1746ff325c9cdfa48f094705d19810f91269ba6facc1c80f0b489"
+        ]
+      }
+    },
+    {
+      "batch": 99,
+      "module": "object_python_reference_roundtrip",
+      "tested_commit": "fddafc261b313cc81e5c3247c913ed3ca3720b9d",
+      "tested_tree": "4cd37498583917ac5767496fc9e18a75d6f86115",
+      "variants": {
+        "G03.01": [
+          {
+            "actor": "second_domain",
+            "op": "get"
+          },
+          {
+            "actor": "second_domain",
+            "op": "list"
+          },
+          {
+            "actor": "second_domain",
+            "op": "delete"
+          }
+        ]
+      },
+      "limits": "Only the documented SDK get, list and delete naming a known peer owner in an isolated fixture. No admission-boundary, nonowner writes, restart, or concurrent deletion.",
+      "runs": {
+        "linux": [
+          "8ae4dabcf3eb6be5a8d154f87d2fc67a7c62eb5af166c58461cf10eebccd0452",
+          "78b6a71ddbfa341ba1b383870c2102f0b8148f6ca2b66fff6783bc5907737d0e"
+        ],
+        "windows": [
+          "99bc9094a77cbefea0012751ba5ef8610f7b7ae9847a6eeef4b02630aab89f4b",
+          "69affe2741d3896b7365f6793dcc1ef148a3839f8b89c2a38d222039d28a3867"
+        ]
+      }
+    },
+    {
+      "batch": 100,
+      "module": "object_python_ordinary_names",
+      "tested_commit": "33b0a4ace141142fc8f20a3efbd5acd9afb79a2b",
+      "tested_tree": "3374e8aedef63c9ea84941a3b3513d8b80e041e6",
+      "variants": {
+        "G04.01": [
+          {
+            "path": "plain"
+          },
+          {
+            "path": "nested"
+          },
+          {
+            "path": "unicode_or_allowed_punctuation"
+          }
+        ]
+      },
+      "limits": "Only three simple literal names, including one Unicode component. No normalization equivalence, malformed path, or general Unicode/punctuation acceptance claim.",
+      "runs": {
+        "linux": [
+          "419acb081211624dc8520883aedcfe15c8c56d61c01c1ec0022075624d82a6e5",
+          "103ba58521b916b3641636a5769191df17bf26e0e4f4677f8a71dbba856fc5a4"
+        ],
+        "windows": [
+          "f27a81a5d9e73d47612cca0834676792be7f250dc5c05075bb207eaff335ad49",
+          "6b2f34177dab460af89edc5dba36b98a2a63f7acc7b3256555ce7b14801dfe63"
+        ]
+      }
+    },
+    {
+      "batch": 101,
+      "module": "object_python_missing_file",
+      "tested_commit": "bc3336a9a3a7fb829113123f3113c435f14d4b82",
+      "tested_tree": "2077836734230c761bc88434d622aef07c664587",
+      "variants": {
+        "G06.02": [
+          {
+            "fault": "missing_file",
+            "phase": "failed"
+          },
+          {
+            "fault": "missing_file",
+            "phase": "recovered"
+          }
+        ],
+        "G06.03": [
+          {
+            "state": "index_entry_present_file_missing"
+          }
+        ],
+        "G06.04": [
+          {
+            "phase": "after_failure"
+          },
+          {
+            "phase": "after_recovery"
+          }
+        ]
+      },
+      "limits": "Single isolated physical-file absence and manual restoration of the original bytes. No automatic recovery, process restart, full volume, permissions, or other filesystem failure injection.",
+      "runs": {
+        "linux": [
+          "b1b831a91ae123faa55f5e76526bb7447255218f7e37c1e1ca454b3edf8ec0db",
+          "8a3ca57ee19c2682ff739f7db48483b5fc3b8d77c68a2acbf3309f48efb5252e"
+        ],
+        "windows": [
+          "924ae16302c6598750942bb6ea992eeab71e0c6904b3f2784c92c703a64fe648",
+          "d105f0fdac2c7324b78bfda457ccf857733be35c3443023917562434c54c4e2c"
+        ]
+      }
+    },
+    {
+      "batch": 102,
+      "module": "object_python_domain_persistence",
+      "tested_commit": "44b0dff72737a29167846a43de18f399eb82bf8b",
+      "tested_tree": "7d19ae9feee8a2988267fec262f93e41c734b4c9",
+      "variants": {
+        "G07.01": [
+          {
+            "restart": "domain_only",
+            "op": "get"
+          },
+          {
+            "restart": "domain_only",
+            "op": "list"
+          }
+        ],
+        "G07.02": [
+          {
+            "event": "detach"
+          }
+        ]
+      },
+      "limits": "A single explicit detach and attach of the same domain specification while the kernel remains up, on the same lab volume. No kernel restart, history cleanup, or long retention interval.",
+      "runs": {
+        "linux": [
+          "8776e84528c76589f62817cf2ea1c55b3dcd9643737c49b1205b2379e0136399",
+          "55b3f664cf384cbaf28446b6ba33887031991363f0a2a88d3b642b0b87f97d2f"
+        ],
+        "windows": [
+          "c88da1588e5b040feb905ddce04e6b849237a20de29bb5af4a75a6947808f2d9",
+          "ce8b26f594e3fb2b8c521710361e84ad9c09ff7f97ad2b30ece754195802ca4c"
+        ]
+      }
+    },
+    {
+      "batch": 103,
+      "module": "object_python_kernel_persistence",
+      "tested_commit": "b852cdad4002952258a0f868cd0d06462ee8de6c",
+      "tested_tree": "497146ad7fa47ef2c7431b3af7a17c92ce1b480d",
+      "variants": {
+        "G07.01": [
+          {
+            "restart": "kernel",
+            "op": "get"
+          },
+          {
+            "restart": "kernel",
+            "op": "list"
+          }
+        ]
+      },
+      "limits": "The domain is explicitly detached before the kernel is force-terminated; the same lab paths and volume are reused. Not a graceful shutdown, crash during write or with an attached domain, power interruption, history cleanup, or time-based retention test.",
+      "runs": {
+        "linux": [
+          "fbb50d2748a3ac59abc71844b5577c2baa1a4c1affaf8fa2fb0d16630e03e500",
+          "9fb895275872a535c1704d807899cb9d9ebd38801d277372449a4760fcb72ea5"
+        ],
+        "windows": [
+          "7705abd17d166912a0c2577c73951545eb2bac5e59666d386b6e1f361b05cb58",
+          "0ed417a7951a2c4ea5d388ead3d5e15b0da1dd6de0dd667b82bb42d7310bde02"
+        ]
+      }
+    },
+    {
+      "batch": 104,
+      "module": "object_python_unclosed_writer_exit",
+      "tested_commit": "f35e2c1c5a996e7991cea4b5de15608c6e159f34",
+      "tested_tree": "c4ef5e9769d85bc9db5d613ae6ce0619165483c1",
+      "variants": {
+        "G05.02": [
+          {
+            "point": "flushed_before_close",
+            "exit": "isolated_domain_termination"
+          }
+        ],
+        "G05.04": [
+          {
+            "location": "staging"
+          },
+          {
+            "location": "domain_root"
+          },
+          {
+            "location": "index"
+          }
+        ]
+      },
+      "limits": "One Python fixture self-exits without closing the staged file. The observed staging remainder is not public; no claim about delayed cleanup, write failure, index commit cutpoints, or kernel/power loss.",
+      "runs": {
+        "linux": [
+          "31975541a5c8e5e985b2e18a93f63e3626ee0a0652b664f30822bf029c2658a5",
+          "f8a83bc3190fe99659e31d624a963112ff3cd8168787673d000955f6c0d02867"
+        ],
+        "windows": [
+          "46ddf00f829ee139e5d96a2c3f038bfc763c9b20ac269fd6416513dd685d4526",
+          "63197e9585abca368cc6d8cec3e1ef4aef10473f6982c504e3153c5225a0ec28"
+        ]
+      }
+    },
+    {
+      "batch": 105,
+      "module": "cli_business_waiter_disconnect",
+      "tested_commit": "e1c705b417097a4d1c324bfc306e217ca129b91a",
+      "tested_tree": "b9af15e4279ca93a7fa43a493b5edbdb980bddfb",
+      "variants": {
+        "K09.01": [
+          {
+            "entry": "cli"
+          }
+        ],
+        "K09.03": [
+          {
+            "client": "disconnect_after_business_accepted",
+            "target": "gated"
+          }
+        ]
+      },
+      "limits": "Native CLI only. The business request is already durably Started and the target is held before its effect; only the lab CLI process is ended. No HTTP, other delivery policy, authentication or malformed envelope, pre-acceptance loss, or kernel/domain restart.",
+      "runs": {
+        "linux": [
+          "bf3967e4e718b8e085fbb5c99b009cf28d03ed42de5dbc1b73a2ef6ee02519dd",
+          "800e61d786886ef1d6a66c3ed66b46866c8b279cc6b8807e85ecff99bfd7ff9c"
+        ],
+        "windows": [
+          "df4789c69973adc6a4dfccfdac7cb397430e275d6a3b276fe8ce5dd5f496c2fb",
+          "1719c9e1370545a4ff3c3227d8571f4c773a932c751307b1e2982d0d8b999cd2"
+        ]
+      }
+    },
+    {
+      "batch": 106,
+      "module": "delivery_policy_trajectories",
+      "tested_commit": "a52bf87ea824a2f842710495b68acf3fc67ff690",
+      "tested_tree": "29414cae8235be460a44443234e8010bed9e0dba",
+      "variants": {
+        "L01.01": [
+          {
+            "issuer": "python",
+            "receiver": "python"
+          }
+        ],
+        "L01.02": [
+          {
+            "policy": "durable",
+            "result": "success"
+          },
+          {
+            "policy": "durable",
+            "result": "handler_failure"
+          },
+          {
+            "policy": "volatile",
+            "result": "success"
+          },
+          {
+            "policy": "volatile",
+            "result": "handler_failure"
+          },
+          {
+            "policy": "ephemeral",
+            "result": "success"
+          },
+          {
+            "policy": "ephemeral",
+            "result": "handler_failure"
+          }
+        ]
+      },
+      "limits": "Frozen candidate and Python to Python only, one receiver per message. Missing targets are negative controls, not handler failures. No fanout, other SDK pairs or cross-language normalization; no claim about other releases.",
+      "runs": {
+        "linux": [
+          "5a1859fd34af1eb9c892f853d0e0a56ef104ba22de2185a5f4cf9ae368043ad9",
+          "1d8c2a95f1215d733dd10cd5ff7794f3d3463c3e13d365141652716b183d53b9"
+        ],
+        "windows": [
+          "27484b01c97ef02ed1b23ae88510a0f58a15e6c706c48a50252e981215100e97",
+          "f324d3594b89cbcb510c6614243009b1d36e8667467c874887a2e5478c710f64"
+        ]
+      }
+    },
+    {
+      "batch": 107,
+      "module": "cli_contract_semantics",
+      "tested_commit": "5fbde24ba325b99d6b15312ec1b5b02b2c5bd6a0",
+      "tested_tree": "5d5b91835be1c443c779ebb8f73f2040fa39b423",
+      "variants": {
+        "K09.02": [
+          {
+            "invalid": "target",
+            "entry": "each_enabled_adapter"
+          },
+          {
+            "invalid": "type",
+            "entry": "each_enabled_adapter"
+          },
+          {
+            "invalid": "input",
+            "entry": "each_enabled_adapter"
+          },
+          {
+            "invalid": "result",
+            "entry": "each_enabled_adapter"
+          }
+        ]
+      },
+      "limits": "CLI is the only external adapter exercised/enabled in this isolated lab profile; Python SDK is the native comparator. No HTTP or other entry adapter, authentication behavior, or handler side effect before invalid result.",
+      "runs": {
+        "linux": [
+          "a28b6416963339f5845d857d46873f6d9a7436d5e1b479cf319a19bc45aa35ac",
+          "f2b5b4afea7a86761e32eaf949a39a329ad648764d4656539b70ae22d79ddf9c"
+        ],
+        "windows": [
+          "635b80cf86b86601ca34a0e6b453aa3ee92f4bb78f8b49574489cad4323bcdff",
+          "1ce0a109dd3d1983c77d2ae4f4684aeb615ce516a2f58de3df527ecf130c7f74"
+        ]
+      }
+    },
+    {
+      "batch": 108,
+      "module": "sdk_pair_routing",
+      "tested_commit": "c9c68dd04dcf569dcb4f961c1fb6719db97c8f09",
+      "tested_tree": "e1bcef50a14552e32764ae19d68f2843b01f8264",
+      "variants": {
+        "L01.01": [
+          {
+            "issuer": "python",
+            "receiver": "python"
+          },
+          {
+            "issuer": "python",
+            "receiver": "node"
+          },
+          {
+            "issuer": "node",
+            "receiver": "python"
+          },
+          {
+            "issuer": "node",
+            "receiver": "node"
+          }
+        ]
+      },
+      "limits": "One successful single-target Durable request per pair per platform on the frozen candidate; no fanout, failure equivalence, complete normalization, non-Durable or Rust pair coverage.",
+      "runs": {
+        "linux": [
+          "ae28f65a7deaf369ffc60e2bb8ecf8e7c0188649c19689261b0124d41ff06da1",
+          "f92933ff16f23643aa5a05848c25c6f50949eb26f225cc2f03d28ec5de3a83f4"
+        ],
+        "windows": [
+          "2e12c128e3db2d56ea11160996b55a4bdbc72d45c14bb52d6a69a4672968654e",
+          "e6154badb16f59c0b04ef9ffa3ae1d588ec9d2fb0e3ed510116c1a954d58f08a"
+        ]
+      }
+    },
+    {
+      "batch": 109,
+      "module": "rust_sdk_pair_routing",
+      "tested_commit": "67fec934568ac2f13f2856013af4b1dae5fa01af",
+      "tested_tree": "3c84b91ee09bb55e348caf79ef85832acfbd443e",
+      "variants": {
+        "L01.01": [
+          {
+            "issuer": "python",
+            "receiver": "rust"
+          },
+          {
+            "issuer": "node",
+            "receiver": "rust"
+          },
+          {
+            "issuer": "rust",
+            "receiver": "python"
+          },
+          {
+            "issuer": "rust",
+            "receiver": "node"
+          },
+          {
+            "issuer": "rust",
+            "receiver": "rust"
+          }
+        ]
+      },
+      "limits": "Five Rust-involved single-target Durable success pairs on the frozen candidate only. Four Python/Node regression pairs also passed in the same manifests. No fanout, failure, other policy or full normalization coverage.",
+      "runs": {
+        "windows": [
+          "41d1ac8760cd2cf72de4630624620e9177831a3784899f15c8a8608bdadaec91",
+          "56c4ea4031292a45bb6c3a7dbcc716075f47ee31993b43aca908cd9b5ae506dc"
+        ],
+        "linux": [
+          "78a9d305ba3371f66c5fa198b8c4d33db7baaef0fb543d25d44012fc224a28a1",
+          "f76c3298506d29846a1b1243847145f35ff2efe48201ee9a14f56b0aa2392940"
+        ]
+      }
+    },
+    {
+      "batch": 110,
+      "module": "sdk_fanout_policy",
+      "tested_commit": "76f1954e0801fa6a06c9882d90d28c4be143b748",
+      "tested_tree": "adf4fe7b8ff5f719eafdafbeceaf1c9ead835aae",
+      "variants": {
+        "L01.02": [
+          {
+            "policy": "durable",
+            "result": "fanout"
+          },
+          {
+            "policy": "volatile",
+            "result": "fanout"
+          },
+          {
+            "policy": "ephemeral",
+            "result": "fanout"
+          }
+        ]
+      },
+      "limits": "Python SDK only. One send to two active compatible targets per policy; mixed success and handled failure. No distributed atomicity, missing target, duplicate target, scale, or other SDK evidence.",
+      "runs": {
+        "windows": [
+          "0fbe2a62169c32e93b60a37403f118156b65ec00f2c89e37b2aadeca1c202a9c",
+          "db9706e52a8d82cf1dac064d36349a23ac368f672ee2da9f2373fb2016744a8a"
+        ],
+        "linux": [
+          "0d8bd39ca78ca292af0ebee090c626ac650c5da9ae3ca1181a19e494599ee7ed",
+          "9412ced1926d322d043afec400ca157bd2d243a95c06e3607f244b9ef98b3cb0"
+        ]
+      }
+    },
+    {
+      "batch": 111,
+      "module": "main_writer_lock_control",
+      "tested_commit": "dee08e19a2978c15e8e45160659c4f6e751d6271",
+      "tested_tree": "3e5d38702c799e5e07ae06879b1a37485fa88a7c",
+      "variants": {
+        "E08.01": [
+          {
+            "driver": "long_write_lock",
+            "schedule": "alone"
+          }
+        ],
+        "E08.02": [
+          {
+            "observer": "control",
+            "phase": "lock_held"
+          }
+        ]
+      },
+      "limits": "About three seconds of real main SQLite writer lock, held independently; only control handler discovery ran under the lock. Durable calls after release and before acquisition are controls, not evidence of in-lock route progress. No paged scan, log import, mixed contention, queued drain or business latency guarantee.",
+      "runs": {
+        "windows": [
+          "a56d3040ee2b67cbb7d7f4d7dc330b75fcb4b890d2bff70ee3d8b048b2114f8e",
+          "084392ad16bb975d9a6ed7eda75fd92334b8cbc7938a3dcfc690bd6aca22460d"
+        ],
+        "linux": [
+          "3c9cb732ce30d277400364ebeeb2cde29e84db39d9facc74be94a1ff15ab0ac1",
+          "9cb761c9f48eac5c65c69476577e03b8663360a4dfefc962014922cbaeff6e90"
+        ]
+      }
+    },
+    {
+      "batch": 112,
+      "module": "paged_scan_unrelated_query",
+      "tested_commit": "151ee4d4dafdc4e68697fed4d36965b2aa4faeab",
+      "tested_tree": "8037b31fef400411b2a6de00487743f78f69d4a7",
+      "variants": {
+        "E08.01": [
+          {
+            "driver": "long_paged_scan",
+            "schedule": "alone"
+          }
+        ],
+        "E08.03": [
+          {
+            "query": "unrelated_query"
+          }
+        ]
+      },
+      "limits": "Only a cursor-scan driver, observed by unrelated SDK queries. Overlap is between live client call intervals and proves query availability before scan completion, not simultaneous internal SQL statements, a latency SLA, a write-lock variant or same-source serialization.",
+      "runs": {
+        "windows": [
+          "3938e2a4e5a3e761005df07a7ee55f203d08593362e7b925e7417bedf384ce77",
+          "a628db0bd28173c1e889640d6651b4c3e878bb7ff06c663b80964c94d808baab"
+        ],
+        "linux": [
+          "346e9a2a4e56d72723c8865af1cb02a27516b10ba1fc89ad69723dba4019f256",
+          "0b7ff3717e5e3191968502ca49551cd4a89df93b026d52b09b126ac6c1ae7524"
+        ]
+      }
+    },
+    {
+      "batch": 113,
+      "module": "large_audit_restart_lookup",
+      "tested_commit": "386da63f8b2e3b53a5f36d239c8e52c8f5dc05dd",
+      "tested_tree": "b47b782c39cf39b7e150073efb2f9a39dfd6b65d",
+      "variants": {
+        "D12.01": [
+          {
+            "linux_rows": "100000",
+            "windows_min_rows": "100000",
+            "lookup": "message_id"
+          },
+          {
+            "linux_rows": "100000",
+            "windows_min_rows": "100000",
+            "lookup": "logical_id"
+          }
+        ],
+        "D12.02": [
+          {
+            "linux_rows": "100000",
+            "windows_min_rows": "100000",
+            "restart": "before"
+          },
+          {
+            "linux_rows": "100000",
+            "windows_min_rows": "100000",
+            "restart": "after"
+          }
+        ]
+      },
+      "limits": "Isolated 100,000-row audit includes 99,999 SQL-seeded historical fixtures and one actual completed request. Read-only SQLite is the independent audit oracle, not a public endpoint check. Native forced exit between completed requests, not during commit. No million-row, full execution load, startup memory bound or performance claim.",
+      "runs": {
+        "windows": [
+          "4c7dcd074b82cc287f4eea65d0942d4663656d02f2b42f8a0883e2c97c2e2ad3",
+          "b294b583d0bdc27c88e9e4b95a7154165235dad7d0e28a78bb87f3923b844761"
+        ],
+        "linux": [
+          "6884d3d503989292b1bda056063727c99a04784df87b1a37234498618500da74",
+          "deb8fc5b994258cb11a6174161c9f38a73df3534637b837371a9105a0d67903b"
+        ]
+      }
+    },
+    {
+      "batch": 114,
+      "module": "large_audit_restart_lookup",
+      "tested_commit": "a66d879f5e103f610b3507c3fb29333ba519560a",
+      "tested_tree": "ba88dc5961fc696736f118dcdf048330b41557be",
+      "variants": {
+        "D12.01": [
+          {
+            "linux_rows": "1000000",
+            "windows_min_rows": "100000",
+            "lookup": "message_id"
+          },
+          {
+            "linux_rows": "1000000",
+            "windows_min_rows": "100000",
+            "lookup": "logical_id"
+          }
+        ],
+        "D12.02": [
+          {
+            "linux_rows": "1000000",
+            "windows_min_rows": "100000",
+            "restart": "before"
+          },
+          {
+            "linux_rows": "1000000",
+            "windows_min_rows": "100000",
+            "restart": "after"
+          }
+        ]
+      },
+      "limits": "Linux audit tier 1,000,000 rows; Windows reruns 100,000 rows on the same case tree. Each isolated DB contains one real completed request plus synthetic SQLite history. Independent read-only SQLite lookup, forced exit between completed requests. No startup RSS bound, commit-boundary crash, public query endpoint or million real executions.",
+      "runs": {
+        "windows": [
+          "e53020b27f80a72120cd61b751032c92b65fe652e490482166d4784b95ca9fa0",
+          "0276aa4959b4e98057ace9100b7cf881362b4d531112073436809ba072841620"
+        ],
+        "linux": [
+          "497391de780083a258962412cf814ddbfa0dd90c7a65e46994e4f56e6026d951",
+          "7614af8a9d302b60a4df32569bd0c5d59b03923f9fc4b4f3ab85ae6b83f709f5"
+        ]
+      }
+    },
+    {
+      "batch": 115,
+      "module": "main_writer_lock_unrelated_route",
+      "tested_commit": "812a82ab7e466597a93d677f9ed16ee95f3e3496",
+      "tested_tree": "534440922ba72a23e7a6eb2bb67d9a13e3c247b7",
+      "variants": {
+        "E08.02": [
+          {
+            "observer": "unrelated_route",
+            "phase": "lock_held"
+          }
+        ]
+      },
+      "limits": "Only one unrelated Volatile SDK route per platform during an independently held main writer lock, bounded by successful before/after controls. Does not claim a long lock, Durable route, queued drain, log import, overlapping drivers or latency SLA.",
+      "runs": {
+        "windows": [
+          "6b60b0c172d3d4ecae86c322150ef7f8b45333b5a9272ea370e291c29a2feee2",
+          "636df8fc60852005c5287c11e59b75db292034bc9d38bdf9044015aa1dc8fc86"
+        ],
+        "linux": [
+          "7e3ed1b126a44de449df54bebe84acf8b90edf8a837f24ee251ef3cede2e2300",
+          "300f4dafaae466c2c0f086361ff9a249d0058da925813f457035741d151cf5f8"
+        ]
+      }
+    },
+    {
+      "batch": 116,
+      "module": "log_import_cursor_progress",
+      "tested_commit": "010e0a0d67494c8093f2d0d4dec0f7a586d4de95",
+      "tested_tree": "1ee9360c8397061f5e94cf29150d8269e040cb9f",
+      "variants": {
+        "E08.01": [
+          {
+            "driver": "log_import",
+            "schedule": "alone"
+          }
+        ]
+      },
+      "limits": "Only log_import as a single workload driver. The independent SQLite reader observes committed cursor checkpoints before the accepted range finishes draining. Does not establish overlapping workload drivers, observer service during import, fault recovery, or a latency guarantee.",
+      "runs": {
+        "windows": [
+          "a92e352093d15132c23773ef5991063eede45f41991db6616dc905ab48b07525",
+          "a6b48da99140a5d97d32d6f3244404f10dc0ef410dacfe78d7bfdb2eeecd771f"
+        ],
+        "linux": [
+          "f4aa52b396e815fe15b9d410d6cc7af2d5c144b8f58e4afef142720f2a6d97be",
+          "a5c5dee4b53ff30b99cd91cb9024662ec84a74808fa4dfb9aaf7619a8aabb459"
+        ]
+      }
+    },
+    {
+      "batch": 117,
+      "module": "durable_admission_writer_busy",
+      "tested_commit": "b9400ff512446f448af8780a7aee14342d76667b",
+      "tested_tree": "d8bc66c87bf0ae0b8971a5bbdc8fd9bae95145be",
+      "variants": {
+        "D10.01": [
+          {
+            "phase": "admission",
+            "error": "busy"
+          }
+        ],
+        "D10.03": [
+          {
+            "db": "still_failed",
+            "client": "reachable"
+          }
+        ],
+        "D10.04": [
+          {
+            "phase": "before_failure"
+          },
+          {
+            "phase": "after_media_restored"
+          }
+        ]
+      },
+      "limits": "CLI Durable initial persistence under real SQLite writer contention only. No independent observer stream, progress or terminal write fault, media damage, unreachable client, or different SQLite error is claimed.",
+      "runs": {
+        "windows": [
+          "5b897de38deb34c5e23664738fcdd8bd3117d761ad8baf1a2dba413c164bae1f",
+          "1cc21c5806373c22282dab7b4e680e0b2ae569b2251377849af197cfd672fe7d"
+        ],
+        "linux": [
+          "db86ab07e211c3169642ba948192a7d39fa102e4f0f618b36e3578e61e6819e4",
+          "ce21121a7ea36b56a5a753643aa3858b208bb806fc918651e9d4eeb6093370d3"
+        ]
+      }
+    },
+    {
+      "batch": 118,
+      "module": "busy_admission_observer",
+      "tested_commit": "77bacf331d698fb493cc7c268d46109b04b60866",
+      "tested_tree": "0edcc3e3e10dea7b5f6c90ec708ddcfb927c90ac",
+      "variants": {
+        "D10.02": [
+          {
+            "phase": "admission",
+            "commit": "no"
+          }
+        ]
+      },
+      "limits": "One CLI Durable admission BUSY attempt per platform. The public observer history is queried after unlock; it is not a live observer subscription. No progress or terminal write failure is claimed.",
+      "runs": {
+        "windows": [
+          "3b0c281b296ea87f5dd8a5600b8e87677a70504eaef19292c00e62a42bf491a5",
+          "1471862bc33aa4d4b3c107f4259881316e071fe6b6882002c690e879297114ac"
+        ],
+        "linux": [
+          "da3ed6706823f79b9e7a1cda7984f9c81b82b8b8ff4ade79e36ce4c470a4b73a",
+          "1260686ffbd42c933db009cae11c18083ab9adba64250039693851d3f24e58aa"
+        ]
+      }
+    },
+    {
+      "batch": 119,
+      "module": "source_target_common_gate_exit",
+      "tested_commit": "a7923e97fad173d8cf4de5df0962825b022602b2",
+      "tested_tree": "d484bb8deb0dd3330b627a7130425cf00cc38358",
+      "variants": {
+        "C11.01": [
+          {
+            "disconnect": "source_and_target_overlapping"
+          }
+        ]
+      },
+      "limits": "Both processes independently self-exit after observing the same release gate while both requests are already Started. The sample does not assert simultaneous OS exit timestamps, both possible exit orders, self-issued supervisor operations, or reciprocal lifecycle calls.",
+      "runs": {
+        "windows": [
+          "fd536d9d907fb8bf6ec0266de482011d43c98ca237bc3650effa9672f875b4af",
+          "736069d4d9a170b1be7c7c6e69368e3a28cb737f263709f1aaf24ce93f39464e"
+        ],
+        "linux": [
+          "326356f0d094aeda2a430a1872761eec81bbcbf36700394b0cac40c2fe24a7b7",
+          "0b4d97478dc4300ccb3822beef543bd44f3bcbf89e96634346eefcf55a7c4695"
+        ]
+      }
+    },
+    {
+      "batch": 120,
+      "module": "sdk_supervisor_self_management",
+      "tested_commit": "4ed1a10a26c87b5930e779e6e67e8ee46deae4f3",
+      "tested_tree": "40cfa715b2f6408ad38b7fb40e66a6b06ca81fc1",
+      "variants": {
+        "C11.02": [
+          {
+            "issuer": "self_domain",
+            "action": "stop"
+          },
+          {
+            "issuer": "self_domain",
+            "action": "restart"
+          }
+        ]
+      },
+      "limits": "Only normal public SDK StopDomain and RestartDomain on the caller itself. Independent observation confirms command completion; the interrupted outer business request fails, not a management receipt delivered to the old process. No self-detach or reciprocal commands, and no latency SLA.",
+      "runs": {
+        "windows": [
+          "fb963bfa9079f77fe00caa781398514fd3c811decdc9ee6b079587fba1c2e6ee",
+          "f8ca59ca162ed0f89dd5e5968268ff6cc3a4e584024f47bbb8b6e173b464c004"
+        ],
+        "linux": [
+          "bfd167a176edaa3fdb4a41ee3ee1373ce876b2fc3fc1b5ca9203908752bb1a4b",
+          "9c2b3bda11415155d93a7399151dbcac608b1ba46ebb6863fbddcbd2b22b049f"
+        ]
+      }
+    },
+    {
+      "batch": 121,
+      "module": "sdk_supervisor_one_way_peer",
+      "tested_commit": "8d584d92df4c49ffe688b79b95149e366b8bbe17",
+      "tested_tree": "ac0fcd93de7551fc8a4c99287fa847ac346b0fe7",
+      "variants": {
+        "C11.03": [
+          {
+            "issuer": "one_domain_controls_other",
+            "reciprocal": "off"
+          }
+        ]
+      },
+      "limits": "Only one direction, one authorized test controller, and sequential restart then stop of the same peer. No reciprocal or concurrent lifecycle commands, self-management, or latency SLA.",
+      "runs": {
+        "windows": [
+          "9231ce006db2ffd77ca90cd3528466fb985241e75ca3f62bf7f1b11b648ec1f4",
+          "a47dba11475773aa170aaf4c01c1c060fcc9d233c28fb03f7aa47c9ee5afdef6"
+        ],
+        "linux": [
+          "47b73fee1f7f2ccd527dca36f8b3df4b549756f78ac7aa0cca02e90cdf132c49",
+          "88a505e49ae085f8cfa644425178f95d4e3c25e88d31139223081854c6bb7737"
+        ]
+      }
+    },
+    {
+      "batch": 122,
+      "module": "bounded_mixed_delivery",
+      "tested_commit": "a1b0f84604b2bbb521080c3b8eb3a0fe3603d301",
+      "tested_tree": "f998f9c221f8330e165fb488dbaebed036c779c6",
+      "variants": {
+        "E10.01": [
+          {
+            "messages": "10000",
+            "workload": "declared_policy_mix"
+          }
+        ],
+        "E10.03": [
+          {
+            "iteration": "after_first_drain",
+            "probe": "normal_workload"
+          }
+        ],
+        "E10.04": [
+          {
+            "storage": "expected_history",
+            "metric": "records"
+          }
+        ]
+      },
+      "limits": "One 10,000-message seed at eight in flight, followed by one verified 30-message reload. SQL live/outbox rows are zero at each drain; no process, handle, observer or temporary-frame baseline, history bytes, repeated reload, higher volume, SLA or soak is inferred.",
+      "runs": {
+        "windows": [
+          "bdfcd23ba9379dbcdce33b30f293491139750c4bba628f9f51f9da0a95bd9f76",
+          "b1c9fde5809e9e1b36c69671a1c97137d789e71388066e6a81aa2b59c25a3ff4"
+        ],
+        "linux": [
+          "9451bfccdbd4bae5bf6a8e3fd67e2683d57110dcf1864efc44bb1f5c1c6fc768",
+          "589110c4997a08c3d3c96db2ff6d038bbd8cb1db4c53ddcca433b490dac94bea"
+        ]
+      }
+    },
+    {
+      "batch": 123,
+      "module": "node_python_rolling_delivery",
+      "tested_commit": "59be5758d1a958dd3fd709e5f3170f9fd3b0a924",
+      "tested_tree": "0320366fc2daa4f5d41f58818bd99ca46b7a7d1b",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "node",
+            "sdk_target": "peer_declared",
+            "rolling": "ready_hold_then_success",
+            "delayed": "old_receipt"
+          }
+        ],
+        "M02.02": [
+          {
+            "generation": "old_bound",
+            "ra": "fixture_receipt"
+          },
+          {
+            "generation": "new_active",
+            "ra": "fixture_receipt"
+          }
+        ],
+        "M02.03": [
+          {
+            "roll": "success",
+            "outcome": "old_inflight_terminal"
+          },
+          {
+            "roll": "success",
+            "outcome": "new_invocation"
+          }
+        ]
+      },
+      "limits": "One successful, gated cutover for Node-to-Python only. This does not cover candidate failure, the reverse SDK pair, Rust, a delayed raw frame, or a timing guarantee.",
+      "runs": {
+        "windows": [
+          "58ed0d85d17e1ccff0c39dd8b1d8cbd728a5a6fecbb998bd4ac239e0592b8456",
+          "2f50b404955bb531a042aeb91cb092b918470bcf8c7983b3b40b91b1e90bccb4"
+        ],
+        "linux": [
+          "81e1f59cd0ea6d5bacbe7cae4efc548fd37707e4f06d32f5e1a5d7ea24d507e8",
+          "382b8ffd9a1a3dcdcdde0ebc6d487c81d61fe6f5fd7cad3301b5b9c314b4c48c"
+        ]
+      }
+    },
+    {
+      "batch": 124,
+      "module": "node_python_rolling_rejection",
+      "tested_commit": "96ca5bd99b8b1b42e8cb5b207a0cb06672c23db1",
+      "tested_tree": "a18a0f58db0104fbd99276e02ed5e0c1d8ff28e3",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "node",
+            "sdk_target": "peer_declared",
+            "rolling": "failed_control",
+            "delayed": "old_receipt"
+          }
+        ],
+        "M02.02": [
+          {
+            "generation": "failed_candidate",
+            "ra": "authority_route"
+          },
+          {
+            "generation": "failed_candidate",
+            "ra": "fixture_receipt"
+          }
+        ],
+        "M02.03": [
+          {
+            "roll": "failure",
+            "outcome": "old_inflight_terminal"
+          },
+          {
+            "roll": "failure",
+            "outcome": "new_invocation"
+          }
+        ]
+      },
+      "limits": "Only the Node-to-Python pair and an explicit Python on_start exception before Ready. No other startup failure class, unrelated SDK pairing, transient route sampling between checks, or timing SLA.",
+      "runs": {
+        "windows": [
+          "0ddc5d7a5ac233fe15394924edbdb698877a05eb305cc915d25e0ab784afeddf",
+          "132c94a48de9910b11c07a081727749941bd5513b705257338265dd90fb8088d"
+        ],
+        "linux": [
+          "906ea9c9428dee4b4731a7705735cb96c9d868685cbe2aff4827bc873635be50",
+          "536a93d1be6e1fd3f62e508ca807f576d780d5a9dd1da8c56c37ee7ab2a2eedd"
+        ]
+      }
+    },
+    {
+      "batch": 125,
+      "module": "python_node_rolling_delivery",
+      "tested_commit": "851d0450b424290f6888ce6a740efbe35d8c28f8",
+      "tested_tree": "3a948aad4b1c6d3070a9a169bc8b52457d63d58d",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "python",
+            "sdk_target": "peer_declared",
+            "rolling": "ready_hold_then_success",
+            "delayed": "old_receipt"
+          }
+        ]
+      },
+      "limits": "One successful, gated cutover for Python-to-Node only; no candidate failure, Rust, or timed SLA.",
+      "runs": {
+        "windows": [
+          "95a62b6395cfb23dedcb4b2bd4883dfe74ba8ca0b8716226e1bc458aace7c62a",
+          "7f4a4259cee88d40423103431e16b9e34bbca83c177f3f564a4778e47715c6d4"
+        ],
+        "linux": [
+          "a863b99ee495023d99655951857f21a3d245fa81cfa358a5138145676d4a195a",
+          "1b8b23fcec8a2100784f3ef8e1b6f87b7a039b6511afd76ab082bd70c0f5b835"
+        ]
+      }
+    },
+    {
+      "batch": 126,
+      "module": "object_after_concurrent_operations",
+      "tested_commit": "336406c9c4726dba39cfc33375288d0c35563fdc",
+      "tested_tree": "124e2acfef0f5610032c53f975028d586474f26c",
+      "variants": {
+        "G09.04": [
+          {
+            "phase": "after_race"
+          }
+        ]
+      },
+      "limits": "Only reconciled post-race state is credited (G09.04 after_race). Client intervals overlap; no claim is made about internal linearization, guaranteed race winner, payload reads during overlap, or unknown put results. The G09.03 ordering guarantee remains SPEC_GAP.",
+      "runs": {
+        "windows": [
+          "c8b1aa7d373f0a1c7646861a93bfe7dba19cfda8a97228c470436429ceabc9c7",
+          "7d0e08509a13a8718139884e3c7392814394a958a4d9a38e4b311805289656d4"
+        ],
+        "linux": [
+          "643a8411b0257054e7dd6eac792b2b47e45bd9725a0341b38c3b006fd48193f3",
+          "06c23363a7061ceb9c30b5be1eb41c56686036ba1e9b87301b5f7763e2fe0927"
+        ]
+      }
+    },
+    {
+      "batch": 127,
+      "module": "python_node_rolling_rejection",
+      "tested_commit": "fa8b8ba827bae4db25bea19474fbfaf995f8158a",
+      "tested_tree": "ffd782711bb4fd438955eb1f5fb50f57f0b39113",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "python",
+            "sdk_target": "peer_declared",
+            "rolling": "failed_control",
+            "delayed": "old_receipt"
+          }
+        ]
+      },
+      "limits": "Only Python-to-Node with a pre-Ready onStart error; no other candidate failure modes, Rust or timing guarantee.",
+      "runs": {
+        "windows": [
+          "771d3b73b4b35e5735f51ae45dc1c203613b134f135c00b3c1c8299b306a75b8",
+          "f23643b141160470eb89811f5c51ef26fd2a9a809d5f203636dce4d9a0ac0880"
+        ],
+        "linux": [
+          "4aa4a533722ac1bd322a4f5caedae908da129ff53acd7dfcd9c1d544cda2d5b1",
+          "686500ae60735095f79f5bf7d92cb0a7e0b7dd2e38f3061cef6554ab72633517"
+        ]
+      }
+    },
+    {
+      "batch": 128,
+      "module": "windows_orderly_shutdown_active_work",
+      "tested_commit": "795c38de83ba5d93f5db2f094b2058ff469e3c1a",
+      "tested_tree": "a8ab70f7facd7ea6e5e096da66768e4f82d30b43",
+      "variants": {
+        "J11.01": [
+          {
+            "shutdown": "normal",
+            "platform": "windows_x64"
+          }
+        ]
+      },
+      "limits": "Windows documented headless host event only. Original worker handle was signaled at observed host exit with a durable handler interrupted. Linux CLI graceful shutdown and admission during drain were not tested.",
+      "runs": {
+        "windows": [
+          "8ba1ba1a55f680d1b24540e5393a82f2e3fae0a1cbdb55c8bf12419fb3b3570f",
+          "f73234d6de2d7baa0860a182193b64cc53dfe86e1de34ff75887aa227a1888a2"
+        ]
+      }
+    },
+    {
+      "batch": 129,
+      "module": "python_retains_unconsumed_results",
+      "tested_commit": "fc140874fd38fc89fbb75fb399e094ba57f0fb8b",
+      "tested_tree": "6b4ca2f7a7ccde54b4022ecdc9f3254018ddd610",
+      "variants": {
+        "E06.02": [
+          {
+            "result": "known_not_forgotten",
+            "phase": "pre_disconnect"
+          }
+        ]
+      },
+      "limits": "Only public Python SDK retained terminal results on a connected, reading transport. No reconnect, delayed wire receipts, saturation, SDK shutdown or other SDK result.",
+      "runs": {
+        "windows": [
+          "409b5c4626677215a6a958ec3e48ef8c72e1cf475fb6451641133f137a689302",
+          "670555617fae463985e1bba3c5a1514a0a46ca9a7895a96b75c0a603f4b4f9bc"
+        ],
+        "linux": [
+          "2aa8c3c3a57eea28d8069f70ef098cd54e5941bdb68b4087498087738dd19d58",
+          "81c221a985317d9eb1580f45da8818cf0c3a69e4cdec335d53dadf573a0e2821"
+        ]
+      }
+    },
+    {
+      "batch": 130,
+      "module": "seeded_call_storage_lifecycle",
+      "tested_commit": "13135a59719b0ddd33cbdd8b3b547271711c594e",
+      "tested_tree": "329d4757d241e63ba5cbfdc0f86f3b1e95835d1e",
+      "variants": {
+        "M06.01": [
+          {
+            "sequence": "call",
+            "seed": "predeclared_repeatable"
+          },
+          {
+            "sequence": "storage",
+            "seed": "predeclared_repeatable"
+          },
+          {
+            "sequence": "lifecycle",
+            "seed": "predeclared_repeatable"
+          }
+        ],
+        "M06.03": [
+          {
+            "oracle": "reference_model"
+          },
+          {
+            "oracle": "external_execution_log"
+          },
+          {
+            "oracle": "resource_snapshot"
+          }
+        ]
+      },
+      "limits": "Two bounded no-fault schedules; resource snapshot limited to original child PIDs/control routes, queues and persisted records after quiescence. No subscription or object variants, single-fault cutpoint, concurrency, or resource-leak rate.",
+      "runs": {
+        "windows": [
+          "1f8c64dcfcab08b6cefa0c2d53f86621ce414d8af5d3de12bb54fb6fc9b6b4a8",
+          "de40eba8178d23a5df0f34daa3b1509e7bddb496905f912e717ed1385388fc06"
+        ],
+        "linux": [
+          "68b4c1acb67a71e0ed6374e0e29465e13f25edf4f3af85a6e6a2a1ed5b72c08c",
+          "c21c1154fa5d4c7c5145c2caf41984eeb809d9f73fab5791df20b1047ca5a16a"
+        ]
+      }
+    },
+    {
+      "batch": 131,
+      "module": "seeded_single_startup_fault",
+      "tested_commit": "baae16535827b54ba1a51dd25d477b1ba0732643",
+      "tested_tree": "0f778c625c2f45e18783e591d210a98849092b1c",
+      "variants": {
+        "M06.02": [
+          {
+            "fault_count": "one",
+            "class": "declared_supported_cutpoint"
+          }
+        ]
+      },
+      "limits": "Only synthetic on_start rejection at one fixed position with a healthy original worker; no crash during an admitted handler, concurrent fault, alternate fault class, or family acceptance.",
+      "runs": {
+        "windows": [
+          "aa962eea1d56297f5694ec706803eb1aa80849b21c85f56b0b256ebfd1f27645",
+          "984b8e6cd5b4a191f0c6a2842a9be84457b63eb6c66769d83d52f9170cabc7c6"
+        ],
+        "linux": [
+          "ea20becd146a0a352e2688450f4ac4329326b37cef982a0c5f0025b1675772c2",
+          "9cbbc015765651c92ca2ba132ba9268bbd2b6e082a743438f9de040f9e809975"
+        ]
+      }
+    },
+    {
+      "batch": 132,
+      "module": "seeded_object_schedule",
+      "tested_commit": "8fab66395a89394c0c97c1bacde596374e92eb2f",
+      "tested_tree": "ba60e64d362b0745217e96c218fa72e59c555336",
+      "variants": {
+        "M06.01": [
+          {
+            "sequence": "object",
+            "seed": "predeclared_repeatable"
+          }
+        ]
+      },
+      "limits": "Two serial no-fault Python object schedules. No concurrent puts, interruption, other SDK, subscription, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "adc5a25d769a3ce108be114ac4e0ec54586e05576335fb38fa517340b3e46fd2",
+          "a377955e5be3c6807b9e4addd61c5bd3ef8f1847d6a34be297a248d5e9a3ed54"
+        ],
+        "linux": [
+          "c7e86e914ba03ca7abb101df5b685f7edeafed432398ab8959a84507a2709277",
+          "093cb8b6da28d0ecc1f7c77796735ace1c3da3d553951baf38a0179d33303224"
+        ]
+      }
+    },
+    {
+      "batch": 133,
+      "module": "seeded_subscription_schedule",
+      "tested_commit": "74eb158cf88398e1101470023805602b60d7f212",
+      "tested_tree": "44bf205f8b9930d98f57f5de13a9fbdef23e9fec",
+      "variants": {
+        "M06.01": [
+          {
+            "sequence": "subscription",
+            "seed": "predeclared_repeatable"
+          }
+        ]
+      },
+      "limits": "Only two fixed serial Python schedules, toggling telemetry/notify or logs/notify, with the observer stream and a second client as controls. No concurrency, transport disconnect, other SDK, or family acceptance.",
+      "runs": {
+        "windows": [
+          "878a29f8c282570563fc38e460269031f2e4e08fa444b27ac1e6092898fbd029",
+          "b78428c1ffd44ce1de92afdbbd378f7a421ba59946bf6f4a591972d576f13138"
+        ],
+        "linux": [
+          "a0afa01585ee87aafa43fd4d0163266cbf9a6ff11242e161ede1e93d15082aae",
+          "ed9bc8cb7a435405bf6906fd32e0677b53ff5c1836c0f5b2ed2e2390796732e0"
+        ]
+      }
+    },
+    {
+      "batch": 134,
+      "module": "ordered_source_target_kernel_restart",
+      "tested_commit": "0f4bfbef194c2fff28b7b03d349870bea49c1e2f",
+      "tested_tree": "7dc9c5f2c742ab3c6722f11741a5e4c542cdd2c3",
+      "variants": {
+        "M05.01": [
+          {
+            "sequence": "source_then_target_then_kernel"
+          }
+        ],
+        "M05.03": [
+          {
+            "observation": "model",
+            "phase": "after_restarts"
+          },
+          {
+            "observation": "execution",
+            "phase": "after_restarts"
+          },
+          {
+            "observation": "ledger",
+            "phase": "after_restarts"
+          },
+          {
+            "observation": "outbox",
+            "phase": "after_restarts"
+          }
+        ]
+      },
+      "limits": "One explicit source and target detach in that order, followed by forced exit of the isolated kernel and one restart. Durable only, with a separate peer request still Started at kernel exit. No reversed order, second restart, or mixed policies.",
+      "runs": {
+        "windows": [
+          "8740007f4a42689a958f26ed8c938fa182bc18e12af6f45c682054db0ae3257c",
+          "8ad6cbf57569d5f4f838d32a2481b1671b959a2bf5b9464a0fd8b4148c64857d"
+        ],
+        "linux": [
+          "1d3488c17d80d5d21f94eb593dc65b9de0389ff781539041d98d93ef59d208e2",
+          "042cd97e1268bf8a1485c20403149b3f0bb490b1cd3bae766ace180d78fa5cb3"
+        ]
+      }
+    },
+    {
+      "batch": 135,
+      "module": "ordered_target_source_kernel_restart",
+      "tested_commit": "77609c42464181ed14baf7deb8272f76ed629ff7",
+      "tested_tree": "819d03dbc811e9575f9666d7dba6c3d3d8904219",
+      "variants": {
+        "M05.01": [
+          {
+            "sequence": "target_then_source_then_kernel"
+          }
+        ]
+      },
+      "limits": "Only the reversed explicit detach order, two Durable deliveries and one restart. The target settles before the live source process is detached. No second restart, mixed-policy coverage, or family acceptance.",
+      "runs": {
+        "windows": [
+          "8101da14088ed26e90d4dff979552cda4224d9369b2cbb28ef84601edabc6309",
+          "c09c7c00d16dddc2c79db28a6d80145414d5c8b81275e980a25b63fb5bd21961"
+        ],
+        "linux": [
+          "d14e8aa7adf13c70b86f00e6144099cc652e2d3bd43d5df2800ea5e18c6f0f97",
+          "464b8f503833c3e7211daac100c13001873560cff6de3192256e4c371256b53d"
+        ]
+      }
+    },
+    {
+      "batch": 136,
+      "module": "ordered_disconnect_two_kernel_restarts",
+      "tested_commit": "235432ab1e5629e019420891ec11d862facf6f65",
+      "tested_tree": "9e7eda11c642283917749c9a578c4a41e72b74b7",
+      "variants": {
+        "M05.01": [
+          {
+            "sequence": "mixed_with_second_restart"
+          }
+        ]
+      },
+      "limits": "Mixed source/target detach and two forced kernel restarts on one isolated ledger. Durable only; the second restart interrupts a fresh Started delivery with one observed partial effect. No noisy host, policy-mix, or full-family credit.",
+      "runs": {
+        "windows": [
+          "2411b53099ce0734193d4645a354d975d15b5be8b92aadd76df5a666604206f3",
+          "4738734f42c2b461d8099f58f3fa31274219e9bd6ecfbd208cbc77e1a959772f"
+        ],
+        "linux": [
+          "f2759f87a40afe345544d1650b749eea2466b6bc6d4d30a3720049afbd80d208",
+          "72c11cf96b1879419da69361b80574ef491a0c3afc3bd2748484ecd46af1c735"
+        ]
+      }
+    },
+    {
+      "batch": 137,
+      "module": "mixed_policy_multi_target_intake",
+      "tested_commit": "cc33c38215fc607bc474494c98a5f8659647bb53",
+      "tested_tree": "13b9bb1544455c12c5667539389e94b8cad85470",
+      "variants": {
+        "M05.02": [
+          {
+            "topology": "multiple_domains",
+            "policy": "durable"
+          },
+          {
+            "topology": "multiple_domains",
+            "policy": "volatile"
+          },
+          {
+            "topology": "multiple_domains",
+            "policy": "ephemeral"
+          }
+        ]
+      },
+      "limits": "One nine-message mixed batch across three targets with simultaneous Started observation; no transport interruption, restarts during mix, relative finish order, saturation, or family acceptance.",
+      "runs": {
+        "windows": [
+          "ee110681480b038743886c802196227a56017ab898df1ede20b7224358d84fa2",
+          "58a808a66c55cc51396cc0741ca93133f2cb9916e7dff1eeb6732920c233ea8e"
+        ],
+        "linux": [
+          "9163a1ebe61ab8f4b4247a5aeca0dc0f5fbfa94ef95222c7c829a10f315130ed",
+          "f013a3bd908125989cef3023e2bf969913f84f748e54101880579c415fefda4f"
+        ]
+      }
+    },
+    {
+      "batch": 138,
+      "module": "log_import_with_paged_scan",
+      "tested_commit": "724f1a12d7dce1030c0b750c186559a9104ebfca",
+      "tested_tree": "0ff47df31f1bda563d8856a8fcef9a55024fe04b",
+      "variants": {
+        "E08.01": [
+          {
+            "driver": "log_import",
+            "schedule": "overlapping_declared_combo"
+          },
+          {
+            "driver": "long_paged_scan",
+            "schedule": "overlapping_declared_combo"
+          }
+        ]
+      },
+      "limits": "One bounded pairing of a real spool drain and public cursor scan per platform; independent cursor transitions are fully bounded inside actual page-call intervals after writer release. No claim of simultaneous internal SQL, a held-writer/commit combination, fault recovery, or general latency.",
+      "runs": {
+        "windows": [
+          "f9253dea93de6fc415c5126184a009304e62090616ace71e18e5a92b1855a2ca",
+          "e4440a22ae425beaa8a71900c92bd86c7b46dd7faaf5d0c4ab3677afe2fc3c0d"
+        ],
+        "linux": [
+          "8b38fb06a4b448ee91fe202a73bf2a5f44317460435552a2763ddf26baedd1a5",
+          "8f2e45c72c30a60856cfbc119a438909e03b948b7f06feebcfeaf00e2d4273b3"
+        ]
+      }
+    },
+    {
+      "batch": 139,
+      "module": "storage_record_model_mutations",
+      "tested_commit": "dbe2fc9290a51b4737d3290d1aa495e74c9bc00a",
+      "tested_tree": "6cdf980ac14571dacedd9007c439018384a9c742",
+      "variants": {
+        "F01.01": [
+          {
+            "op": "insert_then_query_existing"
+          },
+          {
+            "op": "query_missing"
+          }
+        ],
+        "F01.02": [
+          {
+            "op": "duplicate_insert"
+          },
+          {
+            "op": "upsert_same_id"
+          }
+        ],
+        "F01.03": [
+          {
+            "op": "patch",
+            "payload": "nonoverlap"
+          },
+          {
+            "op": "patch",
+            "payload": "existing_key"
+          },
+          {
+            "op": "replace",
+            "payload": "nonoverlap"
+          },
+          {
+            "op": "replace",
+            "payload": "existing_key"
+          }
+        ],
+        "F01.04": [
+          {
+            "existing": "yes"
+          },
+          {
+            "existing": "no"
+          }
+        ],
+        "F01.06": [
+          {
+            "stage": "after_each_op"
+          }
+        ]
+      },
+      "limits": "One owner, deterministic ordinary object payloads and exact per-mutation snapshots. Duplicate preserves every recorded column; upsert preserves creation identity. No explicit null/missing payload distinction, concurrency, cross-domain authorization, or full-family acceptance.",
+      "runs": {
+        "windows": [
+          "60198c6f7c88f20d45b9e734073cdc1e5e76b39b29313be5f186095a7363fab7",
+          "6e3ee732cf2c745d07ea17800e9ddd263b78b1f9da5795f1100f965e408ac7d5"
+        ],
+        "linux": [
+          "c8a23ba3bdb9776351801b3014175d9ef5111f05dc3ac5ac914463481e6b5730",
+          "243e1437c1057b068478fe953ec453718164537c1e39e73d90ffce89ac4f0895"
+        ]
+      }
+    },
+    {
+      "batch": 140,
+      "module": "storage_payload_presence",
+      "tested_commit": "7b30dfa3300a3d145bab303f4fda50ac06403bd3",
+      "tested_tree": "ca40f2b22c9772ae39f8401e6344d2bf228e27fd",
+      "variants": {
+        "F01.05": [
+          {
+            "payload": "explicit_json_null"
+          },
+          {
+            "payload": "object_control"
+          }
+        ]
+      },
+      "limits": "Public Python SDK only: explicit null round-trips as null, object retains nested null, and actual omission of the SDK argument is normalized to an empty object. No witness for a missing raw transport field or other SDKs.",
+      "runs": {
+        "windows": [
+          "96aca8d7ee94db5974441cebd9e85fdf0501528ee14490dd4de68deece8596f6",
+          "d90ac53aa673478d52990713a1f2dea094ae9215b7a16e2c4fa1f03e2560ebfd"
+        ],
+        "linux": [
+          "be52fba52007ae3d2825be92c58c1e1281376acc46590f79c0d0956f1d542769",
+          "e25a0a4a660957f97c47de032c2668a91b0aeaa8d5f7762f9f92a0e5148d63a8"
+        ]
+      }
+    },
+    {
+      "batch": 141,
+      "module": "durable_completion_without_source",
+      "tested_commit": "309fd9089ad53c03320e17850c4836d9fb428dc3",
+      "tested_tree": "a391dc2552059056a6650d9623393769dda94520",
+      "variants": {
+        "D07.02": [
+          {
+            "delivery": "source_disconnected"
+          }
+        ]
+      },
+      "limits": "Source detached after Started, before target release; terminal audit and payload remain unchanged across reattachment and forced kernel restart. Does not sample receipt enqueue/write cutpoints, partial or full frame delivery, or capture of stale frames by a fresh source generation.",
+      "runs": {
+        "windows": [
+          "d9e9842872258c0db96c6cb8644c8e65355519940cc4cd50feb9c52a4336eed8",
+          "e2f62b4061daf343c0ca139851291943b5f861b7faaab65d0ac2ac054c523ef8"
+        ],
+        "linux": [
+          "f046e0b8a945d81ac2dddfb4f68bb91e4db9ddf3f041cfbe32599a9ce8960e8b",
+          "1f4699d1d3b2fe44221b976aeef5197930e4fdfc7434f12a6012ab0f6aaf29e3"
+        ]
+      }
+    },
+    {
+      "batch": 142,
+      "module": "storage_filter_literal_origins",
+      "tested_commit": "d67d2f6dd7c8014a6366d68b9bc6db212cb3924f",
+      "tested_tree": "96093a2cf2b66ca1dea598add529a64ebded81ff",
+      "variants": {
+        "F04.02": [
+          {
+            "key": "unicode",
+            "value": "unicode"
+          },
+          {
+            "key": "unicode",
+            "value": "ascii_control"
+          },
+          {
+            "key": "dot",
+            "value": "unicode"
+          },
+          {
+            "key": "dot",
+            "value": "ascii_control"
+          },
+          {
+            "key": "bracket",
+            "value": "unicode"
+          },
+          {
+            "key": "bracket",
+            "value": "ascii_control"
+          }
+        ],
+        "F04.03": [
+          {
+            "match_origin": "data"
+          },
+          {
+            "match_origin": "params"
+          },
+          {
+            "match_origin": "both"
+          },
+          {
+            "match_origin": "neither"
+          }
+        ],
+        "F04.04": [
+          {
+            "clauses": "1",
+            "limit": "1"
+          },
+          {
+            "clauses": "1",
+            "limit": "all"
+          },
+          {
+            "clauses": "2_or_more",
+            "limit": "1"
+          },
+          {
+            "clauses": "2_or_more",
+            "limit": "all"
+          }
+        ]
+      },
+      "limits": "Bounded ordinary literal equality and AND checks through public Python SDK, with read-only SQLite row/order verification; no index-maintenance, alternate SDK, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "9ed1a55c4a87db5ee9d48162562bae478239772c26b1a16ab379eae76b552d5a",
+          "709e1f7e380f91c4c7f1a550c40c9041d3340fef5e274595f1a5d5988dba8ee3"
+        ],
+        "linux": [
+          "b66f15e17ab710b898cb7703da73422fbf57bad37bc062e592e5e452074d3119",
+          "0b5225c99e2c9709ee11ed788463fed1c20725280485ec26702225effd08418d"
+        ]
+      }
+    },
+    {
+      "batch": 143,
+      "module": "storage_filter_typed_equality",
+      "tested_commit": "530ce9ace2ac66717d74887bcea36f0f7f6d9b82",
+      "tested_tree": "fb25e1ddf05fe485db79170004f2b6cbf56694d3",
+      "variants": {
+        "F04.01": [
+          {
+            "json_type": "missing",
+            "equality": "different"
+          },
+          {
+            "json_type": "null",
+            "equality": "exact"
+          },
+          {
+            "json_type": "null",
+            "equality": "different"
+          },
+          {
+            "json_type": "bool",
+            "equality": "exact"
+          },
+          {
+            "json_type": "bool",
+            "equality": "different"
+          },
+          {
+            "json_type": "int",
+            "equality": "exact"
+          },
+          {
+            "json_type": "int",
+            "equality": "different"
+          },
+          {
+            "json_type": "float",
+            "equality": "exact"
+          },
+          {
+            "json_type": "float",
+            "equality": "different"
+          },
+          {
+            "json_type": "object",
+            "equality": "exact"
+          },
+          {
+            "json_type": "object",
+            "equality": "different"
+          },
+          {
+            "json_type": "array",
+            "equality": "exact"
+          },
+          {
+            "json_type": "array",
+            "equality": "different"
+          }
+        ]
+      },
+      "limits": "One bounded fixture through public Python SDK with independently named positive and negative controls; missing is not null, no raw missing-key predicate, float/integer numeric equivalence, alternate SDK, or full-family conclusion.",
+      "runs": {
+        "windows": [
+          "8bb54d9bb0a386576b0c60fcba02c18b67a6c864073bef407b7ab899926de0a4",
+          "50a7773bd097b18d62e032f7d629c63401226f150afe7202645b08e9a34e0cd7"
+        ],
+        "linux": [
+          "0d5d2cac74b4b018c67c03972fe2c30b91ea2c67a1ae03846f47da9b776881f8",
+          "e40f2214427356c0ff7dd647e6dc725015fbfae75a13ce18a4a8cbac2dc337d1"
+        ]
+      }
+    },
+    {
+      "batch": 144,
+      "module": "storage_filter_fixed_index_states",
+      "tested_commit": "429b62bf2b64b1e24a7e9a9be1fba9105691f4d6",
+      "tested_tree": "c94f154c3af77e267d160bf181d9b0afb96607d9",
+      "variants": {
+        "F04.05": [
+          {
+            "index": "absent"
+          },
+          {
+            "index": "built"
+          },
+          {
+            "index": "removed"
+          },
+          {
+            "index": "known_one_column_only"
+          }
+        ]
+      },
+      "limits": "One unchanged five-row fixture and equality field with limits 1/10 through four verified index states; no planner or full-family claim.",
+      "runs": {
+        "windows": [
+          "a7a60b4e391722af83d2fa7454c6358522c73c869a48f552f399217013fcfa1c",
+          "47e9badf32596a0e5e0c821ad2723ff27df221a3e55bac9b031d83d0c7cdbf7c"
+        ],
+        "linux": [
+          "dd3527bbe72268dfd17d4e3cab7131d97b4b39bb3f0bba4753471c78334b7e59",
+          "920883d5034b6aa134a0c051d7db9854eed0ec52f8ff2060d63437c79ca56347"
+        ]
+      }
+    },
+    {
+      "batch": 145,
+      "module": "failed_commit_preserves_prior_success",
+      "tested_commit": "ce75fafd8e7c6d97261fb26bde2bfc6bf5b3bc65",
+      "tested_tree": "d23ea7945e1a57a5eb427253fd822e1aa235c5a6",
+      "variants": {
+        "E04.03": [
+          {
+            "commit": "failed",
+            "client_receipt": "not_success"
+          }
+        ]
+      },
+      "limits": "One isolated SQLite deferred foreign-key terminal commit failure with a previously successful unrelated request; does not credit saturated control output, a full volume, or lifetime traffic isolation.",
+      "runs": {
+        "windows": [
+          "f9befe9fe731ca94a344c73e0e051ac11a0d89b818fe02aab42433f1eb3b2053",
+          "3522b3a3455c292a4af18b64b8cb0c9572324a77c5c8e187b7703ca915b343e8"
+        ],
+        "linux": [
+          "c13640e9e2f3ddde21dc19c0006b0999c505a22371fd1cddf097bb3cd586fc72",
+          "87dbf38f40be9944439c30e41beb0709f8e3bab451a9a7efe32c7209861b36ce"
+        ]
+      }
+    },
+    {
+      "batch": 146,
+      "module": "storage_frozen_order_pagination",
+      "tested_commit": "6c20c00e6d160bd6a97990577a06bd0ee8daf33e",
+      "tested_tree": "dcc37f3e141162d224f98d0d78c697c1702f4246",
+      "variants": {
+        "F07.01": [
+          {
+            "sort": "created_at",
+            "direction": "asc"
+          },
+          {
+            "sort": "created_at",
+            "direction": "desc"
+          },
+          {
+            "sort": "updated_at",
+            "direction": "asc"
+          },
+          {
+            "sort": "updated_at",
+            "direction": "desc"
+          },
+          {
+            "sort": "data_integer",
+            "direction": "asc"
+          },
+          {
+            "sort": "data_integer",
+            "direction": "desc"
+          },
+          {
+            "sort": "params_integer",
+            "direction": "asc"
+          },
+          {
+            "sort": "params_integer",
+            "direction": "desc"
+          },
+          {
+            "sort": "data_string",
+            "direction": "asc"
+          },
+          {
+            "sort": "data_string",
+            "direction": "desc"
+          },
+          {
+            "sort": "params_string",
+            "direction": "asc"
+          },
+          {
+            "sort": "params_string",
+            "direction": "desc"
+          }
+        ],
+        "F07.02": [
+          {
+            "tied_key": "two_or_more_distinct_record_ids",
+            "direction": "asc"
+          },
+          {
+            "tied_key": "two_or_more_distinct_record_ids",
+            "direction": "desc"
+          }
+        ],
+        "F07.03": [
+          {
+            "page_size": "1"
+          },
+          {
+            "page_size": "2"
+          },
+          {
+            "page_size": "multiple_pages"
+          }
+        ],
+        "F07.04": [
+          {
+            "position": "first"
+          },
+          {
+            "position": "middle"
+          },
+          {
+            "position": "last"
+          },
+          {
+            "position": "empty"
+          }
+        ]
+      },
+      "limits": "Seven frozen rows through the public Python SDK; ties exercise JSON sorts, and the updated timestamp ordering independently differs from creation. No concurrent changes, index-plan checks, other SDKs, or family qualification.",
+      "runs": {
+        "windows": [
+          "8ed1c4053a3554f697019cc26d8420df8a58f485ab654ed4f0df7ff07201b8f9",
+          "71057e7757aadb92de194b13d614797d68845423babc1ff528c5c12585455309"
+        ],
+        "linux": [
+          "1aabddbf43e28f1308e45892f52c771f19dba47000a95c9205db6cfa6eb53368",
+          "aafcaa409fb43ea7ea16d8f69b20255ed1b4ff43b85e95a970a86246a39db860"
+        ]
+      }
+    },
+    {
+      "batch": 147,
+      "module": "storage_cursor_restart_limit_change",
+      "tested_commit": "1e8ab8a923e10f11a6d9829f69cfd01d2c0167d0",
+      "tested_tree": "1c721ee8481fcc2dc28fee675f0e88b313bf9a43",
+      "variants": {
+        "F09.03": [
+          {
+            "same_db": "restart"
+          }
+        ],
+        "F10.02": [
+          {
+            "limit_change": "1_to_3"
+          },
+          {
+            "limit_change": "3_to_1"
+          }
+        ]
+      },
+      "limits": "Authentic cursors only, seven frozen rows, force-replacement of the owned Kernel on the same database. No changed membership, changed query scope, or copied database.",
+      "runs": {
+        "windows": [
+          "456454398c61829d5b5fcd95a92d92d53ac39664f6ae60a810add9ac718dc792",
+          "7e21488923e8d44ad8b1c6244d746662424e6fa2ae3d657f3460a3abcf2f8905"
+        ],
+        "linux": [
+          "81857edb34ab2417750d9fd362e32f9878de6658ef6fa6449e465e3685da0ab6",
+          "3865f35816e8e55685fd6b139578061d5ab47532f92054ab440b74f026509ff0"
+        ]
+      }
+    }
+  ]
+}

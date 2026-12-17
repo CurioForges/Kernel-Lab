@@ -1,0 +1,740 @@
+# 原子验证记录：首批证据回填
+
+本页是公开的脱敏索引摘要，不是原始证据，也不替代验收判决。计划以 [清单](QUALIFICATION-CASE-MATRIX.md) 为准。当前只回填已逐项复核的变体；旧模块还有未复核候选。**一行 PASS 只适用于表内变体，不能标记整条要求或整族通过。**
+
+For incremental machine-readable links (currently batches 56–58 and 60–63), see [the variant witness index](../scenarios/qualification-variant-witnesses.json). Use `python scenarios/qualification_evidence.py --check --atom D02.02` to look up shared runs. Unlisted tuples are not a qualification verdict; they may have evidence in the baseline crosswalk or earlier sections below.
+
+## 已复核
+
+| 用例 | 原子要求 | 本次变体与独立判据 | 原生 Linux x64 | 原生 Windows x64 |
+|---|---|---|---|---|
+| case-d06-01 | D06.01 | 延迟外键约束只在 SQLite COMMIT 生效；实际业务处理器执行一次；不把语句失败或进程崩溃冒充为此变体 | PASS | PASS |
+| case-d06-02 | D06.02 | 同一 COMMIT 失败：独立 SQL 验证 Started 和 outbox 还在，audit 未出现成功；客户端未收到成功终态；同实例后续合法提交成功 | PASS | PASS |
+
+复核模块：`terminal_deferred_commit_failure`，2026-12-16 05:36 北京。两端所选用例的源码指纹一致；固定源码候选 `ab9780cb1f42c665a1dec819b45ff2c82da157d9`，不是正式发布包。运行目录、原始轨迹及内部路径不公开。
+
+| 原生平台 | Kernel SHA-256 | Python SDK wheel SHA-256 |
+|---|---|---|
+| Linux x64 | `950d478b5eb852e714e80cb51d4e9c4106c6532fd670a048d8828cb0f2288517` | `700f30247dadb7c5b5d2cdea2fcc1d0db70c56e075bc71959654df393dd0f5f3` |
+| Windows x64 | `524a5648e8eb47b5e3beac8d8a3b8dcebe65248964b8d502b12f1d7028f93055` | `8a0370a1211f30da5f72ae110847354a1dfd0a5d90b5b63106fde6642f99de7d` |
+
+## 下一批差额
+
+- D06.01/02：审查并复用已有 DELETE/live、DELETE/outbox、audit INSERT 三个模块；原先 Linux-only 的平台限制与宿主退出方法单独核对，再决定哪些可在 Windows 原生补证。验证前不创建重复模块。
+- D06.01/03：区别 COMMIT 失败、COMMIT 前宿主异常退出、COMMIT 后终态可追溯。上述成果没有覆盖崩溃窗口或后置回执。
+
+## 第 53 批：终态事务三种语句失败
+
+用例 `case-d06-01` / `case-d06-02` 的分项复测，测试源码提交 `67f72532cb6297978cce54990b4cf5bf95ee06a6`，Linux 与 Windows 源指纹和测试树一致，固定候选仍是上表制品。
+
+| 原子要求 | 实际切点 | 独立判据 | 原生 Linux | 原生 Windows |
+|---|---|---|---|---|
+| D06.01 / D06.02 | DELETE live 的 SQL 语句中止 | Started / outbox 保留，audit 无成功，源不获成功；解除故障后恢复无重放 | PASS | PASS |
+| D06.01 / D06.02 | DELETE outbox 的 SQL 语句中止 | 同一请求没有半删除或成功终态；后续合法请求完成 | PASS | PASS |
+| D06.01 / D06.02 | INSERT audit 的 SQL 语句中止 | 独立执行一次；账本事务回滚；旧成功保留，恢复后无残留 | PASS | PASS |
+
+语句中止已被观测后才终止实验台自己的内核进程，Linux 用 SIGKILL，Windows 用 TerminateProcess。这个恢复步骤不证明故障发生在 COMMIT 前后；D06.03 及提交时刻的崩溃取证仍未覆盖。
+
+## 第 54 批：Received / Started 的 UPDATE 拒绝
+
+测试源码 `2f6e0318a9e8c10055ed5b248fc6e1f2fa25d957`，两端源码指纹和测试树一致；候选制品同上。复用现有两个模块，覆盖下列局部证据，不把同一个语句故障当作发布前后全部切点。
+
+| 原子要求 | 变体 | 原生 Linux | 原生 Windows |
+|---|---|---|---|
+| D04.01 / D04.03 | Received 的 SQLite UPDATE 中止：持久状态留在 Sent、无成功审计、outbox 保留；重启终态失败/结果未知 | PASS | PASS |
+| D04.01 / D04.03 | Started 的 SQLite UPDATE 中止：持久状态留在 Received、无成功审计、outbox 保留；重启终态失败/结果未知 | PASS | PASS |
+
+同代际后续合法请求能成功，重启后旧请求不重做。本测试没有阻断真实 handler 已经开始执行的可能性；两端分别使用 SIGKILL 和 TerminateProcess 作故障解除后的恢复步骤。D04.02 的完整阶段发布顺序与 COMMIT 两侧中断仍待校准。
+
+## 第 55 批：启动恢复的两种语句失败
+
+测试源码 `58056c4b3b414c7ba0497fd6c7d71e517d85bb52`，固定候选与两端用例指纹一致。使用隔离实验台已有两个用例，均先观察真实 Started 和待投行，再终止自己的测试内核。
+
+| 原子要求 | 实际变体 | 原生 Linux | 原生 Windows |
+|---|---|---|---|
+| D09.01 / D09.03 | 恢复事务 INSERT audit 中止；独立读回与失败前一致，撤销故障后正常启动，不重做旧任务 | PASS | PASS |
+| D09.01 / D09.03 | 恢复事务 DELETE outbox 中止；无半恢复，撤销故障后两次启动均只有一条原请求失败审计，无残留投递 | PASS | PASS |
+
+所测是指定 SQL 语句失败，不是在恢复事务内部再次终止进程。D09.02 的二次强杀及 COMMIT 假设未验。初次制造在途任务的实验进程退出在 Linux 用 SIGKILL，在 Windows 用 TerminateProcess。
+
+## 第 56 批：Durable admission 的 outbox INSERT 拒绝
+
+复用 `outbox_write_failure`，原生 Linux x64 和 Windows x64 各 PASS。固定候选 `ab9780cb1f42c665a1dec819b45ff2c82da157d9`；测试源 `5397a072f8bf5e38726509ec95eb99d531cd42fc`，两端源树 `260568e4073cb43d68258e2dd49867f37745e981`，七项测试及依赖指纹相同。
+
+| 原子要求 | 本次实测范围 |
+|---|---|
+| D01.01 | CP02 outbox INSERT 前 SQL ABORT：验证故障标记确实返回。未覆盖 begin、独立账本写失败、索引写及 COMMIT 两侧。 |
+| D01.02 | 失败后没有残留 live/outbox 行，Echo 审计与故障前相同。未独立核对索引项或崩溃后恢复。 |
+| D01.03 | CLI 最终返回 execution_failed，并且 handler 进入次数为零；删除触发器后，同一实例新请求正常。未采集完整回执流，不能证明没有短暂发布 Sent。 |
+
+证据键为 `(manifest_sha256, results_sha256)`，保留原始证据于实验环境：
+
+- Linux：`07fb8c1cb5a56c282608abdb22e1cb52626fc37522746e73f995576f69e6e433` / `6c1900f34bc14dbd93c7f884bd24c290a2114cfe5fc21f9f97cdad3ff3ab4c97`
+- Windows：`1b8fba11747cf609c7fdba0f50cd861d995092fa42c773fc741676cb1f56cb35` / `a145de1a2914b4d15f19869866d2c498aef8fce0b93cf162c2aa879c5aa3866c`
+
+## 第 57 批：仅源断开，不撤销已交付的目标请求
+
+现有 `source_disconnect` 在原生 Linux x64、Windows x64 使用固定候选各 PASS。测试源 `a88b8f1e574e351a9653ee03054f33d66e9146f8`，两端源树 `2efcf7ea701259c3281a62218dd4c4e063a17462` 与七项源指纹一致。
+
+同一对证据复用给 C09.01 和 D02.02：等目标进入且账本已持久化 Started，再摘掉源域并确认其路由消失。开闸前目标账本和待投递记录不变、无副作用；开闸后目标只执行一次，原消息 ID 终态审计唯一为 Completed，并清空本条 live/outbox。源 CLI 非零退出，不假定它收到回执。未覆盖 D02.01 的内核退出切点或 C09 全族，不将两条映射计为两次测试。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`88eac037a07f429245a293e06b00f002000951c6a4d4073dd89d4ae14b01c1fd` / `050650fbde01237b7b3c38f8aa440af1374a865f452ff747beed55004d2eb233`
+- Windows：`e4defa1d039a94dd533d01e51ac5651faa36bce11c55a73f1b1e620815c4dc95` / `b51161779b47c9c3b4d403376db69267c1b76d9601a4f36f450dde3f55bbfa5f`
+
+## 第 58 批：Started 强制退出后，两次重启保留终态审计
+
+复用 `crash`，原生 Linux x64（SIGKILL）和 Windows x64（TerminateProcess）各 PASS。测试提交 `73b866b0b0ed3b1760632b391cb766297af8e254`，两端测试源树 `6ed6409d0a33ba0264a6846fe5d25eea389fc34a` 与十项源指纹一致，候选不变。
+
+| 原子要求 | 双平台实测范围 |
+|---|---|
+| D08.01 | 独立记录看见目标处理器进入，按同一消息 ID 查到 Started 与真实 outbox 行，再强制终止实验内核。 |
+| D08.02 | 第一次、第二次重启分别验证旧 outbox 已清、旧处理器进入总计一次、新请求能完成。 |
+| D08.04 | 旧已完成消息原始审计状态与载荷在两次重启均不变；旧在途消息第一次被审计为 execution_failed / unknown，第二次原样保留。 |
+| D05.02 | 仅覆盖处理器已进入、等候期间内核退出的恢复归因及无重新进入；没有独立业务副作用记录。 |
+
+未模拟 D08.03 的半残孤立投递，不把已完成的正常审计保留当作 CP06/CP07 提交边界或历史公开接口验证。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`432ba2b552c21280d5f457abb5be5aec14558def88e3fb5ff12a4fa522cee1fb` / `5099281563ba9387a5713e81ecfddb5d95f9e90ac1648ac67e8f4ba55631e5cf`
+- Windows：`a2dd88b2b937c62b510717a6b6b3365832ae819f7b319945992e5a6d20be106f` / `8621da6b0c7068a44b6a8616f424128928ed49b12f2785f75d5f5aabb3545464`
+
+## 第 60 批：清除已有终态审计的孤立投递（D08.03）
+
+原生 Linux x64、Windows x64 各 PASS。实际测试提交 `15f810b2af7549ad9bcc36c523ccc53323cf35f5`，两端测试源树 `a9f5872358de072f32f0f545d2e3389124f74f17` 及八项源码指纹一致，候选不变。
+
+捕获本次实验真实请求的原始 outbox 行；请求成功且终态审计落盘后停机，仅向隔离实验库回填该条原始行。重启前独立查询确认「有成功 audit、无 live、有一条 outbox」；启动后、挂接新域前已清掉该行。旧成功审计载荷不变，旧处理器及独立副作用各只有一次；同名新代际仅执行新请求。回填只构造可控存储状态，不证明真实进程崩溃能制造该状态。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`a8698b89a6fe7fde8a2553cf26912441932c9448297df61e89bdff7c66190b6b` / `c669a06a20f732e73b72762f8fc1cb0051939f9cc3fba6a2e4ffe7153e6c6631`
+- Windows：`36b03190d82bd8eb4f5e0d54d126f5bfa39ac6cb3e6e7e86608c26d6b31b7b09` / `0c805034277597cca7e5473bfa7be1ba81db9bf2676d48d34414a36a9d7725c7`
+
+## 第 61 批：目标在业务副作用三处退出（D05）
+
+原生 Linux x64、Windows x64 各通过三个变体。固定候选不变；测试提交 `9e918d38d8e6b3ab33dffee3ad7afc38e338ba07`，两端测试源树 `c63bb60339bbc54f077ca4b03b6f25215b4e6b06` 及源指纹一致。
+
+| 原子要求 | 实测范围 |
+|---|---|
+| D05.01 | Started 和 outbox 落盘后，分别在副作用前、两步副作用之间、两步完成但未回包时开闸；仅实验目标进程自行退出。 |
+| D05.02 | 独立文件分别读到零步、一步、两步；同 ID 的 CLI 与持久审计均明确失败、执行结果未知，不根据文件把请求冒认成功。 |
+| D05.03 | 同名新目标仅接收新 ID，旧请求只进入一次，旧副作用文件和终态审计均不变，没有旧待投递。 |
+
+第三个变体的“完成”是合成业务的两次持久写入，不是内核提交；第二个是业务步骤之间，不是单次物理写途中。未验证内核退出、断电或其他业务实现。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`623337414a3781689f27491cc7a430e9acde9c179fe55f27dad6b38de7112da8` / `3f06acac9ae3de1d09cfb0a33a43ed51fda0c1fe7b58bf4e0dd6c98206760924`
+- Windows：`2f2439ea88ce7fdc1d6ce639cc435344dc81a8276abb4454e31967089a84b18b` / `73a3951b662de7c65fd9053fba77da9fa79b09386fb3556298b435a93d3f2f05`
+
+## 第 62 批：实验内核在同样三个业务切点退出（D05）
+
+原生 Linux x64（SIGKILL）、Windows x64（TerminateProcess）各通过三个变体。实际测试提交 `9b4a2d0ce8d5bff634a4c52da461585c234cb89a`，两端测试源树 `9b1d27ce1c7a8ead6dd7383f187a849d79474786` 及源指纹相同；固定候选不变。
+
+D05.01/.02 复用第 61 批的独立副作用记录和三个切点改为终止实验内核，目标仍被门控且未回包。旧调用非零退出；启动恢复后权威审计归因为 kernel_restarted_with_inflight_delivery、执行结果未知，不把传输失败当作已收到业务回执。D05.03 检查同名目标重新挂接只接到新 ID，原有独立副作用字节和终态审计均不变，旧 live/outbox 清理。强制终止的是实验进程，不是宿主断电或内核 COMMIT 切点。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`b9b27af37c82501a92eedf0835d86577b51f5dae8e8b182aa5735c780a5a1c04` / `0634f4150dd482733a2ec34046eb6f753d7450114cd5939d58154396232d69aa`
+- Windows：`ed6adacbf8a94259561f64cd2d5d9080a404ebbb505284bdcdc48a6099d41f28` / `f2460f78112e20dadc3ece3aac7bfd0b5632ddde544e303f47b85f4f0a316c16`
+
+## 第 63 批：日志历史的独立行数边界（H05.01）
+
+原生 Linux x64、Windows x64 正式复测各 PASS。测试提交 `dd8bb2d4384affa61ba96bac3fd42427cece134c`，两端测试源树 `ccc8d963db1bb8e39ff260d140862e7271bf682d` 和源码指纹一致，候选不变。保留首次失败：测试把错误类别误当成内层错误码；更正断言以匹配公开的参数拒绝行为，不修改产品。
+
+实际写入 2003 条短日志，独立 SQLite 证实每条已导入。首页和带排他 before_id 的页各查 0、1、2000、2001：0 返回 contract_invalid / invalid_log_query，1 返回一条，2000 与 2001 均返回 2000 条。续页按独立 SQL 的降序 ID 逐条核对，未重复或漏掉边界；最大 SDK 页的紧凑 JSON 约 0.5 MB，明显未触及 2 MiB，不能把本批当作字节门槛验收。
+
+证据键 `(manifest_sha256, results_sha256)`：
+
+- Linux：`089ed388ccdc6d28424cd07a04722469e9f46e4599baf03f31c5a8b9088a5401` / `72126eef2b97c0821ece635a0ad8a98c73708287fc33505a3868814d4078d6be`
+- Windows：`49e92b16dac3c6deb8976aa073004b99d438a516ca7670735104d9e079ba8f53` / `5173ac438487a6d9836a74f839c0a6e1491adde08be3230e7163971ac77723bb`
+
+## 第 64 批：观察历史淘汰与权威业务结果分离（H14.04）
+
+原生 Linux x64、Windows x64 均 PASS，固定候选 ab9780cb。实际测试提交 `68c9ab6c70a41604ee605da62c8816f7a6659468`，源码树 `9b8d7adfaf8d3ccb62b7473a1ca88f7cc0db4986`，两端用例源指纹一致。
+
+旧业务调用先查到四阶段；随后完成 2600 次真实业务调用，跨越 10000 个观察事件 ID 后，同一个旧消息用 limit=1000 查询明确得到空窗口，最近的新消息仍能查到完整四阶段。独立核对旧业务审计全行不变、旧和新各执行一次。空窗和完整窗引发的观察查询终态只携带 count={0,4}，不复制结果，也没有形成业务审计。这里只验了 Python SDK 的历史淘汰，不代表实时订阅队列饱和或吞吐量验收。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`df807e7589167530a0847a38dd2d78aaa98b1fe7ac97f94eddee4e22c4e9acbf` / `91c3ccda5136b3d21f5b7d2c7348a2dd5a890580defad56c5d964045c7b9358d`
+- Windows：`b6bbc69c988424b60c002157e2555c00782a1d41340545800c4d8ed1668049fd` / `076673aabbc678e7eb677f88bd7725260de4c3143b0d135411b1186e1e90c173`
+
+## 第 65 批：滚动退役只清理旧代际进度（H06.05）
+
+原生 Linux x64 和 Windows x64 均 PASS，固定候选 ab9780cb，实际测试提交 `c325770469818c7e5a0ba62a068cd5b322142267` / tree `10ff8f5b3664c7cf347cbfd4eec42192126b39b7`，两端用例源指纹一致。首次测试依赖在短暂退役窗内完成多次命令，未建立重叠切点；双端原始 FAIL 都留存，不作产品判定。
+
+复测显式门控新代际的启动回调。放行前，公开进度查询确证同一域旧、新代际的两个不同 key 和独立域对照条目同时存在；退役后只有旧条目消失，新代际和独立域条目逐字段不变。独立 SQLite 核对这些进度未写入持久日志。本批不证明同 key 的代际隔离，也不把进度状态当作业务结果。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`9b4d94da90a8869af8052f5e70483c196985fd195f69837f16b329da2b335ced` / `74982310343add79583efcd88a344f65bab283ea805bfa874338a5a9ed75c356`
+- Windows：`0558d0eeaac9f4f97f88e189bdb5695cdb3a8e325aaf8f67147901ca8884a2ad` / `fff4289eb829707855b14d8954c2521008b244f46e7d2c2342499d2367c370fa`
+
+## 第 66 批：非法进度不更改活动表（H06.01／H06.02）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `6fa4880d1f9815ef9766710a5fc1675e75987a10` / tree `84d29b9465f8c69454b3251806577596c7327a47`；两端测试源码指纹一致。
+
+通过 Python SDK 先建立两个域同 key 的活动条目。一个域分别上报未知字符串、空字符串和整数状态，同时带 `done=true`、`waiting=true` 和不同进度比例；每次在任何后续有效更新前，逐字段对照两个原始活动条目均未变化。随后见到同一来源的有效取消事件，只移除该域条目；低流量订阅样本中三条非法记录均未出现，独立 SQLite 核对进度未写入持久日志。另有四种显式状态和仅用 `done=true` 的正对照：显式 running/completed 分别覆盖与 done 冲突，终态保留 frac 并按契约归一化。业务夹具回执只证明夹具执行，不是日志受理回执；订阅流仍允许丢事件，不以未收到事件单独判定拒绝。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`4cceb1256237318c4384a77bf4c27b4ffef5dea59e2ee17132b948451bbe6bb1` / `6e5bda0b7015ea6d1a16a023cf90bdaa6b5bc9be758cfba22ee7b1a9847055c9`
+- Windows：`2f26b7fa743805801cebce5323b2dfa171b8c5ffbf0542983fb259b792db45fe` / `e6fc1f5658d8fe43ccf8a349d0535f53f0a817db61ee5303e800e8a61f4a5c00`
+
+## 第 67 批：进度终态不等于业务结果（H06.06）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `42f47a906bfef49083d45173ec4b9410731216dd` / tree `7d5b7d0862985760dd8a2406688f57d8a3d11406`；两端八个测试源码指纹一致。
+
+两端各跑两次门控请求。先确认进行中事件确实出现在实时订阅与活动快照；释放第一道门后，明确收到 `completed` 或 `failed` 进度，活动记录已移除，但按同一消息 ID 独立查询 SQLite，业务仍在 `started`，没有终态审计，调用也未结束。释放业务门后，`completed` 进度对应业务拒绝、`failed` 进度对应业务成功；公开回执与同一 ID 的唯一持久审计在状态和载荷上都一致。独立检查没有进度条目进入持久日志。此用例验证两套事实的边界，不把订阅当账本或进度当成功。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`39c4a1ddd51e6f298685ccd74c0c8a227cfe4ef527d5aea04e8600e172f478b9` / `f379e40d1175e38afe3a3b70511b1420f66087b7381749734d397a2f61575595`
+- Windows：`83dd362695c2ba59320dd00ec0e0035f29d7803a7289d5f0af591d127664436b` / `7945123a49d00b46415e3039447316d9ecc263a71e3a5cbaf8ce10dc4357a4d4`
+
+## 第 68 批：四类系统订阅逐流取消、恢复（H07.01）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `0ba012709186789f1ceb61a0daa04e18fad88a36` / tree `2df5ccbf3b94ccdc6b321a8937e42133a90b5ae3`；两端六个测试源码指纹一致。
+
+对先注册回调、后订阅和先订阅、后注册回调两种起始顺序，分别逐个取消日志、通知、遥测、观察订阅。每次被取消的流在观测窗口内不向该客户端交付，另三流仍交付，另一个客户端四流齐全；恢复订阅后两端再次收到四流。保留旧的四流同时取消／恢复对照。每个平台另核对 76 次同名真实业务请求的四阶段、唯一执行和持久成功审计。这里只索引 16 个 H07.01 元组，不把混合流量算作 H07.02，也不宣称验证断线回收或高负载。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`0b0db16c85f4cf507cc2245c5d8615df6534872be8bead7766b06e3c4a0746cf` / `0421ea53769bd90cda92d1499b15e1d05a94fa9fae2c318bd541119027e57250`
+- Windows：`6c39403afae1fcc77229a827e7bb9c9658e7fd0d8d0837601f2ac7634b824129` / `5b26729bd4723ea327dc53aadbde402a7d78437fa4cbf38126cc5607b64792d9`
+
+## 第 69 批：系统推送不产生业务回执（H07.02）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `c6d7b25c1e068905bf2918c7bbcce48a56bafb86` / tree `9453d1ba5078056bd0891d0839ce5b967727df1d`；两端八个源码指纹一致。
+
+在专用订阅域的同一连接上，用两次独立真实业务调用夹住观测窗口：前次收到 Completed 后，外部发布域驱动四类系统流；确认专用域收到八条带标记的系统回调，再发起后一次真实调用。前次 Completed 与后次 Sent 之间的回调记录恰有这八条系统回调，零回执。前后两次各见完整真实业务四阶段，且独立查证各自审计成功。观察流由其他域执行的业务触发，不把那条业务当作观察方的业务回执。证据限于已观察的连接与窗口，不代表传输无丢失或断线回收。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`71f40c51cda7b8b8a5339aad0836bded9708d20995cc967463ff513edbcbdea1` / `43904c238ab0a8a699c06f3166e18d9325506cc06416765c9be4b8051254628f`
+- Windows：`931fc62ae11e21d6bc95c170e003a1078057ff8482f7bc5ab8c73d10adba5bbb` / `e4ace0e7ddf3961f69fdb55b02664ccbe0013e8ec22af60bacedd215d9d0ec67`
+
+## 第 70 批：同名业务仍按公开契约完整执行（H07.03）
+
+原生 Linux x64 和 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `282871aa039973e8dfc93f0219a162aab79492bd` / tree `8844e70ff6b1be28c44b6ff5821b79cee1abce62`；两端八个源码指纹一致。
+
+显式注册与四类系统事件同名的业务类型，在订阅窗口前后各发送四笔真实调用。每笔核对原始 SDK 回执四阶段、消息/逻辑 ID 与序号、目标、最终载荷、业务处理器恰执行一次，以及唯一持久审计的类型、结果和 `durable` 策略；完结后无活动记录和待投递行。策略由固定候选对自定义业务类型的公开默认规则决定，不是 SDK 逐请求覆盖。窗口依然有八条系统回调、零业务回执，不为第 69 批重复计算同一要求。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`e72de0bce32e18948b11a910a5b095eb1d99ae070ae03fae73e48b6334c2dd1c` / `45aab757524daf9da5936565bc12a83c9dff72d667bede290adea5623380a982`
+- Windows：`007087f447ddf7f539126006958200f44d33de9249979c1e21960248f2745f6a` / `f895fff00a7ac926d33b7229a5aae19f0de513affcafc1d56d130dadeb394d00`
+
+## 第 71 批：Python SDK 等待、遗忘与结果槽清理（L03.01–.03）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `ab65ed42b2f79b46d3679d407f6a94299196bd92` / tree `d7a50ead49c3a20574cbee00dfe055bf0f0be1be`；两端测试源码指纹一致。
+
+每个平台执行八个门控请求。分别核验 request 和手动 send/wait 的成功与业务拒绝；两个并行等待者都获取同一结果；等待时显式遗忘报 result_in_use；本地超时不取消请求，保留已知 ID，重等获得真实结果；无等待者时显式遗忘只清本地槽，目标仍完成并留审计。消费成功或失败、以及显式遗忘后，公开 SDK 结果计数均回到 0，再等原 ID 都报 unknown_message。独立核对八次目标各执行一次、每个 ID 唯一审计且无活动／待投递残留。不覆盖连接关闭后的清理或其他 SDK。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`4f5d89ca86a85b02a17e6eb53149c5316308f2c09394ed454e1ca8690eb15d86` / `d0d9baf3e51275db360e708e1d3a53cf8ad04e8dad3c99e552c0eb81a6df3411`
+- Windows：`c1ff84f290ceef7956ee6e882ae605c6f2fa801c3d21406f8d1070b3ce484c69` / `0594f5ef23f79ded143ab97ef4fe98ab87935d365bb986c61cac818671d9f11a`
+
+## 第 72 批：已获 ID 后停止本地等待不取消业务（L02.01、L06.02–.03）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `7293d89fc6c258affe644b6d94a0cc0bae8e59ab` / tree `42adde720898e9a9c37a7ddcd99a5f294a276b40`；两端测试源码指纹一致。
+
+两端各运行十一例，其中三例有独立的停止等待切点。request 超时或取消后释放自有结果槽，再等原 ID 返回 unknown_message；手动 send 后取消等待则保留结果槽，按同一 ID 继续等待拿到最终结果。三例在放开目标前均从 SQLite 独立看到 Started、恰好一行待投递且尚无终态审计，之后各执行一次并留下唯一终态；request 超时后业务成功、request 被取消后业务拒绝，两者都不由本地结果替代。保留手动短超时后按原 ID 重等正对照；不是故障重启，也未覆盖未取得 ID 或任何默认时限。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`fb2c2e1a372588e71836cebc3362deacbf8cad9e561b48b54a35d8da6868044f` / `c303a1f1a4cd0223691617960511340fc6517ff95fa72744c4acb21a4051ca6b`
+- Windows：`102116d00c64b0c7059e135a97201d85b0a76682d591a19b43c5491b543feea0` / `f6f9be0955633f75c75ccc3f3723b354c3706ccd45632b13ca31ccc4961cc5af`
+
+## 第 73 批：两域四个内核托管 TCP 入口（K01.01–.02）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `430f645b1398c2a9ecd1b3b48018ab588518213b` / tree `3183fd885aeafa8095386403040732aa3a380b5b`；两端测试源码指纹一致。
+
+两个独立业务域各声明两个仅绑定 127.0.0.1 的服务入口。每端做 16 次服务入口连接和 16 次内部环回正对照，所有调用按字节返回各自的负载；后端上报实际接受连接的域名、绑定名、套接字地址和端口，客户端记录真实 peer，逐项对照独立 QueryDomainAssembly 的入口及当前后端映射。八个端点均不重合。只验证本机路径，不验证局域网可达性或滚动切换。初始实验夹具未注册处理器，被候选按契约拒绝而得 INFRA_ERROR，另修正拓扑读取应为 Active；保留原始两端结果，只改夹具。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`ff561f1cf29e6d2122ded4b3ef6c76827d744f6caec0708872cd6934163387c3` / `5bdc2c98197608e2dfc9d7b067fb990cfbe0bab99ef6951da94215c0e1371b02`
+- Windows：`edbcdb1a7bbdb167da77339001101ba5a4b348ff27594e85345ce41f6c38ca7e` / `c1adb545aa7bdae29f958bb3dba597c88333ca392b95de536987ecc3d4cdb980`
+
+## 第 74 批：应用 Ready 前不转发托管端口（K01.03）
+
+原生 Linux x64 与 Windows x64 均 PASS，固定候选 ab9780cb。实测提交 `2f0387a1c0799e663991880fc13c7cc93b873b5b` / tree `e19e72d4d519531e7204edd80ba44bb0feab2259`，两端源码指纹一致。
+
+应用启动钩子先绑定两个真实内部 TCP 端点，两端均验证可以直连，随后卡在门控上尚未声明 Ready。QueryDomainAssembly 内 IPC 注册都已显示 Active，但托管端口映射为空，服务入口均未返回业务数据（Linux EOF，Windows 连接重置）。打开门后观察到同一进程代际的真实映射，两个新 TCP 连接分别到正确后端。初测把 IPC Active 当作托管端口已 Ready，双端保留 FAIL；复测还发现 Windows 在 attach 命令返回时快照仍空，保留该 FAIL，最终通过公开拓扑确认转发实际生效后才验证新连接。没有修改产品，不把命令返回当成端口已切换或全端口原子切换的证据。
+
+证据对 `(manifest_sha256, results_sha256)`：
+
+- Linux：`5f1c354c53d55da2a52f62e5e0524abee0f7fd184276444832befb6a69340b72` / `5f9ff48d4759a526d5ad3bb6aed90aa9111525bd31ca21d78a8506494d1d49a5`
+- Windows：`e4a797029a862c3f8b83b4cdef197c3366efaf2a0bdb31a9b40c6b2fb6b63f94` / `b75b91eb9c6b64390ad4b064f5a7c5ae4996286e6cf92ce7aa2f751b1140583d`
+
+## Batch 75: managed TCP connection identity during rolling update (K03.01/.03)
+
+Native Linux x64 and Windows x64 PASS on frozen candidate `ab9780cb`. Test commit `a40aa8f2fa7dd982cc3d621399eccf584429cd7d`, tree `1e7be90c7c957811e8a826103654dbcc5169f7c3`; all six test-source digests match across hosts.
+
+Two real loopback listeners, six fresh public connections and two original persistent sockets per platform. Before and during the held-Ready update, both kinds of client reach the old generation. During the hold, both new backends already independently answer on their private loopback bindings while public topology remains old. Once the replacement topology is observed, fresh sockets reach the new generation; the same original sockets still exchange distinct byte payloads with the same two old backend accept IDs. This does not measure the drain timeout, failed update behavior, LAN reachability or cross-port atomic switching.
+
+Evidence pair (manifest SHA-256, results SHA-256):
+
+- Linux: `6a88d52ce92d70027c76d10273045fa6a0c21294c54da3c6ffe378708592a995` / `eab4cce96838642153cd9b57f4682f8a7e18ab80be8d49ad8ed018e3be46a794`
+- Windows: `2cc52366303c236fe96cc8442ef33a3bf0aedbf513922f4885da60d658aa6c59` / `ef8c2c8188f6a4c6cf1f8f275a6526cff6b3f8022c40b9159ea795f11eb0461d`
+
+## Batch 76: managed TCP drain budget (K03.02)
+
+Native Linux x64 and Windows x64 PASS on the same frozen candidate. Test `8951b80a0dbef2223c12d9828295dda371b252e6`, tree `679c7900bae1165250249cc3857ddb46ffec90d1`; seven case-source digests match. The fixed candidate's public port-bindings contract documents a 30-second old-backend drain budget. On each host the original two accepted sockets still returned their old-generation IDs and exact payloads at 29.005 seconds while fresh sockets reached the replacement. The original sockets, intentionally held open on the client, returned EOF at 30.029/30.030 seconds on Linux and 30.038/30.038 seconds on Windows; new connections still worked at both public listeners after the EOFs.
+
+Elapsed time is relative to Ready gate release, not a claimed internal timestamp. The update reply bracketed retirement enqueue within 10 ms of that release on both hosts. The check allows up to three seconds of observer/monitor/transport delay on top of the documented budget; observed EOFs did not need most of that allowance. This is bounded evidence around the drain deadline, not a hard real-time guarantee or an assertion of simultaneous two-port cutoff.
+
+- Linux: `c4d1b637a3bb087fd0e8c117202c4453eedd437864f1928caf819f5440b79012` / `9546869e5429ed84140b107b0f34edfb51b618b98bc0591de441a045076bd47c`
+- Windows: `adf08da708ca7be95920ee7556e3aee47a6b051817c23322b2fcdfca81677834` / `82c9245950c07a2c63ef608336275ca3a60d4c16003d5de637e0dbb2a7b21c04`
+
+## Batch 77: candidate exit before managed TCP publication (K04.01–.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `4dab66dbaa2ab450093378c6d8bafb59233083bb`, tree `82f1e38b763a293e4a9d2dd31cfb9755d14f9859`; seven case-source digests match. The candidate answered at both real private loopback bindings, then was told to exit without releasing its Ready gate. The update was rejected during readiness validation. Both public listeners retained their old mappings, PID and instance; new sockets and the same two existing sockets exchanged exact bytes with the old backend before, during and after rejection. Both candidate listeners subsequently explicitly refused connections. This is pre-switch rejection, not rollback after a partial ingress switch or proof of atomicity across ports.
+
+Initial commit `6478b925fb5a232252f8cd26e24352036f2dcf69` passed Linux but produced an infrastructure error on Windows at the one-second connection-refusal probe. The retry retained the requirement for actual refusal, gave the platform time to report it and did not count a timeout as refusal. Both initial results are retained privately; no product change.
+
+- Linux: `15ee2168f77076425790d7ba05b8659d04898216c9bbb5944db1c8ab96c30af2` / `d8ce27b51db38360a844fd89d3bd01ee8e9cb7064ce10c3bf8f35c75cbc5ff4a`
+- Windows: `df7370d211e9356a37ae67d6a6d831f6ff12b897bf9aba7178f3d461251e8a3f` / `3342f73b154a65a00629ef953e8b9da8b1d3f7325af58a2f7a487f3d2808cd70`
+
+## Batch 78: managed TCP ownership during domain stop, restart and detach (K06.01–.04)
+
+Native Linux x64 and Windows x64 PASS on frozen candidate `ab9780cb`. Test `bc07e0c0f1f91f54a2edaa38d1e16aaff8b6fe7a`, tree `716b0643bb6ea71254a9606ebbd4feb8074767ee`; seven case-source digests match. After explicit stop, topology had no active backend, both listeners accepted TCP handshakes but then returned no application bytes (Linux EOF; Windows reset), and a competing bind was refused for each port. Restart from the stopped state established a different instance; fresh TCP echoed exact bytes from the two mapped backend sockets. After detach, an independent listener actually bound each public endpoint and exchanged bytes. After it released both, a different domain attached on those same ports and handled new TCP connections. Whole-kernel exit was not exercised.
+
+The initial attempt `29e4ddf19e34059ac516e3c1e78a4ff01d5fa575` recorded FAIL on both hosts at fixture startup, before any lifecycle operation: the first call targeted an inspector before its handler was registered. Both failures were retained; the fixture now waits for both public helper registrations. No product change.
+
+- Linux: `0911ace863e4b1fe7c28e375786c7ea20c3c0262b5d0c10469ce5687bd255f1f` / `5b4b9867d43e19accc9e2aed4e9165ce94237d94b04c21e6cb65c6bb047f78b9`
+- Windows: `101d1b0592c62736312fd8ffb0e68ae7d650028468a98268c94b9087056f6a88` / `dd9c8563087fea32164da59a65038f669f8e578516bdaa0a98c0f7a7b3211bea`
+
+## Batch 79: managed TCP port reuse after abrupt kernel exit (K06.01/.03)
+
+Native Linux x64 and Windows x64 PASS on frozen candidate `ab9780cb`. Test `41c2bc4e6ac60eca13fb6c5a0bc0d67b0af6cacd`, tree `dd723a526337bdd43195fed0a351a9d3140d54d8`; nine case-source digests match. Before exit, fresh calls reached both actual loopback backends and echoed exact bytes. No domain was detached. After confirmed exit of the test's own kernel (Linux SIGKILL, Windows TerminateProcess), independent listeners bound both public endpoints, accepted fresh connections, and exchanged bytes in both directions. This does not assert graceful shutdown, old-socket continuity, a timing limit, or full process-tree cleanup. The prior stop/restart/detach case was also rerun successfully on both hosts after reuse of the independent bind helper; its historical witness is unchanged.
+
+- Linux: `c0cfa645b9cffff85f5d09f2c0fdaef827d044bc2bd0db393cd23b970f4bb7e8` / `55d743dcdce769843ad794e3d755e70018ec4584eabb1c7312f432165ff2aa2c`
+- Windows: `1bc6f12150a196c9e3337299f83208886567c180a8c940ddd2499db4e0554b4a` / `d9d2d09d84c39dd8d25878cadcf2ae831b17a16f3f7ed866945ce0c620321cc5`
+
+## Batch 80: synchronous Python callback exceptions on real log events (L07.01/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `42fbb27fbbddfc05195b511482d3313cc8285c6c`, tree `68e0c7f25e8aca114c42088bc4d205cbf2e62e72`; seven case-source digests match. At each host, the subject's first registered callback deliberately raised on two of five observed structured logs; the second still received the identical event payload once in each case. Two logs sent while the subject subscription was canceled reached only the independent peer; resubscribing restored new event delivery without replay of those two in this run. Successful business calls, the peer's seven events, and seven distinct SQLite history records provide independent controls. The observation concerns synchronous Python log callbacks only; no asynchronous exception, callback retry, general replay or delivery guarantee is inferred.
+
+- Linux: `4e3c747f8d4e52fc89bd6e772877e48474f263552212c39f8ec1ecaea7ce2d4f` / `a64a2da584049099692e3005bf84b31d5aecb2d1402e6921618fd2a03c05e4be`
+- Windows: `c8ed49ca45c07be3e2c4a0cf9389cdbf74aa0310d836a53f1c5cc717a6b919fc` / `f9e0df6a519d16d1dfd7e918a01c0fc138ba204dcee2a1bbf297f85de95c29eb`
+
+## Batch 81: slow synchronous Python callback (L07.01/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test commit 4c12e963c5c99b20897c61f426fbda6df8f91e1b (Windows), 4d37748bd0d0017bca4cbe33261eec757139c607 (Linux patch application), tree 72b1dad4d0c9c8b05103ec677bb786fe33b4b087. Seven case-source digests match. An actual synchronous callback acknowledged entry and then waited for a test-owned file gate, without yielding to its SDK event loop. While gated, an independent subscriber received the same event and a subsequent event, and the producer handled another successful business call. Release let the blocked callback finish once and the subject caught up in order. Canceling the subscription excluded one newly emitted event on the subject but not the control; resubscribing restored new delivery. Five distinct SQLite log rows independently corroborated the sends. This is not evidence of progress inside the blocked SDK, async callback behavior, high-load capacity, callback retry or guaranteed replay.
+
+- Linux: `19f49b3ebe674af990ad6aaa3756cc4fb530a04ae8ac961d8f7e10f112dc7063` / `f43edf86c1ec0bd055f216285c12998adb9bfb09cc60a81aea2447af02c00315`
+- Windows: `faf4ffd72d1e7a2fbdc05bf96fced1aa64dc435336f9a5a832312f89ea37d9db` / `b4f510956cd7e1d859620e9fbad86c86a8566327b230bbf6f7040f564e7f3d28`
+
+## Batch 82: new Python SDK submissions after normal shutdown (L05.02/.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `049d774b3046c505f0a8bd35db4e72e4c8459ee7` (Windows), `5137be76aa16c69533fe9cb61e4aa0294a90b322` (Linux patch application), shared tree `29b59d25d0f9e308a61a76064afbf21d496653c1`; seven case-source digests match. The subject completed a real request before the controller opened its normal-shutdown gate. In public `on_close`, both `send` and `request` returned local_backpressure with submitted=false and reason sdk closed, before the one-second per-call watchdog, without adding pending/result slots or reporting transport failure. After public discovery showed the subject unregistered, an independent caller completed a new request to the same target. Its independent execution log and the authoritative audit show exactly the two control calls with matching message IDs and no extra live request. No wire trace, interrupted waiter, EOF/transport fault, or non-Python SDK is claimed.
+
+- Linux: `dcaa87272965bddbb84e70dd9ede0a74fa1e2950897fca3ebdd32f629757d07c` / `c1503cb00d67ae90d65bfc44850754b93730987bf4d01cfbffb1329d0b26cc37`
+- Windows: `948c83967b9ca47d8395a7f84378c39567e5c4337d1340bc56b1e4d0ce28625e` / `66eb292eacbd1c192ce797f5d9f8e54faaeac82ecb9aebc046c186ee41629e9d`
+
+## Batch 83: isolated Python wheel installation and README example (L08.01/.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `dc269f20be7b8e16ed221fdc6129921d8b2229a0` (Windows), `20a7dcd606328f46e3692615ea2519b166f4604c` (Linux patch application), shared tree `01f317c4a1f328460fa1477d03df8d5d6ccab045`; seven case-source digests match. The controller checked the wheel digest before installing it offline into a fresh directory. An isolated Python invocation reported metadata version 0.0.9, verified import provenance, and matched the installed module bytes to that platform's wheel. Windows wheel module line endings were CRLF; normalizing them yielded the same Python source SHA-256 as Linux. The README example at candidate `ab9780cb` was verified by digest and run unchanged as its own domain with environment and site-package imports disabled. One real CreateOrder request returned the documented result, and independent SQLite queries found the order in the domain's storage and the matching successful durable receipt. The wheel metadata version does not label the frozen kernel a public release. Node, Rust, and mismatched-version startup/update are not covered.
+
+- Linux: `5591be369371cea3a3b61dff99a30ea671d72535977446a85fd98da0c40ed36b` / `02f3e00220ae3b6b0f8165054eb1e964ffcfa3360b34911e42a9796b4575d886`
+- Windows: `4a88bbdbb44b9884e16db5dfb687d12991ab5d4ebe64c04d0d38ad34ed64c522` / `6cc0d33079d65a8cc4837059f0a1639aebb660767b5f9fb4b7bc7019437dc8c2`
+
+## Batch 84: isolated Node SDK archive installation and README example (L08.01/.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `6cb9c7ce505519b4e8a6679881d0e82637b0e9fe` (Windows), `a70703ed49c3ce4ba138385d324c9f9b851b420f` (Linux patch application), shared tree `cde8fcf4274fa996852694dbcc9cc49f00bfde60`; seven case-source digests match. Both hosts installed the same candidate-source tgz (SHA-256 `79a405e29140d6f5e8dcc8ba0bb7c6fa029889a5f0fd9cb2be68c75bd9ebaad6`) in fresh local npm projects with offline mode and lifecycle scripts disabled. The probe verified version 0.0.9, actual local module resolution and byte equality with the archive. The unchanged candidate README order example ran against the real kernel: CreateOrder returned the documented result, and independent SQLite reads found exactly one business record and the successful durable audit record. Initial tree `449b7d37ded396ef2916412bc0d7144103e962a2` failed before domain startup on both hosts because npm refuses the same file as both user and global configuration; retained as INFRA_ERROR. The fixture retry separated those files, with no product changes. No registry artifact, Rust package, or mismatched-version compatibility is covered.
+
+- Linux: `0717df1d45216e460e380e9b03ef8e1c32f2cb940e6c3d32366c0aa7d810da50` / `da82a0388d298d26149e0a692fae46a322a26b8e62af5e33ee0d919c29f47abd`
+- Windows: `9e20794fcf358cf3ec1f3adfe8120d209f886315a0fb6ba4e5e1a20844168dcf` / `55a3c984974b350f4591d28e730aa4c2d30f8bb628d14387ddbca284df363f76`
+
+## Batch 85: prebound request across rolling cutover (A05.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `cc4a243590e1f1eee45561f9531f8627c41b93cd` (Windows), `53d45f8d8962e20de5b982ded2b52013be725cf1` (Linux patch application), shared tree `3ce63f515accc9c7bc269752078713c50c63c313`; seven source digests match. The existing B08 case was reused without changing its assertions. The held request reached durable Started before the update. Before candidate Ready, the new schema was rejected and a separate old-schema request succeeded. After Ready, the new handler executed and released the original request, which completed under the old schema and original message ID. Each of the three successful calls had its expected generation, a single effect, and its own durable terminal row. This maps only the prebound in-flight cutover variant: it does not establish retired endpoint revocation, duplicate attach behavior, or endpoint uniqueness.
+
+- Linux: `ea61406c922290c98d0fed7fa40c791cbbbec7942c868e8c7644b49f0597bdcb` / `63587d4e23c06f7726108eee469de9790b6c3e0833863e45861b8a1d84034c15`
+- Windows: `4d7348bac77f88457d214d474705e1869249df86e7353e120176a62102129b25` / `ffce2fa4fc1eb0b323da02f9193a025d2b82360a310573ab96f4480c142365af`
+
+## Batch 86: valid duplicate attach preserves the original worker (A05.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `e05bf3e029cac5280d6293e4f6aa507fcb2f98c3` (Windows), `1244436eab600851300d263571e28885919bd0ea` (Linux patch application), shared tree `a669e6123f922af88e8d9d569edd3ba819319208`; 8 case-source digests match. A legitimate same-name attach returned already_attached. The original PID remained the only listed worker and handled real calls before and after refusal. The duplicate candidate did not reach its instrumented entry point during the rejection or before the original detached. The exact same spec subsequently entered, registered and answered on its own once the name was free. An independent execution log and SQLite audit matched the three positive calls. This is a lifecycle observation, not a wire trace, endpoint identity comparison, or revocation test.
+
+- Linux: `1974d277f7535f27a3245687137658516790999bc68ce506aa68fde04dc6257a` / `dcab57f4d8876b7e26c7f58dd910fc017f9ca545c478973027f24a9121903ccf`
+- Windows: `decb340e74f5538b5c2aacbddb2bb7be5ec358205f9c1b1f5b90c5b949510bd6` / `a1d05f2181b141b40117b037a0564b75a501b427789cc0c918587742aa326dbf`
+
+## Batch 87: Full handler discovery response budget (B10.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `785999df9ece49d40f091792701d56e2debfed3a` (Windows), `86954dcb98f024127fd9a643bf1e64e48b57752b` (Linux patch application), shared tree `9af967827a972e54469bdf605e34dd855f01b707`; 6 case-source digests match. Four valid Python SDK domains each published a contract with one complete large example. Full business discovery admitted the two- and three-domain projections (conservative accounting 2,096,976 and 3,145,464 bytes, the latter 264 bytes below 3 MiB); no examples were truncated. The four-domain projection accounts for 4,193,952 bytes and returned handler_discovery_limit without a partial listing. The directory still listed all four routes, exact-target full discovery worked, and the selected handler answered a real call. These numbers are the candidate's conservative descriptor accounting, not measured wire lengths.
+
+- Linux: `6e25e320bbd4e89468980ccdee3a2556569c421b6d1d064b464d20e34c85fc53` / `e67baed58535c4d0c900cc403ec8bc2c1e579175c433111289fae189c2b22220`
+- Windows: `94891eb935aa1bbac91667b7a6303c5e69649780450ed0268a9649bede7cfa87` / `d19eb40e300ef38e5e0416b6a172d29b3cfb4f7c5ec6075809617f00999400df`
+
+## Batch 88: Discovery during candidate startup and old-generation draining (B10.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `21582db711db6ce937873a206d891a6435b610be` (Windows), `915075dbee91f068f3d2e0209d522a0445dc9f44` (Linux patch application), shared tree `79ff3c3008bd2d4a1dabe39bb478ddd212f12733`; 8 case-source digests match. With a registered candidate gated before Ready, the public Python SDK showed only the old active descriptor and schema. After the new handler answered, the old request was still held and durably Started; only the new active instance and schema were returned. The final active-only query returned the same new descriptor. In each phase, setting include_inactive did not reveal an implementation contract from another generation. The old request was then released and completed under its original contract. The first test tree b0448aa8547b3af78cf47f79b5f146a0074397ac recorded FAIL for the control-pipe path while the update was pending (Linux connection reset; Windows pipe unavailable; results digests Linux a06cd894b6388ffc17539ca4cc30286c28941f95499861a690b1d6f790eece80, Windows a8f339d622f7b85511a1ba902010a5bd4daccbffd35133f72ebf6d7850f17ebe). That observation is retained and is not a proven cause or a control-pipe pass. The retry uses the existing SDK discovery fixture and changes no product code.
+
+- Linux: `c888f3c50b06d2c8619a32cd411e869a961236d7878aba2488958c76a8ab9b32` / `4ca12f68040f3a9aa1603ea3aaf137662e974bb5b30b46dcefecbeae50d51d60`
+- Windows: `dd3f7edd0d49a4aec95b6e86fd89613b9001d1ce81390ef5f1e5dc2dbeab82cc` / `259346498d24fffc4c3bd07238d4015e21e70d53b9ef33595d1842cb67e399f5`
+
+## Batch 89: Unrelated domain probes during a held business handler (E07.02/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test `18488eaee1bb5fbf0d18bf4330f05a06db38176b` (Windows), `616a4863e383fc81bcd6791b2c15325cdc05f446` (Linux patch application), shared tree `c0f6f4f8b09fc7dd403bf047791617c2e5c1b78d`; 9 case-source digests match. A real request was durably Started and held by its fixture for at least 1.25 seconds. While still held, an unrelated worker remained discoverable, completed a business call, detached and reattached, and completed a new call after reattachment. Baseline and overlap probes were measured independently with a predefined 2-second envelope. The slowest overlapping probe (detach/reattach) took about 127 ms on Linux and 209 ms on Windows. File execution evidence and durable rows corroborated the peer calls; the held request completed once when released. This tests a cooperative long-running handler only, with no conclusion about synchronous blocking, CPU pressure, fault mixtures or production latency.
+
+- Linux: `051a6aaf694c75bfae2225c9aeaca26a3d7b72bf9066bd27ea150042787f879c` / `d847e2ef873b802fb800f43bce055f387003260e655d91d015b02a696d2608cf`
+- Windows: `1f5eb43e5a77897ee065c158d4a728c49727945ad650091201c21ce2e9d66508` / `1a5d3e98bd8d85e7e3ce567ba7411e3b3d2b6d7881db6d90ce92ff0064168de1`
+
+## Batch 90: Live public binding changes are rejected without disturbing the old generation (K02.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test c7adf6848ac49531a5b68a38e1980fddf4103f3a (Windows), 73d490f8fe04af9c4f4e9b1a73b10569fbe1ac19 (Linux patch application), shared tree 048d62ff54a5a294d07ad529a8e0f2d100aa705f; 7 case-source digests match. Adding, removing, and changing a live public address each returned update_failed with the explicit binding-migration cause. The existing PID, instance and topology stayed the same; fresh and previously connected clients still exchanged exact bytes on both original ports, retaining the original socket identities for held streams. The proposed unused port refused a real connection before and after the changes. A positive rolling update with identical bindings subsequently switched new connections to the new PID and instance while existing streams still spoke to the old generation. Only live rolling add, remove and address change on IPv4 loopback. The legal unchanged-bindings control started a new generation. Does not cover invalid syntax, duplicate names, public-port conflicts or host binding migrations.
+
+- Linux: `49a9b1d75ba93f29e15e3e926fe8c3659c6a5de1bd5776b074cb6dd6d5913629` / `97de525546fafdd15f16ed19420b99861d6433732a592dc96a62d9c1fc328ba4`
+- Windows: `65b1baa8de4df76ff215e6aef69cf9cf07f2e5a9ac8c12b1834c7aa15a99dd95` / `75fe055a5b7fe79495ea30f1e2e15e0ef0ebc0fb9233dc59f0746da9a417ad80`
+
+## Batch 91: Configured public endpoints are distinct from diagnostic backends (K02.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test d072c82a5f8f23370eb2b977993353eae1247259 (Windows), a9a090775df490f612635cb5cbd109e41fbf0f0c (Linux patch application), shared tree bf458c87bc23c4d7be4f62235b9b127642e16476; 6 case-source digests match. Two domains each expose two IPv4 loopback bindings. The saved configuration matches both the declared public addresses and the active managed service addresses exactly. None of the internal backend addresses appears in those service address fields. Independent real TCP probes confirm 16 public and 16 direct loopback backend connections, with distinct endpoint roles, correct backend identity, and exact binary echo. The internal address is present as diagnostic metadata and locally connectable on loopback. This distinguishes configured service and backend socket roles; it does not show access control or network reachability beyond loopback.
+
+The initial test tree 4bbe2c982fadad5abedfd5fab6bd8b58ea5bf970 inspected the listener list immediately upon observing the Active process and failed its two-listener assertion on both platforms. The retry restores the existing wait for port publication before asserting both bindings; no product code changed. Initial result digests (Linux / Windows): 7c64e63d6bd6a07715aff847911efde7a4b84423079ec5adee7fbc51dc630fb1 / ee4984623408426e592d4adf4f71771e29f7244cb26cb35902151cef4d10a018.
+
+- Linux: `d3504faa2691b2a58a93c5cf02b2dfa1cf55eb3161f8d657d5d9c0d6c2129352` / `d69fd3d9a19fae5fe26c53d85ac5ab4ec85356701d3cc8b1d2b49c1de7448fdb`
+- Windows: `c318b352b5fcf75fe915154d2e4762bdf4443cba517733307713171b9beec003` / `16aa7599896dd786d5c46ac3faad7b2a4cf34a6ff88d2431854a6ca545869d87`
+
+## Batch 92: Invalid attach configurations preserve the original TCP service (K02.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 3348e0ff2ca6920d535fe2fd29355415ce0ba9fc (Windows), ce0a3c1062592f6495e8fd84f900ea1718023012 (Linux patch application), shared tree bb7dcdc980b762f75da84ed98899268675f5f7c7; 7 case-source digests match. A second domain's otherwise valid spec was varied once per request. Duplicate binding name, zero port and invalid IPv4 address returned the expected invalid_spec and validation/deserialization cause, with no challenger in the live domain list. The original domain's process and published port topology remained unchanged; each negative request was followed by successful exact binary TCP echo on both original service addresses. The same challenger's corrected spec subsequently attached and both domains' addresses and binary traffic were verified. Only duplicate names on distinct addresses, a zero public port, and one invalid IPv4 address at attach. Public address collisions and unrelated validation paths are not covered by this run.
+
+- Linux: `7b93b177258c137067b487ecdb6adb9f98d36121d6a966b7fbac685ec1ea7ad8` / `3913bfdff9486679e241c08ed1ff292b7f2735b6918b1ad95d6be18f2591eb5a`
+- Windows: `34a66946f556f0e7a88d4afcc9ca6f548dac67043872135f392444d730e3bb2d` / `6418c7bc799cd3f19395f639f8eb76382871cd42abbcecdccc10abb8fb0a3a14`
+
+## Batch 93: Competing managed listener is rejected while the original still exchanges bytes (K02.01)
+
+Native Linux x64 and Windows x64 PASS for the binding rejection criterion on the frozen candidate. Test f4628fc2433946bb7e6f7c397f250cf8f337e0d6 (Windows), a59bf2a03486d9faba8bb212f456bccf84ed4e1a (Linux patch application), shared tree 60dc5e46d0625fee7f956bc96a0b060f3972dfe7; 7 case-source digests match. The challenger requested the other lab domain's exact active IPv4 loopback address as its first managed binding. Attach returned spawn_failed; the newly appended local log independently recorded address-in-use (Linux 98, Windows 10048). The challenger remained faulted with no PID. The original process and topology were unchanged and both original public listeners echoed exact application bytes before and after the collision. Changing the challenger to its two unoccupied configured addresses let the same domain start and serve real TCP traffic. An exact IPv4 loopback address clash on the first candidate binding, not an overlap with a wildcard, IPv6, a partial multi-bind failure, or a test of automatically removing failed specs. The rejected domain is observable as faulted with no child PID.
+
+The initial test tree c881744f7f744a395374ae214064d60af376fc4d failed on both platforms because it additionally required the rejected domain to be absent. That observation is retained: the domain is visible as faulted and the test does not claim absence. The retry checked the defined rejection/no-running-candidate criterion and the original application traffic; no product code changed. Initial result digests (Linux / Windows): 1a052939f143bf0f5c9a8b29381917f6f1cfd1c86c853d82f42f1eddaf827c6c / ad09a89b5fa637aa806a74f96c8658d9939c65e75ee36963616ef0beb94dc924.
+
+- Linux: `fc29aaa0c12b49b731809c64e708effcb3cdc9a05f5c260d2578f489586d668e` / `f128e5efcdf7d523c9c15cf44e8492b6c2afe4e9324349d35bf198f44cf8d2f0`
+- Windows: `057ebb78afef1f67f2c84c8945b71c5409e0f74da62b9b6e873679a00e019bcb` / `ba63d018e0518412f3d309a6a6ac38ba5619072420c8ddaa66384caa22d1a73c`
+
+## Batch 94: Configured managed topology is not proof of a healthy TCP response (K05.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f5c93245b8f987f0dcd5bfac28627ceed3cccae6 (Windows), c04e980c3a7711f5c2a0f5244da8ed5b81cd4547 (Linux patch application), shared tree 146a14987bbeb988bd7e15dea6486023d2018ca2; 6 case-source digests match. Both original managed listeners returned correct binary bytes before gating. The first listener accepted an exact test request, and the fixture recorded receipt but withheld its response. The observer's active instance, PID and configured target stayed unchanged; a fresh request on the second listener succeeded while the held first socket timed out after 250 ms without receiving a byte. When explicitly released, the held connection returned exact bytes and a new first-listener probe succeeded. One deliberately gated application response while the process and the second listener remain healthy. Not a relay failure, whole-process hang, monitoring SLA, or proof that the configured topology detects unhealthy application responses.
+
+- Linux: `41d35a7cb6c6c5b58e845a31f983d5a8b9665c5352d642803c24e801171a137f` / `8ee46a64a8090d9d1726084db79641a36f856297854c42389240c36de824dfbe`
+- Windows: `a42aff46319ace7e8962bf4ff78c7e0c38ec8cd924a0d7f3d52209758e2e6934` / `7ba977c026ba1640b44d9b608853610aef5f4769eea5f7b872c9ba7a305d6798`
+
+## Batch 95: Owned relay exit preserves backend identity and restores service for new connections (K05.01/.02/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f661cdef5ce4f85f7ce8fc21b32d8679407b155d (Windows), 58cdd22cba95361f78327c69345c32e7fa333cfa (Linux patch application), shared tree 27fde7adc8674edc201c73d6050543f780101512; 7 case-source digests match. The terminated relay was a validated direct child of the running test kernel, matched to the exact executable and loopback address, and signaled through a native process handle (Linux pidfd/SIGKILL, Windows TerminateProcess). Independent process observation confirmed a different relay PID for the affected address and the same relay for the other address. The original backend's PID, instance and mapping remained unchanged. The established socket disconnected (Linux eof, Windows reset); a fresh connection then exchanged exact application bytes with the original backend inside the predeclared 8-second envelope (Linux 70.6 ms, Windows 102.4 ms, single observed samples). The other listener passed its fresh control. One deliberately terminated owned IPv4 relay with a healthy original backend. No multi-relay fault, retry-budget exhaustion, OS-network disturbance, reconnection of the old application session, or production availability SLA is established.
+
+- Linux: `501c3bc32e8f38ed2f12f510212499c33d7d9fe9ed51bb81480e4371e5ce66cb` / `33bca39d766ad1f2ed2a50f5c0709e428b4378d9a487acdd14bf826c1fa2a7db`
+- Windows: `725f03a22cb296e315ae803d047eb60ff15617ddf6f384ff24352fd30886cc3c` / `97b58e7432c1481e6eff0022667942defdac793073b74ec1638ce27a8965a7f4`
+
+## Batch 96: Explicit CLI instance selection and isolation (K10.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 28902f51f4356e0834b50e9d32749f9de9cca20a (Windows), b547352f128d17709cfbfe0a596215941450d09f (Linux patch application), shared tree cd05b05ff982916947930e757aa323f96b585b52; seven case-source digests match. Two running instances expose the same handler with distinct generation markers. The database and boot-config selectors direct the same valid envelope only to their respective instance, before and after checking three rejected selections. An unserved ledger path fails connection, malformed JSON fails configuration parsing, and a fresh unused control name fails connection while both real control endpoints answer. Execution logs and independent SQLite ledgers stay unchanged after each rejection and record exactly two completed calls per instance with four distinct IDs overall. No control mutation, access-scope failure, or concurrent update.
+
+- Linux: `6a2d69866480d0b8ff9914a98383df99ef6a232f3cdd0d47e6d85cf9f7476188` / `182f2270a54c68d125ec719f4143101afc70a1b1878c2a938eb65362a8d3f7cf`
+- Windows: `e1c5c7a9f5140fad54eb7b10c93959c4d76711d574d73e18ec868e1638b06572` / `ed5698a27310cc75edf1525c0779076cdfc0f4ae34035e18eac879f58b604134`
+
+## Batch 97: Business lookup during a rolling update (K10.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate, reusing the previously implemented rolling generation test rather than adding another module. Test 938d0036f2e4308a73c290ce26776eaeec9a1fbb (Windows), 26cf75a61e49f6b30688969d5b57ad44322f2089 (Linux patch application), shared tree f3aefad8b4ecf32600a27cba32c350a901e53a07; eight case-source digests match. With the new candidate blocked before Ready, the old business handler answers under its old contract and the new contract is rejected. Once the new generation becomes active, a new call completes under its new contract while the pre-bound old call remains Started, eventually completing under the old contract after release. Public SDK discovery agrees with the active business generation and the audit and side-effect evidence independently tie the three executions to their generation. Control-state lookup while updating is not covered.
+
+- Linux: `880a74aa59ac4c886c3a67d689985cf2b525495c9f133a39e99679126a319f0b` / `fae98af7a23fb881dfc04509f666a5474d950b42aeed194fd6d08ccab434192c`
+- Windows: `e0754c139bb854ae1240dd779bff33f298183eec435408bdc8d6e10824cf4b20` / `14322d490b423901d7290b7e922841661e8c89b2bbd2861e85bb700cb03e44c8`
+
+## Batch 98: Owner-local replacement of a shared virtual filename (G04.03/.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 0b13eb66538db28bf2a81ac3d25e930495bb6fbc (Windows), d2a5c576456fda28fc7a3bae3da3765b343b406f (Linux patch application), shared tree e7a4e2c9f6d8be16a9bf5f2d52cf8ae00b6c5cca; five case-source digests match. The reused G08 case starts two owners with distinct bytes at the same name. Only the sender overwrites its file, twice. After each close, current sender bytes yield the expected version-specific SHA-256; the receiver bytes, owner, virtual name and size remain unchanged. Each owner independently gets its metadata and lists exactly one current entry at that name; the nested cross-domain reference also resolves to the current sender file and leaves the receiver's local resolution unchanged. Sequential owner-local writes to one ordinary virtual filename. Not path normalization, API authorization, concurrent overwrite, or crash consistency.
+
+- Linux: `056036fe0a2130af99d676fc85ed4877a59a8241f133ffe102d820c016c53e8f` / `eb40dfe377dadf7a124fa85617b83b0499410d23a1bd9e4263f7182ebbd0cc73`
+- Windows: `b2d37b4335aed70477db77a35c11d4d5b0840b32d4254b4428fd5a52563649a9` / `9d2bbc1c3eb1746ff325c9cdfa48f094705d19810f91269ba6facc1c80f0b489`
+
+## Batch 99: Public SDK object operations on a documented peer owner (G03.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test fddafc261b313cc81e5c3247c913ed3ca3720b9d (Windows), 89d364cac5d01793de09cb71f9c0cfc68e9f5a2e (Linux patch application), shared tree 4cd37498583917ac5767496fc9e18a75d6f86115; five case-source digests match. The receiving domain uses public SDK get/list with an explicit peer owner and sees the expected owner, name, and size. An independent inspection of the lab owner's object directory confirms the expected bytes before deletion and no physical object after the peer call returns deleted=true. Subsequent peer get returns object_not_found, peer list is empty, and repeat delete reports no deletion. The receiving domain's own object at the same virtual name still has its original hash, owner, and index entry. Only the documented SDK get, list and delete naming a known peer owner in an isolated fixture. No admission-boundary, nonowner writes, restart, or concurrent deletion.
+
+- Linux: `8ae4dabcf3eb6be5a8d154f87d2fc67a7c62eb5af166c58461cf10eebccd0452` / `78b6a71ddbfa341ba1b383870c2102f0b8148f6ca2b66fff6783bc5907737d0e`
+- Windows: `99bc9094a77cbefea0012751ba5ef8610f7b7ae9847a6eeef4b02630aab89f4b` / `69affe2741d3896b7365f6793dcc1ef148a3839f8b89c2a38d222039d28a3867`
+
+## Batch 100: Ordinary virtual file names map to unique flat objects (G04.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 33b0a4ace141142fc8f20a3efbd5acd9afb79a2b (Windows), 93daab6c9364637b8958e75c749c8a56aa3d7685 (Linux patch application), shared tree 3374e8aedef63c9ea84941a3b3513d8b80e041e6; seven case-source digests match. A plain, nested, and nested Unicode filename each preserve the submitted virtual name, owner, size, and expected readback digest. The SDK list and get agree with the independent read-only SQLite index and three distinct flat files containing the exact expected bytes. Only three simple literal names, including one Unicode component. No normalization equivalence, malformed path, or general Unicode/punctuation acceptance claim.
+
+- Linux: `419acb081211624dc8520883aedcfe15c8c56d61c01c1ec0022075624d82a6e5` / `103ba58521b916b3641636a5769191df17bf26e0e4f4677f8a71dbba856fc5a4`
+- Windows: `f27a81a5d9e73d47612cca0834676792be7f250dc5c05075bb207eaff335ad49` / `6b2f34177dab460af89edc5dba36b98a2a63f7acc7b3256555ce7b14801dfe63`
+
+## Batch 101: Missing physical C4 file retains its index entry (G06.02/.03/.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test bc3336a9a3a7fb829113123f3113c435f14d4b82 (Windows), 168f18be88597e5ba9957e84818c0aacbc6778a9 (Linux patch application), shared tree 2077836734230c761bc88434d622aef07c664587; seven case-source digests match. One independently checked flat lab file is temporarily moved outside the lab object directory. The public SDK get fails with object_file_missing, the list still shows the virtual name, and the read-only index retains all three entries with their original identities. The two neighboring files are still readable with exact contents, and the directory has no unexpected artifacts. The test restores the original file, after which the SDK get and read return the original data and all indexed files reconcile. Single isolated physical-file absence and manual restoration of the original bytes. No automatic recovery, process restart, full volume, permissions, or other filesystem failure injection.
+
+- Linux: `b1b831a91ae123faa55f5e76526bb7447255218f7e37c1e1ca454b3edf8ec0db` / `8a3ca57ee19c2682ff739f7db48483b5fc3b8d77c68a2acbf3309f48efb5252e`
+- Windows: `924ae16302c6598750942bb6ea992eeab71e0c6904b3f2784c92c703a64fe648` / `d105f0fdac2c7324b78bfda457ccf857733be35c3443023917562434c54c4e2c`
+
+## Batch 102: Domain detach and reattach preserves C4 objects (G07.01/.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 44b0dff72737a29167846a43de18f399eb82bf8b (Windows), 5fbba8bae3341f52ca6c043216a4131250f45c35 (Linux patch application), shared tree 7d19ae9feee8a2988267fec262f93e41c734b4c9; seven case-source digests match. The original process exited, the domain and its routes disappeared, and a call while detached was rejected. The three flat files retained their exact bytes and original SQLite index rows. After attaching the same specification, a fresh domain process listed and read all three original objects through the public Python SDK without writing them again. A single explicit detach and attach of the same domain specification while the kernel remains up, on the same lab volume. No kernel restart, history cleanup, or long retention interval.
+
+- Linux: `8776e84528c76589f62817cf2ea1c55b3dcd9643737c49b1205b2379e0136399` / `55b3f664cf384cbaf28446b6ba33887031991363f0a2a88d3b642b0b87f97d2f`
+- Windows: `c88da1588e5b040feb905ddce04e6b849237a20de29bb5af4a75a6947808f2d9` / `ce8b26f594e3fb2b8c521710361e84ad9c09ff7f97ad2b30ece754195802ca4c`
+
+## Batch 103: C4 objects survive replacement of the kernel process (G07.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test b852cdad4002952258a0f868cd0d06462ee8de6c (Windows), 41ad5c51a21b87d4fdbdba19e4d8217058b9ae2b (Linux patch application), shared tree 497146ad7fa47ef2c7431b3af7a17c92ce1b480d; twelve case-source digests match. After all three writes were acknowledged and the domain explicitly detached, the owned lab kernel was force-terminated (Linux SIGKILL, Windows TerminateProcess). A new kernel booted with no domains, using the same database and object root. Before and after the restart, direct file readback and SQLite snapshots agreed; after reattach, public Python SDK get and list returned the original three names and bytes without another write. The domain is explicitly detached before the kernel is force-terminated; the same lab paths and volume are reused. Not a graceful shutdown, crash during write or with an attached domain, power interruption, history cleanup, or time-based retention test.
+
+- Linux: `fbb50d2748a3ac59abc71844b5577c2baa1a4c1affaf8fa2fb0d16630e03e500` / `9fb895275872a535c1704d807899cb9d9ebd38801d277372449a4760fcb72ea5`
+- Windows: `7705abd17d166912a0c2577c73951545eb2bac5e59666d386b6e1f361b05cb58` / `0ed417a7951a2c4ea5d388ead3d5e15b0da1dd6de0dd667b82bb42d7310bde02`
+
+## Batch 104: Flushed but unclosed staging stays unpublished after domain exit (G05.02/.04)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test f35e2c1c5a996e7991cea4b5de15608c6e159f34 (Windows), ad47267fffd97460496b3120a5f67651a11e48f6 (Linux patch application), shared tree c4ef5e9769d85bc9db5d613ae6ce0619165483c1; seven source digests match. A public Python VFS writer flushed 2,816 bytes and held its handle open. An independent file read confirmed the exact staging bytes before the fixture exited without running writer finalizers. A separate, continuously live domain saw object_not_found and listed only the closed positive control before and after exit. The same SQLite row and same flat positive-control file remained; the unclosed bytes stayed solely in staging. First attempts on both hosts were retained as infrastructure/fixture errors: the test incorrectly indexed the controller's tuple. The native retest used the ordinary response validator. One Python fixture self-exits without closing the staged file. The observed staging remainder is not public; no claim about delayed cleanup, write failure, index commit cutpoints, or kernel/power loss.
+
+- Linux: `31975541a5c8e5e985b2e18a93f63e3626ee0a0652b664f30822bf029c2658a5` / `f8a83bc3190fe99659e31d624a963112ff3cd8168787673d000955f6c0d02867`
+- Windows: `46ddf00f829ee139e5d96a2c3f038bfc763c9b20ac269fd6416513dd685d4526` / `63197e9585abca368cc6d8cec3e1ef4aef10473f6982c504e3153c5225a0ec28`
+
+## Batch 105: A durably started business call survives native CLI exit (K09.01/.03)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test e1c705b417097a4d1c324bfc306e217ca129b91a (Windows), e561fff074a59a70e163dfa7aee674d665270ffa (Linux patch application), shared tree b9af15e4279ca93a7fa43a493b5edbdb980bddfb; eight source digests match. After independently witnessing handler entry, a Durable Started ledger row, and a retained outbox before side effect, the controller ends only its own blocked CLI process. The target remains registered and the ledger is unchanged while gated. After release, the original message has one recorded business effect and exactly one authoritative Completed audit row, with no live/outbox residual. A fresh authorized CLI call to the same target returns the contract payload under a distinct message ID and produces its own effect. Native CLI only. The business request is already durably Started and the target is held before its effect; only the lab CLI process is ended. No HTTP, other delivery policy, authentication or malformed envelope, pre-acceptance loss, or kernel/domain restart.
+
+- Linux: `bf3967e4e718b8e085fbb5c99b009cf28d03ed42de5dbc1b73a2ef6ee02519dd` / `800e61d786886ef1d6a66c3ed66b46866c8b279cc6b8807e85ecff99bfd7ff9c`
+- Windows: `df4789c69973adc6a4dfccfdac7cb397430e275d6a3b276fe8ce5dd5f496c2fb` / `1719c9e1370545a4ff3c3227d8571f4c773a932c751307b1e2982d0d8b999cd2`
+
+## Batch 106: Python SDK sender and receiver agree on terminal delivery (L01.01/.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test a52bf87ea824a2f842710495b68acf3fc67ff690 (Windows), e5654895655519e32d3c89d4afccd6d1afb479bd (Linux patch application), shared tree 29414cae8235be460a44443234e8010bed9e0dba; six source digests match. The existing C01 case also witnesses L01: one Python SDK sender routes to one Python SDK handler under each of the three policies. The six routed cases correlate the sent, received, started and terminal receipts against the sender result and independent target entry/effect records. Each policy has a correct success payload and a distinct deliberate handler failure payload; only Durable leaves business audit. Three missing-target controls execute no handler and are not counted as handler failures. No fanout, other SDK languages, cross-language equivalence or claim about other releases.
+
+- Linux: `5a1859fd34af1eb9c892f853d0e0a56ef104ba22de2185a5f4cf9ae368043ad9` / `1d8c2a95f1215d733dd10cd5ff7794f3d3463c3e13d365141652716b183d53b9`
+- Windows: `27484b01c97ef02ed1b23ae88510a0f58a15e6c706c48a50252e981215100e97` / `f324d3594b89cbcb510c6614243009b1d36e8667467c874887a2e5478c710f64`
+
+## Batch 107: Native CLI and Python SDK agree on contract rejections (K09.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test 5fbde24ba325b99d6b15312ec1b5b02b2c5bd6a0 (Windows), a44a397ba5c33ff20efcb48982a94eac43f52fba (Linux patch application), shared tree 5d5b91835be1c443c779ebb8f73f2040fa39b423; nine source digests match. Direct CLI and Python SDK produced identical terminal statuses and structured details for unknown target, unregistered type, invalid input and invalid handler output. Independent provider records showed zero entries for pre-dispatch rejections, one entry per adapter for invalid output, and one per adapter for the valid positive control. Distinct request IDs tied admitted calls to matching audit rows, and the independent effect log remained empty. The first run on both hosts reached the valid control but failed its fixture oracle, which expected only the nested scalar where the provider intentionally records the whole input object. Those attempts are retained; no product change was needed. The external adapter under test is CLI; Python SDK is the comparison path, not a claim about HTTP or another deployment profile. No authentication behavior or effect-then-invalid-result is asserted.
+
+- Linux: `a28b6416963339f5845d857d46873f6d9a7436d5e1b479cf319a19bc45aa35ac` / `f2b5b4afea7a86761e32eaf949a39a329ad648764d4656539b70ae22d79ddf9c`
+- Windows: `635b80cf86b86601ca34a0e6b453aa3ee92f4bb78f8b49574489cad4323bcdff` / `1ce0a109dd3d1983c77d2ae4f4684aeb615ce516a2f58de3df527ecf130c7f74`
+
+## Batch 108: Native Python/Node SDK route and return correlation (L01.01)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Windows test c9c68dd04dcf569dcb4f961c1fb6719db97c8f09; Linux patch application 99ca2aed4fd085b83ca9cb7268e6516417f9e982; shared tree e1bcef50a14552e32764ae19d68f2843b01f8264 and nine identical source digests. Python-to-Python and Node-to-Node serve as controls alongside Python-to-Node and Node-to-Python. Each pair used one successful single-target Durable call on each host. Sent ID, terminal receipt and independent receiver entry/effect records match, no other receiver executes, and each message has one matching completed audit with neither live nor outbox residue. Null, false, zero, and nested Unicode survive the round trip. The frozen Node entry digest is identical on both hosts (Node v22.22.1 Linux and v24.13.0 Windows). This is four of nine pairs; Rust pairs, fanout, failure equivalence, non-Durable and broad semantic normalization are not claimed.
+
+- Linux: `ae28f65a7deaf369ffc60e2bb8ecf8e7c0188649c19689261b0124d41ff06da1` / `f92933ff16f23643aa5a05848c25c6f50949eb26f225cc2f03d28ec5de3a83f4`
+- Windows: `2e12c128e3db2d56ea11160996b55a4bdbc72d45c14bb52d6a69a4672968654e` / `e6154badb16f59c0b04ef9ffa3ae1d588ec9d2fb0e3ed510116c1a954d58f08a`
+
+## Batch 109: Five native routes involving the Rust SDK (L01.01)
+
+Native Linux x64 and Windows x64 PASS. Tested commit 67fec934568ac2f13f2856013af4b1dae5fa01af (Windows), b29027591b9fb5cf79cd94cadc47e1c2b988cb37 (Linux), shared tree 3c84b91ee09bb55e348caf79ef85832acfbd443e; 11 source digests match for the Rust case and nine for the Python/Node regression case. Python-to-Rust, Node-to-Rust, Rust-to-Python, Rust-to-Node and Rust-to-Rust each passed one successful single-target Durable request per host. The caller's ID, returned payload, terminal audit, and exactly one entry and one effect at the intended receiver agree, with no live or outbox residue. Four Python/Node pairs reran cleanly against the shared oracle, so all nine pairings now have positive evidence. This is not a witness for fanout, failure, other policies or normalization across all wire semantics.
+
+The Rust peers are lab binaries, not distribution artifacts. Both used SDK Git tree `dc07d5de4cafe1671b40d2c8f0573eaa63672ca9` from the frozen candidate and the same standalone offline-resolved dependency lock SHA-256 `03423590e5e95154adf7dc917c89f51ec685bebbf9a7480864375579cf3ccdfe`, seeded by candidate dependency pins. Native peer SHA-256: Linux `551741c80dec080d040f2a82ad11da951b7e98a618e29fab6b114d3be3ddd0ca`, Windows `f9e6ac7105e6927c6e99579027f001780636b7ff8230a91f30e8231199628109`.
+
+- Linux: `78a9d305ba3371f66c5fa198b8c4d33db7baaef0fb543d25d44012fc224a28a1` / `f76c3298506d29846a1b1243847145f35ff2efe48201ee9a14f56b0aa2392940`
+- Windows: `41d1ac8760cd2cf72de4630624620e9177831a3784899f15c8a8608bdadaec91` / `56c4ea4031292a45bb6c3a7dbcc716075f47ee31993b43aca908cd9b5ae506dc`
+
+## Batch 110: Mixed two-target SDK fan-out for three policies (L01.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Tested commit 76f1954e0801fa6a06c9882d90d28c4be143b748 on Windows and 8f9aa554fc4942bff74046ed20376dbb36cb47bd on Linux, shared tree adf4fe7b8ff5f719eafdafbeceaf1c9ead835aae, eight identical source digests. For each Durable, Volatile and Ephemeral fan-out, one Python SDK send uses two active compatible targets. The two child IDs differ but share a logical ID and sequence. Each separately traverses sent/received/started to its own result: one succeeds and produces the business effect, the other returns a handled rejection and produces no effect. Each handler enters once per policy. The two Durable children each retain matching audit; Volatile and Ephemeral do not. No child has remaining live/outbox state. This is not evidence of all-or-nothing behavior, absent/duplicate targets, scale, or other SDKs.
+
+- Linux: `0d8bd39ca78ca292af0ebee090c626ac650c5da9ae3ca1181a19e494599ee7ed` / `9412ced1926d322d043afec400ca157bd2d243a95c06e3607f244b9ef98b3cb0`
+- Windows: `0fbe2a62169c32e93b60a37403f118156b65ec00f2c89e37b2aadeca1c202a9c` / `db9706e52a8d82cf1dac064d36349a23ac368f672ee2da9f2373fb2016744a8a`
+
+## Batch 111: Live control discovery under a real main-DB writer lock (E08.01, E08.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Test dee08e19a2978c15e8e45160659c4f6e751d6271 (Windows), ef51648e6acc71360378721849d9f12a4eeff2ac (Linux), tree 3e5d38702c799e5e07ae06879b1a37485fa88a7c; seven identical case source digests. An independent SQLite connection holds BEGIN IMMEDIATE on the isolated main database for about three seconds. A second writer gets SQLITE_BUSY both before and after handler discovery, proving discovery returned before rollback and not after the competing lock was released. The same registered handler is visible throughout; after release another writer can acquire the lock, and a new Durable business call executes and leaves one completed audit. The Durable before/after calls do not prove any business route ran under the lock. No paged scanner, log import, overlapping drivers, queued drain or business latency guarantee was tested.
+
+- Linux: `3c9cb732ce30d277400364ebeeb2cde29e84db39d9facc74be94a1ff15ab0ac1` / `9cb761c9f48eac5c65c69476577e03b8663360a4dfefc962014922cbaeff6e90`
+- Windows: `a56d3040ee2b67cbb7d7f4d7dc330b75fcb4b890d2bff70ee3d8b048b2114f8e` / `084392ad16bb975d9a6ed7eda75fd92334b8cbc7938a3dcfc690bd6aca22460d`
+
+## Batch 112: Unrelated SDK queries during active cursor scanning (E08.01, E08.03)
+
+Native Linux x64 and Windows x64 PASS. Windows test 151ee4d4dafdc4e68697fed4d36965b2aa4faeab, Linux patch application c7264c4906e5bbd6d9c4f2fdfe51311ddbf187fa, shared tree 8037b31fef400411b2a6de00487743f78f69d4a7 and seven identical source digests. An isolated SDK storage domain scanned 12,288 independently enumerated rows in 32 cursor pages; no skipped or duplicated IDs. An unrelated domain completed all eight correctly scoped queries before the last page started. Each query's monotonic call interval overlapped an actual intermediate page call, rather than only a pause between pages. The oracle proves the unrelated query can complete while the cursor workload is still running, not that internal SQL statements executed simultaneously. No main-write lock, log import, same-source serialization, or latency guarantee is claimed.
+
+- Linux: `346e9a2a4e56d72723c8865af1cb02a27516b10ba1fc89ad69723dba4019f256` / `0b7ff3717e5e3191968502ca49551cd4a89df93b026d52b09b126ac6c1ae7524`
+- Windows: `3938e2a4e5a3e761005df07a7ee55f203d08593362e7b925e7417bedf384ce77` / `a628db0bd28173c1e889640d6651b4c3e878bb7ff06c663b80964c94d808baab`
+
+## Batch 113: Exact audit lookup and restart at 100,000 rows (D12.01, D12.02)
+
+Native Linux x64 and Windows x64 PASS on the frozen candidate. Windows test 386da63f8b2e3b53a5f36d239c8e52c8f5dc05dd, Linux patch application 6d065c58e7c1d04d94e9eefed9e81cec563f9a08, shared tree b47b782c39cf39b7e150073efb2f9a39dfd6b65d, eight identical case source digests. The 100,000-row audit baseline contains 99,999 synthetic historical records and one real completed SDK-domain request under that history load. Independent read-only SQLite checks agree before and after native forced exit plus restart (SIGKILL on Linux, TerminateProcess on Windows): first/mid/last fixture messages and the real message retain exact IDs, status and raw stored payload, while logical ID lookups recover exact child sets. The whole seeded history matches the independently generated digest `496150bb8dc6d6c6dacf42730a95cc0335a09c6d57fc5fa3b9ab5d6cff29eff5` on both hosts. A new business call executes once after restart, adds exactly one audit row, and does not alter the audited original result. This is about retained history, not 100,000 actual executions, a public query endpoint, a commit-boundary crash, startup memory or the million-row tier.
+
+- Linux: `6884d3d503989292b1bda056063727c99a04784df87b1a37234498618500da74` / `deb8fc5b994258cb11a6174161c9f38a73df3534637b837371a9105a0d67903b`
+- Windows: `4c7dcd074b82cc287f4eea65d0942d4663656d02f2b42f8a0883e2c97c2e2ad3` / `b294b583d0bdc27c88e9e4b95a7154165235dad7d0e28a78bb87f3923b844761`
+
+## Batch 114: Million-row Linux audit with same-source Windows minimum-tier check (D12.01, D12.02)
+
+Native Linux x64 PASS at 1,000,000 audit rows and Windows x64 PASS at 100,000, the required Windows minimum. Windows test a66d879f5e103f610b3507c3fb29333ba519560a, Linux patch application c957863c87f6804757afbc4a75ecfda83cef3b0b, shared tree ba88dc5961fc696736f118dcdf048330b41557be, eight identical case source digests. Each DB has one real completed request and the remainder is synthetic history; the case streams the entire fixture into its digest rather than retaining all rows in memory. The row count, first/mid/last and real message IDs, exact child sets for each logical ID, terminal status and stored payloads match before and after forced exit and restart. A fresh request executes once and adds exactly one audit row. Seeded-history SHA-256: Linux 65fb478fbb1b4d1c89b2c82d5c3364929195745dc6fbd5988b95d1f9178a0cda, Windows 496150bb8dc6d6c6dacf42730a95cc0335a09c6d57fc5fa3b9ab5d6cff29eff5. This is not a public audit endpoint, execution throughput, a commit-boundary crash, or validation of D12.03 startup memory; the lab runner's resource cap is not a kernel RSS threshold.
+
+- Linux: 497391de780083a258962412cf814ddbfa0dd90c7a65e46994e4f56e6026d951 / 7614af8a9d302b60a4df32569bd0c5d59b03923f9fc4b4f3ab85ae6b83f709f5
+- Windows: e53020b27f80a72120cd61b751032c92b65fe652e490482166d4784b95ca9fa0 / 0276aa4959b4e98057ace9100b7cf881362b4d531112073436809ba072841620
+
+## Batch 115: Unrelated Volatile business route while a main writer holds SQLite (E08.02)
+
+Native Linux x64 and Windows x64 PASS. Windows test 812a82ab7e466597a93d677f9ed16ee95f3e3496, Linux patch application ea48dc126a4fb2417b4181a8d132b7b1efb1c080, shared tree 534440922ba72a23e7a6eb2bb67d9a13e3c247b7, nine matching case-source digests. An independent SQLite connection holds BEGIN IMMEDIATE in the isolated lab. A separate writer gets SQLITE_BUSY immediately before and after the gated Volatile SDK request. The during-lock request begins and reaches its matching successful terminal receipt entirely before rollback, with one separately logged target entry and effect. Distinct baseline and after-release requests each succeed once. None of the three IDs appears in the durable business audit, live rows or outbox. The test verifies a nonpersistent business route, not large lock duration, a Durable route during lock, log import, overlap of multiple workload drivers, or a queue-drain or latency guarantee. The original two native INFRA_ERROR records are retained: the first source fixture registered no handler, so neither run reached the baseline checkpoint. Only the test fixture was corrected.
+
+- Linux: 7e3ed1b126a44de449df54bebe84acf8b90edf8a837f24ee251ef3cede2e2300 / 300f4dafaae466c2c0f086361ff9a249d0058da925813f457035741d151cf5f8
+- Windows: 6b60b0c172d3d4ecae86c322150ef7f8b45333b5a9272ea370e291c29a2feee2 / 636df8fc60852005c5287c11e59b75db292034bc9d38bdf9044015aa1dc8fc86
+
+## Batch 116: Committed checkpoints during live log import (E08.01)
+
+Native Linux x64 and Windows x64 PASS. Windows test 010e0a0d67494c8093f2d0d4dec0f7a586d4de95, Linux patch application 74e97ad3e6a071ad2c7f788ca492a87a097ed6c7, shared tree 1ee9360c8397061f5e94cf29150d8269e040cb9f, 7 identical case-source digests. A setup writer delays import until all 12,500 real SDK log records are verified in the spool and none appear in main history. After releasing it, an independent reader observes 62 Linux and 61 Windows strictly intermediate committed cursor positions in the accepted range. The cursor then reaches its known watermark; the accepted range leaves the spool and all 12,500 ordered history tuples match exactly on each platform. Only log_import as a single workload driver. The independent SQLite reader observes committed cursor checkpoints before the accepted range finishes draining. Does not establish overlapping workload drivers, observer service during import, fault recovery, or a latency guarantee.
+
+- Linux: f4aa52b396e815fe15b9d410d6cc7af2d5c144b8f58e4afef142720f2a6d97be / a5c5dee4b53ff30b99cd91cb9024662ec84a74808fa4dfb9aaf7619a8aabb459
+- Windows: a92e352093d15132c23773ef5991063eede45f41991db6616dc905ab48b07525 / a6b48da99140a5d97d32d6f3244404f10dc0ef410dacfe78d7bfdb2eeecd771f
+
+## Batch 117: Real SQLite writer contention at CLI Durable admission (D10.01, D10.03, D10.04)
+
+Native Linux x64 and Windows x64 PASS. Windows b9400ff512446f448af8780a7aee14342d76667b, Linux 9a18f988138c638c371d64c617d14f0b48f36d8a, shared tree d8bc66c87bf0ae0b8971a5bbdc8fd9bae95145be, 7 matching case-source digests. A separate writer observes SQLITE_BUSY before and after the real Durable call; its caller receives execution_failed with kernel_persistence_failed and persisted=false while the lock is still held. Independent handler trace and SQL show zero failed-request executions and no durable rows for it. The previously completed row remains unchanged across all SQL columns; releasing the writer lets a fresh request complete once on the same instance. Both first runs are retained as FAIL against the original assertion: it expected the SDK ingress error label, whereas this CLI path uses the ledger diagnostic. Only the lab assertion was corrected, not product code. CLI Durable initial persistence under real SQLite writer contention only. No independent observer stream, progress or terminal write fault, media damage, unreachable client, or different SQLite error is claimed.
+
+- Linux: db86ab07e211c3169642ba948192a7d39fa102e4f0f618b36e3578e61e6819e4 / ce21121a7ea36b56a5a753643aa3858b208bb806fc918651e9d4eeb6093370d3
+- Windows: 5b897de38deb34c5e23664738fcdd8bd3117d761ad8baf1a2dba413c164bae1f / 1cc21c5806373c22282dab7b4e680e0b2ae569b2251377849af197cfd672fe7d
+
+## Batch 118: Public observer and ledger agree on a failed admission (D10.02)
+
+Native Linux x64 and Windows x64 PASS. Windows 77bacf331d698fb493cc7c268d46109b04b60866, Linux 05d886baa377d0fd83658a0d38fda747f71afb9d, shared tree 0edcc3e3e10dea7b5f6c90ec708ddcfb927c90ac, 9 matching case-source digests. Under genuine writer contention the original CLI request fails. A separate Python SDK domain queries the public observer history by message ID and sees exactly one execution_failed observation with the same logical ID and details, including persisted=false. Independent SQLite reads under lock and after unlock find no matching live, outbox or audit row; only the two successful controls reach the worker and both show all four observer phases. One CLI Durable admission BUSY attempt per platform. The public observer history is queried after unlock; it is not a live observer subscription. No progress or terminal write failure is claimed.
+
+- Linux: da3ed6706823f79b9e7a1cda7984f9c81b82b8b8ff4ade79e36ce4c470a4b73a / 1260686ffbd42c933db009cae11c18083ab9adba64250039693851d3f24e58aa
+- Windows: 3b0c281b296ea87f5dd8a5600b8e87677a70504eaef19292c00e62a42bf491a5 / 1471862bc33aa4d4b3c107f4259881316e071fe6b6882002c690e879297114ac
+
+## Batch 119: Paired source and target disconnect from one gate (C11.01)
+
+Native Linux x64 and Windows x64 PASS. Windows a7923e97fad173d8cf4de5df0962825b022602b2, Linux 5d674f012827ded2ddde8c3da9244b43da922a56, shared tree d484bb8deb0dd3330b627a7130425cf00cc38358, 10 matching case-source digests. An ordinary call enters the source, which sends a real Durable request to the target. Both handlers independently publish their gate-armed IDs; both requests have actual Started and outbox rows before a common release. Both operating-system processes and both routes disappear. Independent SQLite checks find exactly one execution_failed/unknown terminal per original ID and no live or outbox residue; the original CLI also sees failure, and unrelated requests before and after succeed on the same kernel. Both processes independently self-exit after observing the same release gate while both requests are already Started. The sample does not assert simultaneous OS exit timestamps, both possible exit orders, self-issued supervisor operations, or reciprocal lifecycle calls.
+
+- Linux: 326356f0d094aeda2a430a1872761eec81bbcbf36700394b0cac40c2fe24a7b7 / 0b4d97478dc4300ccb3822beef543bd44f3bcbf89e96634346eefcf55a7c4695
+- Windows: fd536d9d907fb8bf6ec0266de482011d43c98ca237bc3650effa9672f875b4af / 736069d4d9a170b1be7c7c6e69368e3a28cb737f263709f1aaf24ce93f39464e
+
+## Batch 120: Public SDK self-stop and self-restart (C11.02)
+
+Native Linux x64 and Windows x64 PASS. Windows 4ed1a10a26c87b5930e779e6e67e8ee46deae4f3, Linux 632f8fbdb152c7ee7e43747ef63c9b434b4cd1af, shared tree 40cfa715b2f6408ad38b7fb40e66a6b06ca81fc1, 9 matching case-source digests. A disposable domain invokes the real supervisor operation on itself. The original process exits; the stopped route is absent and rejects a call, while the restarted route answers from the new PID reported by the completed observation. The independent observer identifies the original source and operation, and unrelated work succeeds after each action. Only normal public SDK StopDomain and RestartDomain on the caller itself. Independent observation confirms command completion; the interrupted outer business request fails, not a management receipt delivered to the old process. No self-detach or reciprocal commands, and no latency SLA.
+
+- Linux: bfd167a176edaa3fdb4a41ee3ee1373ce876b2fc3fc1b5ca9203908752bb1a4b / 9c2b3bda11415155d93a7399151dbcac608b1ba46ebb6863fbddcbd2b22b049f
+- Windows: fb963bfa9079f77fe00caa781398514fd3c811decdc9ee6b079587fba1c2e6ee / f8ca59ca162ed0f89dd5e5968268ff6cc3a4e584024f47bbb8b6e173b464c004
+
+## Batch 121: One-way SDK management of a separate peer (C11.03)
+
+Native Linux x64 and Windows x64 PASS. Windows 8d584d92df4c49ffe688b79b95149e366b8bbe17, Linux 263be65b139ad2a078255324baf6cbad0fd31b35, shared tree ac0fcd93de7551fc8a4c99287fa847ac346b0fe7, 9 matching case-source digests. A surviving SDK controller restarts and then stops a separate disposable domain. Each real management receipt matches exactly one completed public observation by original ID, source, operation and details. The first action replaces the old OS PID and restores the route; the second removes the replacement PID and the route. The controller survives both and an unrelated worker still answers. Only one direction, one authorized test controller, and sequential restart then stop of the same peer. No reciprocal or concurrent lifecycle commands, self-management, or latency SLA.
+
+- Linux: 47b73fee1f7f2ccd527dca36f8b3df4b549756f78ac7aa0cca02e90cdf132c49 / 88a505e49ae085f8cfa644425178f95d4e3c25e88d31139223081854c6bb7737
+- Windows: 9231ce006db2ffd77ca90cd3528466fb985241e75ca3f62bf7f1b11b648ec1f4 / a47dba11475773aa170aaf4c01c1c060fcc9d233c28fb03f7aa47c9ee5afdef6
+
+## Batch 122: Bounded 10,000-message mixed policy workload (E10.01 / E10.03 / E10.04)
+
+Native Linux x64 and Windows x64 PASS. Windows a1b0f84604b2bbb521080c3b8eb3a0fe3603d301, Linux 1ab5449b60ff0358e57db245aac24d54274deaaf, shared tree f998f9c221f8330e165fb488dbaebed036c779c6, five matching case-source digests. Each platform exercised 10,000 real SDK requests: 3,334 Durable, 3,333 Volatile, and 3,333 Ephemeral, deterministically selected by index modulo three, with at most eight outstanding. Sender acceptance IDs, independent worker records, and exact terminal data match for every request, without duplicates. SQLite verifies exactly the 3,334 expected business audit rows by ID, policy, status and payload; neither other policy has audit entries. Both platforms then completed 30 fresh requests (10 per policy) on the same instance, with 3,344 total Durable business records. Case-specific counts and concurrency come from the reconciled results, not the generic runner defaults in the manifest. One 10,000-message seed at eight in flight, followed by one verified 30-message reload. SQL live/outbox rows are zero at each drain; no process, handle, observer or temporary-frame baseline, history bytes, repeated reload, higher volume, SLA or soak is inferred.
+
+- Linux: 9451bfccdbd4bae5bf6a8e3fd67e2683d57110dcf1864efc44bb1f5c1c6fc768 / 589110c4997a08c3d3c96db2ff6d038bbd8cb1db4c53ddcca433b490dac94bea
+- Windows: bdfcd23ba9379dbcdce33b30f293491139750c4bba628f9f51f9da0a95bd9f76 / b1c9fde5809e9e1b36c69671a1c97137d789e71388066e6a81aa2b59c25a3ff4
+
+## Batch 123: Node-to-Python SDK delivery across a gated rolling update (M02.01 / M02.02 / M02.03)
+
+Native Linux x64 and Windows x64 PASS. Windows 59be5758d1a958dd3fd709e5f3170f9fd3b0a924, Linux f3712ea92c52da5def2382f653eb2f5443ca4f11, shared tree 0320366fc2daa4f5d41f58818bd99ca46b7a7d1b, 11 matching case-source digests. A real Node SDK source submits a Durable call which enters the old Python worker and remains Started with an outbox row. Another Node source completes a call under the old schema while the candidate is not ready. After the public catalog shows the new instance and schema, a new call through that source completes under the new schema while the original ID is still Started and unaudited. Only then does the test release the old worker: the original Node SDK waiter returns the old-schema result. Independent execution logs and SQLite audits match all three IDs, with exactly one effect and terminal record each. One successful, gated cutover for Node-to-Python only. This does not cover candidate failure, the reverse SDK pair, Rust, a delayed raw frame, or a timing guarantee.
+
+- Linux: 81e1f59cd0ea6d5bacbe7cae4efc548fd37707e4f06d32f5e1a5d7ea24d507e8 / 382b8ffd9a1a3dcdcdde0ebc6d487c81d61fe6f5fd7cad3301b5b9c314b4c48c
+- Windows: 58ed0d85d17e1ccff0c39dd8b1d8cbd728a5a6fecbb998bd4ac239e0592b8456 / 2f50b404955bb531a042aeb91cb092b918470bcf8c7983b3b40b91b1e90bccb4
+
+## Batch 124: Cross-SDK requests survive a candidate rejection (M02.01 / M02.02 / M02.03)
+
+Native Linux x64 and Windows x64 PASS. Windows 96ca5bd99b8b1b42e8cb5b207a0cb06672c23db1, Linux 12f7e9f014e682323bf132f1265e0549b6c40cb5, shared tree a18a0f58db0104fbd99276e02ed5e0c1d8ff28e3, 13 matching case-source digests. A Node SDK caller's original Durable request is Started before the Python candidate enters on_start. Releasing the candidate's gate causes the intended exception, the real update command reports update_failed, and the candidate process exits. Independent catalog queries before and after rejection show only the old active instance. A CLI call with candidate-only input returns contract_invalid; the candidate records no business entry. A second Node SDK call then succeeds on the unchanged old route while the original ID is still Started, has one outbox row, and has no audit row. Releasing the original request returns the old-schema result to the original Node waiter. Independent handler traces and SQLite audit prove both business calls completed once each. Only the Node-to-Python pair and an explicit Python on_start exception before Ready. No other startup failure class, unrelated SDK pairing, transient route sampling between checks, or timing SLA. A retained Windows attempt passed its functional assertions but was excluded because the new fixture had CRLF bytes; the same-tree LF rerun matches the Linux source fingerprints.
+
+- Linux: 906ea9c9428dee4b4731a7705735cb96c9d868685cbe2aff4827bc873635be50 / 536a93d1be6e1fd3f62e508ca807f576d780d5a9dd1da8c56c37ee7ab2a2eedd
+- Windows: 0ddc5d7a5ac233fe15394924edbdb698877a05eb305cc915d25e0ab784afeddf / 132c94a48de9910b11c07a081727749941bd5513b705257338265dd90fb8088d
+
+## Batch 125: Python-to-Node SDK delivery across a gated rolling update (M02.01)
+
+Native Linux x64 and Windows x64 PASS. Windows 851d0450b424290f6888ce6a740efbe35d8c28f8, Linux 55812857f5b0c39849a4c0114020c3580c1ae25f, shared tree 3a948aad4b1c6d3070a9a169bc8b52457d63d58d, 11 matching case-source digests. A real Python SDK caller's original request is Started at the old Node worker. Another call completes under the old contract while the candidate is held before Ready. After public discovery shows the new instance and schema, a fresh Python-to-Node call succeeds while the original request is still Started with an outbox entry and no audit. Only then is the original worker released; the original Python SDK receives the old-schema response. Independent handler logs and SQLite audit match all three requests exactly once. One successful, gated cutover for Python-to-Node only; no candidate failure, Rust, or timed SLA.
+
+- Linux: a863b99ee495023d99655951857f21a3d245fa81cfa358a5138145676d4a195a / 1b8b23fcec8a2100784f3ef8e1b6f87b7a039b6511afd76ab082bd70c0f5b835
+- Windows: 95a62b6395cfb23dedcb4b2bd4883dfe74ba8ca0b8716226e1bc458aace7c62a / 7f4a4259cee88d40423103431e16b9e34bbca83c177f3f564a4778e47715c6d4
+
+## Batch 126: Reconcile C4 state after same-name races (G09.04)
+
+Native Linux x64 and Windows x64 PASS. Windows 336406c9c4726dba39cfc33375288d0c35563fdc, Linux 07c5d3a36bfc1ead1f9e769e744eef94a60af4cd, shared tree 124e2acfef0f5610032c53f975028d586474f26c, 7 matching case-source digests. Each platform ran twelve isolated same-name trials with measured overlapping SDK intervals: three each for put/get, put/delete, get/delete and put/get/delete. The put is the public Python VFS close/adoption; get records metadata, not an overlapping read of bytes. After each trial a separate SDK caller lists the namespace. An independent SQLite query and direct comparison of committed files verify the same paths and sizes, unique index IDs, whole fixture bytes, no unindexed committed files, and unchanged control objects. The staging directory is counted separately and had zero remaining entries after each trial on both platforms. Only reconciled post-race state is credited (G09.04 after_race). Client intervals overlap; no claim is made about internal linearization, guaranteed race winner, payload reads during overlap, or unknown put results. The G09.03 ordering guarantee remains SPEC_GAP.
+
+- Linux: 643a8411b0257054e7dd6eac792b2b47e45bd9725a0341b38c3b006fd48193f3 / 06c23363a7061ceb9c30b5be1eb41c56686036ba1e9b87301b5f7763e2fe0927
+- Windows: c8b1aa7d373f0a1c7646861a93bfe7dba19cfda8a97228c470436429ceabc9c7 / 7d0e08509a13a8718139884e3c7392814394a958a4d9a38e4b311805289656d4
+
+## Batch 127: Python callers retain the old Node route after startup rejection (M02.01)
+
+Native Linux x64 and Windows x64 PASS. Windows fa8b8ba827bae4db25bea19474fbfaf995f8158a, Linux f7e84a419c4900c0d6a64eabb65ab1684c53d9f6, shared tree ffd782711bb4fd438955eb1f5fb50f57f0b39113, 13 matching case-source digests. The Python SDK's first request remains Started in the old Node worker. A distinct Node candidate enters onStart, receives the release gate, reports its intended startup error and exits; the update reports update_failed. Public discovery still reports the old active instance, and candidate-only data is rejected. A second Python SDK request runs successfully on the old instance before the held request is released. The held Python SDK then receives its original old-schema response. Independent fixture logs and the SQLite ledger verify exactly one effect and one terminal audit per successful ID, and no candidate business execution. Only Python-to-Node with a pre-Ready onStart error; no other candidate failure modes, Rust or timing guarantee.
+
+- Linux: 4aa4a533722ac1bd322a4f5caedae908da129ff53acd7dfcd9c1d544cda2d5b1 / 686500ae60735095f79f5bf7d92cb0a7e0b7dd2e38f3061cef6554ab72633517
+- Windows: 771d3b73b4b35e5735f51ae45dc1c203613b134f135c00b3c1c8299b306a75b8 / f23643b141160470eb89811f5c51ef26fd2a9a809d5f203636dce4d9a0ac0880
+
+## Batch 128: documented Windows host shutdown while a handler is active (J11.01)
+
+Native Windows x64 PASS on fixed candidate ab9780cb. Test 795c38de83ba5d93f5db2f094b2058ff469e3c1a, tree a8ab70f7facd7ea6e5e096da66768e4f82d30b43; all seven case-source fingerprints match the Git blobs. Before signaling the documented host event, the original worker handle was live and a real Durable request was Started, with outbox and no audit, behind a closed fixture gate. After the event, the host returned exit 0 without a forced kill; the original worker handle was signaled when checked after observing host exit. The caller did not report success, the handler entered once and never reached its effect, and the isolated ledger held one execution_failed/unknown audit with no live or outbox row. Only J11.01 normal/windows_x64 is indexed; no Linux result, new lifecycle admission during drain, retained-reference handling, or guaranteed ordering between the actual kernel and worker exit instants. The fixed Linux CLI control-host path has no corresponding orderly stop signal; forced exit is not a substitute.
+
+## Batch 129: owner retrieves completed results after deliberately not consuming them (E06.02)
+
+Native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Test fc140874fd38fc89fbb75fb399e094ba57f0fb8b (Windows), fde769ba4fa2ff0a00b73ce225d5d7d9d2a3c2d2 (Linux), common tree 6b4ca2f7a7ccde54b4022ecdc9f3254018ddd610; nine source fingerprints agree and match the Git blobs. Each host delivered three successful and three business-failure terminal receipts to Python without starting a result waiter. Independently, all six audits were already terminal and the outbox and live rows were clear. A separate CLI request completed before the controller opened the reading gate. The original owner read all six receipts in reverse by their original IDs, without repeating target execution, and its six result slots returned to baseline. The retention checkpoint had one terminal receipt per ID. Only E06.02 known_not_forgotten/pre_disconnect is indexed; this is deliberate application-level non-consumption with the transport still reading, not disconnected retrieval, wire backpressure, SDK close, saturation, or another SDK.
+
+## Batch 130: seeded call/storage/lifecycle schedules (M06.01/.03)
+
+Native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Test 13135a59719b0ddd33cbdd8b3b547271711c594e (Windows), 80b9e68977298a9bbc4b15a871d78ee4cec76060 (Linux), shared tree 329d4757d241e63ba5cbfdc0f86f3b1e95835d1e; seven case-source fingerprints match the Git blobs. Source: public CLI. Target: Python probe, one isolated worker per seed. Both platforms replayed the same ten-step sequences: 317: roll, write, call, write, write, call, roll, read, call, read; 104729: write, call, read, roll, call, roll, call, write, read, write. The independent reference model agreed with 12 unique Echo executions and their audits, six persisted records with exact contents, six reclaimed owned PIDs, no stale route, and empty live/outbox at the final checkpoint. The initial oracle compared an empty duplicate-row list to numeric zero; those false-negative attempts remain private and are excluded, and the corrected identical tree passed on both platforms. No single fault was injected; no subscription, object, concurrency, or leak-trend claim.
+
+## Batch 131: one selected startup fault in a seeded sequence (M06.02)
+
+Native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Test baae16535827b54ba1a51dd25d477b1ba0732643 (Windows), 887f6c6740f55debf3c1690769bbb5544efb6dc1 (Linux), shared tree 0f778c625c2f45e18783e591d210a98849092b1c; eight case-source fingerprints agree and match their Git blobs. Seed 52183 generated write, call, call, write, candidate_start_error, read, call, read, write. The one candidate entered its synthetic startup fault, the public update returned update_failed, and the candidate PID exited. The original PID and routing instance remained in use before and after, and all six real Echo executions matched their terminal audits once, with three expected records and no live/outbox residual. Only this nominated startup cutpoint was tested. No failure inside an already-admitted handler, fault combination, or whole-family acceptance.
+
+## Batch 132: seeded Python virtual-file schedules (M06.01)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Test 8fab66395a89394c0c97c1bacde596374e92eb2f (Windows), 5e36cf5b750dde618b9ad23fa0933092ae5fa7bf (Linux), shared tree ba60e64d362b0745217e96c218fa72e59c555336; seven source digests match the tested Git blobs on each platform. Seeds 19 and 8059 produce two 14-step, serial sequences of public Python object put (VFS close), read/absence, list and delete. After every step an independent model, read-only SQLite index and actual committed files agree exactly, with unique objects, no stray committed or staged files and one unchanged control object. Both platforms finished with only that control object. Only M06.01 object/predeclared_repeatable is indexed; no concurrent operations, injected fault, subscription or full family result.
+
+## Batch 133: seeded Python subscription schedules (M06.01)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 74eb158cf88398e1101470023805602b60d7f212 (Windows), 2d1f8ac834390bdfe96948dfd5c3fb4f896c12d5 (Linux), shared tree 44bf205f8b9930d98f57f5de13a9fbdef23e9fec; seven source digests match the tested Git blobs on each platform. Seeds 209 and 3001 toggle telemetry/notify and logs/notify respectively; each has four publication checkpoints covering fully subscribed, both disabled, one restored, and both restored. The unchanged peer logged 64 callbacks, and the toggled client logged the exact 56 expected callbacks without any disabled-stream delivery. Independent handler logs and SQLite terminal audits agree on 32 uniquely executed business requests. Only the subscription/predeclared_repeatable variant is indexed; the observer stream was a control, not toggled. No concurrent subscription changes, disconnect, other SDK or whole-family acceptance.
+
+## Batch 134: ordered source and target detach followed by kernel recovery (M05.01/.03)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 0f4bfbef194c2fff28b7b03d349870bea49c1e2f (Windows), 7be466991c12f053ec2d08445fdc4fec5ee8f3ba (Linux), shared tree 7dc9c5f2c742ab3c6722f11741a5e4c542cdd2c3; ten source digests match the tested Git blobs. Monotonic process-exit observations verify source detached before target, then isolated kernel exit (SIGKILL on Linux, TerminateProcess on Windows), then new-kernel readiness. The original target request remained Started with the same outbox row after the source exited. Target detach settled it as outcome unknown. A different peer request was still Started at kernel exit and recovered as outcome unknown on restart. Independent handler logs record two old entries total and zero old effects; same-name fresh domains each executed one new effect. Both old audits remain singular and unchanged, and live/outbox are empty. Credits only the nominated order with Durable and the bounded post-restart model/effect/ledger/outbox. No reversal, repeated restart, or mixed-policy conclusion.
+
+## Batch 135: target detaches before source, then kernel recovery (M05.01)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 77609c42464181ed14baf7deb8272f76ed629ff7 (Windows), 4eeb890d1632050bfadedd5509ad12e851514e3d (Linux), shared tree 819d03dbc811e9575f9666d7dba6c3d3d8904219; eleven source digests match the tested Git blobs. The controller observed the original target process and route gone, with its original Durable audit already execution_failed/outcome unknown, while the source process was still alive. The source then detached; the still-Started peer Durable request recovered as outcome unknown after the later forced kernel exit and restart. There were two original handler entries and no original effects, each new control ran exactly once, old audits did not change, and the final live and outbox tables were empty. Indexes only the reverse order; no second restart or mixed-policy claim.
+
+## Batch 136: two dirty kernel restarts on the same ledger (M05.01)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 235432ab1e5629e019420891ec11d862facf6f65 (Windows), 868ad41fd7b045731f83c78c12e26b8b5d1ce413 (Linux), shared tree 9e7eda11c642283917749c9a578c4a41e72b74b7; seventeen source digests match the tested Git blobs. After a source and target detach and a first forced restart with an outstanding Durable request, a new handler on the recovered kernel executes the first part of a synthetic effect and remains Started with an outbox row. The second real forced exit creates a third distinct kernel process on the same DB. Three interrupted requests are terminal outcome unknown across the sequence. Four earlier audit rows and prior handler/effect files are byte-for-byte unchanged; the second interrupted request's one partial effect does not repeat. Reattaching the original target name permits a new unique effect, and live/outbox finish empty. This credits only mixed_with_second_restart (Durable); it does not claim mixed policies, other restart schedules, or family acceptance.
+
+## Batch 137: mixed policy intake across three target domains (M05.02)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests cc33c38215fc607bc474494c98a5f8659647bb53 (Windows), abf5544b47d562c8ad656e81bf25e8a0dc78dcc4 (Linux), shared tree 13b9bb1544455c12c5667539389e94b8cad85470; eight source digests match the tested Git blobs. One SDK sender submits all three policies to each of three domains. All nine distinct IDs reach Started and are held simultaneously before the gate opens. The lab fixture reads the actual Kernel-resolved delivery field from the incoming message without modifying the frame; only the three Durable IDs have live/outbox rows while held and terminal audits after draining. Each ID receives four stages and produces exactly one externally recorded effect. All nine return successful results and queues drain. The first Linux run exposed a fixture oracle that incorrectly required concurrent effect completion to match handler entry order; private raw results were retained, then equality by identity and count passed on both platforms without a product change. No ordering, interruption, saturation, or family conclusion.
+
+## Batch 138: committed log import advances during real page calls (E08.01)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 724f1a12d7dce1030c0b750c186559a9104ebfca (Windows), 28a05d39f1108509d98fed1893386e2c7c0af79a (Linux), shared tree 0ff47df31f1bda563d8856a8fcef9a55024fe04b; ten source fingerprints match the tested Git blobs. Each run observed 12,500 ordered records accepted into the isolated log spool, and verified their complete import and removal from the spool. Separately a real storage scan read 12,288 exact IDs across 32 cursor pages. A monotonic clock and independent read-only SQLite cursor samples bounded 56 distinct intermediate committed cursor advances inside 10 real Linux page-call intervals and 41 inside one Windows page-call interval. The qualifying page intervals start after writer release and both cursor readings are below the accepted terminal watermark. The same run credits the two driver labels for one pairing; these are client-page intervals and committed DB progress, not proof of parallel internal SQL, fault recovery or latency bounds.
+
+## Batch 139: ordinary owner storage operations against an independent record model (F01)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests dbe2fc9290a51b4737d3290d1aa495e74c9bc00a (Windows), f6d5361ee95a1af70cdc79d7e621eca39fa5045a (Linux), shared tree 6cdf980ac14571dacedd9007c439018384a9c742; six source digests match the tested Git blobs. Ten mutation checkpoints and 40 distinct public SDK request IDs per platform verify insert/read, empty lookup, duplicate rejection preserving all SQL fields including both timestamps, upsert that keeps the original creation timestamp and records the new message ID, both patch and replacement with existing/disjoint keys, one existing deletion and a missing-delete no-op. Public lookups and independent SQLite records match the separate expected map after every mutation; the unchanged control row remains exact. No explicit JSON-null/missing payload assertion, concurrency, cross-domain access or whole-family qualification. On the first Linux launch the wrapper named the not-yet-created documentation parent; it stopped before running, and a fresh launch used the correct parent without a test-source or product change.
+
+## Batch 140: explicit null, omitted Python argument, and object control (F01.05)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 7b30dfa3300a3d145bab303f4fda50ac06403bd3 (Windows), 412d34f9407c70fc71bbe9a53c28080454378b1c (Linux), shared tree ca40f2b22c9772ae39f8401e6344d2bf228e27fd; five source digests match the tested Git blobs. Three public SDK inserts and four independent lookups had seven distinct request IDs per platform. The persisted JSON text and SDK readbacks agree: explicit null is a present record containing null, an object preserves its nested null, and omitting the Python SDK argument entirely stores and reads an empty object. A separate nonexistent ID returns zero records. Witness indexing credits explicit null and object control: SDK-level omission is not an omitted raw transport field. No other SDK or whole-family conclusion.
+
+## Batch 141: durable result retained without its original source (D07.02)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 309fd9089ad53c03320e17850c4836d9fb428dc3 (Windows), d178a2cf8eaf8d6637ebd75e23b3c48ecc896222 (Linux), shared tree a391dc2552059056a6650d9623393769dda94520; nine source digests match the tested Git blobs. After the original source detached with the gated target already Started, the target executed exactly one effect and its committed success matched the independent expected result payload. Lookup by original message ID returned the same audit after attaching a fresh source and again after forcing the isolated Kernel to exit and starting a different process on the same database. A fresh same-name source and target then completed a distinct request exactly once. The original full audit and handler effect records were unchanged; live/outbox finished empty. Only the source-disconnected terminal result variant is credited, not wire receipt cutpoints, stale-frame capture, or family qualification.
+
+## Batch 142: literal field names and match origin in storage filters (F04.02–.04)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests d67d2f6dd7c8014a6366d68b9bc6db212cb3924f (Windows), 2401515626df91e91d70148081fab03bdd2a600e (Linux), shared tree 96093a2cf2b66ca1dea598add529a64ebded81ff; 7 source digests match the tested Git blobs. Ten fixture rows and 18 public queries per platform verify Unicode, dot and bracket literal keys with ASCII and Unicode values. The nested-only object and array rows do not match the equivalent-looking literal keys. The independent model checks data-only, params-only, both, and neither; one two-key positive spans columns. Filtered IDs, values, order and counts match with limit 1 and a limit larger than the matching subset. The first Windows run failed while the lab decoded its UTF-8 trace as GBK. A separate Windows run with Python UTF-8 mode passed without changing the candidate, wheel or test sources; the failed run is retained privately.
+
+## Batch 143: typed JSON equality and negative controls (F04.01)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 530ce9ace2ac66717d74887bcea36f0f7f6d9b82 (Windows), da0034d9cef9a4b3e708fc3cf34f6341a4dc2db6 (Linux), shared tree fb25e1ddf05fe485db79170004f2b6cbf56694d3; 7 source digests match the tested Git blobs. Eleven independent seed rows and thirteen exact public lookups per platform verify that a missing key does not match explicit null, booleans do not match numeric 0 or 1, a numeric string is distinct, and an unequal float returns nothing. Object-key reorder preserves equality, changing a nested value does not, and array order matters. Returned values and IDs match the reference set and independent SQLite storage. Only the tested equality/inequality inputs are credited; this does not compare an equal-valued integer and float or assert a raw missing-key predicate.
+
+## Batch 144: fixed filters across four physical index states (F04.05)
+
+Native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 429b62bf2b64b1e24a7e9a9be1fba9105691f4d6 (Windows), 82f7d267ca6b62c916bfdfbcaacff612d6a2aa34 (Linux), shared tree c94f154c3af77e267d160bf181d9b0afb96607d9; eight source digests match Git blobs. The same five full SQLite rows remain unchanged throughout. Six public checks per phase verify exact ordered IDs, values and returned counts at limits 1 and 10. SQLite confirms zero indexes before offline rebuilding, both indexes after rebuild, only the params index after removal of the data index, and none after removing both. Data-only, params-only, both, nonmatch and missing rows are retained throughout. This verifies observable equality for those physical states, not which query plan ran or full-family acceptance.
+
+## Batch 145: committed history survives a different terminal COMMIT failure (E04.03)
+
+Both native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests ce75fafd8e7c6d97261fb26bde2bfc6bf5b3bc65 (Windows), 2527d3499b6e83adaec354e1ddf0636120def20a (Linux), shared tree d23ea7945e1a57a5eb427253fd822e1aa235c5a6; ten source digests match Git blobs. The shared deferred-constraint probe independently calibrates a COMMIT-only SQLite failure, observes the real candidate reject terminal persistence without a success receipt or audit, and confirms the original Started/outbox rows survive rollback. An earlier request to a different domain has an unchanged full terminal audit and unchanged business row throughout the fault; the same domain can read the old record afterward. No saturation, disk-full condition, whole-family qualification, or product repair.
+
+## Batch 146: six frozen storage sort forms across cursor pages (F07.01–.04)
+
+Native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 6c20c00e6d160bd6a97990577a06bd0ee8daf33e (Windows), 1529e883f0e07e203829f65a67e8f018aace41e4 (Linux), shared tree dcc37f3e141162d224f98d0d78c697c1702f4246; seven source digests match the tested Git blobs. Each platform made 116 public queries across ascending and descending creation and update timestamps, and data/params integer and binary string keys, at limits 1 and 2. The independent model excludes missing, null and wrong-type JSON values; ties order record IDs in the same direction. SQLite confirms the frozen records and distinct creation/update order, unchanged across the queries. Exact page IDs, counts, cursor presence and progression match first, intermediate, last and empty cases, with no duplicate or missing eligible records. No concurrent mutations, query-plan claims, other SDKs or full-family qualification.
+
+## Batch 147: real cursors across process replacement and valid limit changes (F09.03, F10.02)
+
+Native Linux x64 and Windows x64 PASS on fixed candidate ab9780cb. Tests 1e8ab8a923e10f11a6d9829f69cfd01d2c0167d0 (Windows), 9a9290d92beb970fb6695154557b667859beb309 (Linux), shared tree 1c721ee8481fcc2dc28fee675f0e88b313bf9a43; eight source digests match Git blobs. Twenty-four public SDK queries per platform cover ascending and descending continuations with 1-to-3 and 3-to-1 limits. Before restart, the original cursor produces the reference keyset prefix and differs in count from a same-limit control. After verified exit of the isolated process (Linux SIGKILL, Windows TerminateProcess) and start of a different process on the same database, each original cursor resumes to exactly that prefix. Traversal reaches every expected ID once, with exact values and page termination, and seven full SQLite rows are unchanged. No cursor tampering, changed query scope, copied database, or concurrent-change assertions.
