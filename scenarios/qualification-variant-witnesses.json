@@ -4129,6 +4129,41 @@
           "fc5afa6e81dd077a5951d78f1b15ac9b18ba4867eef9459dfa84d57d141d3536"
         ]
       }
+    },
+    {
+      "batch": 166,
+      "module": "supervisor_inflight_terminal",
+      "tested_commit": "001d97a777568a8de783571a37e1d6696a0443a0",
+      "tested_tree": "351d0c574314b7e4b16b7569316e18433e0a1a43",
+      "variants": {
+        "C10.03": [
+          {
+            "exit": "stop",
+            "contrasted": "natural_fault"
+          },
+          {
+            "exit": "restart",
+            "contrasted": "natural_fault"
+          }
+        ],
+        "C10.04": [
+          {
+            "exit": "each_tested_exit",
+            "count": "by_message_id"
+          }
+        ]
+      },
+      "limits": "C10.04 is limited to three observed no-reply exits: ordinary fixture self-exit, public SDK stop and public SDK restart. One independently proven Started and one terminal per original message; no execution of the old ID in the next generation. No complete/partial terminal-frame boundary or successful terminal-drain conclusion.",
+      "runs": {
+        "windows": [
+          "30db2f527b65bda0142f549b184df13078c41f36f5c41539cb378a275429f7cd",
+          "dae019b2d3f749e652a9af879c3442a1fd57159cf20ba1fb3175ebdd414750ce"
+        ],
+        "linux": [
+          "2bd956098c3db77905c215138f487ab721107a42bb8a9894dfc3d670095e3ae7",
+          "a578c78f959fa6e471d32b16da9069421a3d438983b0e78bfb89cf0ab9f53782"
+        ]
+      }
     }
   ]
 }
