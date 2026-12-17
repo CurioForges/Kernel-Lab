@@ -4419,6 +4419,61 @@
           "ef71fdb0af22d8d566231e66cc430e86bb7fec85359603e16f2d6e8e732f08a7"
         ]
       }
+    },
+    {
+      "batch": 175,
+      "module": "storage_page_density_depth",
+      "tested_commit": "6e968ea2bc008b61195582817b758d9483af295a",
+      "tested_tree": "cfb8b3a1a1c6b778eb5fb6cd37a31bccf3213f02",
+      "variants": {
+        "F12.03": [
+          {
+            "match_density": "sparse",
+            "index": "absent"
+          },
+          {
+            "match_density": "sparse",
+            "index": "present"
+          },
+          {
+            "match_density": "control_dense",
+            "index": "absent"
+          },
+          {
+            "match_density": "control_dense",
+            "index": "present"
+          }
+        ],
+        "F12.04": [
+          {
+            "page_depth": "initial",
+            "layout": "sparse"
+          },
+          {
+            "page_depth": "initial",
+            "layout": "dense"
+          },
+          {
+            "page_depth": "deep",
+            "layout": "sparse"
+          },
+          {
+            "page_depth": "deep",
+            "layout": "dense"
+          }
+        ]
+      },
+      "limits": "800 rows, pages of 20, sparse 80 and dense 720 matches; deep is 60 or 700 preceding matches. Timing includes CLI fixture and receipt trace, 3000 ms ceiling, no scaling, concurrency or engine-only latency claim.",
+      "runs": {
+        "windows": [
+          "ae407b23e5661805b4bca2d9eb5c4dba286b987cd22922288e9418167d5e473e",
+          "cfe73bd67534a41f36fe4ca7ae7d05ea78b7f8a6e6ae36fe963e851d0aa26bf6"
+        ],
+        "linux": [
+          "ee6dc5ef2932af5aeb3590f62382cbe3d9d82db446526c49838e64ff5130a1b7",
+          "b297ac4e5218ba37bf9345e0db04eac39fbde51c912f701721e8dde0936269df"
+        ]
+      }
     }
   ]
 }
