@@ -2,6 +2,35 @@
   "candidate": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
   "batches": [
     {
+      "batch": 43,
+      "module": "storage_concurrent_consistency",
+      "tested_commit": "7da59263be62ad69684e182a4be468504e0877c7",
+      "tested_tree": "08bb19e09c5c05ed66c4ba93874027b3b5561ada",
+      "variants": {
+        "F03.01": [
+          {
+            "id": "same",
+            "write": "disjoint_patch"
+          },
+          {
+            "id": "same",
+            "write": "competing_replace"
+          }
+        ]
+      },
+      "limits": "Rechecked old same-candidate evidence. Concurrent client submissions; no measured per-read overlap or physical SQL concurrency.",
+      "runs": {
+        "windows": [
+          "cbb4c8c2cfb8a74d9089030799ca803a6783a285611a8c93330bb0b74da67f69",
+          "38adbf9f017deb85ad68723223c14d68fba05186b60917b715a262add7e26aff"
+        ],
+        "linux": [
+          "402b368aa4f7072fa7c3d8e3e726ee13b3694387c810281a1bced8c9ff7e2597",
+          "88157b87da9100cfc77b1b9e094ea8be0d8dedd16d34d6a5deee9691767b52c4"
+        ]
+      }
+    },
+    {
       "batch": 48,
       "module": "storage_page_row_limit_boundaries",
       "tested_commit": "f4fbbc914ceed2ba1b8637cc8abe65e66a3bb79b",
@@ -3479,6 +3508,36 @@
         "linux": [
           "fa537c2e76210818e5e8640819c45f068021b662e1fa45eb4e82ef57a3154487",
           "fc3dcd744d2a67fb72c84ba038ed19691463dd2cf0c01926747509c4bca6c9ff"
+        ]
+      }
+    },
+    {
+      "batch": 150,
+      "module": "storage_replacement_read_windows",
+      "tested_commit": "5790d36d38141f77425b14d97a5c7cf82f4058c8",
+      "tested_tree": "c0860b4e45773646eee24eb1951a6ab8c2186e37",
+      "variants": {
+        "F03.03": [
+          {
+            "read": "before_overlap"
+          },
+          {
+            "read": "during_overlap"
+          },
+          {
+            "read": "after_overlap"
+          }
+        ]
+      },
+      "limits": "48 successful full replacements, 24 read requests with measured simultaneous overlap with two write SDK intervals, and before/after controls per platform. No claim of parallel SQL execution, snapshot isolation across calls, or the internal commit order.",
+      "runs": {
+        "windows": [
+          "87ab949a0089eaee707e84007debc336838d72ec045f3a271273ae5f14288918",
+          "dfe63e9702c88b84b77a35b98e125d41f3982397a3ab4b1aba8ffbee01eaa7f9"
+        ],
+        "linux": [
+          "5ac8064778176fd2a390f6c710635e3f9600ff293a3c036fc3d1725df4fce08d",
+          "ea82eaa0a0e1ca339d29444b9eeaab3899fe4bc2a4d78d5f6644ff223325b2ab"
         ]
       }
     }
