@@ -3200,6 +3200,110 @@
           "87dbf38f40be9944439c30e41beb0709f8e3bab451a9a7efe32c7209861b36ce"
         ]
       }
+    },
+    {
+      "batch": 146,
+      "module": "storage_frozen_order_pagination",
+      "tested_commit": "6c20c00e6d160bd6a97990577a06bd0ee8daf33e",
+      "tested_tree": "dcc37f3e141162d224f98d0d78c697c1702f4246",
+      "variants": {
+        "F07.01": [
+          {
+            "sort": "created_at",
+            "direction": "asc"
+          },
+          {
+            "sort": "created_at",
+            "direction": "desc"
+          },
+          {
+            "sort": "updated_at",
+            "direction": "asc"
+          },
+          {
+            "sort": "updated_at",
+            "direction": "desc"
+          },
+          {
+            "sort": "data_integer",
+            "direction": "asc"
+          },
+          {
+            "sort": "data_integer",
+            "direction": "desc"
+          },
+          {
+            "sort": "params_integer",
+            "direction": "asc"
+          },
+          {
+            "sort": "params_integer",
+            "direction": "desc"
+          },
+          {
+            "sort": "data_string",
+            "direction": "asc"
+          },
+          {
+            "sort": "data_string",
+            "direction": "desc"
+          },
+          {
+            "sort": "params_string",
+            "direction": "asc"
+          },
+          {
+            "sort": "params_string",
+            "direction": "desc"
+          }
+        ],
+        "F07.02": [
+          {
+            "tied_key": "two_or_more_distinct_record_ids",
+            "direction": "asc"
+          },
+          {
+            "tied_key": "two_or_more_distinct_record_ids",
+            "direction": "desc"
+          }
+        ],
+        "F07.03": [
+          {
+            "page_size": "1"
+          },
+          {
+            "page_size": "2"
+          },
+          {
+            "page_size": "multiple_pages"
+          }
+        ],
+        "F07.04": [
+          {
+            "position": "first"
+          },
+          {
+            "position": "middle"
+          },
+          {
+            "position": "last"
+          },
+          {
+            "position": "empty"
+          }
+        ]
+      },
+      "limits": "Seven frozen rows through the public Python SDK; ties exercise JSON sorts, and the updated timestamp ordering independently differs from creation. No concurrent changes, index-plan checks, other SDKs, or family qualification.",
+      "runs": {
+        "windows": [
+          "8ed1c4053a3554f697019cc26d8420df8a58f485ab654ed4f0df7ff07201b8f9",
+          "71057e7757aadb92de194b13d614797d68845423babc1ff528c5c12585455309"
+        ],
+        "linux": [
+          "1aabddbf43e28f1308e45892f52c771f19dba47000a95c9205db6cfa6eb53368",
+          "aafcaa409fb43ea7ea16d8f69b20255ed1b4ff43b85e95a970a86246a39db860"
+        ]
+      }
     }
   ]
 }
