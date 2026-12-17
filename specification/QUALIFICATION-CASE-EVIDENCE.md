@@ -560,3 +560,10 @@ Native Linux x64 and Windows x64 PASS on the frozen candidate. Windows test 386d
 
 - Linux: `6884d3d503989292b1bda056063727c99a04784df87b1a37234498618500da74` / `deb8fc5b994258cb11a6174161c9f38a73df3534637b837371a9105a0d67903b`
 - Windows: `4c7dcd074b82cc287f4eea65d0942d4663656d02f2b42f8a0883e2c97c2e2ad3` / `b294b583d0bdc27c88e9e4b95a7154165235dad7d0e28a78bb87f3923b844761`
+
+## Batch 114: Million-row Linux audit with same-source Windows minimum-tier check (D12.01, D12.02)
+
+Native Linux x64 PASS at 1,000,000 audit rows and Windows x64 PASS at 100,000, the required Windows minimum. Windows test a66d879f5e103f610b3507c3fb29333ba519560a, Linux patch application c957863c87f6804757afbc4a75ecfda83cef3b0b, shared tree ba88dc5961fc696736f118dcdf048330b41557be, eight identical case source digests. Each DB has one real completed request and the remainder is synthetic history; the case streams the entire fixture into its digest rather than retaining all rows in memory. The row count, first/mid/last and real message IDs, exact child sets for each logical ID, terminal status and stored payloads match before and after forced exit and restart. A fresh request executes once and adds exactly one audit row. Seeded-history SHA-256: Linux 65fb478fbb1b4d1c89b2c82d5c3364929195745dc6fbd5988b95d1f9178a0cda, Windows 496150bb8dc6d6c6dacf42730a95cc0335a09c6d57fc5fa3b9ab5d6cff29eff5. This is not a public audit endpoint, execution throughput, a commit-boundary crash, or validation of D12.03 startup memory; the lab runner's resource cap is not a kernel RSS threshold.
+
+- Linux: 497391de780083a258962412cf814ddbfa0dd90c7a65e46994e4f56e6026d951 / 7614af8a9d302b60a4df32569bd0c5d59b03923f9fc4b4f3ab85ae6b83f709f5
+- Windows: e53020b27f80a72120cd61b751032c92b65fe652e490482166d4784b95ca9fa0 / 0276aa4959b4e98057ace9100b7cf881362b4d531112073436809ba072841620

@@ -2114,6 +2114,49 @@
           "deb8fc5b994258cb11a6174161c9f38a73df3534637b837371a9105a0d67903b"
         ]
       }
+    },
+    {
+      "batch": 114,
+      "module": "large_audit_restart_lookup",
+      "tested_commit": "a66d879f5e103f610b3507c3fb29333ba519560a",
+      "tested_tree": "ba88dc5961fc696736f118dcdf048330b41557be",
+      "variants": {
+        "D12.01": [
+          {
+            "linux_rows": "1000000",
+            "windows_min_rows": "100000",
+            "lookup": "message_id"
+          },
+          {
+            "linux_rows": "1000000",
+            "windows_min_rows": "100000",
+            "lookup": "logical_id"
+          }
+        ],
+        "D12.02": [
+          {
+            "linux_rows": "1000000",
+            "windows_min_rows": "100000",
+            "restart": "before"
+          },
+          {
+            "linux_rows": "1000000",
+            "windows_min_rows": "100000",
+            "restart": "after"
+          }
+        ]
+      },
+      "limits": "Linux audit tier 1,000,000 rows; Windows reruns 100,000 rows on the same case tree. Each isolated DB contains one real completed request plus synthetic SQLite history. Independent read-only SQLite lookup, forced exit between completed requests. No startup RSS bound, commit-boundary crash, public query endpoint or million real executions.",
+      "runs": {
+        "windows": [
+          "e53020b27f80a72120cd61b751032c92b65fe652e490482166d4784b95ca9fa0",
+          "0276aa4959b4e98057ace9100b7cf881362b4d531112073436809ba072841620"
+        ],
+        "linux": [
+          "497391de780083a258962412cf814ddbfa0dd90c7a65e46994e4f56e6026d951",
+          "7614af8a9d302b60a4df32569bd0c5d59b03923f9fc4b4f3ab85ae6b83f709f5"
+        ]
+      }
     }
   ]
 }
