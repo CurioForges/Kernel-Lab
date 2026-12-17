@@ -4007,6 +4007,39 @@
           "d5b598d2d85780acbc49a33a00f8c3fae32a88a43d357940782544546d47125a"
         ]
       }
+    },
+    {
+      "batch": 162,
+      "module": "domain_log_origin",
+      "tested_commit": "8a173123c1df76880b4ee4a5d9806cb2a74170a1",
+      "tested_tree": "433243fd8d60dfc2e8233a42cb4a7c9e03d05e64",
+      "variants": {
+        "A04.02": [
+          {
+            "input": "stdout",
+            "observer": "log_origin"
+          },
+          {
+            "input": "stderr",
+            "observer": "log_origin"
+          },
+          {
+            "input": "structured_log",
+            "observer": "log_origin"
+          }
+        ]
+      },
+      "limits": "Two actually registered Python SDK domains emitted the same text for each of stdout, stderr and structured logging. Durable CLI receipts and independent fixture markers identify the emitters; both public log paths and the read-only DB agree on all six origins. No malformed traffic, receipt ownership, endpoint identity, inactive authorization or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "b518d53bf04260a8b1ae1dbfc04d38139a497f69c3c4255690decf6ea1f3a365",
+          "a904bf57e1f6c74ba5013476022f184c3499aebde9c551cb51cdb149cc235a12"
+        ],
+        "linux": [
+          "4f1dd62e7af45e647614990e7fdc68ef97ab6ed421a0451d6c04e05d310603e9",
+          "0d8e5aceef58c88b6262f2551f907ee0f41e649e05165bc6171a94dc1e7a249d"
+        ]
+      }
     }
   ]
 }
