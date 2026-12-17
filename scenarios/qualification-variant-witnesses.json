@@ -3801,6 +3801,35 @@
           "142b7f5ed2b878150d44c7192cfdca1306a14e2a2bb7157fe1f661ae204e4640"
         ]
       }
+    },
+    {
+      "batch": 156,
+      "module": "object_python_metadata_types",
+      "tested_commit": "d161dad7c610ad9a9a0cb3460b132ff96d3a91be",
+      "tested_tree": "b4b6b371ba525d408f9451c092e69007dd524284",
+      "variants": {
+        "G01.02": [
+          {
+            "op": "get",
+            "fact": "type"
+          },
+          {
+            "op": "list",
+            "fact": "type"
+          }
+        ]
+      },
+      "limits": "Public Python SDK get/list MIME labels for recognized suffixes, case normalization and unknown suffix, in two namespaces with independent index and physical bytes. Not content sniffing, exhaustive extension coverage, other SDKs, or a family verdict.",
+      "runs": {
+        "windows": [
+          "e659caba17abe3cad8f1623363e94b2650d05ae7c23129769238d2eb6bb03b63",
+          "f892cad9fd40adffb1746963e151e0b7d71a66ed37f157cfd07b88158c567b7e"
+        ],
+        "linux": [
+          "7845c8f6d93c26f0a73c80b69df61cc7732c2aec08b8ab9211492c85bd51f531",
+          "c3447aca8ec706767a26b1b0d8c15836e5532e9bdd75c0f814d6983a1d2a260c"
+        ]
+      }
     }
   ]
 }
