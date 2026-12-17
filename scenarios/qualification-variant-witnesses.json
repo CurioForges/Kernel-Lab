@@ -2789,6 +2789,30 @@
           "464b8f503833c3e7211daac100c13001873560cff6de3192256e4c371256b53d"
         ]
       }
+    },
+    {
+      "batch": 136,
+      "module": "ordered_disconnect_two_kernel_restarts",
+      "tested_commit": "235432ab1e5629e019420891ec11d862facf6f65",
+      "tested_tree": "9e7eda11c642283917749c9a578c4a41e72b74b7",
+      "variants": {
+        "M05.01": [
+          {
+            "sequence": "mixed_with_second_restart"
+          }
+        ]
+      },
+      "limits": "Mixed source/target detach and two forced kernel restarts on one isolated ledger. Durable only; the second restart interrupts a fresh Started delivery with one observed partial effect. No noisy host, policy-mix, or full-family credit.",
+      "runs": {
+        "windows": [
+          "2411b53099ce0734193d4645a354d975d15b5be8b92aadd76df5a666604206f3",
+          "4738734f42c2b461d8099f58f3fa31274219e9bd6ecfbd208cbc77e1a959772f"
+        ],
+        "linux": [
+          "f2759f87a40afe345544d1650b749eea2466b6bc6d4d30a3720049afbd80d208",
+          "72c11cf96b1879419da69361b80574ef491a0c3afc3bd2748484ecd46af1c735"
+        ]
+      }
     }
   ]
 }
