@@ -4474,6 +4474,51 @@
           "b297ac4e5218ba37bf9345e0db04eac39fbde51c912f701721e8dde0936269df"
         ]
       }
+    },
+    {
+      "batch": 176,
+      "module": "kernel_thread_queue_trend",
+      "tested_commit": "d08044fb193cdedf87fed54da9dbb704d845a030",
+      "tested_tree": "a78965e038e8875e9f9ebebd1f2a51e1b433e54b",
+      "variants": {
+        "M08.03": [
+          {
+            "metric": "threads",
+            "samples": "baseline"
+          },
+          {
+            "metric": "threads",
+            "samples": "periodic"
+          },
+          {
+            "metric": "threads",
+            "samples": "drained"
+          },
+          {
+            "metric": "queues",
+            "samples": "baseline"
+          },
+          {
+            "metric": "queues",
+            "samples": "periodic"
+          },
+          {
+            "metric": "queues",
+            "samples": "drained"
+          }
+        ]
+      },
+      "limits": "Kernel PID thread count only; queue sample limited to persisted live/outbox rows, not internal or volatile queues. Three bounded mixed delivery epochs, max 8 concurrent business requests plus one outer probe. No pressure injection, long-term run or family acceptance.",
+      "runs": {
+        "windows": [
+          "f66d3be7d011241b2bf0fb090a6a100a9e82eee6ca342af0cea05a0c0aa97771",
+          "0c6ec0758981847deb17f3381d49160b74e1270af7a1f117400bbe3ff7114b48"
+        ],
+        "linux": [
+          "29397c9c5f2200836be717b9d81cd35254eccb1066602101c9b884e0563faaf9",
+          "0a3b499d906adce88ccf750e0c88d890eda301c3de744c0b5d1b043273236646"
+        ]
+      }
     }
   ]
 }
