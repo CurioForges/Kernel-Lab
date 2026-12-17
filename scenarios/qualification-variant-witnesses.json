@@ -2698,6 +2698,31 @@
           "093cb8b6da28d0ecc1f7c77796735ace1c3da3d553951baf38a0179d33303224"
         ]
       }
+    },
+    {
+      "batch": 133,
+      "module": "seeded_subscription_schedule",
+      "tested_commit": "74eb158cf88398e1101470023805602b60d7f212",
+      "tested_tree": "44bf205f8b9930d98f57f5de13a9fbdef23e9fec",
+      "variants": {
+        "M06.01": [
+          {
+            "sequence": "subscription",
+            "seed": "predeclared_repeatable"
+          }
+        ]
+      },
+      "limits": "Only two fixed serial Python schedules, toggling telemetry/notify or logs/notify, with the observer stream and a second client as controls. No concurrency, transport disconnect, other SDK, or family acceptance.",
+      "runs": {
+        "windows": [
+          "878a29f8c282570563fc38e460269031f2e4e08fa444b27ac1e6092898fbd029",
+          "b78428c1ffd44ce1de92afdbbd378f7a421ba59946bf6f4a591972d576f13138"
+        ],
+        "linux": [
+          "a0afa01585ee87aafa43fd4d0163266cbf9a6ff11242e161ede1e93d15082aae",
+          "ed9bc8cb7a435405bf6906fd32e0677b53ff5c1836c0f5b2ed2e2390796732e0"
+        ]
+      }
     }
   ]
 }
