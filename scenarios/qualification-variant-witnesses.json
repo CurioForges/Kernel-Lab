@@ -3830,6 +3830,31 @@
           "c3447aca8ec706767a26b1b0d8c15836e5532e9bdd75c0f814d6983a1d2a260c"
         ]
       }
+    },
+    {
+      "batch": 157,
+      "module": "sdk_independent_source_sequences",
+      "tested_commit": "b3763056c246bd00f0a23d6073aa9df33f38be5c",
+      "tested_tree": "0059edb74e3e2751490667957a43fea762aa9771",
+      "variants": {
+        "C06.01": [
+          {
+            "source": "two_domains",
+            "seq": "same"
+          }
+        ]
+      },
+      "limits": "Two different Python SDK source domains; each makes its ordinary first business request to one shared target. No same-name generation, restart, replay, or concurrency claim.",
+      "runs": {
+        "windows": [
+          "8b29751042a1aa8d571a8527603c1543f35040ef764d23cdc75201cf2f8a7ff2",
+          "bd6194fa5490c481f2d3013cafcec3833c609b1745ea292212de342fcd8e917d"
+        ],
+        "linux": [
+          "af56bad5002b4cd92e5679e9ee5b625113f13a552b736e029322ab629cd29341",
+          "77298422b24f67fb0b2e4071c5b9e86e288d774dda5fc6cbe2ec297f5fb662bb"
+        ]
+      }
     }
   ]
 }
