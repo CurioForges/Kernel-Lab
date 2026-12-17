@@ -4332,6 +4332,31 @@
           "eacb96f5cea2fa1efa27f0753dba0ff116baa698c9db92344d0d1391f9face2e"
         ]
       }
+    },
+    {
+      "batch": 172,
+      "module": "offline_maintenance_owner_boundary",
+      "tested_commit": "34816a8ea96115ae32994dae86acf4be1a36f7c4",
+      "tested_tree": "cc2eca21fcf5c1976459ac3e08b1524a71564d8b",
+      "variants": {
+        "A09.02": [
+          {
+            "operation": "offline_index_maintenance",
+            "holder": "running_kernel"
+          }
+        ]
+      },
+      "limits": "The same offline command was rejected while the running Kernel owned the isolated DB and succeeded after its actual exit. Exact relevant row/schema/registry snapshots verified; no alias, parallel startup, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "4ffa4699e8f36a77e1dff5a39b9d021254db5b9853de60ee0ad8e857123e52dc",
+          "fe232d4a5d44f51be5cdbc4deeffbd0297321505c726696ea4e61aa71ff3cfa1"
+        ],
+        "linux": [
+          "9117fb137dada95a212b23a2b24522302e0bf3fca25b4507b1c70c2b2d239378",
+          "533f009eb0e816e4e8725349a1c68bd3c2d6800262bd05b67e80df7212cbd02a"
+        ]
+      }
     }
   ]
 }
