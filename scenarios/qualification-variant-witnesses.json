@@ -5412,6 +5412,31 @@
           "2b13c83b6b1dc2bcab6fb71a823167ede976ef07c3808842cf9903aee3d8eb7a"
         ]
       }
+    },
+    {
+      "batch": 204,
+      "module": "observer_queries_bounded",
+      "tested_commit": "77ece8ae044b0aabe8114e9b30375459ea816ddf",
+      "tested_tree": "7c9d8d22532b94d4af6d759815be37f4e82ed9f4",
+      "variants": {
+        "H09.01": [
+          {
+            "operation": "query_runtime",
+            "repetitions": "many"
+          }
+        ]
+      },
+      "limits": "Six filtered public SDK QueryRuntime calls for the same active worker on each platform against an existing 1000-event history slice from 280 durable business calls. Stable worker projection only: domain, instance, PID, state and routes. Runtime counters and live topology changes were not held constant or asserted equal.",
+      "runs": {
+        "windows": [
+          "56ea419aad485841bbcea5ccec3dd38afd9f1a16c838d1652659030b17717186",
+          "917b3d912c04df22f529bfad63d93f973b29cbe4ee43803f79b1af1489d2f423"
+        ],
+        "linux": [
+          "32acc47744bc32263651071bac5667ab11b99fe5f10dcb8d156149a1feedc5c6",
+          "26f38ccb0fbdb30880392ebca43519a9bd7ddaba0c38901bd499ae5108a11995"
+        ]
+      }
     }
   ]
 }

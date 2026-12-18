@@ -985,3 +985,9 @@ H10.05 after_quiescence with post_transition_stream and independent_query, froze
 Scope is the managed fixture domains; the CLI adapter's transient invocation domains are not part of this projection. The initial harness compared the entire stream to the fixture set and included an invocation-domain row; another attempt omitted a Python import. Neither attempt supplied product evidence. The passing runs do not establish visibility during cutover, completeness of intermediate notifications, or an exact drain cutpoint.
 
 Independent readback matched raw snapshots, all six query responses, worker execution records, no durable entries for the query IDs, and eight source hashes. Windows b9a94c011eb717d57b4e71b0b8dbd0bde79c8deb, Debian d333d79248ba63f2eee3a4a7461a8299ce9fc9c4, shared tested tree dca70950113e08e7a3538352a766fd99d68e3521.
+
+### Batch 204: Repeated filtered SDK runtime queries with a populated observer history
+
+H09.01 query_runtime/many, frozen ab9780cb, native Windows and Debian PASS. After 280 durable business calls populated a verified 1,000-event history slice, six filtered public SDK QueryRuntime calls per OS returned the same domain, instance, PID, status and routes. Before/after reads matched; filtering to a second running worker returned its distinct instance and PID. The control-plane listing corroborated worker status and PID. All nine query IDs per OS had ordered lifecycle observations and no durable audit, live or outbox rows. This covers a fixed topology and filtered worker projection, not changing runtime counters, concurrent lifecycle activity or other documented read operations.
+
+Independent readback verified both artifacts, the query payloads, lifecycle rows and nine exact source hashes. Windows 77ece8ae044b0aabe8114e9b30375459ea816ddf, Debian ce32bdc62328f9ca75b376905e95e301fa5d7f7e, shared tested tree 7c9d8d22532b94d4af6d759815be37f4e82ed9f4.
