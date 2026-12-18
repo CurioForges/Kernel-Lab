@@ -5716,6 +5716,31 @@
           "99a8e5a586f7a67edd7d749ac2ce35c5fd367d94e6461149be74b6ae99792345"
         ]
       }
+    },
+    {
+      "batch": 217,
+      "module": "sdk_handler_identifier",
+      "tested_commit": "2e4864b0af350d4a0d504733c1f379190ed2333f",
+      "tested_tree": "4e5d2bb73a21a4aa1db72da9fff4bc5988616450",
+      "variants": {
+        "A02.04": [
+          {
+            "identifier": "invalid_handler",
+            "control": "valid_names"
+          }
+        ]
+      },
+      "limits": "Ordinary public Python SDK registration in a dynamically started domain on both native platforms. The process start succeeds; the handler declaration is refused with contract_invalid / invalid_handler_name at handlers/0/name, the candidate publishes no route, and the original worker keeps its PID, handler instance and durable outcomes. Correcting only the handler name registers a callable route after detach/reattach. No Node/Rust SDK, static boot, concurrency or whole-family conclusion.",
+      "runs": {
+        "windows": [
+          "36a7d69c802f853686128a3aba8f709f91d8d1ab144a5396b015cc60a05a55d0",
+          "a4aea758a997e37208a80f1fb15e44e10785e15d9a3002b69f46c5ac040bdde1"
+        ],
+        "linux": [
+          "465d3bcb915726c39ddda9cbe8fd7e3e8c2d599b35d9b4ea03b3a6d4598ae9d0",
+          "5a7159f6a7e4fe0ba6fce6dedbf86ed5c687cd11d1a841c5f6bfef6135a44b5c"
+        ]
+      }
     }
   ]
 }
