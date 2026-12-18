@@ -3,7 +3,7 @@ import sys
 import time
 from pathlib import Path
 
-from oracles.ledger import jsonl
+from oracles.ledger import jsonl, query
 from scenarios.common import require
 from scenarios.message_contract_fixture import attach
 
@@ -54,9 +54,28 @@ def run(lab):
     assert directory["routes"] == [target, "provider.outgoing"], directory
     assert all("contract" not in r and r["kind"] == "business" for r in directory["handlers"]), directory
     assert completed(view="directory", scope="business", domain="provider") == directory
+    # Independently derive the permitted public shapes and fields from the fixture.
+    selected = completed(view="directory", target=target)
+    assert selected == {"count": 1, "description": "Kernel Lab synthetic contract checks", "routes": [target],
+                        "handlers": [directory["handlers"][0]]}, selected
+    row, = selected["handlers"]
+    common = {"description", "domain", "handler", "target", "instance_id", "status"}
+    assert set(row) == common | {"kind", "version", "message_types"}, row
+    assert (row["domain"], row["handler"], row["kind"], row["target"], row["version"]) == (
+        "provider", "incoming", "business", target, 1), row
+    assert row['status'] == 'active' and type(row['instance_id']) is int and row['instance_id'] > 0
+    assert row["message_types"] == ["Object", "Primitive", "Null"], row
     direct = completed(view="full", target=target, message_type="Null")
     assert direct["routes"] == [target]
-    msgs = direct["handlers"][0]["contract"]["messages"]
+    item, = direct["handlers"]
+    assert set(item) == common | {"contract"}, item
+    assert all(item[k] == row[k] for k in common), item
+    assert direct == {"count": 1, "description": row["description"], "routes": [target], "handlers": [item]}
+    assert set(item["contract"]) == {"name", "purpose", "version", "messages"}, item
+    assert (item["contract"]["purpose"], item["contract"]["version"]) == (
+        "Kernel Lab synthetic contract checks", 1), item
+    assert item["contract"]["name"] == "incoming"
+    msgs = item["contract"]["messages"]
     assert {r["message_type"] for r in msgs} == {"Object", "Primitive", "Null"}, direct
     assert next(r["example"]["data"] for r in msgs if r["message_type"] == "Null") is None
     narrow = cli("--view", "full", "--target", target, "--message-type", "Null")
@@ -83,6 +102,9 @@ def run(lab):
     assert jsonl(lab.root / "entered.jsonl") == [], "discovery executed a business example"
     r = require(lab.call(target, "Primitive", 7), "completed")
     assert r["data"] == {"echo": 7}
+    assert query(lab.db, "SELECT status FROM audit WHERE message_id=?", (r["message_id"],)) == [("completed",)]
+    lab.save(lab.root / "sdk-discovery.json", {"directory": selected, "full": direct,
+                                              "positive_call_id": r["message_id"]})
     assert jsonl(lab.root / "entered.jsonl") == [{"id": r["message_id"], "type": "Primitive", "value": 7}]
     return {"sdk_full_message_count": len(msgs), "cli_narrowed_message_count": 1,
             "scopes": ["business", "builtin", "all"], "empty_filters": 3, "invalid_filters": 4}
