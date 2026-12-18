@@ -5796,6 +5796,33 @@
           "90af0df6b3f1d96970a22e3761b1852081d95313ce2010a244148e1a42360e8d"
         ]
       }
+    },
+    {
+      "batch": 222,
+      "module": "offline_builtin_discovery",
+      "tested_commit": "f803d844a00bb71a58dcebe0b733bdc8a9f74167",
+      "tested_tree": "95e12d8ff820912cac85462975f2359332e48a17",
+      "variants": {
+        "B09.01": [
+          {
+            "entry": "cli_offline"
+          },
+          {
+            "entry": "control_pipe"
+          }
+        ]
+      },
+      "limits": "Native public offline CLI and authenticated control pipe only. Offline kernel.storage directory and full output are identical with the runtime running or stopped and no ATELIER_ environment or pipe argument; they agree with the live built-in projection. The offline catalog excludes a genuine live business route. Discovery executes no example; one separately issued business call does. No raw protocol, Python SDK discovery, all built-ins, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "42ef9d20719e78acffeb4aa3746f089645bfe0655800a7d3499cc3f7ba98a749",
+          "189840dd004615b830b2fce83de8c11d31bf60d90c3736a9be3de21c87b768e9"
+        ],
+        "linux": [
+          "39a4cb07dc8da31ae1432faa5e826f88387b069afc6969c8da2aa20bba13b84b",
+          "e09d80b32b1f845fce25b6d44b4d918c7d316edb05ca050eec1db1a2885e9c43"
+        ]
+      }
     }
   ]
 }
