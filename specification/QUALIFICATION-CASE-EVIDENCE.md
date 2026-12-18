@@ -1108,3 +1108,11 @@ A02.04 invalid_handler with valid_names control, frozen ab9780cb, native Windows
 Windows `2e4864b0af350d4a0d504733c1f379190ed2333f`, Debian `07e804b48f230a288d312bac738f77c69aded4e9`, shared tested tree `4e5d2bb73a21a4aa1db72da9fff4bc5988616450`. Nine tracked test-source files and platform-specific artifacts verified; the loaded SDK entrypoint matches the frozen source when line endings are normalized. Raw fingerprints:
 - Windows: client.jsonl `17c1917ab856148f02d711d64bf235b56473e9b04b4c42813c389b90d37d431e`, sdk-registration-error.json `ac80160d8e1131ce7e518db3068d68518d4a7b3ee329fb9eafdd0d5cce516cde`, worker0-executions.jsonl `d68549876dd52290ee0725f0a3992a3b64d39429ecb782aa5f35722d3d5e8d85`.
 - Debian: client.jsonl `28c8f9683a9f2de8c1273a86b6463886d0a54f0ae5febce7c7274f58fd70981b`, sdk-registration-error.json `c544f19d977d5571c091d90c6ce1513b68115ac5d2df135949f40ae9f1c2bba6`, worker0-executions.jsonl `639de64d8838a0374ce5de4816e269ae0419f9c24e1f1dfea06745aab6820028`.
+
+### Batch 218: Required nullable property via public Python SDK
+
+B05.02, native Windows and Debian PASS on frozen ab9780cb. Same public Python SDK handler and message type. Explicit null and a string reach the handler unchanged and have matching durable results. An omitted required property receives contract_invalid at /required and never enters the handler. No top-level data presence, Node/Rust, or whole-family claim.
+
+Windows `6f0d683c2a864259e24affedf35f89ae08d4cd7a`, Debian `0d22a0101421d802bc77d87a3d0b0ff6fc127920`, shared tested tree `6271ec153649578a9e1c54917d69af3bf5773ffc`. Seven test-source hashes and frozen native artifacts were independently checked. Raw SHA-256 (nested receipts, handler trace):
+- Windows: `150c8303cfa65d04bd58f79167da52baa3ea7a8a578d0fd58c511117fd75c5f3`, `fa7beb3202c92d8d8fe3a3b2dc5cef12c3a04c91212704001ed47061956fe3d3`.
+- Debian: `cc1b92ffc9f355103f47395a71c12abfdc4f612a0c42907a39010fd357202851`, `882fa419de378496e9d79259dd46e2eea618d7c9d4b2cbb3e9a90b717a891c79`.

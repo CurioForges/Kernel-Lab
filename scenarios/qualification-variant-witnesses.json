@@ -5741,6 +5741,36 @@
           "5a7159f6a7e4fe0ba6fce6dedbf86ed5c687cd11d1a841c5f6bfef6135a44b5c"
         ]
       }
+    },
+    {
+      "batch": 218,
+      "module": "sdk_nullable_field_presence",
+      "tested_commit": "6f0d683c2a864259e24affedf35f89ae08d4cd7a",
+      "tested_tree": "6271ec153649578a9e1c54917d69af3bf5773ffc",
+      "variants": {
+        "B05.02": [
+          {
+            "input": "explicit_null"
+          },
+          {
+            "input": "absent"
+          },
+          {
+            "input": "allowed_nonnull"
+          }
+        ]
+      },
+      "limits": "Same public Python SDK handler and message type. Explicit null and a string reach the handler unchanged and have matching durable results. An omitted required property receives contract_invalid at /required and never enters the handler. No top-level data presence, Node/Rust, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "566da83c240ed7c4d6ea9ffafa488f23ff53c83ad675b434b886317da66d90dd",
+          "76be1922e29b17f4486277c4dec04255395d9507c1391b14806a901dad27aa08"
+        ],
+        "linux": [
+          "8b716ed5d284608e5e6415254d01b421bee512c2234158f0e298a154f530918f",
+          "ec481962ac47ae40957add587b4e97cb9d79850d92d113ab48c396c5830ef9a4"
+        ]
+      }
     }
   ]
 }
