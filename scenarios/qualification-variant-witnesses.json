@@ -4877,6 +4877,53 @@
           "a92cd40b9fa37c83984c62c4bf2fc1d8c051eb985553b8e4bf8f7034f3a0d5f0"
         ]
       }
+    },
+    {
+      "batch": 188,
+      "module": "observer_instance_counter_deltas",
+      "tested_commit": "e5d268dafd3b23f47321ecfbde48b74429068fc5",
+      "tested_tree": "157fd75871d6a88dd2d797ff97fed11fd7727502",
+      "variants": {
+        "H12.01": [
+          {
+            "stage": "baseline",
+            "counters": "sent"
+          },
+          {
+            "stage": "baseline",
+            "counters": "terminal"
+          },
+          {
+            "stage": "after_known_work",
+            "counters": "sent"
+          },
+          {
+            "stage": "after_known_work",
+            "counters": "terminal"
+          }
+        ],
+        "H12.02": [
+          {
+            "transition": "kernel_restart",
+            "counters": "new_instance"
+          },
+          {
+            "transition": "kernel_restart",
+            "counters": "old_final"
+          }
+        ]
+      },
+      "limits": "Existing Python observer case. Six adjacent same-instance snapshots pairs show sent and terminal +1 for one separately witnessed completion; two instances have distinct identities and separate baselines. All eight distinct IDs have one matching durable receipt after restart. No throughput, delivery loss, concurrent sampling, other SDK, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "bc5b1511ae05ecfc131a9c5b841c49b7e99de811d5468226b42731725abdac2d",
+          "e79b36b14fb10a0a79e2a51483e3a2e5b00f4ec2fbc57e29aa1bd71ec4c81c92"
+        ],
+        "linux": [
+          "ae5db1d9a3795c2f30181c16abf4b19503c0f143994d4225f7b7e449eb545000",
+          "7ff4ba4aecf716b9c3d9b61fc8b9389b47f95971710cff88b926a1fda1a0bfbf"
+        ]
+      }
     }
   ]
 }
