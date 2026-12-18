@@ -5461,6 +5461,33 @@
           "058e05a1e7f8d2d46acba78215c42447bdf61967546d4ce536a3ba5322f21b8f"
         ]
       }
+    },
+    {
+      "batch": 207,
+      "module": "observer_restart_streams",
+      "tested_commit": "d3eb4d43480ea5211446ff19f89a3f89222bcbe2",
+      "tested_tree": "ffe9926361fd612ffb272bee6ed8c640a9ef51b9",
+      "variants": {
+        "H10.02": [
+          {
+            "transition": "fault"
+          },
+          {
+            "transition": "auto_restart"
+          }
+        ]
+      },
+      "limits": "One controlled child exit and allowed auto-restart per native OS; same observer stream, independently corroborated fault and replacement active states, route loss/recovery and native PIDs. Configured 4.5 s retry spacing provides a measurement window, not a performance claim. No pressure, overlapping transitions or whole-family claim.",
+      "runs": {
+        "windows": [
+          "b70643f0fcfe070dad7feed497c304173e45bbebf4f0a3ffb64a09b8f2cbd847",
+          "a212a629943754fcdb9f7138a99ccd00c3af9df95ba40a7fb7f9f53d83647840"
+        ],
+        "linux": [
+          "94e2791f6abc891bc474a23095806a2aa7ba985e68622c0480ab06e66d267f7b",
+          "641b02a5eee90db5030240805cc0c39020a2090032f2f8282ed2618ac47a3444"
+        ]
+      }
     }
   ]
 }
