@@ -13,7 +13,7 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 | Family | Implementation | Executable modules | Required scenario |
 |---|---|---|---|
 | A01 | PARTIAL | [empty_boot_attach](../scenarios/cases/empty_boot_attach.py), [empty_control_boot_routes](../scenarios/cases/empty_control_boot_routes.py), [file_boot_effective_specs](../scenarios/cases/file_boot_effective_specs.py) | 正常启动、空域启动、启动文件装配、控制面动态接入；使用真实发布包 |
-| A02 | PARTIAL | [attach_spec_schema_rejection](../scenarios/cases/attach_spec_schema_rejection.py), [invalid_attach](../scenarios/cases/invalid_attach.py) | 缺少入口、错误工作目录、未知字段、错误类型、重复域 ID、非法域/handler 名 |
+| A02 | PARTIAL | [attach_spec_schema_rejection](../scenarios/cases/attach_spec_schema_rejection.py), [duplicate_attach_preserves_worker](../scenarios/cases/duplicate_attach_preserves_worker.py), [invalid_attach](../scenarios/cases/invalid_attach.py) | 缺少入口、错误工作目录、未知字段、错误类型、重复域 ID、非法域/handler 名 |
 | A03 | PARTIAL | [domain_env_override_isolation](../scenarios/cases/domain_env_override_isolation.py), [invalid_attach](../scenarios/cases/invalid_attach.py) | 保留环境变量伪造、大小写别名冲突、非法 env 键值、子域 env 覆盖 |
 | A04 | PARTIAL | [domain_log_origin](../scenarios/cases/domain_log_origin.py), [domain_route_owner](../scenarios/cases/domain_route_owner.py), [domain_sender_identity](../scenarios/cases/domain_sender_identity.py) | 帧中伪造 source_domain/log 来源/目标拥有者；第三域伪造回执 |
 | A05 | PARTIAL | [duplicate_attach_preserves_worker](../scenarios/cases/duplicate_attach_preserves_worker.py), [rolling_generation_contracts](../scenarios/cases/rolling_generation_contracts.py) | 重启、重复 attach、滚动更新后尝试旧端点和旧代际回执 |

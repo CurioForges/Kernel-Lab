@@ -6,12 +6,14 @@ import sys
 from oracles.ledger import executions, query
 from scenarios.cases.delivery_policy_trajectories import wait_for
 from scenarios.common import require
+from scenarios.cases.candidate_startup_rejections import has_running_pid
 
 CASE = {
     "id": "duplicate_attach_preserves_worker", "title": "A valid duplicate attach leaves the original worker active",
-    "families": ["A05"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["A02", "A05"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "domains/python/startup_marker_probe.py",
-                "oracles/ledger.py", "scenarios/cases/delivery_policy_trajectories.py", "scenarios/common.py"],
+                "oracles/ledger.py", "scenarios/cases/delivery_policy_trajectories.py", "scenarios/common.py",
+                "scenarios/cases/candidate_startup_rejections.py"],
 }
 
 
@@ -39,10 +41,18 @@ def run(lab):
         assert len(rows) == 1 and (rows[0][0], json.loads(rows[0][1])) == ("completed", receipt["data"]), rows
         return receipt["message_id"]
 
+    def instance():
+        rc, reply = lab.ctl("handlers", "--target", role + ".echo", "--json")
+        assert rc == 0 and reply["data"]["count"] == 1, reply
+        return reply["data"]["handlers"][0]["instance_id"]
+
+    original_instance = instance()
+    assert original_instance > 0 and has_running_pid(original_pid)
     first = call("before_duplicate", "original")
     code, reply = lab.ctl("attach", "--spec", str(candidate))
     assert code != 0 and reply.get("error") == "already_attached", reply
     assert listed() == [(role, original_pid)]
+    assert instance() == original_instance and has_running_pid(original_pid)
     second = call("after_duplicate", "original")
     assert not marker.exists(), "duplicate candidate reached its entry point"
 
@@ -56,8 +66,10 @@ def run(lab):
     wait_for(lambda: lab.ctl("handlers", "--target", role + ".echo", "--json")[1]
              .get("data", {}).get("count") == 1, "same candidate now registered")
     assert json.loads(marker.read_text(encoding="utf-8"))["pid"] == reply["data"]["pid"]
+    assert instance() != original_instance
     third = call("after_real_attach", "candidate")
     assert [x["message_id"] for x in executions(lab.root)] == [first, second, third]
     return {"duplicate_status": "already_attached", "old_pid_unchanged": True,
+            "old_instance_unchanged": True,
             "candidate_entered_on_duplicate": False, "same_candidate_registered_after_detach": True,
             "independent_terminal_rows": 3}
