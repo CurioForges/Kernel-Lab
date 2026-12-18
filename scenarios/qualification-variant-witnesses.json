@@ -4949,6 +4949,39 @@
           "4906c7ba0cb36ba426ebe068f5c127d2b4e209b86a8601d35abf4bd1106cb011"
         ]
       }
+    },
+    {
+      "batch": 190,
+      "module": "log_history_cursors",
+      "tested_commit": "7f7af55ea3b193d97f531cf54cccabf853710d45",
+      "tested_tree": "3faa10be9eca8fe5b2d67c956bfb8022cbf4a9e6",
+      "variants": {
+        "H05.02": [
+          {
+            "change": "concurrent_append",
+            "mode": "original_cursor"
+          },
+          {
+            "change": "concurrent_append",
+            "mode": "new_query"
+          },
+          {
+            "change": "filter_change",
+            "mode": "original_cursor"
+          }
+        ]
+      },
+      "limits": "Four newer committed logs were imported between pages, not a simultaneous read-write stress test. The original exclusive ID cursor reconstructed eight exact independent SQL rows without duplicates; a fresh query saw all twelve; four changed filters at the supplied cursor matched SQL. No byte-cap, transfer-boundary or whole-family finding.",
+      "runs": {
+        "windows": [
+          "65efaf84b3b0f2f06db47024a69d1dab8ef7cc5be599a54445a278db1b8fa031",
+          "d27bb1121fc3b2b456599e1fb5cdd7dfcf7e6f092fabef87fdb1298ec9c7c93a"
+        ],
+        "linux": [
+          "9ea8a971e8f765d6cfb869f6645447d2ae37387a969c1730dad2beb0a66c1dc2",
+          "f1efb66550cdbf9c8b5f74a848126772ef96f10cbcdc516046db462d13e43a0a"
+        ]
+      }
     }
   ]
 }

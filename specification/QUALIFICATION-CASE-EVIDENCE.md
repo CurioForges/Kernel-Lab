@@ -920,3 +920,7 @@ H12.01 and H12.02 partial, frozen ab9780cb, native Windows and Debian PASS. Reus
 ### Batch 189: A failed rolling candidate does not replace the observed active generation
 
 H10.03, frozen ab9780cb, native Windows and Debian PASS. Reused observer_lifecycle_snapshots. A real rejected startup candidate never replaced the active old generation in the subscribed snapshots; the old handler still answered. Successful rolling update and detach gave positive controls on that same stream. Three independently observed execution IDs matched three completed durable audit entries. This does not qualify dropped/delayed events, full query equivalence or the whole family. Windows 0afb378cb03a46f75ddbbc2876436bda9e426eba, Debian d01b9bc6c6e44694f5f799248d626936780cce8a, shared tested tree 12b8ac2ce6b02085853909df9a6f4ef049a80e40; seven Git source hashes matched.
+
+### Batch 190: Log-history cursor after new records and changed filters
+
+H05.02, frozen ab9780cb, native Windows and Debian PASS. Reused log_history_cursors. Four newer logs were imported between pages. The original exclusive cursor traversed exactly the eight original rows against independent SQLite history, without duplicates or omissions; a fresh query saw all twelve. Four changed filters at the supplied cursor matched the SQL oracle. No simultaneous read-write stress, byte cap, spool transfer or whole-family conclusion. Windows 7f7af55ea3b193d97f531cf54cccabf853710d45, Debian b039d64b9ebc7e665daa326ab0de896573a1491f, shared tree 3faa10be9eca8fe5b2d67c956bfb8022cbf4a9e6; seven Git source hashes matched.
