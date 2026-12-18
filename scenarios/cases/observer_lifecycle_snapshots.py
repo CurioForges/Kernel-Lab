@@ -17,8 +17,10 @@ CASE = {
 
 def run(lab):
     lab.attach("worker0")
-    baseline = require(lab.echo("baseline"), "completed")
-    assert baseline["data"]["generation"] == "old"
+    rc, before_subscribe = lab.ctl("list")
+    assert rc == 0, before_subscribe
+    existing, = before_subscribe["data"]["domains"]
+    assert existing["domain_id"] == "worker0" and existing["status"].lower() == "active"
     spec = lab.root / "observer.json"
     lab.save(spec, {"domain_id": "witness", "command": sys.executable, "working_dir": str(lab.root),
                     "args": [str(Path(__file__).resolve().parents[2] / "domains/python/observer_lifecycle_probe.py")],
@@ -27,6 +29,30 @@ def run(lab):
     if rc:
         raise RuntimeError(f"witness attach failed: {reply}")
     lab.names.add("witness")
+    # Read row zero, not a later snapshot that happens to satisfy the predicate.
+    path = lab.root / "lifecycle-snapshots.jsonl"
+    first = None
+    end = time.monotonic() + 10
+    while time.monotonic() < end:
+        if path.exists():
+            lines = path.read_bytes().splitlines(keepends=True)
+            if lines and lines[0].endswith(b"\n"):
+                first = json.loads(lines[0])
+                break
+        time.sleep(.04)
+    assert first is not None, "observer did not deliver an initial snapshot"
+    subscribed = {row["domain_id"]: row for row in first["domains"]}
+    assert len(subscribed) == len(first["domains"])
+    rc, after_subscribe = lab.ctl("list")
+    assert rc == 0, after_subscribe
+    listed = {row["domain_id"]: row for row in after_subscribe["data"]["domains"]}
+    assert set(listed) == {"witness", "worker0"} and set(subscribed) == set(listed), (first, listed)
+    assert all(row["status"].lower() == listed[name]["status"].lower() == "active" for name, row in subscribed.items())
+    assert existing["pid"] == listed["worker0"]["pid"] and existing["pid"] > 0
+    initial_proof = {"revision": first["revision"], "stream_id": first["stream_id"], "domains": sorted(subscribed)}
+
+    baseline = require(lab.echo("baseline"), "completed")
+    assert baseline["data"]["generation"] == "old"
 
     sampler = lab.root / "runtime-sampler.json"
     lab.save(sampler, {"domain_id": "sampler", "command": sys.executable, "working_dir": str(lab.root),
@@ -121,4 +147,4 @@ def run(lab):
                for d in r["domains"] if d["domain_id"] == "worker0")
     return {"stream_unchanged": True, "initial_generation": generation, "new_generation": new_generation,
             "failed_candidate_unchanged": True, "terminal_detach_visible": True, "snapshots": len(rows),
-            "quiescent_revision": removed["revision"], "quiescent_projection": expected, "runtime_queries": queries}
+            "initial_proof": initial_proof, "quiescent_revision": removed["revision"], "quiescent_projection": expected, "runtime_queries": queries}
