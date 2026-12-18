@@ -1,4 +1,6 @@
 """Distinguish application failure, SDK exception fallback and Kernel result validation."""
+import json
+
 from oracles.ledger import jsonl, query
 from scenarios.common import require
 from scenarios.message_contract_fixture import attach
@@ -33,8 +35,12 @@ def run(lab):
         else:
             assert data == {"ok": True}
         mid = receipt["message_id"]
-        assert query(lab.db, "SELECT status FROM audit WHERE message_id=?", (mid,)) == [(status,)]
+        row, = query(lab.db, "SELECT target,message_type,status,data FROM audit WHERE message_id=?", (mid,))
+        assert row[:3] == ("provider.outgoing", "Run", status) and json.loads(row[3]) == data, row
+        assert query(lab.db, "SELECT COUNT(*) FROM messages WHERE message_id=?", (mid,)) == [(0,)]
+        assert receipt["target"] == "provider.outgoing" and receipt["policy"] == "durable"
         expected.append({"id": mid, "mode": mode})
+    assert len({x["id"] for x in expected}) == len(MODES)
     assert jsonl(lab.root / "entered.jsonl") == expected, "duplicate invocation or missing handler execution"
     assert jsonl(lab.root / "effect.jsonl") == [{"id": checks["effect_then_wrong"]["message_id"]}]
     return {"statuses": MODES, "entries": len(expected), "effect_count": 1}
