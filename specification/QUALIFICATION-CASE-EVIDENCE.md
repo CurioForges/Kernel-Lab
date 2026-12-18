@@ -968,3 +968,12 @@ H09.01 query_observer/many, frozen ab9780cb, native Windows and Debian PASS. Fou
 ### Batch 201: Observer query results are delivered only to the caller
 
 H09.02 actual_caller and unrelated_subscriber, frozen ab9780cb, native Windows and Debian PASS. A public SDK caller received exactly the ordered 1,000-event result. A distinct native SDK process observing the same Kernel received four lifecycle events for that query, with only the count on completion and without a matching receipt or returned events. Its own independent request produced a genuine receipt on the same connection as a positive control. Nine source hashes match. Windows f9dd5f81a4919065f4eaabbe1345e32592e9db51, Debian ac1854d6d8537e10ef1dc4f9096ca334bb5f1baf, shared tree 6bad545f5abb257c69fcafcf323f42554c5fd524. No runtime query, stream saturation, byte amplification or disk delta was tested.
+
+### Batch 202: Observer size and disk deltas against a small-result control
+
+H09.03 ordinary_control/large_return × byte_shape/disk_delta, frozen ab9780cb, native Windows and Debian PASS. Four public SDK queries returned 4 events each and four returned the same 1,000-event slice. The measurement interval began after the arming handler’s durable receipt. A different domain recorded only the four live lifecycle events per query.
+
+- Windows: result JSON 1,469 → 347,188 bytes; lifecycle metadata JSON 1,964 → 1,967 bytes. DB and WAL file-length deltas both 0 bytes; page count and SQL dump digest unchanged in both phases.
+- Debian: result JSON 1,468 → 347,136 bytes; lifecycle metadata JSON 1,964 → 1,967 bytes. DB and WAL file-length deltas both 0 bytes; page count and SQL dump digest unchanged in both phases.
+
+Independent readback verified source hashes, query result files, observation rows and absence of query IDs in the durable tables. Windows 4f3c487e6ef65da9f2353424bf49ed5f07c5809b, Debian c4b682709f2b3c0055acb148dbca1fbceb44c4c5, shared tree 1e1728885e73663e6dd323eb81587556f853b2b7; nine Git source hashes match. Byte measurements are SDK-side UTF-8 JSON, not IPC traffic. File lengths alone do not measure transient I/O.

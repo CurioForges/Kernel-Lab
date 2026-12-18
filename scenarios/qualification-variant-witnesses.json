@@ -5346,6 +5346,43 @@
           "2238729dafe99ac5618e02b22ce66e25af4721d42499c22acd79a882676f5121"
         ]
       }
+    },
+    {
+      "batch": 202,
+      "module": "observer_queries_bounded",
+      "tested_commit": "4f3c487e6ef65da9f2353424bf49ed5f07c5809b",
+      "tested_tree": "1e1728885e73663e6dd323eb81587556f853b2b7",
+      "variants": {
+        "H09.03": [
+          {
+            "data": "ordinary_control",
+            "observe": "byte_shape"
+          },
+          {
+            "data": "ordinary_control",
+            "observe": "disk_delta"
+          },
+          {
+            "data": "large_return",
+            "observe": "byte_shape"
+          },
+          {
+            "data": "large_return",
+            "observe": "disk_delta"
+          }
+        ]
+      },
+      "limits": "Four ordinary and four large public SDK QueryObserver calls against a fixed history. Compared SDK-side UTF-8 JSON sizes, main DB and WAL file lengths, page count, and logical SQLite dump digest before and after each query phase. This is not a wire-byte count or a guarantee at other loads, and does not prove absence of transient I/O.",
+      "runs": {
+        "windows": [
+          "b9d402f9960317ea46fea11580a8456696ed03ac765498ab3418bf3c88776bb3",
+          "4409fe3a6d55f6c23398ee7f75eaacd9c4aa97bc4295941c0518a6ec0ef79932"
+        ],
+        "linux": [
+          "fcab756dab699fff7c550219611a356e286113ca5ae4c8f74f56e128932c8427",
+          "ce9ce6a683832ce1ce9c30a29266f87af9143717a66815b8fa3ee3e808a726fd"
+        ]
+      }
     }
   ]
 }
