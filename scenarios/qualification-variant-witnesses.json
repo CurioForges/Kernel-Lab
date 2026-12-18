@@ -5294,6 +5294,31 @@
           "1e8d37beb8b16fbbc9e4804de74d1d4446d93a94ca89bbdc9b83fb050e4518ab"
         ]
       }
+    },
+    {
+      "batch": 200,
+      "module": "observer_queries_bounded",
+      "tested_commit": "c0a6a3d9e97f4eea72973ca8ddd07d7dea0fd838",
+      "tested_tree": "5dd353d89e83441a2f74dde7576b12dac39894ed",
+      "variants": {
+        "H09.01": [
+          {
+            "operation": "query_observer",
+            "repetitions": "many"
+          }
+        ]
+      },
+      "limits": "Four identical public SDK queries over a fixed history of 280 completed business calls; 1000 returned events each, exact ordered equality, four distinct receipts. This does not cover repeated runtime queries, independent subscriber payload visibility, byte amplification or disk delta.",
+      "runs": {
+        "windows": [
+          "30bd97b7f2c47157692fefbffa2b8def54fea6aeeb9aa161254e0c1737bc9ea0",
+          "0eced33786f0982a92fa9122e275e49633d99a103e1d9c5785f4165d4f1d0fd0"
+        ],
+        "linux": [
+          "13a46e3c381c97d64ecdbc83d0dfe88b1e468cc7e08b43c978fe93c03865fd1b",
+          "0f94d4702605630670922162cdbe267592609d4473be02fee31d2c2903f2b1f6"
+        ]
+      }
     }
   ]
 }
