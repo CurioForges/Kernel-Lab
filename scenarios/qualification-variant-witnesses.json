@@ -5319,6 +5319,33 @@
           "0f94d4702605630670922162cdbe267592609d4473be02fee31d2c2903f2b1f6"
         ]
       }
+    },
+    {
+      "batch": 201,
+      "module": "observer_queries_bounded",
+      "tested_commit": "f9dd5f81a4919065f4eaabbe1345e32592e9db51",
+      "tested_tree": "6bad545f5abb257c69fcafcf323f42554c5fd524",
+      "variants": {
+        "H09.02": [
+          {
+            "client": "actual_caller"
+          },
+          {
+            "client": "unrelated_subscriber"
+          }
+        ]
+      },
+      "limits": "For one bounded QueryObserver request, the actual caller received 1000 ordered events; a separate same-Kernel SDK subscriber received only lifecycle metadata, no query receipt or result body. A genuine request from the subscriber provided a positive receipt control. No runtime-query, disk-byte, or pressure claim.",
+      "runs": {
+        "windows": [
+          "984283234f893c4b11f7223c8d413ea8de651c19d71a8e7519aac955ac9d31a6",
+          "f9852a45d1500403c730ff4471d7d259e9f955d597630e8b636e8149fa7aee2b"
+        ],
+        "linux": [
+          "f815a771988512a3c92128f4345a83cca1fb329a19fb909f6905bc024db49fb7",
+          "2238729dafe99ac5618e02b22ce66e25af4721d42499c22acd79a882676f5121"
+        ]
+      }
     }
   ]
 }
