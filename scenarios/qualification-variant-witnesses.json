@@ -4853,6 +4853,30 @@
           "c7be2679e6fc6accc9a68969add26f4f22eb9caecab672452e35c7617af84182"
         ]
       }
+    },
+    {
+      "batch": 187,
+      "module": "delivery_policy_trajectories",
+      "tested_commit": "6d121617c3847ab2c5d94f0921b026bf7721d445",
+      "tested_tree": "3ce198ddb41bc6528bab5edc0f2cf4ebcbf71ecb",
+      "variants": {
+        "B06.01": [
+          {
+            "result": "explicit_business_failure"
+          }
+        ]
+      },
+      "limits": "Existing Python SDK case, explicit business refusal and success controls across the three policies. Failure payload and effect trace preserved; only Durable is persisted. No other SDK or full-family claim.",
+      "runs": {
+        "windows": [
+          "65d12820e2e58d9f73496f8850909c2b9a482174a058440239b50760010efdc0",
+          "00964ee92f0ac0c7ae43998dbfd9fba152dc3bf0b4d721fd1a5f90475a0dd5dc"
+        ],
+        "linux": [
+          "edbb9951fde8595042d1629149890b33564465d63957fb4087073c93a6d92850",
+          "a92cd40b9fa37c83984c62c4bf2fc1d8c051eb985553b8e4bf8f7034f3a0d5f0"
+        ]
+      }
     }
   ]
 }
