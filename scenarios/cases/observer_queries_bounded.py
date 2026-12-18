@@ -1,5 +1,7 @@
 """Observe a large fact window and ensure queries never replay their own result payload."""
 import json
+import hashlib
+import sqlite3
 import sys
 import time
 from pathlib import Path
@@ -127,6 +129,66 @@ def run(lab):
     assert all(not ({"data", "events", "result"} & r.keys()) and
                set(r.get("details") or {}) <= {"count"} for r in metadata), metadata
 
+    def persisted_fingerprint():
+        with sqlite3.connect(lab.db.resolve().as_uri() + "?mode=ro", uri=True) as db:
+            logical = hashlib.sha256("\n".join(db.iterdump()).encode()).hexdigest()
+            page_count, = db.execute("PRAGMA page_count").fetchone()
+        paths = [lab.db, lab.db.with_name(lab.db.name + "-wal")]
+        return {"bytes": [p.stat().st_size if p.exists() else 0 for p in paths],
+                "pages": page_count, "logical_sha256": logical}
+
+    armed = require(lab.call("sampler.measure", "Measure", {}), "completed")
+    assert armed["data"] == {"armed": True}
+    assert query(lab.db, "SELECT status FROM audit WHERE message_id=?", (armed["message_id"],)) == [("completed",)]
+    previous_db = persisted_fingerprint()
+    measurements = {}
+    for phase, count in (("control", 4), ("large", 1000)):
+        (lab.root / f"query-measure-{phase}").touch(exist_ok=False)
+        done = lab.root / f"query-measure-{phase}.json"
+        deadline = time.monotonic() + 10
+        while not done.exists():
+            if time.monotonic() >= deadline:
+                raise RuntimeError("measurement results missing: " + phase)
+            time.sleep(.025)
+        records = json.loads(done.read_bytes())
+        mids = [r["id"] for r in records]
+        assert len(set(mids)) == len(records) == 4
+        size = []
+        for record in records:
+            raw = (lab.root / record["name"]).read_bytes()
+            result = json.loads(raw)
+            assert result["count"] == count and result["events"] == cap[-count:]
+            size.append(len(raw))
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            try:
+                rows = jsonl(lab.root / "query-witness.jsonl")
+            except ValueError:
+                time.sleep(.03)
+                continue
+            selected = [r["row"] for r in rows if r["kind"] == "observation"
+                        and r["row"].get("message_id") in mids]
+            if sum(e["status"] == "completed" for e in selected) == len(mids):
+                break
+            time.sleep(.03)
+        else:
+            raise RuntimeError("measurement observation missing: " + phase)
+        metadata_sizes = []
+        for mid in mids:
+            events = [row for row in selected if row["message_id"] == mid]
+            assert [e["status"] for e in events] == ["sent", "received", "started", "completed"]
+            assert events[-1]["details"] == {"count": count}
+            assert all(not ({"data", "events", "result"} & e.keys()) for e in events)
+            metadata_sizes.append(len(json.dumps(events, ensure_ascii=False, separators=(",", ":")).encode("utf-8")))
+            assert all(not rows for rows in state(lab.db, mid).values())
+        current_db = persisted_fingerprint()
+        assert current_db == previous_db, (phase, previous_db, current_db)
+        measurements[phase] = {"result_bytes": size, "metadata_bytes": metadata_sizes, "ids": mids,
+                               "before": previous_db, "after": current_db}
+    control, large = measurements["control"], measurements["large"]
+    assert min(large["result_bytes"]) > 100 * max(control["result_bytes"])
+    assert max(large["metadata_bytes"]) < min(control["metadata_bytes"]) * 2
+
     runtime = require(lab.call("sampler.query", "Query", {"runtime": True, "label": "runtime", "params": {"domain": "worker0"}}),
                       "completed")["data"]
     runtime_data = json.loads((lab.root / "query-runtime.json").read_text(encoding="utf-8"))
@@ -152,4 +214,4 @@ def run(lab):
             "stable_repeat_labels": repeat_labels, "stable_repeat_message_ids": repeat_ids,
             "witnessed_query_id": witnessed_query_id, "witness_positive_id": positive["id"],
             "witness_positive_pid": positive["pid"], "query_caller_pid": next(iter(caller_pids)),
-            "witness_metadata": metadata}
+            "witness_metadata": metadata, "size_measurements": measurements}
