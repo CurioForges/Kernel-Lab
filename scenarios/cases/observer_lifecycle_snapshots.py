@@ -1,4 +1,5 @@
 """Compare subscribed state snapshots with real routes and control lifecycle changes."""
+import json
 import sys
 import time
 from pathlib import Path
@@ -10,7 +11,7 @@ CASE = {
     "id": "observer_lifecycle_snapshots", "title": "Observer snapshots follow registration, rollback, rolling update and detach",
     "families": ["H10"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "domains/python/observer_lifecycle_probe.py",
-                "oracles/ledger.py", "scenarios/common.py"],
+                "domains/python/observer_query_probe.py", "oracles/ledger.py", "scenarios/common.py"],
 }
 
 
@@ -26,6 +27,15 @@ def run(lab):
     if rc:
         raise RuntimeError(f"witness attach failed: {reply}")
     lab.names.add("witness")
+
+    sampler = lab.root / "runtime-sampler.json"
+    lab.save(sampler, {"domain_id": "sampler", "command": sys.executable, "working_dir": str(lab.root),
+                       "args": [str(Path(__file__).resolve().parents[2] / "domains/python/observer_query_probe.py")],
+                       "env": {"PYTHONPATH": str(lab.sdk)}, "auto_restart": False})
+    rc, reply = lab.ctl("attach", "--spec", str(sampler))
+    if rc:
+        raise RuntimeError(f"runtime sampler attach failed: {reply}")
+    lab.names.add("sampler")
 
     def snapshots():
         try:
@@ -76,6 +86,33 @@ def run(lab):
     removed, remaining = latest(lambda domains: "worker0" not in domains, "detach reached subscriber")
     assert remaining["worker1"]["status"] == remaining["worker2"]["status"] == "active"
     require(lab.echo("after-detach"), "target_invalid")
+    managed = {"witness", "sampler", "worker0", "worker1", "worker2"}
+
+    def stream_projection(states):
+        return {name: [r["generation"], r["status"].lower()] for name, r in states.items() if name in managed}
+
+    # Compare only the shared state, not counters changed by sending the query itself.
+    expected = stream_projection(remaining)
+    assert set(expected) == {"witness", "sampler", "worker1", "worker2"}
+    assert all(status == "active" for _, status in expected.values())
+    queries = []
+    for index in range(3):
+        label = f"quiescent_runtime_{index}"
+        caller = require(lab.call("sampler.query", "Query",
+                                 {"runtime": True, "label": label, "params": {}}), "completed")["data"]
+        runtime = json.loads((lab.root / f"query-{label}.json").read_bytes())
+        domains = runtime["domains"]
+        actual = {row["domain_id"]: [row["instance_id"], row["status"].lower()] for row in domains if row["domain_id"] in managed}
+        assert len({r["domain_id"] for r in domains}) == len(domains) == runtime["count"]
+        assert actual == expected, (actual, expected)
+        by_domain = {row["domain_id"]: row for row in domains}
+        assert by_domain["sampler"]["process"]["pid"] == caller["pid"]
+        assert by_domain["witness"]["process"]["pid"] != caller["pid"]
+        queries.append({"label": label, "message_id": caller["id"], "caller_pid": caller["pid"]})
+    assert len({r["message_id"] for r in queries}) == len(queries)
+    after, final = latest(lambda domains: stream_projection(domains) == expected, "quiescent agreement")
+    assert after["revision"] == removed["revision"] and after["stream_id"] == removed["stream_id"]
+
     rows = snapshots()
     assert len({r["stream_id"] for r in rows}) == 1 and bool(begin["stream_id"])
     assert begin["revision"] < barrier["revision"] < cut["revision"] < drained["revision"] < removed["revision"]
@@ -83,4 +120,5 @@ def run(lab):
     assert all(d["generation"] == new_generation for r in rows if r["revision"] >= cut["revision"]
                for d in r["domains"] if d["domain_id"] == "worker0")
     return {"stream_unchanged": True, "initial_generation": generation, "new_generation": new_generation,
-            "failed_candidate_unchanged": True, "terminal_detach_visible": True, "snapshots": len(rows)}
+            "failed_candidate_unchanged": True, "terminal_detach_visible": True, "snapshots": len(rows),
+            "quiescent_revision": removed["revision"], "quiescent_projection": expected, "runtime_queries": queries}
