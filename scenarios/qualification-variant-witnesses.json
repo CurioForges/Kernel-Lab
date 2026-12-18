@@ -4544,6 +4544,75 @@
           "36eb54deb05314db167235ee12adf607a0be73961d20694837ce227836023dc2"
         ]
       }
+    },
+    {
+      "batch": 179,
+      "module": "log_mode_overlap",
+      "tested_commit": "51ca6723d932e71fb8245ed983f3dafe9fa68fa2",
+      "tested_tree": "22e654201f2827a07b958325ea875f25e5660f6e",
+      "variants": {
+        "H01.01": [
+          {
+            "logging": "structured",
+            "topology": "two_domains_overlap"
+          },
+          {
+            "logging": "stdout",
+            "topology": "two_domains_overlap"
+          },
+          {
+            "logging": "stderr",
+            "topology": "two_domains_overlap"
+          },
+          {
+            "logging": "console_only",
+            "topology": "two_domains_overlap"
+          },
+          {
+            "logging": "ephemeral",
+            "topology": "two_domains_overlap"
+          }
+        ],
+        "H01.02": [
+          {
+            "mode": "normal",
+            "observer": "live"
+          },
+          {
+            "mode": "normal",
+            "observer": "history"
+          }
+        ],
+        "H01.03": [
+          {
+            "mode": "ephemeral",
+            "observer": "live"
+          },
+          {
+            "mode": "ephemeral",
+            "observer": "history"
+          },
+          {
+            "mode": "console_only",
+            "observer": "live"
+          },
+          {
+            "mode": "console_only",
+            "observer": "history"
+          }
+        ]
+      },
+      "limits": "Two gated native Python producer handlers triggered through one public SDK driver. No observer pressure, restart persistence, or whole-family claim. The separate concurrent Windows CLI endpoint failure is outside this witness.",
+      "runs": {
+        "windows": [
+          "a4c638102df2f6c477ae4189ec42f4aef0b678b17b179b34a04983b4be5e27fc",
+          "50bd009e7e48deb427a759360b4d8bba77f693cc0520bfbf0cfde2afe70f435e"
+        ],
+        "linux": [
+          "efaaaef1d32691375e62e1b9fc1292aed47c656ebe7c22ab7e4a7d97190c3ae3",
+          "4d5e4886170480f3f828cb3726423ec644bf1c2d62430b169a1997794cfdd4f4"
+        ]
+      }
     }
   ]
 }
