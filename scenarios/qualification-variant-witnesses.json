@@ -5658,6 +5658,35 @@
           "3aaa3e71b50ac33cbe7d8796b6e090dad2077c00c8f8ef35ed665c5226010890"
         ]
       }
+    },
+    {
+      "batch": 214,
+      "module": "managed_port_config_rejections",
+      "tested_commit": "28b0beb5db89083ed259e4a7e9b77d9761de6c62",
+      "tested_tree": "c8961b40c4c977b3dd740356f85bf8a61875f2d3",
+      "variants": {
+        "A02.05": [
+          {
+            "outcome": "rejected_attach",
+            "phase": "before"
+          },
+          {
+            "outcome": "rejected_attach",
+            "phase": "after"
+          }
+        ]
+      },
+      "limits": "Sequential dynamic rejection of duplicate port names, zero port and invalid address. Native PID liveness, direct old two-port round trips, handler generation and health call agree; intended candidate endpoints remained independently bindable and had no published candidate route. A corrected candidate starts on those same endpoints. No global orphan scan, static config rejection, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "1d8cb1f0e503fac906fc264557999e9bb2aae82ff4fb7c877ba51c173b9f4fc8",
+          "0e3ffbdf1e6a5dc0c95ad005a8445a4451bb2622c9ae773353eb1abfa9353b95"
+        ],
+        "linux": [
+          "49cd2caf521983ea5e0d798f016663725403d7020208a61a7166913fb681f16d",
+          "7e04ebf6c24c52928a99e1c07c32324602b349790f4a5aa306621f3e5254fd43"
+        ]
+      }
     }
   ]
 }

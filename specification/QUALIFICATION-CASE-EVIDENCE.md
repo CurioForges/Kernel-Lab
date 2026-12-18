@@ -1074,3 +1074,12 @@ Windows `8710ed2a7ccd13ec0bb52c2d2b24028dbbed214c`, Debian `84eef149ce347f621681
 
 - Windows: client.jsonl `12fbd42a88d14561280f4a794a0a8f78b09a330dbc4e4ce3cff2f89a0787621f`, startup-entry.json `a10cdf4e00c0ae9008ce93566fd298dc003e73e9d30dff390270205e01705644`, worker0-executions.jsonl `33a82c15bb3df4174e111f403a9710791364d521ceab1fe6080ea89b4b25cf79`.
 - Debian: client.jsonl `d0299eaef556e507c7fdfffc1d1d9aa617107b9c07346f5db7b6d3082f33632c`, startup-entry.json `f4e184009cc2314f79f7c20d8360e0865b416085176b1cf65cb67b956fad4004`, worker0-executions.jsonl `02d3b576bf72c448205b0670debd815ace0ae473a1b355d31b1657bff967b58a`.
+
+### Batch 214: Native process and endpoint snapshots around rejected dynamic attaches
+
+A02.05 rejected_attach before/after, frozen ab9780cb, native Windows and Debian PASS. Duplicate managed port name, zero port and invalid address are refused. The healthy domain retains its independently observed native PID, handler generation, SDK health route and two byte-verified TCP endpoints. The candidate has no route, and its intended TCP addresses can still be bound and listened on independently at each checkpoint. A corrected configuration then starts a different native PID and serves those same addresses. The test covers only the declared addresses in sequential dynamic attach; it is not a global orphan scan, static startup refusal, or whole-family acceptance.
+
+Windows `28b0beb5db89083ed259e4a7e9b77d9761de6c62`, Debian `38fe45622e942f7c4fe3fbcb6a179f8c1ec64901`, shared tested tree `c8961b40c4c977b3dd740356f85bf8a61875f2d3`. Eight source hashes plus artifacts and raw records verified on both systems. Supplementary SHA-256 fingerprints:
+
+- Windows: client.jsonl `8d283e6611cd971cdef6deeb706730dd660ca2c05aee6643921963e6c73c9fd1`, attach-endpoint-observations.json `2fa241e41adb50f345e207e25a430c078aa64beafe8eb766b95359f9e064b2f6`, serviceb.json `786c81058a55939f52a25000a88e2f98c92a4f66ee9ded2a6c2b7445913ad64d`.
+- Debian: client.jsonl `807091b186a9c69cc5818fe45837ea5d2172e8fe33f023096bb5d8bdec7faefd`, attach-endpoint-observations.json `0383ffdac06a26761033e4297f34fd9aff0305a866cd87beeade3064d68fbd78`, serviceb.json `a0fd0a5e091efeab76aefb22a95520c0ed5b4a0984e66c3a5077bc2ce8866354`.
