@@ -5771,6 +5771,31 @@
           "ec481962ac47ae40957add587b4e97cb9d79850d92d113ab48c396c5830ef9a4"
         ]
       }
+    },
+    {
+      "batch": 219,
+      "module": "source_disconnect",
+      "tested_commit": "6713168374b67beecfcd999c7e2fda87ed1f347c",
+      "tested_tree": "50054b0d0ad9d1147393f6bda9050628c053d59b",
+      "variants": {
+        "D02.02": [
+          {
+            "source_only": "disconnect",
+            "target": "received_and_gated"
+          }
+        ]
+      },
+      "limits": "Strengthens existing Batch 57 witness rather than adding a new atomic variant. The source native process exited before release; the same target process, route and Started state persisted. After the gate opened, one matching effect and one durable Completed audit remained, with no live delivery. No claim for kernel exit before Sent (D02.01), raw transport cutpoints, or family qualification.",
+      "runs": {
+        "windows": [
+          "069c98dc12be4f0b10aa92fd2083f6d65b670d0aa00ad380ee12fe32deba8f30",
+          "2285f929a69164612695f7c512df8803dcaeaf64ffe36d78b9eb7f5118697eea"
+        ],
+        "linux": [
+          "f894be956b75d38f7fd08d60abbc09e88bdeee16298b7b36655a7d8e5056b50c",
+          "90af0df6b3f1d96970a22e3761b1852081d95313ce2010a244148e1a42360e8d"
+        ]
+      }
     }
   ]
 }

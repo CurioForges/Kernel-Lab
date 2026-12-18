@@ -1116,3 +1116,11 @@ B05.02, native Windows and Debian PASS on frozen ab9780cb. Same public Python SD
 Windows `6f0d683c2a864259e24affedf35f89ae08d4cd7a`, Debian `0d22a0101421d802bc77d87a3d0b0ff6fc127920`, shared tested tree `6271ec153649578a9e1c54917d69af3bf5773ffc`. Seven test-source hashes and frozen native artifacts were independently checked. Raw SHA-256 (nested receipts, handler trace):
 - Windows: `150c8303cfa65d04bd58f79167da52baa3ea7a8a578d0fd58c511117fd75c5f3`, `fa7beb3202c92d8d8fe3a3b2dc5cef12c3a04c91212704001ed47061956fe3d3`.
 - Debian: `cc1b92ffc9f355103f47395a71c12abfdc4f612a0c42907a39010fd357202851`, `882fa419de378496e9d79259dd46e2eea618d7c9d4b2cbb3e9a90b717a891c79`.
+
+### Batch 219: Native source process exits while the delivered target is gated
+
+D02.02, native Windows and Debian PASS on frozen ab9780cb. Strengthens existing Batch 57 witness rather than adding a new atomic variant. The source native process exited before release; the same target process, route and Started state persisted. After the gate opened, one matching effect and one durable Completed audit remained, with no live delivery. No claim for kernel exit before Sent (D02.01), raw transport cutpoints, or family qualification.
+
+Windows `6713168374b67beecfcd999c7e2fda87ed1f347c`, Debian `22ac3f9ede36925655e81dead9e75618b8c0c9fa`, shared tested tree `50054b0d0ad9d1147393f6bda9050628c053d59b`. Independent audit checked eight tracked sources, platform artifacts, CLI route and PID evidence, handler trace and raw SQLite outcome. Raw SHA-256 (source/target observation, target entry and effect traces):
+- Windows: `ee08a99087970aa894791022a08fae33dba85a7156991b4bb22a3bb25433934c`, `ed920d8c372915b086031460d69e63d1d0cbace2e24a1ba423d727404d0930b5` for each trace.
+- Debian: `bb1196761b1bf39a562d2579f66492fdef91347d781bf311e4c498535a651554`, `08164c0f77e2d24d88d0ecb30d72544d778a703c94ebc60ceade897a69c27a82` for each trace.
