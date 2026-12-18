@@ -5488,6 +5488,36 @@
           "641b02a5eee90db5030240805cc0c39020a2090032f2f8282ed2618ac47a3444"
         ]
       }
+    },
+    {
+      "batch": 208,
+      "module": "observer_lifecycle_snapshots",
+      "tested_commit": "3ab38cec825ead3abaa82dbc9c56be00671433ec",
+      "tested_tree": "7112b9654058a907533a0db13bab68a38762c186",
+      "variants": {
+        "H10.02": [
+          {
+            "transition": "register"
+          },
+          {
+            "transition": "roll_success"
+          },
+          {
+            "transition": "roll_failure"
+          }
+        ]
+      },
+      "limits": "One initial registration, rejected startup candidate and successful replacement per native OS. Observer continuity, independent filtered QueryRuntime, control result, live PID checks and business route agree. No transient-event completeness, concurrent cutovers or whole-family claim.",
+      "runs": {
+        "windows": [
+          "6515b408e407f915c9d6001a53ac97cc58023fff1985d669075a9ed5a81799e2",
+          "8377129a369948744bae25410f5bd5b21cedb93604e6f97ae4915085319a7e23"
+        ],
+        "linux": [
+          "befc6fe117ad9a776fffd6030348d664f385bfb0fac25c1ef569cfaed011db11",
+          "4c540c863f1c9927d475b9ce049b7b766d523fa8b022ec6a3a82904db58a7edf"
+        ]
+      }
     }
   ]
 }
