@@ -5065,6 +5065,35 @@
           "2bb746c927a6c2769b411eadd06c2bec6ece68fccdfc81a0834f495f9ea3192d"
         ]
       }
+    },
+    {
+      "batch": 193,
+      "module": "node_observer_parameters",
+      "tested_commit": "02838c9ce349c69bf032f7b30e1453e1406dd77a",
+      "tested_tree": "8b2d685f5f8963606d04d226ec210796d604962a",
+      "variants": {
+        "H14.03": [
+          {
+            "sdk": "node",
+            "key": "snake_case"
+          },
+          {
+            "sdk": "node",
+            "key": "camelCase_negative"
+          }
+        ]
+      },
+      "limits": "Frozen Node SDK entry matches on both platforms after line-ending normalization. Documented snake_case filters select or exclude exact business events; intentionally wrong camelCase keys are ignored, not rejected or translated, and return the same broader target-only result. Both independent handler executions and completed audit rows were checked. No claim about other SDKs, every unknown key, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "a24c3495aaf9be935c0836b15e9531f234fc5ce21274ca5acee3fb3f9c79b10b",
+          "60898befb06ac1cb60b7278d134655b5c0dc52cf873b6dde1b11e6f56fc044f8"
+        ],
+        "linux": [
+          "50e0552b31e944f3d15f44a0a4ff0649e61cc1bca386417f84ee8cb7a863e142",
+          "28b7477b10e138068dd6f6c9d9057e27c7c19aea1dc6aa813ee8a7369a0d0841"
+        ]
+      }
     }
   ]
 }
