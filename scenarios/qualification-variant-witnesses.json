@@ -4716,6 +4716,57 @@
           "ef20b4b066105f7c148742419f091278217a1f0124d8378e094e6371a1728f06"
         ]
       }
+    },
+    {
+      "batch": 183,
+      "module": "registration_typed_discovery",
+      "tested_commit": "de7ae725d56a69b7c54a7bd24c4259e72f30bc63",
+      "tested_tree": "7a8057afcf53a6f1f49f2b698288e092da6f15c4",
+      "variants": {
+        "B01.01": [
+          {
+            "sdk": "python",
+            "handler_count": "one"
+          },
+          {
+            "sdk": "python",
+            "handler_count": "multiple"
+          }
+        ],
+        "B01.02": [
+          {
+            "message_types": "multiple",
+            "handler": "shared"
+          },
+          {
+            "message_types": "one",
+            "handler": "separate"
+          }
+        ],
+        "B01.03": [
+          {
+            "contract_version": "two_declared_versions",
+            "view": "full"
+          }
+        ],
+        "B01.04": [
+          {
+            "sdk": "python",
+            "call": "legal_for_each_type"
+          }
+        ]
+      },
+      "limits": "Python SDK only; sequential detach and attach, not rolling update. Full catalog and four real positive calls, plus one wrong-target message-type rejection. No full family or Node/Rust coverage.",
+      "runs": {
+        "windows": [
+          "4046d7a2672f8f10bdd61786b8f4bb7a3adf0eaed5249e4dc08f301be61ecfbf",
+          "d6daf071118d9b9f2e8d4a52a2e4c4119fbeae5995e8aacfac1393c58758a6ff"
+        ],
+        "linux": [
+          "0e05b3f0b86de6b0881e0733c4984630491bafe1ab5e05ac9fc0cbf56ff30ba9",
+          "993ea95cb23f58359decc075a75048825dfd259fb7afba70e13270db6b359152"
+        ]
+      }
     }
   ]
 }
