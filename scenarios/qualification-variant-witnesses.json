@@ -5437,6 +5437,30 @@
           "26f38ccb0fbdb30880392ebca43519a9bd7ddaba0c38901bd499ae5108a11995"
         ]
       }
+    },
+    {
+      "batch": 206,
+      "module": "sdk_supervisor_one_way_peer",
+      "tested_commit": "8284a6bce2a588ab709d14af949f0c4c58e54d35",
+      "tested_tree": "ceda6c8570a7d03ce98f8eff418483a170576196",
+      "variants": {
+        "H10.02": [
+          {
+            "transition": "stop"
+          }
+        ]
+      },
+      "limits": "One explicit normal SDK StopDomain per native OS after a completed peer restart. Same runtime generation before and after; PID exits and route disappears, while subscriber and independent runtime query both report stopped. This does not cover concurrent stop, auto-restart, fault or rolling transitions.",
+      "runs": {
+        "windows": [
+          "21d3a5ee69ce8be5c1447f4b150304b6424a4428dd129433f6f7386506a3dd61",
+          "46775baf6197ce633c71416647b790f09af884a13e6621755e97b418fe557f40"
+        ],
+        "linux": [
+          "19e7e66d26eeddf1ae845bb9254d2c3f5c98576a8ae56e783938edd31aff45ea",
+          "058e05a1e7f8d2d46acba78215c42447bdf61967546d4ce536a3ba5322f21b8f"
+        ]
+      }
     }
   ]
 }

@@ -1002,3 +1002,12 @@ Exact comparison probe: Windows `905ae844c49df54e1ee1052f64abaa17b5825aea`, Debi
 
 - windows: manifest.json `9a13116be2e65562cda49518e43f0b84fbf8831b746ffd320b56ec237ac77bb6`, results.jsonl `4352392b803147e4d3b6056f34d4b5a239360034122dc3b3b040766613465d67`, lifecycle-snapshots.jsonl `abc79175636e59ed1a29c5e0be689de2799da6308f83843328a015859b44f52d`, client.jsonl `da83313ba08d7e99b16e08fabe5c4cc177f7618d7a7676d35675217d0296e7d2`.
 - debian: manifest.json `dccf29b3146990e258df95a6d499ece3af7b3ba65028fae3fa47566c18aa607f`, results.jsonl `5e92749d55dc5fd977e5499cd439af133f4a2a2267fb25ac1dbe0ce2c35dece7`, lifecycle-snapshots.jsonl `4c2f034e3a4ef1d4f9613331a819c3cdc75cb9aaa571c0132fc3e7b84148a087`, client.jsonl `c581c23c7ba2e4a74f14912a5d680dbbd400f31c832059bdf19b75718c578c6b`.
+
+### Batch 206: Corroborated explicit stop
+
+H10.02 stop, frozen ab9780cb, native Windows and Debian PASS. A public Python SDK StopDomain succeeded after a normal peer restart. The independent event subscriber and public QueryRuntime agreed on the stopped state and unchanged instance generation. The native process exited, its route stopped accepting work, and an unrelated running domain still served requests. One explicit stop per OS; no claim about concurrent operations, other transitions or whole-family qualification.
+
+Windows `8284a6bce2a588ab709d14af949f0c4c58e54d35`, Debian `619fcb21309b2465fd334cbdbf7b9e3516cc52a3`, shared tested tree `ceda6c8570a7d03ce98f8eff418483a170576196`. Eleven source hashes and both frozen artifact manifests were independently checked. Supplementary raw-evidence SHA-256 fingerprints:
+
+- Windows: query-stop_before.json `10510c056c92a8f53af163cd029d1fa250ab8bd366b9a2e651ae5a0fa33b7b26`, query-stop_after.json `8f644c08b15869def0399bef8e672e6c8770af93fbb3c2099adf0189078f1a63`, query-peer_stop.json `4e6bd6a66d18970a53e48921a7aefa61195baaa9b381b4f3136135a9e79bcb74`, lifecycle-snapshots.jsonl `1c6a2d3eb977cb355d7aa046572fa0b4498c7c13a481f9b60e0d24ccb093ed52`, client.jsonl `a8d9fc3b64fa6c28a684b6e3d406fe8a050566e49acdc0606c7e502f8543cc7d`.
+- Debian: query-stop_before.json `df2b2621ea0d662054319214b919231cfebfe55f95fbff0e773c4723d5550b3c`, query-stop_after.json `799cb8c26d8b4bf8db15ba92fb4045625b546775cf0764cd99aeac92af6da507`, query-peer_stop.json `9cf2c8a39f1bfe6da78914a87b907052d9803dfc30a06c22523ec40b7038f577`, lifecycle-snapshots.jsonl `edf25ff207bde58b8062b42d5ef2642c1cca42c19689dd7278259ca416a26265`, client.jsonl `f29645b8406359ef8f944766031513012ba8b159ef0451b0b4aa2b84838a5fd2`.
