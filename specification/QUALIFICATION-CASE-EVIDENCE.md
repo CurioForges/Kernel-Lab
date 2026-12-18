@@ -1056,3 +1056,12 @@ Windows `be7eb8df99733fe4797ad5fa36f2307f06b388b4`, Debian `8c20f8bcf8ebae61c47b
 
 - Windows: client.jsonl `dd584952bcfd8a2db9d127d9828c37e7e04b77947aad59be8477f8960022532d`, candidate-started.json `1d74ddd1eb3d4d24a8e733908acef1acd1d387d1650e0911ae87b25b4daba9b0`, worker0-executions.jsonl `da1857fd5a16f2a218ce22e21fac5ecb65dfccb8278c84dd7d402925cdf0adc6`.
 - Debian: client.jsonl `6d4c1b0e1060d784b4070459fcbfcf69fd3b13703742edfd27bdb934da9b627a`, candidate-started.json `dc59a2be1cb7a6fe689ddece8046985347db405c8f6f1cb65825b227928b6d5b`, worker0-executions.jsonl `e9192a4bc8dafd84786ff9d9c97901d34d15e67b7208dd3910f0084872a83bbb`.
+
+### Batch 212: Reject missing startup paths while preserving an unrelated domain
+
+A02.01 missing executable and working directory with a valid attach control, frozen ab9780cb, native Windows and Debian PASS. The missing executable reports spawn_failed; the missing directory reports invalid_spec naming working_dir. Neither enters the SDK fixture or registers its handler. The healthy worker keeps its live native PID, registered instance, and two matching durable execution records. The same corrected specification starts and registers with a separate PID corroborated by its entry marker. Sequential dynamic attach only, not static bootstrap or whole-family qualification.
+
+Windows `2ae9c73bec42a74e6e9ff7c0c7bf7c29d5d15d51`, Debian `85a6482753fd1e0a9f7b681af6b20610183612cc`, shared tested tree `771738f76f44288bb391f7e8851370b832dcbab8`. Nine source hashes and retained records independently verified. Supplementary SHA-256 fingerprints:
+
+- Windows: client.jsonl `e7d5603f05f042f0a201292dad00b7d00e78857f0a3aa470acb29bcfbfe862ef`, startup-entry.json `e36e93431313194b78c79b60cd49a5d46092687ec4cc9c979de6f57084668b99`, worker0-executions.jsonl `85dc80ee5af259b65b8ede79db31a415e51d473dec6f711135e67a6163c59c5c`.
+- Debian: client.jsonl `ef8599c1781d2b09c0ecfb82911e3d81b3e99a2f003dc111f54ed340921198b9`, startup-entry.json `04d4342e41bdea0f57f2ef3a6dd25629122fb918338c3b5bfca3192e674d62fc`, worker0-executions.jsonl `f8665c52f19da88fc3dc13fa05c14e917ff2e0c089c40330da7515d6872bdff5`.

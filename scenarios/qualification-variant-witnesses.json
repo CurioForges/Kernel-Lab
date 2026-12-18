@@ -5604,6 +5604,35 @@
           "687b39835295c36db959b42ffb1de8541682030992bd44d8d9e7d9ff15e96cf2"
         ]
       }
+    },
+    {
+      "batch": 212,
+      "module": "attach_invalid_startup_paths",
+      "tested_commit": "2ae9c73bec42a74e6e9ff7c0c7bf7c29d5d15d51",
+      "tested_tree": "771738f76f44288bb391f7e8851370b832dcbab8",
+      "variants": {
+        "A02.01": [
+          {
+            "bad": "nonexistent_entry",
+            "control": "valid_entry"
+          },
+          {
+            "bad": "invalid_working_dir",
+            "control": "valid_entry"
+          }
+        ]
+      },
+      "limits": "Sequential control-plane attach on both native platforms. Missing executable: spawn_failed; missing working directory: invalid_spec identifies working_dir. Neither starts the fixture or registers handlers; original PID and handler generation stay live, with durable outcomes. Same valid specification uses the intended executable/directory, enters a new native process and registers. No bootstrap configuration, installation, or entire-family acceptance.",
+      "runs": {
+        "windows": [
+          "feab09f686729ab8663ca6c6f1d6c85c760b774f7907b5f926aec0f722a8add4",
+          "39c1dd1b57763ce0c9534749ea4ff177f8f63e1f38d9788078ac37670e905cf0"
+        ],
+        "linux": [
+          "30455e132c2e9738951bccb3baf646ff9c2565ffa45e7fca1221c02053535e89",
+          "34342bcdd2fcfbb233ffd29785acdc3c6876a630f3cba12324b1bc422550d6aa"
+        ]
+      }
     }
   ]
 }
