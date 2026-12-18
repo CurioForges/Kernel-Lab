@@ -4924,6 +4924,31 @@
           "7ff4ba4aecf716b9c3d9b61fc8b9389b47f95971710cff88b926a1fda1a0bfbf"
         ]
       }
+    },
+    {
+      "batch": 189,
+      "module": "observer_lifecycle_snapshots",
+      "tested_commit": "0afb378cb03a46f75ddbbc2876436bda9e426eba",
+      "tested_tree": "12b8ac2ce6b02085853909df9a6f4ef049a80e40",
+      "variants": {
+        "H10.03": [
+          {
+            "roll": "faulted_candidate",
+            "active": "old"
+          }
+        ]
+      },
+      "limits": "Existing Python subscriber and real rolling update. A candidate rejected during startup did not become active; the old generation kept serving. A successful roll changed the observed and serving generation, and detach removed the domain. Does not claim delayed old event injection, equal independent snapshot views or whole family.",
+      "runs": {
+        "windows": [
+          "1e29e5f149551c1e75629b0ef148d1d56cabb80eb2f2a9de3091038c9c22efbc",
+          "b1c7a8d1a1109ea58d63f8bcf23bd774c08f79dfc1918c387b214f0beedf5d24"
+        ],
+        "linux": [
+          "32292cbf40c83ff6594ededf83d29a902917b6d1a302aaf84501200fa7ae4af8",
+          "4906c7ba0cb36ba426ebe068f5c127d2b4e209b86a8601d35abf4bd1106cb011"
+        ]
+      }
     }
   ]
 }
