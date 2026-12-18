@@ -5823,6 +5823,30 @@
           "e09d80b32b1f845fce25b6d44b4d918c7d316edb05ca050eec1db1a2885e9c43"
         ]
       }
+    },
+    {
+      "batch": 223,
+      "module": "handler_discovery_views",
+      "tested_commit": "c3fb663c1409eae17ba2a3e6b08a240eca761ac1",
+      "tested_tree": "4a7b716863aadc2dc8894810ae0d7fd80f9d9296",
+      "variants": {
+        "B09.01": [
+          {
+            "entry": "python_sdk"
+          }
+        ]
+      },
+      "limits": "Public Python SDK entry against a genuinely registered active business handler. Exact directory/full field shapes differ as documented; same route and live generation, full contracts with all three message types, no example execution, independent positive-call durable receipt. No raw protocol or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "a812d6e1aa091867978d78c165678071a0b7589fd4305723da9ad430ecd3276f",
+          "d8a2091e08330d6005795a92e5966d7a80b50ebd8db70762639a401f3a261fef"
+        ],
+        "linux": [
+          "a22a4d67cfcc5fa22c8802ffe68194164971f104bdd514ad0baa85faf577b7d1",
+          "c660bbc78dc5800857d928fe298d207e7632f07a3f4a1a290f92b0a1c30523b5"
+        ]
+      }
     }
   ]
 }
