@@ -4829,6 +4829,30 @@
           "8c0da5ee043da18ed630d24869bde2cd87b258766b8ec553332376627db22f66"
         ]
       }
+    },
+    {
+      "batch": 186,
+      "module": "handler_exception_outcome",
+      "tested_commit": "70b429d803350f9f3a31d2c5cda961896c691ba4",
+      "tested_tree": "ca6721d9bd3cbebe958fc2b90dc228e3405806d3",
+      "variants": {
+        "B06.02": [
+          {
+            "result": "unhandled_exception"
+          }
+        ]
+      },
+      "limits": "Ordinary Python handler exception and success control, with independent entry trace and durable audit. No prior business write, cross-SDK or whole-family claim.",
+      "runs": {
+        "windows": [
+          "f715c809387bf36d877ea12633c3beab2a87e1627f4c4ebcaf81642e4cf8f76a",
+          "67bf05529dbdf520f9d47e0c291ce80ac5eb8a6ca3ee62e7a20671475c86e975"
+        ],
+        "linux": [
+          "cf2b02ff014b9f43c8f31328b33cec845bb790034e593e23b3c9179cadc209ea",
+          "c7be2679e6fc6accc9a68969add26f4f22eb9caecab672452e35c7617af84182"
+        ]
+      }
     }
   ]
 }
