@@ -5554,6 +5554,31 @@
           "d1a286f29f3ca0359d83f45e7d4014bf5ff834a00acb5e0f57dc568ddde4e2c1"
         ]
       }
+    },
+    {
+      "batch": 210,
+      "module": "supervisor_restart_limits",
+      "tested_commit": "cecd5c332607da0ae354cd86029f47443053704f",
+      "tested_tree": "863b6793db6dd6b351499fbd4a81a1f0ff6a64f4",
+      "variants": {
+        "J10.03": [
+          {
+            "action": "explicit_stop_during_wait",
+            "prior": "scheduled_restart"
+          }
+        ]
+      },
+      "limits": "One explicit normal SDK StopDomain after the initial child exited, inside a 4.5-second configured delay, with a live controller and no PID or route after the timer window. Not a competing failure/stop race, exact timer SLA, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "84d6defa33890587aab05823439c35bfe1211fbeb52586ae9c21a2157aa0ebc3",
+          "c275ecfeca059148aef584cf209613961269226cf7d70e4afebc6479178d3a91"
+        ],
+        "linux": [
+          "e946b5a2a4bfb0a91829e86ac65b9b0c435e711eba8bcf22cedf390fbf7412c4",
+          "606ab4253013dba285452a97ecfce0e50e9f8758f5691279e45042aa28e66392"
+        ]
+      }
     }
   ]
 }
