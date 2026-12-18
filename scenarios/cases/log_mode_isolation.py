@@ -41,15 +41,18 @@ def attach(lab, role, handler):
              .get("data", {}).get("count"), role + " route")
 
 
-def run(lab):
+def run(lab, emit=None):
     attach(lab, "listener", "history")
     wait_for((lab.root / "listener-subscribed").exists, "listener subscription")
     for role in PRODUCERS:
         attach(lab, role, "emit")
-    with ThreadPoolExecutor(max_workers=len(PRODUCERS)) as pool:
-        futures = {pool.submit(lab.call, role + ".emit", "Emit", {}): role for role in PRODUCERS}
-        for future, role in futures.items():
-            assert require(future.result(timeout=10), "completed")["data"] == {"producer": role}
+    if emit is not None:
+        emit(lab)
+    else:
+        with ThreadPoolExecutor(max_workers=len(PRODUCERS)) as pool:
+            futures = {pool.submit(lab.call, role + ".emit", "Emit", {}): role for role in PRODUCERS}
+            for future, role in futures.items():
+                assert require(future.result(timeout=10), "completed")["data"] == {"producer": role}
 
     def expected(labels):
         return Counter((PREFIX + role + "-" + label, role, "WARNING" if label == "stderr" else "INFO",

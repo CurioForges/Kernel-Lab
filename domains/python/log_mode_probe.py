@@ -31,6 +31,15 @@ if role == "listener":
     async def history(msg):
         return await domain.query_logs(**{"keyword": prefix, "limit": 100, **msg.data})
 
+    @domain.handler("emitpair", contract("EmitPair"))
+    async def emit_pair(_msg):
+        async def call_producer(name):
+            mid = await domain.send(name + ".emit", "Emit", {}, {}, timeout=10)
+            return await domain.wait_result(mid, timeout=12)
+
+        receipts = await asyncio.gather(*(call_producer(name) for name in ("logalpha", "logbeta")))
+        return {"receipts": receipts}
+
     async def start():
         await domain.subscribe_logs()
         (root / "listener-subscribed").touch(exist_ok=False)
