@@ -12,7 +12,8 @@ CASE = {
     "id": "observer_queries_bounded", "title": "Observer exact filters, limits and bounded query self-observation",
     "families": ["H09", "H14"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "domains/python/observer_query_probe.py",
-                "oracles/ledger.py", "scenarios/common.py", "scenarios/recovery_fixture.py"],
+                "domains/python/observer_query_witness.py", "oracles/ledger.py",
+                "scenarios/common.py", "scenarios/recovery_fixture.py"],
 }
 
 
@@ -42,6 +43,7 @@ def run(lab):
 
     checks = {}
     queries = []
+    caller_pids = set()
 
     def observer(label, **params):
         out = require(lab.call("sampler.query", "Query", {"label": label, "params": params}), "completed")["data"]
@@ -49,6 +51,7 @@ def run(lab):
         events = result["events"]
         ids = [e["event_id"] for e in events]
         assert ids == sorted(set(ids)) and len(ids) == result["count"], result
+        caller_pids.add(out["pid"])
         queries.append((out["id"], len(events)))
         checks[label] = len(events)
         return events
@@ -77,6 +80,53 @@ def run(lab):
     assert {e["target"] for e in observer("target", target="worker0.echo", limit=12)} == {"worker0.echo"}
     assert query(lab.db, "SELECT status FROM audit WHERE message_id=?", (message,)) == [("completed",)]
 
+    witness = lab.root / "querywitness.json"
+    lab.save(witness, {"domain_id": "querywitness", "command": sys.executable, "working_dir": str(lab.root),
+                       "args": [str(Path(__file__).resolve().parents[2] / "domains/python/observer_query_witness.py")],
+                       "env": {"PYTHONPATH": str(lab.sdk)}, "auto_restart": False})
+    rc, reply = lab.ctl("attach", "--spec", str(witness))
+    if rc:
+        raise RuntimeError(f"query witness attach failed: {reply}")
+    lab.names.add("querywitness")
+    end = time.monotonic() + 10
+    while not (lab.root / "query-witness-subscribed").exists():
+        if time.monotonic() >= end:
+            raise RuntimeError("query witness did not subscribe")
+        time.sleep(.03)
+
+    assert observer("witnessed_result", limit=1000, **source) == cap
+    witnessed_query_id = queries[-1][0]
+    positive = require(lab.call("querywitness.check", "Check", {}), "completed")["data"]
+    assert positive["data"]["id"] == "query-witness-control"
+    assert len(caller_pids) == 1 and positive["pid"] not in caller_pids
+
+    def captured_rows():
+        trace = lab.root / "query-witness.jsonl"
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            try:
+                rows = jsonl(trace)
+            except (FileNotFoundError, ValueError):
+                time.sleep(.03)
+                continue
+            if any(r["kind"] == "observation" and r["row"].get("message_id") == positive["id"]
+                   and r["row"].get("status") == "completed" for r in rows):
+                return rows
+            time.sleep(.03)
+        raise RuntimeError("independent subscriber control did not arrive")
+
+    witness_rows = captured_rows()
+    receipts = [r["row"] for r in witness_rows if r["kind"] == "receipt"]
+    assert any(r.get("message_id") == positive["id"] and r.get("data") == positive["data"] for r in receipts)
+    assert all(r.get("message_id") != witnessed_query_id for r in receipts)
+    metadata = [r["row"] for r in witness_rows if r["kind"] == "observation"
+                and r["row"].get("message_id") == witnessed_query_id]
+    assert [r["status"] for r in metadata] == ["sent", "received", "started", "completed"], metadata
+    assert all(r["source_domain"] == "sampler" and r["target"] == "kernel.observer" for r in metadata)
+    assert metadata[-1]["details"] == {"count": len(cap)}
+    assert all(not ({"data", "events", "result"} & r.keys()) and
+               set(r.get("details") or {}) <= {"count"} for r in metadata), metadata
+
     runtime = require(lab.call("sampler.query", "Query", {"runtime": True, "label": "runtime", "params": {"domain": "worker0"}}),
                       "completed")["data"]
     runtime_data = json.loads((lab.root / "query-runtime.json").read_text(encoding="utf-8"))
@@ -93,8 +143,13 @@ def run(lab):
     for mid in [r[0] for r in queries] + [runtime["id"]]:
         rows = state(lab.db, mid)
         assert not rows["live"] and not rows["audit"] and not rows["outbox"], rows
+    assert not any(r["kind"] == "receipt" and r["row"].get("message_id") == witnessed_query_id
+                   for r in captured_rows())
     ledger = snapshot(lab.db)
     assert ledger["live"] == ledger["outbox"] == 0 and not ledger["duplicate_terminal"], ledger
     return {"filter_counts": checks, "bounded_completed_query_events": len(before) + 1,
             "independent_business_calls": len(business_ids), "query_storage_clean": True,
-            "stable_repeat_labels": repeat_labels, "stable_repeat_message_ids": repeat_ids}
+            "stable_repeat_labels": repeat_labels, "stable_repeat_message_ids": repeat_ids,
+            "witnessed_query_id": witnessed_query_id, "witness_positive_id": positive["id"],
+            "witness_positive_pid": positive["pid"], "query_caller_pid": next(iter(caller_pids)),
+            "witness_metadata": metadata}

@@ -1,6 +1,7 @@
 """Expose real Python SDK observer and runtime queries in a disposable domain."""
 import asyncio
 import json
+import os
 from pathlib import Path
 from atelier_sdk import AtelierDomain
 
@@ -21,7 +22,7 @@ async def query(msg):
     if not label.replace("_", "").isalnum():
         raise ValueError("invalid fixture label")
     Path("query-" + label + ".json").write_text(json.dumps(result["data"]), encoding="utf-8")
-    return {"id": result["message_id"]}
+    return {"id": result["message_id"], "pid": os.getpid()}
 
 
 asyncio.run(domain.run_async())
