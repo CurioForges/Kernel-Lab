@@ -4680,6 +4680,42 @@
           "798ad8e8582e0763ab83377bb716b03b6312be98f88d8f97f420b126a4925ec0"
         ]
       }
+    },
+    {
+      "batch": 182,
+      "module": "supervisor_repeat_detach",
+      "tested_commit": "d05a1a62145f89fbccaed7ac2950e6ee039af968",
+      "tested_tree": "a9888397e93de8f3f25bdb504bf7e05672c9514e",
+      "variants": {
+        "J01.01": [
+          {
+            "operation": "detach",
+            "initial": "applicable_registered_state"
+          }
+        ],
+        "J01.02": [
+          {
+            "operation": "detach",
+            "target": "unknown"
+          }
+        ],
+        "J01.03": [
+          {
+            "operation": "repeat_detach"
+          }
+        ]
+      },
+      "limits": "Public control detach only. Already absent targets return the documented unknown_domain error, not successful no-op receipts. No other operations or whole-family claim.",
+      "runs": {
+        "windows": [
+          "3d31790505e7d40bd4f442c45c765f82c9a47da3bdc9a6c088b32711c085ff66",
+          "c36620c75da7734094ac7aef14199939729599edb65d9619dc5ae8e3829bf617"
+        ],
+        "linux": [
+          "f01260d8b3db261cec76061606fb97174749918988a4e72c7c18b47d3df44bdc",
+          "ef20b4b066105f7c148742419f091278217a1f0124d8378e094e6371a1728f06"
+        ]
+      }
     }
   ]
 }
