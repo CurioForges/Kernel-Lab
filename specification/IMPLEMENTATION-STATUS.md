@@ -6,8 +6,8 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 
 - Required families: 136
 - Discovered executable modules: 196
-- Families with partial samples: 121
-- Families without any executable sample: 15
+- Families with partial samples: 122
+- Families without any executable sample: 14
 - Families with complete qualification: 0
 
 | Family | Implementation | Executable modules | Required scenario |
@@ -47,7 +47,7 @@ Implementation states are not verdicts. A discovered sample is partial; a correc
 | C12 | PARTIAL | [wire_identity](../scenarios/cases/wire_identity.py) | Volatile/Ephemeral 临时传输、终态结果回收、宿主重启 |
 | C13 | UNIMPLEMENTED | — | 原始协议帧分片/合并、CRLF、合法 Unicode、非法 UTF-8/JSON、超长无换行及合法边界 |
 | D01 | PARTIAL | [outbox_write_failure](../scenarios/cases/outbox_write_failure.py) | CP02 全部子切点：事务未提交时故障或进程崩溃 |
-| D02 | UNIMPLEMENTED | — | 接收提交后、发送方收到 Sent 前宿主退出；源断开但宿主存活对照 |
+| D02 | PARTIAL | [source_disconnect](../scenarios/cases/source_disconnect.py) | 接收提交后、发送方收到 Sent 前宿主退出；源断开但宿主存活对照 |
 | D03 | UNIMPLEMENTED | — | CP03 物理写前、部分写、写完/flush 后但未 Received 崩溃 |
 | D04 | PARTIAL | [durable_received_update_abort](../scenarios/cases/durable_received_update_abort.py), [durable_started_update_abort](../scenarios/cases/durable_started_update_abort.py) | CP04 Received 与 Started 事务及发布切点故障 |
 | D05 | PARTIAL | [crash](../scenarios/cases/crash.py), [kernel_exit_effects](../scenarios/cases/kernel_exit_effects.py), [target_exit](../scenarios/cases/target_exit.py), [target_exit_effects](../scenarios/cases/target_exit_effects.py) | CP05 副作用前/后内核或目标强杀、处理器回包前强杀 |
