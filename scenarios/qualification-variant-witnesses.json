@@ -5633,6 +5633,31 @@
           "34342bcdd2fcfbb233ffd29785acdc3c6876a630f3cba12324b1bc422550d6aa"
         ]
       }
+    },
+    {
+      "batch": 213,
+      "module": "attach_domain_identifier",
+      "tested_commit": "8710ed2a7ccd13ec0bb52c2d2b24028dbbed214c",
+      "tested_tree": "72cab7db6423214ece4eb2b9073c4bbe7dcdb2d4",
+      "variants": {
+        "A02.04": [
+          {
+            "identifier": "invalid_domain",
+            "control": "valid_names"
+          }
+        ]
+      },
+      "limits": "Sequential dynamic attach on native Windows and Debian only; rejects a dotted domain identifier with explicit domain_id location. The original PID, generation, route and durable outcome remain. Changing only the domain identifier enables process entry and route registration. No handler-name or static boot-config result, and no whole-family qualification.",
+      "runs": {
+        "windows": [
+          "080a41b02a4b0e0b0fb766ff3cbfbd272b2371040d52d3a79a95e06b061efec9",
+          "ded2f4e824d0c7f6a40f0994c637c64f92b80883c2fc95375131d35b3cf04f17"
+        ],
+        "linux": [
+          "8c4024fd18ba9420a26c945174223868fd43cfe01462061be0e748ae63ce7de5",
+          "3aaa3e71b50ac33cbe7d8796b6e090dad2077c00c8f8ef35ed665c5226010890"
+        ]
+      }
     }
   ]
 }

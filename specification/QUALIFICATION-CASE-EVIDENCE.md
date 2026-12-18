@@ -1065,3 +1065,12 @@ Windows `2ae9c73bec42a74e6e9ff7c0c7bf7c29d5d15d51`, Debian `85a6482753fd1e0a9f7b
 
 - Windows: client.jsonl `e7d5603f05f042f0a201292dad00b7d00e78857f0a3aa470acb29bcfbfe862ef`, startup-entry.json `e36e93431313194b78c79b60cd49a5d46092687ec4cc9c979de6f57084668b99`, worker0-executions.jsonl `85dc80ee5af259b65b8ede79db31a415e51d473dec6f711135e67a6163c59c5c`.
 - Debian: client.jsonl `ef8599c1781d2b09c0ecfb82911e3d81b3e99a2f003dc111f54ed340921198b9`, startup-entry.json `04d4342e41bdea0f57f2ef3a6dd25629122fb918338c3b5bfca3192e674d62fc`, worker0-executions.jsonl `f8665c52f19da88fc3dc13fa05c14e917ff2e0c089c40330da7515d6872bdff5`.
+
+### Batch 213: Declared domain identifier rejected before dynamic attach
+
+A02.04 invalid_domain with valid_names control, frozen ab9780cb, native Windows and Debian PASS. The attach reply names domain_id and the invalid identifier; no candidate entry or registration is observed. The healthy worker retains the independently observed PID and handler instance and completes a real call with a matching SQLite audit entry. Correcting only domain_id makes the same fixture start and register its valid route. No invalid handler-name case, static boot case, or whole-family conclusion.
+
+Windows `8710ed2a7ccd13ec0bb52c2d2b24028dbbed214c`, Debian `84eef149ce347f6216818e6b79789795c3de0653`, shared tested tree `72cab7db6423214ece4eb2b9073c4bbe7dcdb2d4`. Nine source hashes plus frozen artifacts and raw records verified independently. Supplementary SHA-256 fingerprints:
+
+- Windows: client.jsonl `12fbd42a88d14561280f4a794a0a8f78b09a330dbc4e4ce3cff2f89a0787621f`, startup-entry.json `a10cdf4e00c0ae9008ce93566fd298dc003e73e9d30dff390270205e01705644`, worker0-executions.jsonl `33a82c15bb3df4174e111f403a9710791364d521ceab1fe6080ea89b4b25cf79`.
+- Debian: client.jsonl `d0299eaef556e507c7fdfffc1d1d9aa617107b9c07346f5db7b6d3082f33632c`, startup-entry.json `f4e184009cc2314f79f7c20d8360e0865b416085176b1cf65cb67b956fad4004`, worker0-executions.jsonl `02d3b576bf72c448205b0670debd815ace0ae473a1b355d31b1657bff967b58a`.
