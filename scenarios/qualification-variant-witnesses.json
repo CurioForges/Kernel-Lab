@@ -5518,6 +5518,42 @@
           "4c540c863f1c9927d475b9ce049b7b766d523fa8b022ec6a3a82904db58a7edf"
         ]
       }
+    },
+    {
+      "batch": 209,
+      "module": "supervisor_restart_limits",
+      "tested_commit": "cf44afe1da359277e257fccf51db397075d48bb8",
+      "tested_tree": "f1c762e2bcb011e8658f4d4143f3eafb052f8c99",
+      "variants": {
+        "J10.01": [
+          {
+            "auto_restart": "enabled",
+            "fault": "same_fixture_exit"
+          },
+          {
+            "auto_restart": "disabled",
+            "fault": "same_fixture_exit"
+          }
+        ],
+        "J10.02": [
+          {
+            "budget": "max_restart",
+            "delay": "declared_ms",
+            "loop": "repeat_faults"
+          }
+        ]
+      },
+      "limits": "Same disposable child and self-exit on both policies, declared 700 ms delay and two relaunches. Timings run from exit-request witness to subsequent startup, not exact supervisor timer latency. Observed for two further declared intervals; no stop-during-wait, other failure class, precise upper bound or whole-family claim.",
+      "runs": {
+        "windows": [
+          "3c232f9faa928951413dd180fa1b339eaf4ef764afb630f20fe0bbe02e7c28c6",
+          "921f08d67643058f6184e6905b056ee03d49764de350bd0014a6facdad49c752"
+        ],
+        "linux": [
+          "564c59516c0d360c4ddbe3f84cc848863b9acceedcc7c8afd552ecf57855e693",
+          "d1a286f29f3ca0359d83f45e7d4014bf5ff834a00acb5e0f57dc568ddde4e2c1"
+        ]
+      }
     }
   ]
 }
