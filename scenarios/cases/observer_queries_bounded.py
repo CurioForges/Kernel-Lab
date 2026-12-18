@@ -189,28 +189,61 @@ def run(lab):
     assert min(large["result_bytes"]) > 100 * max(control["result_bytes"])
     assert max(large["metadata_bytes"]) < min(control["metadata_bytes"]) * 2
 
-    runtime = require(lab.call("sampler.query", "Query", {"runtime": True, "label": "runtime", "params": {"domain": "worker0"}}),
-                      "completed")["data"]
-    runtime_data = json.loads((lab.root / "query-runtime.json").read_text(encoding="utf-8"))
-    assert len(runtime_data["domains"]) == 1
+    def runtime_view(target, label):
+        reply = require(lab.call("sampler.query", "Query",
+                                 {"runtime": True, "label": label, "params": {"domain": target}}),
+                        "completed")["data"]
+        view = json.loads((lab.root / f"query-{label}.json").read_bytes())
+        assert view["count"] == len(view["domains"]) == 1
+        row, = view["domains"]
+        assert view["domain"] == row and row["domain_id"] == target
+        projection = {"domain": target, "instance_id": row["instance_id"], "status": row["status"].lower(),
+                      "pid": row["process"]["pid"], "routes": sorted(row["routes"])}
+        return {"label": label, "id": reply["id"], "caller_pid": reply["pid"], "view": projection}
+
+    def reference_view():
+        rc, result = lab.ctl("list")
+        assert rc == 0, result
+        return {row["domain_id"]: [row["pid"], row["status"].lower()]
+                for row in result["data"]["domains"] if row["domain_id"] in ("worker0", "worker1")}
+
+    prior_workers = reference_view()
+    assert set(prior_workers) == {"worker0", "worker1"}
+    controls = [runtime_view("worker0", "runtime_before")]
+    runtime_reads = [runtime_view("worker0", f"runtime_repeat_{i}") for i in range(6)]
+    controls += [runtime_view("worker1", "runtime_other"), runtime_view("worker0", "runtime_after")]
+    assert all(r["view"] == controls[0]["view"] for r in runtime_reads + controls[-1:])
+    assert controls[0]["view"]["instance_id"] != controls[1]["view"]["instance_id"]
+    assert controls[0]["view"]["pid"] != controls[1]["view"]["pid"]
+    assert prior_workers == reference_view()
+    all_reads = runtime_reads + controls
+    assert len({r["id"] for r in all_reads}) == len(all_reads)
+    assert {r["caller_pid"] for r in all_reads} == caller_pids
+    for record in all_reads:
+        v = record["view"]
+        assert v["pid"] and [v["pid"], v["status"]] == prior_workers[v["domain"]]
+        assert v["status"] == "active" and v["domain"] + ".echo" in v["routes"]
     before = list(queries)
     observed = observer("query_receipts", target="kernel.observer", source_domain="sampler", limit=200)
     for mid, count in before:
         own = [e for e in observed if e["message_id"] == mid]
         assert [e["status"] for e in own] == ["sent", "received", "started", "completed"], own
         assert own[-1]["details"] == {"count": count}, own[-1]
-    captured = observer("runtime_receipt", message_id=runtime["id"])
-    assert [e["status"] for e in captured] == ["sent", "received", "started", "completed"], captured
-    assert captured[-1]["details"] == {"count": 1}, captured[-1]
-    for mid in [r[0] for r in queries] + [runtime["id"]]:
+    for record in all_reads:
+        captured = observer("receipt_" + record["label"], message_id=record["id"])
+        assert [e["status"] for e in captured] == ["sent", "received", "started", "completed"], captured
+        assert all(e["source_domain"] == "sampler" and e["target"] == "kernel.runtime" for e in captured)
+        assert captured[-1]["details"] == {"count": 1}, captured[-1]
+    for mid in [r[0] for r in queries] + [r["id"] for r in all_reads]:
         rows = state(lab.db, mid)
         assert not rows["live"] and not rows["audit"] and not rows["outbox"], rows
     assert not any(r["kind"] == "receipt" and r["row"].get("message_id") == witnessed_query_id
                    for r in captured_rows())
     ledger = snapshot(lab.db)
     assert ledger["live"] == ledger["outbox"] == 0 and not ledger["duplicate_terminal"], ledger
-    return {"filter_counts": checks, "bounded_completed_query_events": len(before) + 1,
+    return {"filter_counts": checks, "bounded_completed_query_events": len(before) + len(all_reads),
             "independent_business_calls": len(business_ids), "query_storage_clean": True,
+            "runtime_reads": runtime_reads, "runtime_controls": controls, "runtime_control_plane": prior_workers,
             "stable_repeat_labels": repeat_labels, "stable_repeat_message_ids": repeat_ids,
             "witnessed_query_id": witnessed_query_id, "witness_positive_id": positive["id"],
             "witness_positive_pid": positive["pid"], "query_caller_pid": next(iter(caller_pids)),
