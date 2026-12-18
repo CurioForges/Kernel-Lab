@@ -48,7 +48,10 @@ def run(lab):
         ("worker0", True, "first"), ("worker0", False, "repeat"), ("neverattached", False, "unknown")
     ]:
         rc, r = lab.ctl("detach", name)
-        assert rc == 0 and r["ok"] and r["data"] == {"domain": name, "was_running": expected}, r
+        if expected:
+            assert rc == 0 and r["ok"] and r["data"] == {"domain": name, "was_running": True}, r
+        else:
+            assert rc != 0 and not r["ok"] and r["error"] == "unknown_domain", r
         if tag == "first":
             lab.names.remove("worker0")
             wait_for(lambda: not has_running_pid(pids["worker0"]), "detached fixture exited")
@@ -57,7 +60,7 @@ def run(lab):
         peer, = route("worker1")
         assert peer["instance_id"] == original["instance_id"]
         call("peer-" + tag, "worker1")
-        outcomes.append({"target": name, "was_running": r["data"]["was_running"]})
+        outcomes.append({"target": name, "outcome": "detached" if expected else r["error"]})
 
     rows = executions(lab.root)
     assert len(rows) == len(receipts) == len({v[1] for v in receipts.values()}) == 5
