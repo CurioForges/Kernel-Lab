@@ -5579,6 +5579,31 @@
           "606ab4253013dba285452a97ecfce0e50e9f8758f5691279e45042aa28e66392"
         ]
       }
+    },
+    {
+      "batch": 211,
+      "module": "duplicate_attach_preserves_worker",
+      "tested_commit": "be7eb8df99733fe4797ad5fa36f2307f06b388b4",
+      "tested_tree": "d4c199ac16a0fdb4929d52e8612bbe068985985c",
+      "variants": {
+        "A02.03": [
+          {
+            "attach": "duplicate_name",
+            "active": "existing_instance"
+          }
+        ]
+      },
+      "limits": "One valid duplicate configuration and explicit detach/re-attach control per native OS. The original OS PID and handler instance remain live and unchanged; only the later legitimate attach reaches the candidate entry point. No simultaneous attaches or entire-family acceptance.",
+      "runs": {
+        "windows": [
+          "b53c52b6c090d9edf32aa96fe900b8131f83418a3f7b62ef7788818efd01502b",
+          "857f900649f3904c8196f276f1b8aec848b5c35e295140f8e840d62ac721b536"
+        ],
+        "linux": [
+          "efc1378348916972931ed2b108ca34aad7a28b27cac128a3bf31c26f3ba8371b",
+          "687b39835295c36db959b42ffb1de8541682030992bd44d8d9e7d9ff15e96cf2"
+        ]
+      }
     }
   ]
 }
