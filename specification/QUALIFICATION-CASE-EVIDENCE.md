@@ -977,3 +977,11 @@ H09.03 ordinary_control/large_return × byte_shape/disk_delta, frozen ab9780cb, 
 - Debian: result JSON 1,468 → 347,136 bytes; lifecycle metadata JSON 1,964 → 1,967 bytes. DB and WAL file-length deltas both 0 bytes; page count and SQL dump digest unchanged in both phases.
 
 Independent readback verified source hashes, query result files, observation rows and absence of query IDs in the durable tables. Windows 4f3c487e6ef65da9f2353424bf49ed5f07c5809b, Debian c4b682709f2b3c0055acb148dbca1fbceb44c4c5, shared tree 1e1728885e73663e6dd323eb81587556f853b2b7; nine Git source hashes match. Byte measurements are SDK-side UTF-8 JSON, not IPC traffic. File lengths alone do not measure transient I/O.
+
+### Batch 203: Subscriber and independent runtime query agree after detach
+
+H10.05 after_quiescence with post_transition_stream and independent_query, frozen ab9780cb, native Windows and Debian PASS. After a failed candidate, successful replacement, and detach, three separate public SDK queries per platform matched the snapshot's generation and status for the four remaining fixture domains. The detached worker was absent from both sources and its route rejected a new call. The subscription revision did not change during comparison. The querying and subscribing processes had distinct PIDs.
+
+Scope is the managed fixture domains; the CLI adapter's transient invocation domains are not part of this projection. The initial harness compared the entire stream to the fixture set and included an invocation-domain row; another attempt omitted a Python import. Neither attempt supplied product evidence. The passing runs do not establish visibility during cutover, completeness of intermediate notifications, or an exact drain cutpoint.
+
+Independent readback matched raw snapshots, all six query responses, worker execution records, no durable entries for the query IDs, and eight source hashes. Windows b9a94c011eb717d57b4e71b0b8dbd0bde79c8deb, Debian d333d79248ba63f2eee3a4a7461a8299ce9fc9c4, shared tested tree dca70950113e08e7a3538352a766fd99d68e3521.

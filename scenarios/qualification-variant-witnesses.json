@@ -5383,6 +5383,35 @@
           "ce9ce6a683832ce1ce9c30a29266f87af9143717a66815b8fa3ee3e808a726fd"
         ]
       }
+    },
+    {
+      "batch": 203,
+      "module": "observer_lifecycle_snapshots",
+      "tested_commit": "b9a94c011eb717d57b4e71b0b8dbd0bde79c8deb",
+      "tested_tree": "dca70950113e08e7a3538352a766fd99d68e3521",
+      "variants": {
+        "H10.05": [
+          {
+            "state": "after_quiescence",
+            "observer": "post_transition_stream"
+          },
+          {
+            "state": "after_quiescence",
+            "observer": "independent_query"
+          }
+        ]
+      },
+      "limits": "One isolated lifecycle run per platform. After rolling replacement and detach, three public SDK queries from a different process agreed with the subscribed snapshot on generation and status for all four remaining fixture domains and absence of the detached worker. No claim for CLI invocation domains, transient state during cutover, delivery of every transition, or exact drain cutpoints.",
+      "runs": {
+        "windows": [
+          "1817aa7f6c7f45ebfb545245ba660a0316a3ed7e0575affa5175c42cfafcfeb4",
+          "928eb75ba3d704d8be27bf86c2fffbcd2d8b3bb9f382d11df3767ca4371448e1"
+        ],
+        "linux": [
+          "d45af846a6f0411a91ebf7a0a7c84d077e1e936974d06b7c4b253c59baaba4ad",
+          "2b13c83b6b1dc2bcab6fb71a823167ede976ef07c3808842cf9903aee3d8eb7a"
+        ]
+      }
     }
   ]
 }
