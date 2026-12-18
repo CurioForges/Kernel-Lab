@@ -948,3 +948,7 @@ H03.03 cursor_abort and cleanup_abort, frozen ab9780cb, native Windows and Debia
 ### Batch 196: Fresh Observer stream after Kernel replacement
 
 H11.03 kernel_restart/fresh, frozen ab9780cb, native Windows and Debian PASS. Restart created a second stream with a fresh revision baseline; snapshots did not return to the old stream. The old domain route rejected before reattach and subsequently became active in the new stream. Existing old-process and recovered-process health results matched two completed SQLite audit records. No queue saturation or artificially delayed event claimed. Windows 545c7046f84ddb87637bbbc2c45a1bc3dfff38af, Debian fd13a5e4b76fd4dbe707b8b5e3b8dbc251a31e85, shared tree 1767cee97e029dd8fca5e543c7e56cb7702cfe0c; seven Git source hashes matched.
+
+### Batch 197: Observer default window and upper bound
+
+H14.02 omitted_100 / actual_1000 / above_1000, history larger than window, frozen ab9780cb, native Windows and Debian PASS. Of 280 independently reconciled durable requests, the Observer query returned the latest 100 entries by default and exactly the same 1,000 entries for limits 1,000 and 2,000. Default results equal the final 100 of that capped result; event IDs are ordered and unique, and each returned business ID and route agrees with the durable audit. This tests query limits, not subscriber-queue loss. Windows 8da256f408be29c695e77aea3035efa3a7577ebe, Debian 4c5376f5478d3653a56cef41b61c56c6d5296f0c, shared tree a145cc93a2b2ed027034556c61301a35bd2d57c2; eight Git source hashes matched.

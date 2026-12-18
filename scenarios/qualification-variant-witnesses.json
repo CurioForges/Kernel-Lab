@@ -5177,6 +5177,39 @@
           "f2a541ea6b0977ad49f7ab692434d9c90446c5b236053f0fe7c5e60ae739860e"
         ]
       }
+    },
+    {
+      "batch": 197,
+      "module": "observer_queries_bounded",
+      "tested_commit": "8da256f408be29c695e77aea3035efa3a7577ebe",
+      "tested_tree": "a145cc93a2b2ed027034556c61301a35bd2d57c2",
+      "variants": {
+        "H14.02": [
+          {
+            "limit": "omitted_100",
+            "history": "larger_than_window"
+          },
+          {
+            "limit": "actual_1000",
+            "history": "larger_than_window"
+          },
+          {
+            "limit": "above_1000",
+            "history": "larger_than_window"
+          }
+        ]
+      },
+      "limits": "Retained Observer query window; only ordinary 280-call Python driver. No subscriber queue saturation, prolonged workload or whole-family claim.",
+      "runs": {
+        "windows": [
+          "e8a241e01b790e1c6377be346d78e62da717e2bd6055d38ba9048d3040b42c23",
+          "c49342a130bcd431fae204eb6b70e82425422e0a9b40ed2af86589da5a50b6c4"
+        ],
+        "linux": [
+          "9763daab2fbe66aea2bd4909b6031899f4908cd8fc35f764c7336f177dc075c7",
+          "e9139bf84f97b203a211af34b44b602a07f683ab5c5ec683a4b90279b8c73db8"
+        ]
+      }
     }
   ]
 }
