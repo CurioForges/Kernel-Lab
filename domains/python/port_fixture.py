@@ -1,11 +1,15 @@
 """Isolated two-port TCP identity fixture, plus an independent SDK topology reader."""
 import asyncio
 import json
+import os
 import struct
 import sys
 from pathlib import Path
 
 from atelier_sdk import AtelierDomain
+
+if marker := os.environ.get("LAB_PORT_FIXTURE_MARKER"):
+    Path(marker).write_text(str(os.getpid()), encoding="ascii")
 
 role = sys.argv[1]
 domain = AtelierDomain(role)

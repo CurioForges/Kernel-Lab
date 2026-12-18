@@ -18,7 +18,7 @@ CASE = {
 }
 
 
-def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
+def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False, verify_static_rejection=False):
     script = Path(__file__).resolve().parents[2] / "domains/python/port_fixture.py"
     names = ("primary", "secondary")
     roles = ("servicea", "serviceb")
@@ -63,6 +63,7 @@ def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
     internal, public = {}, {}
     rejections = {}
     conflict = None
+    static_rejection = None
 
     def probe(key, endpoint, item):
         # Vary payload per connection and include bytes that are not text.
@@ -88,7 +89,7 @@ def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
             endpoints = [sock.getsockname()[1] for sock in slots]
             for sock in slots:
                 sock.close()
-            if verify_attach_rejections and index == 1:
+            if (verify_attach_rejections or verify_static_rejection) and index == 1:
                 owner = roles[0]
                 original = published_topology(owner)
                 assert type(original["pid"]) is int and original["pid"] > 0
@@ -116,31 +117,56 @@ def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
 
                 observations = [observer("before")]
                 valid = configuration(role, endpoints)
-                a, b = valid["ports"]
-                validation_reason = "port bindings require unique nonempty names and nonzero public ports"
-                for label, ports, reason in (
-                    ("duplicate_name", [a, {**b, "name": a["name"]}], validation_reason),
-                    ("illegal_port", [a, {**b, "listen": "127.0.0.1:0"}], validation_reason),
-                    ("illegal_address", [a, {**b, "listen": "127.0.0.999:12345"}],
-                     "does not match DomainProcessSpec"),
-                ):
-                    path = lab.root / (label + ".json")
-                    lab.save(path, {**valid, "ports": ports})
-                    rc, reply = lab.ctl("attach", "--spec", str(path))
-                    assert rc != 0 and reply.get("error") == "invalid_spec", (label, reply)
-                    assert reason in reply["message"], (label, reply)
-                    rc, state = lab.ctl("list")
-                    assert rc == 0 and role not in {row["domain_id"] for row in state["data"]["domains"]}
+                if verify_static_rejection:
+                    root = lab.root / "static-candidate-objects"
+                    db = lab.root / "static-candidate.db"
+                    marker = lab.root / "static-candidate-entered"
+                    first, second = valid["ports"]
+                    rejected = {**valid, "ports": [first, {**second, "name": first["name"]}],
+                                "env": {**valid["env"], "LAB_PORT_FIXTURE_MARKER": str(marker)}}
+                    boot = lab.root / "static-invalid-boot.json"
+                    lab.save(boot, {"db_path": str(db), "project_root": str(root), "domains": [rejected]})
+                    assert not any(p.exists() for p in (marker, db, root))
+                    rc, reply = lab.cli("--config", str(boot), "--headless", timeout=12)
+                    output = reply.get("stdout", "") + reply.get("stderr", "")
+                    reason = "port bindings require unique nonempty names and nonzero public ports"
+                    assert rc != 0 and "ConfigValidationFailed" in output and reason in output, reply
+                    assert not any(p.exists() for p in (marker, db, root))
                     assert published_topology(owner) == original
                     for name in names:
-                        probe((owner, name), "service", label)
-                    probe_result = observer(label)
-                    assert probe_result["instance_id"] == observations[0]["instance_id"]
-                    observations.append(probe_result)
-                    lab.save(lab.root / "attach-endpoint-observations.json", observations)
-                    rejections[label] = {"verdict": reply["error"], "cause": reason,
-                                         "challenger_absent": True, "original_process_preserved": True,
-                                         "original_public_tcp_bytes_verified": 2}
+                        probe((owner, name), "service", "static_rejected")
+                    observed = observer("after")
+                    assert observed["instance_id"] == observations[0]["instance_id"]
+                    observations.append(observed)
+                    lab.save(lab.root / "static-endpoint-observations.json", observations)
+                    static_rejection = {"return_code": rc, "reason": reason, "candidate_marker_absent": True,
+                                        "isolated_db_and_root_absent": True, "old_public_tcp_round_trips": 2}
+                if verify_attach_rejections:
+                    a, b = valid["ports"]
+                    validation_reason = "port bindings require unique nonempty names and nonzero public ports"
+                    for label, ports, reason in (
+                        ("duplicate_name", [a, {**b, "name": a["name"]}], validation_reason),
+                        ("illegal_port", [a, {**b, "listen": "127.0.0.1:0"}], validation_reason),
+                        ("illegal_address", [a, {**b, "listen": "127.0.0.999:12345"}],
+                         "does not match DomainProcessSpec"),
+                    ):
+                        path = lab.root / (label + ".json")
+                        lab.save(path, {**valid, "ports": ports})
+                        rc, reply = lab.ctl("attach", "--spec", str(path))
+                        assert rc != 0 and reply.get("error") == "invalid_spec", (label, reply)
+                        assert reason in reply["message"], (label, reply)
+                        rc, state = lab.ctl("list")
+                        assert rc == 0 and role not in {row["domain_id"] for row in state["data"]["domains"]}
+                        assert published_topology(owner) == original
+                        for name in names:
+                            probe((owner, name), "service", label)
+                        probe_result = observer(label)
+                        assert probe_result["instance_id"] == observations[0]["instance_id"]
+                        observations.append(probe_result)
+                        lab.save(lab.root / "attach-endpoint-observations.json", observations)
+                        rejections[label] = {"verdict": reply["error"], "cause": reason,
+                                             "challenger_absent": True, "original_process_preserved": True,
+                                             "original_public_tcp_bytes_verified": 2}
             if verify_public_conflict and index == 1:
                 owner = roles[0]
                 original = published_topology(owner)
@@ -207,6 +233,10 @@ def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
     if verify_attach_rejections:
         result["rejections"] = rejections
         result["same_challenger_corrected_config_positive_control"] = True
+    if verify_static_rejection:
+        assert static_rejection is not None
+        result["static_rejection"] = static_rejection
+        result["corrected_domain_started_by_dynamic_attach"] = True
     if verify_public_conflict:
         assert conflict is not None
         result["public_conflict"] = conflict
