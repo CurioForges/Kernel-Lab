@@ -61,6 +61,12 @@ def run(lab):
     assert cap == high and default == cap[-100:]
     assert all(r["source_domain"] == "driver" and r["message_id"] in business_ids for r in cap)
     assert len({r["message_id"] for r in cap}) < len(business_ids), "cap should retain only part of the source window"
+    # Same public request and same history slice, not merely equal counts.
+    repeat_labels = [f"repeat_{i}" for i in range(4)]
+    for label in repeat_labels:
+        assert observer(label, limit=1000, **source) == cap
+    repeat_ids = [mid for mid, _ in queries[-len(repeat_labels):]]
+    assert len(set(repeat_ids)) == len(repeat_labels)
     assert not observer("zero", limit=0, **source)
     one = observer("exact_id", message_id=message)
     assert [e["status"] for e in one] == ["sent", "received", "started", "completed"], one
@@ -90,4 +96,5 @@ def run(lab):
     ledger = snapshot(lab.db)
     assert ledger["live"] == ledger["outbox"] == 0 and not ledger["duplicate_terminal"], ledger
     return {"filter_counts": checks, "bounded_completed_query_events": len(before) + 1,
-            "independent_business_calls": len(business_ids), "query_storage_clean": True}
+            "independent_business_calls": len(business_ids), "query_storage_clean": True,
+            "stable_repeat_labels": repeat_labels, "stable_repeat_message_ids": repeat_ids}
