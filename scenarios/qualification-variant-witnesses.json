@@ -4613,6 +4613,30 @@
           "4d5e4886170480f3f828cb3726423ec644bf1c2d62430b169a1997794cfdd4f4"
         ]
       }
+    },
+    {
+      "batch": 180,
+      "module": "attach_spec_schema_rejection",
+      "tested_commit": "119d4492d45d0945e980687080f80bffbc64e280",
+      "tested_tree": "d9490f70c362a5f91230acd2b11a8d2ac848af4a",
+      "variants": {
+        "A02.02": [
+          {
+            "bad": "unknown_field"
+          }
+        ]
+      },
+      "limits": "Public control attach only. Wrong type also rejected without starting a process but did not name auto_restart, so that variant does not meet the exact-field criterion. No boot-config, independent OS endpoint snapshot, or whole-family conclusion.",
+      "runs": {
+        "windows": [
+          "e7dfe99eb22a45fe69cdf7340f1846365c9b75a04ee5961193c49dcd78698b39",
+          "36dbf97fc87be2144d70e849b371cdca25b55c3c0eb517d799b9690b9612e249"
+        ],
+        "linux": [
+          "14480d148e982c28df10a84e1578a040a1d494b305c4eddbf1a5155439f3424b",
+          "178f736d143d0048f46b64aa98fc7dffd64059b050c6b8954a36ac80c037287e"
+        ]
+      }
     }
   ]
 }
