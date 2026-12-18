@@ -4982,6 +4982,65 @@
           "f1efb66550cdbf9c8b5f74a848126772ef96f10cbcdc516046db462d13e43a0a"
         ]
       }
+    },
+    {
+      "batch": 191,
+      "module": "handler_discovery_views",
+      "tested_commit": "f30cc6c0ff308cf72396fedd4b4a4402221aae12",
+      "tested_tree": "396b935fb566274936e3bcdb29b87ac46a26dfbb",
+      "variants": {
+        "B09.02": [
+          {
+            "view": "directory",
+            "filters": "scope"
+          },
+          {
+            "view": "full",
+            "filters": "message_type"
+          }
+        ],
+        "B09.03": [
+          {
+            "entry": "cli",
+            "type_filter": "matches_one_of_many"
+          },
+          {
+            "entry": "non_cli",
+            "type_filter": "matches_one_of_many"
+          }
+        ],
+        "B09.04": [
+          {
+            "operation": "discovery",
+            "example": "would_change_fixture_if_called"
+          }
+        ],
+        "B10.01": [
+          {
+            "match": "none",
+            "filter": "valid"
+          }
+        ],
+        "B10.02": [
+          {
+            "filter": "bad_type"
+          },
+          {
+            "filter": "unsupported_value"
+          }
+        ]
+      },
+      "limits": "Scoped directory plus full message-type filtering, via the control CLI and Python SDK. The CLI lists one matching detail; SDK returns the whole three-message contract. Discovery did not execute the business example. Three valid no-match queries and four typed diagnostics were observed. No offline CLI, inactive projection, invalid combination, help or whole-family finding.",
+      "runs": {
+        "windows": [
+          "1e6a59986208e1aede0395cd1062c8347a9461daa21aba43e347ceace20836a5",
+          "a5ca45a93b808c139ad3b3be033940449055b8279348eafc0915428e92aa5e75"
+        ],
+        "linux": [
+          "c0a8e4de8271d67abbdc8d8ae4e691213b354154268d8f8932b95eeaf826d88c",
+          "0a6c5f2984d7bb216980c7201e9f76803989f1c50f7b91d83d56c260e2c75477"
+        ]
+      }
     }
   ]
 }
