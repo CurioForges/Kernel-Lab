@@ -6,13 +6,15 @@ import sys
 from scenarios.cases.candidate_startup_rejections import has_running_pid
 from scenarios.cases.source_disconnect import eventually, route_count
 from scenarios.common import require
+from oracles.ledger import jsonl
 
 CASE = {
     "id": "sdk_supervisor_one_way_peer", "title": "One-way SDK restart and stop of a separate peer",
-    "families": ["C11"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["C11", "H10"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "domains/python/one_way_peer_probe.py",
                 "domains/python/observer_query_probe.py", "scenarios/cases/candidate_startup_rejections.py",
-                "scenarios/cases/source_disconnect.py", "scenarios/common.py"],
+                "scenarios/cases/source_disconnect.py", "scenarios/common.py",
+                "domains/python/observer_lifecycle_probe.py", "oracles/ledger.py"],
 }
 
 
@@ -31,6 +33,7 @@ def run(lab):
         eventually(lambda: route_count(lab, route) == 1, route + " ready")
         return result["data"]["pid"]
 
+    attach("witness", "observer_lifecycle_probe.py", [], "witness.ready")
     attach("sampler", "observer_query_probe.py", [], "sampler.query")
     controller = attach("labcontroller", "one_way_peer_probe.py", [], "labcontroller.manage")
     old = attach("worker0", "probe.py", ["worker0", "old", str(lab.root)], "worker0.echo")
@@ -59,13 +62,50 @@ def run(lab):
     eventually(lambda: route_count(lab, "worker0.echo") == 1, "restarted worker registered")
     require(lab.echo("after-peer-restart"), "completed")
 
+    def read_snapshot(status, after=-1):
+        def find():
+            try:
+                rows = jsonl(lab.root / "lifecycle-snapshots.jsonl")
+            except ValueError:
+                return None
+            for row in reversed(rows):
+                if row["revision"] <= after:
+                    continue
+                state = {d["domain_id"]: d for d in row["domains"]}
+                if state.get("worker0", {}).get("status") == status:
+                    return {"stream": row["stream_id"], "revision": row["revision"],
+                            "worker": state["worker0"], "control": state["worker1"]}
+            return None
+        eventually(find, f"worker0 snapshot {status}")
+        return find()
+
+    def runtime(label):
+        require(lab.call("sampler.query", "Query", {
+            "runtime": True, "label": label, "params": {"domain_id": "worker0"}}), "completed")
+        state = json.loads((lab.root / f"query-{label}.json").read_bytes())
+        row, = state["domains"]
+        assert state["count"] == 1 and row["domain_id"] == "worker0"
+        return row
+
+    active = read_snapshot("active")
+    queried_active = runtime("stop_before")
+    assert queried_active["instance_id"] == active["worker"]["generation"]
+    assert queried_active["process"]["pid"] == new and queried_active["status"].lower() == "active"
     stopped = operation("StopDomain", "peer_stop")
     assert stopped["status"] == "stopped" and stopped["was_running"] is True
     eventually(lambda: not has_running_pid(new), "replacement PID stopped")
     eventually(lambda: route_count(lab, "worker0.echo") == 0, "stopped route absent")
+    stopped_view = read_snapshot("stopped", active["revision"])
+    queried_stopped = runtime("stop_after")
+    assert stopped_view["stream"] == active["stream"]
+    assert stopped_view["worker"]["generation"] == active["worker"]["generation"]
+    assert stopped_view["control"] == active["control"] and stopped_view["control"]["status"] == "active"
+    assert queried_stopped["status"].lower() == "stopped" and queried_stopped["instance_id"] == active["worker"]["generation"]
+    assert queried_stopped["process"]["pid"] is None
     require(lab.echo("after-peer-stop"), "target_invalid")
     require(lab.echo("unrelated-worker", target="worker1.echo"), "completed")
     assert has_running_pid(controller) and lab.p.poll() is None
     assert len({x["id"] for x in receipts.values()}) == 2
     return {"matched_observer": receipts, "old_pid": old, "replacement_pid": new,
-            "surviving_controller_pid": controller, "unrelated_route_succeeded": True}
+            "surviving_controller_pid": controller, "unrelated_route_succeeded": True,
+            "stop_snapshot": {"before": active, "after": stopped_view, "native_pid_exited": True}}
