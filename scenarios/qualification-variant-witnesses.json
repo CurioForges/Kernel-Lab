@@ -5847,6 +5847,37 @@
           "c660bbc78dc5800857d928fe298d207e7632f07a3f4a1a290f92b0a1c30523b5"
         ]
       }
+    },
+    {
+      "batch": 224,
+      "module": "message_response_contract",
+      "tested_commit": "eaf0bf1a707066be6cc48cc760cdc98996c25cb5",
+      "tested_tree": "a71d931c92349a7ecf5d4ef5f434baf0df1b8893",
+      "variants": {
+        "B06.03": [
+          {
+            "result": "invalid_success_structure",
+            "control": "valid"
+          }
+        ],
+        "B06.04": [
+          {
+            "effect": "already_committed",
+            "result": "invalid_success"
+          }
+        ]
+      },
+      "limits": "Structurally invalid but JSON-serializable Python SDK return. Target, type and failing result field match the durable rejection; matched valid control completes. The fsynced fixture effect precedes invalid return and occurs exactly once with one durable rejected outcome, no live rows or observed replay during the case. No non-JSON SDK encoder failure, restart/recovery, other SDKs or whole-family claim.",
+      "runs": {
+        "windows": [
+          "2f629aae2ca6c61f840fd9c368e131a0256deb8f0c757ad53f51812447056a44",
+          "4e56e9de8e4ebf8282a2a1b24f7fffba846316445f1d9edbace93154253c15b2"
+        ],
+        "linux": [
+          "6da50498e89f2c8a863490fbf671df3e6dc3c902e67f69b7c3f5ed6e8379b61e",
+          "fd634dbfaad8ca7fd2dccf468314f31488a31eee46ea6de7ec42ae8604d39452"
+        ]
+      }
     }
   ]
 }
