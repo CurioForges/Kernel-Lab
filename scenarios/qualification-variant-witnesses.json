@@ -4637,6 +4637,49 @@
           "178f736d143d0048f46b64aa98fc7dffd64059b050c6b8954a36ac80c037287e"
         ]
       }
+    },
+    {
+      "batch": 181,
+      "module": "domain_env_override_isolation",
+      "tested_commit": "7d7417d1eb1876fb9a967c933176c46746bce0a6",
+      "tested_tree": "4f9bf1aa1b9e426671caad772da8fcea474ae85e",
+      "variants": {
+        "A03.03": [
+          {
+            "value": "synthetic_override",
+            "observer": "target_child"
+          }
+        ],
+        "A03.04": [
+          {
+            "observer": "sibling_domain",
+            "phase": "before"
+          },
+          {
+            "observer": "sibling_domain",
+            "phase": "after"
+          },
+          {
+            "observer": "host_process",
+            "phase": "before"
+          },
+          {
+            "observer": "host_process",
+            "phase": "after"
+          }
+        ]
+      },
+      "limits": "A single synthetic non-reserved variable. Host observation is the isolated test launcher; a later child additionally confirms the kernel did not export the target value to subsequently attached siblings. No reserved-key, invalid-env or whole-family claim.",
+      "runs": {
+        "windows": [
+          "a31af0100392df5ccfa9ff589d29ee6a6670d11321341132d95fb8b92edb5deb",
+          "5f4353479aff078f092eff395f36a35379d1011dffd6ba51583e20c3147c1af9"
+        ],
+        "linux": [
+          "595609c26599d6f66a2b309e75f12349cbcf37ab573e5312f720ca0133b0f4fc",
+          "798ad8e8582e0763ab83377bb716b03b6312be98f88d8f97f420b126a4925ec0"
+        ]
+      }
     }
   ]
 }
