@@ -5094,6 +5094,35 @@
           "28b7477b10e138068dd6f6c9d9057e27c7c19aea1dc6aa813ee8a7369a0d0841"
         ]
       }
+    },
+    {
+      "batch": 194,
+      "module": "log_history_byte_budget",
+      "tested_commit": "6747fff7aee1a414d84003e3597a237878ce522d",
+      "tested_tree": "9a8401b7ce68e6c0e36ca0c07fa611cb42c1f867",
+      "variants": {
+        "H05.04": [
+          {
+            "serialized": "near_2MiB",
+            "followup": "narrowed_query"
+          },
+          {
+            "serialized": "over_2MiB_single",
+            "followup": "narrowed_query"
+          }
+        ]
+      },
+      "limits": "Tested three 750 KiB ASCII log messages whose combined payload exceeds the 2 MiB page budget, and one message with 2 MiB body plus prefix. Not an exact byte-boundary sweep, Unicode expansion test, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "1bb676ad57b893f5c5f9a899e17c6ae4858df45cd5560ac8c9db2503c951e9ff",
+          "665478c79ba642378406089a817ad256654279ecc5b42ea2ff666b0cbf30ff61"
+        ],
+        "linux": [
+          "f431a66a8ee7cc695d7eb4d9339c6da869ff60f82421bf33f5faccb44a7894f3",
+          "336acdd37fa6b03489531a80019fc88c4d094715271f2ff015b792a1f2a785a1"
+        ]
+      }
     }
   ]
 }

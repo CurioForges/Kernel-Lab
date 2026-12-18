@@ -936,3 +936,7 @@ H14.01 message_id, frozen ab9780cb, native Windows and Debian PASS. Reused obser
 ### Batch 193: Node Observer filter key spelling
 
 H14.03 Node snake_case and camelCase_negative, frozen ab9780cb, native Windows and Debian PASS. Reused node_observer_parameters. Correct keys selected four ordered events for one independent business ID; the nonmatching snake_case ID and source returned zero. Wrong camelCase filters were ignored, not rejected or translated: the same eight events as a target-only query were returned for two independent executed and audited IDs. Node entry canonical SHA-256 d304b974509fe724f038a013a49d2f91dcb3acf645550e6c327fe2af8f5206b1; Windows 02838c9ce349c69bf032f7b30e1453e1406dd77a, Debian 3d34e1f83b78b6da59facd8e86dc23af2991b9b8, shared tree 8b2d685f5f8963606d04d226ec210796d604962a; six Git source hashes matched. No whole-family qualification.
+
+### Batch 194: History log byte budget and intact cursor pages
+
+H05.04, frozen ab9780cb, native Windows and Debian PASS. The 2 MiB budget split three 750 KiB log messages across 2+1 intact rows; the exclusive cursor and all content digests matched independent SQLite. A single over-budget row returned an explicit query error with its row ID and the budget, and a narrower query still returned the original first page. Not an exact-boundary sweep or whole-family qualification. Windows 6747fff7aee1a414d84003e3597a237878ce522d, Debian 45aa015dd10474310e180e1209ae6b6775913ae2, shared tree 9a8401b7ce68e6c0e36ca0c07fa611cb42c1f867; six Git source hashes matched.
