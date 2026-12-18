@@ -6,19 +6,18 @@ from pathlib import Path
 
 from oracles.ledger import jsonl
 from scenarios.common import require
+from scenarios.cases.candidate_startup_rejections import has_running_pid
 
 CASE = {
     "id": "observer_lifecycle_snapshots", "title": "Observer snapshots follow registration, rollback, rolling update and detach",
     "families": ["H10"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "domains/python/observer_lifecycle_probe.py",
-                "domains/python/observer_query_probe.py", "oracles/ledger.py", "scenarios/common.py"],
+                "domains/python/observer_query_probe.py", "oracles/ledger.py", "scenarios/common.py",
+                "scenarios/cases/candidate_startup_rejections.py"],
 }
 
 
 def run(lab):
-    lab.attach("worker0")
-    baseline = require(lab.echo("baseline"), "completed")
-    assert baseline["data"]["generation"] == "old"
     spec = lab.root / "observer.json"
     lab.save(spec, {"domain_id": "witness", "command": sys.executable, "working_dir": str(lab.root),
                     "args": [str(Path(__file__).resolve().parents[2] / "domains/python/observer_lifecycle_probe.py")],
@@ -56,31 +55,72 @@ def run(lab):
             time.sleep(.04)
         raise RuntimeError("required observer checkpoint missing: " + label)
 
+    checkpoint_queries = []
+
+    def corroborate(label, expected=None):
+        caller = require(lab.call("sampler.query", "Query", {
+            "runtime": True, "label": label, "params": {"domain_id": "worker0"},
+        }), "completed")["data"]
+        runtime = json.loads((lab.root / f"query-{label}.json").read_bytes())
+        if expected is None:
+            assert runtime["count"] == 0 and runtime["domains"] == []
+            result = None
+        else:
+            row, = runtime["domains"]
+            assert runtime["count"] == 1 and row["domain_id"] == "worker0"
+            assert row["instance_id"] == expected["generation"] and row["status"].lower() == "active"
+            pid = row["process"]["pid"]
+            assert type(pid) is int and pid != caller["pid"] and has_running_pid(pid)
+            assert "worker0.echo" in row["routes"]
+            result = {"generation": row["instance_id"], "pid": pid}
+        checkpoint_queries.append({"label": label, "state": result})
+        return result
+
+    empty, _ = latest(lambda domains: "worker0" not in domains, "subscriber before registration")
+    corroborate("before_registration")
+    require(lab.echo("unregistered"), "target_invalid")
+    lab.attach("worker0")
+    baseline = require(lab.echo("baseline"), "completed")
+    assert baseline["data"]["generation"] == "old"
+
     begin, old = latest(lambda domains: domains.get("worker0", {}).get("status") == "active", "initial snapshot")
     generation = old["worker0"]["generation"]
     assert type(generation) is int and generation > 0
-    assert lab.attach("worker0", "fail", update=True)[0] != 0
+    registered = corroborate("after_registration", old["worker0"])
+    failed_rc, _ = lab.attach("worker0", "fail", update=True)
+    assert failed_rc != 0
     still = require(lab.echo("after-rollback"), "completed")
     assert still["data"]["generation"] == "old"
     lab.attach("worker1")
     barrier, unchanged = latest(lambda domains: domains.get("worker1", {}).get("status") == "active",
                                 "independent registration after failed candidate")
     assert unchanged["worker0"]["generation"] == generation and unchanged["worker0"]["status"] == "active"
+    assert corroborate("after_failed_roll", unchanged["worker0"]) == registered
     check_rollback = [r for r in snapshots() if begin["revision"] <= r["revision"] <= barrier["revision"]]
     assert check_rollback
     assert all(any(d["domain_id"] == "worker0" and d["generation"] == generation and d["status"] == "active"
                    for d in r["domains"]) for r in check_rollback)
 
-    assert lab.attach("worker0", "new", update=True)[0] == 0
+    success_rc, update = lab.attach("worker0", "new", update=True)
+    assert success_rc == 0
     actual = require(lab.echo("after-cutover"), "completed")
     assert actual["data"]["generation"] == "new"
     cut, current = latest(lambda domains: domains.get("worker0", {}).get("status") == "active"
                           and domains["worker0"]["generation"] > generation, "new active generation")
     new_generation = current["worker0"]["generation"]
+    replaced = corroborate("after_successful_roll", current["worker0"])
+    assert replaced["pid"] != registered["pid"]
+    response = update["data"]
+    assert (response["old_pid"], response["new_pid"], response["instance_id"]) == (
+        registered["pid"], replaced["pid"], new_generation)
     # Additional independent state publishes a barrier after old generation has drained.
     lab.attach("worker2")
     drained, settled = latest(lambda domains: domains.get("worker2", {}).get("status") == "active", "after drain")
     assert settled["worker0"]["generation"] == new_generation
+    deadline = time.monotonic() + 8
+    while has_running_pid(registered["pid"]) and time.monotonic() < deadline:
+        time.sleep(.04)
+    assert not has_running_pid(registered["pid"]) and has_running_pid(replaced["pid"])
     assert lab.ctl("detach", "worker0")[0] == 0
     lab.names.remove("worker0")
     removed, remaining = latest(lambda domains: "worker0" not in domains, "detach reached subscriber")
@@ -115,10 +155,12 @@ def run(lab):
 
     rows = snapshots()
     assert len({r["stream_id"] for r in rows}) == 1 and bool(begin["stream_id"])
-    assert begin["revision"] < barrier["revision"] < cut["revision"] < drained["revision"] < removed["revision"]
+    assert empty["revision"] < begin["revision"] < barrier["revision"] < cut["revision"] < drained["revision"] < removed["revision"]
     assert [r["revision"] for r in rows] == sorted(r["revision"] for r in rows)
     assert all(d["generation"] == new_generation for r in rows if r["revision"] >= cut["revision"]
                for d in r["domains"] if d["domain_id"] == "worker0")
     return {"stream_unchanged": True, "initial_generation": generation, "new_generation": new_generation,
             "failed_candidate_unchanged": True, "terminal_detach_visible": True, "snapshots": len(rows),
+            "transition_revisions": [r["revision"] for r in (empty, begin, barrier, cut)],
+            "transition_stream": cut["stream_id"], "transition_queries": checkpoint_queries,
             "quiescent_revision": removed["revision"], "quiescent_projection": expected, "runtime_queries": queries}
