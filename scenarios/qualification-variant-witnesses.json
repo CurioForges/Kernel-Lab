@@ -5269,6 +5269,31 @@
           "c8b77c24e8db4e21309f716e85cbdb247f4e75dc8ded10b3a78881ce1ab953d8"
         ]
       }
+    },
+    {
+      "batch": 199,
+      "module": "sdk_restarted_kernel_sequence",
+      "tested_commit": "40eeddda716e280c8c070839591acf22fc905b4c",
+      "tested_tree": "41484fb564c7238ab831d57aa8805e8e987fd84c",
+      "variants": {
+        "C06.03": [
+          {
+            "kernel_instance": "restarted",
+            "seq": "same"
+          }
+        ]
+      },
+      "limits": "Normal SDK first requests before and after detaching domains and replacing the isolated Kernel on the same database. No interrupted-write, request replay or graceful Kernel shutdown claim.",
+      "runs": {
+        "windows": [
+          "63e039129b0b8e1805040589ca60a8c402f6eb5b0884a029cd03d2cc28fd610c",
+          "0800bedc0483df6317f8804899c184a4d4650e6ec2a95563a88b051f0d104d4e"
+        ],
+        "linux": [
+          "a51dffb166a8fdd0f0086f978f19b62006567b58944786a1b0c0fc6cebaaad8f",
+          "1e8d37beb8b16fbbc9e4804de74d1d4446d93a94ca89bbdc9b83fb050e4518ab"
+        ]
+      }
     }
   ]
 }
