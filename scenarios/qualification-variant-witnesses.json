@@ -5152,6 +5152,31 @@
           "d7c22d4838a7dc703139256dacdd8051b515a39501a16a6d3651c31bdd0a14ef"
         ]
       }
+    },
+    {
+      "batch": 196,
+      "module": "observer_restart_streams",
+      "tested_commit": "545c7046f84ddb87637bbbc2c45a1bc3dfff38af",
+      "tested_tree": "1767cee97e029dd8fca5e543c7e56cb7702cfe0c",
+      "variants": {
+        "H11.03": [
+          {
+            "after": "kernel_restart",
+            "subscription": "fresh"
+          }
+        ]
+      },
+      "limits": "Fresh Python SDK observer after orderly replacement of the isolated Kernel on the same database. No queue saturation, delayed injected event, same-client reconnect or whole-family claim.",
+      "runs": {
+        "windows": [
+          "381748f5008c04a7e325f5ef333f3ee187827f67e796817494f73dcd122dfe10",
+          "4f19e720d06564a4bc5108e4111b679289b80a4903b8c51cc6a44a9f32bff0dc"
+        ],
+        "linux": [
+          "1e89dce5b7d9d85092f7c53e429687742b114cca412d24934e11d5a47cee225d",
+          "f2a541ea6b0977ad49f7ab692434d9c90446c5b236053f0fe7c5e60ae739860e"
+        ]
+      }
     }
   ]
 }

@@ -944,3 +944,7 @@ H05.04, frozen ab9780cb, native Windows and Debian PASS. The 2 MiB budget split 
 ### Batch 195: Log spool retry at cursor write and cleanup
 
 H03.03 cursor_abort and cleanup_abort, frozen ab9780cb, native Windows and Debian PASS. Before cursor commit both the history row and cursor update rolled back while the spool held the record. After commit, failed cleanup left one historical row and retained spool data; retry drained the spool with no duplicate. Final database and spool integrity passed. Statement faults only, not crash or main-insert abort. Windows 4f6ee4f5683c0bc11d47a4abf537a4711fa498a8, Debian ee1a26cee100b149c931b7ba4f9ec61b849f1c5a, shared tree 6a0778c0afc57ec13be0d1cd5788407baa261ecc; six Git source hashes matched.
+
+### Batch 196: Fresh Observer stream after Kernel replacement
+
+H11.03 kernel_restart/fresh, frozen ab9780cb, native Windows and Debian PASS. Restart created a second stream with a fresh revision baseline; snapshots did not return to the old stream. The old domain route rejected before reattach and subsequently became active in the new stream. Existing old-process and recovered-process health results matched two completed SQLite audit records. No queue saturation or artificially delayed event claimed. Windows 545c7046f84ddb87637bbbc2c45a1bc3dfff38af, Debian fd13a5e4b76fd4dbe707b8b5e3b8dbc251a31e85, shared tree 1767cee97e029dd8fca5e543c7e56cb7702cfe0c; seven Git source hashes matched.
