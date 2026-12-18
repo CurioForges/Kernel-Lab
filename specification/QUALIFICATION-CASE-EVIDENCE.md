@@ -1083,3 +1083,12 @@ Windows `28b0beb5db89083ed259e4a7e9b77d9761de6c62`, Debian `38fe45622e942f7c4fe3
 
 - Windows: client.jsonl `8d283e6611cd971cdef6deeb706730dd660ca2c05aee6643921963e6c73c9fd1`, attach-endpoint-observations.json `2fa241e41adb50f345e207e25a430c078aa64beafe8eb766b95359f9e064b2f6`, serviceb.json `786c81058a55939f52a25000a88e2f98c92a4f66ee9ded2a6c2b7445913ad64d`.
 - Debian: client.jsonl `807091b186a9c69cc5818fe45837ea5d2172e8fe33f023096bb5d8bdec7faefd`, attach-endpoint-observations.json `0383ffdac06a26761033e4297f34fd9aff0305a866cd87beeade3064d68fbd78`, serviceb.json `a0fd0a5e091efeab76aefb22a95520c0ed5b4a0984e66c3a5077bc2ce8866354`.
+
+### Batch 215: Static boot refusal with a separate healthy instance
+
+A02.05 rejected_config before/after, frozen ab9780cb, native Windows and Debian PASS. The ordinary startup command refuses a boot config with duplicate managed binding names, gives the exact configuration diagnostic, and leaves its isolated DB, project root and fixture process entry marker absent. On the separate healthy host the old PID, handler route generation, SDK health and byte-exact TCP round trips remain valid. These intended candidate endpoints can still be bound independently before and after; corrected bindings then work by dynamic attach to the healthy host. One static configuration variant, not a static positive boot, exhaustive configuration suite or global orphan scan.
+
+Windows `97f6d028f1377f8077a2d242e7b67d175557b3de`, Debian `34077ae288f51eca7ba1a7a9c2f5c870c870fcee`, shared tested tree `63b4bc1b016d302c814030a5ef0df9e5c2f2ce81`. Eight source hashes plus native artifacts and raw records verified on both platforms. Supplemental SHA-256 fingerprints:
+
+- Windows: client.jsonl `5dfccfb2e0b39441b6466354c072a80d2e99c5b0915af3fb481a1c1621bd29b7`, static-endpoint-observations.json `f721a9b5227d76c8807f25c8aef29bd3a59b5af83aa07a8e5bf60a2650e055af`, static-invalid-boot.json `75bc8ab3d19bcc40ce8231bbcf3d9cfe802a17e9d99e25a8ce68de668d99783c`, serviceb.json `fac6b9956182dbd8f8ffb8e04bdffbd26443d5c1cab22c102e42a2f7ea6081f2`.
+- Debian: client.jsonl `077ebdf6f6abcd937b1a590f5293d36ee01e90317e32dce7edcb75995da0b2d4`, static-endpoint-observations.json `07b5165af53085711a774eb41c1e5bce40abb7120c4adc265373e38f2e61b0e5`, static-invalid-boot.json `223dd0dec16895311bd2951f97a174bdcafb01c43bef7b36a4e53f4ad7ef366b`, serviceb.json `d97eb6feed9c2ca4ec18614ce32524184aaecf5133f3b7a3417b9c36a104fb4c`.

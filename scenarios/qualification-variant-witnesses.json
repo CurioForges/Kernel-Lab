@@ -5687,6 +5687,35 @@
           "7e04ebf6c24c52928a99e1c07c32324602b349790f4a5aa306621f3e5254fd43"
         ]
       }
+    },
+    {
+      "batch": 215,
+      "module": "managed_port_static_rejection",
+      "tested_commit": "97f6d028f1377f8077a2d242e7b67d175557b3de",
+      "tested_tree": "63b4bc1b016d302c814030a5ef0df9e5c2f2ce81",
+      "variants": {
+        "A02.05": [
+          {
+            "outcome": "rejected_config",
+            "phase": "before"
+          },
+          {
+            "outcome": "rejected_config",
+            "phase": "after"
+          }
+        ]
+      },
+      "limits": "One normal static boot refusal for duplicate managed binding names, not --check. The separate healthy instance kept the same live PID, handler generation, valid SDK health and byte-level responses on both TCP ports. The invalid config used its own temporary DB/root, neither was created, and its fixture entry marker remained absent. Both intended public addresses remained bindable; corrected domain served them by dynamic attach, not by a second static boot. No exhaustive malformed config suite or global orphan scan.",
+      "runs": {
+        "windows": [
+          "01b1c33227088cf79740aea05f9c5272f7b1599d88e9320f4284cc8e8ada01f6",
+          "390296363c85bc51292700c06860d5560042195101d310841353201509d74d32"
+        ],
+        "linux": [
+          "c5423f181fb4a9142a3269d46a122cb91faf5949efd514bdf7182441ffd0c2d4",
+          "99a8e5a586f7a67edd7d749ac2ce35c5fd367d94e6461149be74b6ae99792345"
+        ]
+      }
     }
   ]
 }
