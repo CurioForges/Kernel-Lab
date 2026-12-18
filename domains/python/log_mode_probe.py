@@ -2,6 +2,7 @@
 import asyncio
 import json
 import sys
+import time
 from pathlib import Path
 
 from atelier_sdk import AtelierDomain
@@ -35,8 +36,21 @@ if role == "listener":
         (root / "listener-subscribed").touch(exist_ok=False)
 
 else:
+    async def rendezvous(label):
+        (root / (role + "-" + label)).touch(exist_ok=False)
+        other = "logbeta" if role == "logalpha" else "logalpha"
+        expires = time.monotonic() + 6
+        while not (root / (other + "-" + label)).is_file():
+            if time.monotonic() >= expires:
+                raise RuntimeError("two-domain log barrier timed out: " + label)
+            await asyncio.sleep(.01)
+
     @domain.handler("emit", contract("Emit"))
     async def emit(_msg):
+        gated = (root / "require-log-overlap").is_file()
+        began = time.monotonic_ns()
+        if gated:
+            await rendezvous("emit-entered")
         base = prefix + role + "-"
         domain.logger.info(base + "normal", phase="test-phase")
         domain.logger.info(base + "console", console_only=True)
@@ -44,6 +58,10 @@ else:
         print(base + "stdout", flush=True)
         print(base + "stderr", file=sys.stderr, flush=True)
         domain.logger.info(base + "final")
+        if gated:
+            await rendezvous("emit-complete")
+            (root / (role + "-log-window.json")).write_text(
+                json.dumps([began, time.monotonic_ns()]), encoding="utf-8")
         return {"producer": role}
 
     async def start():
