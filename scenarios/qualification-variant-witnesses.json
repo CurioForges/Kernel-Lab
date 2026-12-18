@@ -5123,6 +5123,35 @@
           "336acdd37fa6b03489531a80019fc88c4d094715271f2ff015b792a1f2a785a1"
         ]
       }
+    },
+    {
+      "batch": 195,
+      "module": "log_spool_import_cutpoints",
+      "tested_commit": "4f6ee4f5683c0bc11d47a4abf537a4711fa498a8",
+      "tested_tree": "6a0778c0afc57ec13be0d1cd5788407baa261ecc",
+      "variants": {
+        "H03.03": [
+          {
+            "fault": "cursor_abort",
+            "recovery": "retry"
+          },
+          {
+            "fault": "cleanup_abort",
+            "recovery": "retry"
+          }
+        ]
+      },
+      "limits": "Two isolated SQLite statement-abort cutpoints only; no process crash, main-insert abort, fsync, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "236fecd861d74d5c781cd10b34fe3cb28698ba2bd8eeecad87596230693e055e",
+          "2e45bd797bfdb6dd163ed1cea8cb05d295ba19ee8f375fdfc63154adba734278"
+        ],
+        "linux": [
+          "a777f46a517a76d81def8e238b7054d63f2099a3cce99f0a0a41ce85456e0ec7",
+          "d7c22d4838a7dc703139256dacdd8051b515a39501a16a6d3651c31bdd0a14ef"
+        ]
+      }
     }
   ]
 }

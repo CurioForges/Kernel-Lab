@@ -940,3 +940,7 @@ H14.03 Node snake_case and camelCase_negative, frozen ab9780cb, native Windows a
 ### Batch 194: History log byte budget and intact cursor pages
 
 H05.04, frozen ab9780cb, native Windows and Debian PASS. The 2 MiB budget split three 750 KiB log messages across 2+1 intact rows; the exclusive cursor and all content digests matched independent SQLite. A single over-budget row returned an explicit query error with its row ID and the budget, and a narrower query still returned the original first page. Not an exact-boundary sweep or whole-family qualification. Windows 6747fff7aee1a414d84003e3597a237878ce522d, Debian 45aa015dd10474310e180e1209ae6b6775913ae2, shared tree 9a8401b7ce68e6c0e36ca0c07fa611cb42c1f867; six Git source hashes matched.
+
+### Batch 195: Log spool retry at cursor write and cleanup
+
+H03.03 cursor_abort and cleanup_abort, frozen ab9780cb, native Windows and Debian PASS. Before cursor commit both the history row and cursor update rolled back while the spool held the record. After commit, failed cleanup left one historical row and retained spool data; retry drained the spool with no duplicate. Final database and spool integrity passed. Statement faults only, not crash or main-insert abort. Windows 4f6ee4f5683c0bc11d47a4abf537a4711fa498a8, Debian ee1a26cee100b149c931b7ba4f9ec61b849f1c5a, shared tree 6a0778c0afc57ec13be0d1cd5788407baa261ecc; six Git source hashes matched.
