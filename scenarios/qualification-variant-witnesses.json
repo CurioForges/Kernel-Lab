@@ -4519,6 +4519,31 @@
           "0a3b499d906adce88ccf750e0c88d890eda301c3de744c0b5d1b043273236646"
         ]
       }
+    },
+    {
+      "batch": 178,
+      "module": "object_owner_write_admission",
+      "tested_commit": "2e2ce20ccb781d288339f9f810421a57ca049d77",
+      "tested_tree": "d5d8116ee851adff2e57a998bef911d00c1912ad",
+      "variants": {
+        "G03.03": [
+          {
+            "actor": "owner",
+            "class": "valid_owner_admission"
+          }
+        ]
+      },
+      "limits": "An owner creates and twice overwrites one 1024-byte Python C4 object while a peer has the same path. No negative admission, concurrent writing, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "5e384b15f049d9c29b97af2e5d003de0e139fe573d287287fd423884a0c1b51b",
+          "4720dde8a154882cf93d38cc00c33bbfdbf352a937acedeb46272e0af1f7b5d3"
+        ],
+        "linux": [
+          "d1adbb50c1740e1ff30055348905a62fd7cae534895437e16fc0d14f8740518c",
+          "36eb54deb05314db167235ee12adf607a0be73961d20694837ce227836023dc2"
+        ]
+      }
     }
   ]
 }
