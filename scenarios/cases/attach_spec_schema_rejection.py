@@ -76,8 +76,8 @@ def run(lab):
     lab.names.add("worker1")
     candidate_pid = reply["data"]["pid"]
     assert candidate_pid != worker_pid and has_running_pid(candidate_pid)
-    assert int(marker.read_text(encoding="ascii")) == candidate_pid
     wait_for(lambda: route("worker1"), "valid control route")
+    assert int(marker.read_text(encoding="ascii")) == candidate_pid
     [row] = route("worker1")
     assert row["instance_id"] != initial_route["instance_id"]
     control = require(lab.echo("valid-control", target="worker1.echo"), "completed")
