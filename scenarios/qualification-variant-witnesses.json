@@ -5210,6 +5210,65 @@
           "e9139bf84f97b203a211af34b44b602a07f683ab5c5ec683a4b90279b8c73db8"
         ]
       }
+    },
+    {
+      "batch": 198,
+      "module": "storage_corrupt_json_is_not_null",
+      "tested_commit": "3a170009d3d0d80f3076bbd65eb45f06e780cb6b",
+      "tested_tree": "be310a1067582592219c85c3809086613b705adb",
+      "variants": {
+        "F11.01": [
+          {
+            "corrupt_column": "params",
+            "entry": "query"
+          },
+          {
+            "corrupt_column": "params",
+            "entry": "offline_maintenance"
+          },
+          {
+            "corrupt_column": "data",
+            "entry": "query"
+          },
+          {
+            "corrupt_column": "data",
+            "entry": "offline_maintenance"
+          }
+        ],
+        "F11.02": [
+          {
+            "corrupt_column": "data",
+            "op": "patch"
+          }
+        ],
+        "F11.03": [
+          {
+            "fixture": "valid_null"
+          },
+          {
+            "fixture": "malformed_control"
+          }
+        ],
+        "F11.04": [
+          {
+            "op": "explicit_data_replace"
+          },
+          {
+            "op": "explicit_upsert"
+          }
+        ]
+      },
+      "limits": "Synthetic truncated JSON in isolated test database. No production damage, crash recovery or whole-family acceptance claimed.",
+      "runs": {
+        "windows": [
+          "e54d7c034499d05bb0861465e0fb0bd17cd806bb8a8da1262cfbb18597f04a1c",
+          "64f78aeeaec42b9e9b23f26e49d08d88b8c30de95bfad1e270c09c3da95d7ba9"
+        ],
+        "linux": [
+          "41f06ff6beb6456a54e91c2052ce3a9c1b97dc515908429366af354f69c321f4",
+          "c8b77c24e8db4e21309f716e85cbdb247f4e75dc8ded10b3a78881ce1ab953d8"
+        ]
+      }
     }
   ]
 }

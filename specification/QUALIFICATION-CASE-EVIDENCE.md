@@ -952,3 +952,7 @@ H11.03 kernel_restart/fresh, frozen ab9780cb, native Windows and Debian PASS. Re
 ### Batch 197: Observer default window and upper bound
 
 H14.02 omitted_100 / actual_1000 / above_1000, history larger than window, frozen ab9780cb, native Windows and Debian PASS. Of 280 independently reconciled durable requests, the Observer query returned the latest 100 entries by default and exactly the same 1,000 entries for limits 1,000 and 2,000. Default results equal the final 100 of that capped result; event IDs are ordered and unique, and each returned business ID and route agrees with the durable audit. This tests query limits, not subscriber-queue loss. Windows 8da256f408be29c695e77aea3035efa3a7577ebe, Debian 4c5376f5478d3653a56cef41b61c56c6d5296f0c, shared tree a145cc93a2b2ed027034556c61301a35bd2d57c2; eight Git source hashes matched.
+
+### Batch 198: Stored JSON error and recovery
+
+F11.01-.04, frozen ab9780cb, native Windows and Debian PASS. On an isolated fixture, valid JSON null remained readable and patchable; truncated data or params produced a row- and column-specific error rather than null. Patch and offline maintenance did not modify corrupt records. Explicit replacement or upsert restored exact data and offline index rebuilding then succeeded. Verified SDK and CLI traces against the final SQLite rows and index marker. Windows 3a170009d3d0d80f3076bbd65eb45f06e780cb6b, Debian e721cea669560641deaccecd44c159f63ec91ec9, shared tree be310a1067582592219c85c3809086613b705adb; six Git source hashes matched.
