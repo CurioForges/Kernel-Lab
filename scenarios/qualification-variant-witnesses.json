@@ -4767,6 +4767,35 @@
           "993ea95cb23f58359decc075a75048825dfd259fb7afba70e13270db6b359152"
         ]
       }
+    },
+    {
+      "batch": 184,
+      "module": "schema_local_references",
+      "tested_commit": "c77331e1a04112ec050163be9dc00ea8fae30b04",
+      "tested_tree": "5738cd64cc01b39e52649bb7ac231cf42aaeb01b",
+      "variants": {
+        "B04.02": [
+          {
+            "ref": "local_literal",
+            "baseline": "no_ref"
+          },
+          {
+            "ref": "local_dag",
+            "baseline": "no_ref"
+          }
+        ]
+      },
+      "limits": "Python SDK integer input, document-local literal and shared acyclic references with equivalent no-reference control. Not complexity, invalid schemas, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "a42c5f1c7b4c6aa806c48ddfb6ae8629a525f08e4c1f132000602fd675d1075b",
+          "7d09aa2622ad9caaeb96117ff969e2a644035d538c4d3eb0bda78abd7b8dea70"
+        ],
+        "linux": [
+          "e989ddb95d4b91a1778acb73ffc0bb8c6e868abf4ddbce4e944fdf84973155d6",
+          "80ed31256dfd5a4fb9fa702657a008bfe0e3b5e8a916f50537522a6dfb501bc4"
+        ]
+      }
     }
   ]
 }
