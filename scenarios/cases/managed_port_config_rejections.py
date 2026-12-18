@@ -5,8 +5,9 @@ CASE = {
     **IDENTITY_CASE,
     "id": "managed_port_config_rejections",
     "title": "Reject duplicate names, zero ports, invalid addresses and occupied addresses",
-    "families": ["K02"],
-    "sources": [*IDENTITY_CASE["sources"], "scenarios/cases/managed_port_identity.py"],
+    "families": ["A02", "K02"],
+    "sources": [*IDENTITY_CASE["sources"], "scenarios/cases/managed_port_identity.py",
+                "scenarios/cases/candidate_startup_rejections.py"],
 }
 
 

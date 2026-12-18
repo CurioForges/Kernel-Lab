@@ -94,6 +94,27 @@ def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
                 assert type(original["pid"]) is int and original["pid"] > 0
                 for name in names:
                     probe((owner, name), "service", "before")
+                from scenarios.cases.candidate_startup_rejections import has_running_pid
+                def observer(label):
+                    assert has_running_pid(original["pid"])
+                    rc, discover = lab.ctl("handlers", "--target", owner + ".health", "--json")
+                    assert rc == 0 and discover["data"]["count"] == 1, discover
+                    instance = discover["data"]["handlers"][0]["instance_id"]
+                    assert instance > 0
+                    rc, hidden = lab.ctl("handlers", "--target", role + ".health", "--json")
+                    assert rc == 0 and hidden["data"]["count"] == 0, hidden
+                    for endpoint in endpoints:
+                        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe_socket:
+                            if sys.platform == "win32":
+                                probe_socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                            probe_socket.bind(("127.0.0.1", endpoint))
+                            probe_socket.listen(1)
+                    receipt = require(lab.call(owner + ".health", "Health", {}), "completed")
+                    assert receipt["data"] == {"domain": owner}, receipt
+                    return {"checkpoint": label, "native_pid": original["pid"], "instance_id": instance,
+                            "unused_endpoints": sorted(endpoints), "call_id": receipt["message_id"]}
+
+                observations = [observer("before")]
                 valid = configuration(role, endpoints)
                 a, b = valid["ports"]
                 validation_reason = "port bindings require unique nonempty names and nonzero public ports"
@@ -113,6 +134,10 @@ def run(lab, *, verify_attach_rejections=False, verify_public_conflict=False):
                     assert published_topology(owner) == original
                     for name in names:
                         probe((owner, name), "service", label)
+                    probe_result = observer(label)
+                    assert probe_result["instance_id"] == observations[0]["instance_id"]
+                    observations.append(probe_result)
+                    lab.save(lab.root / "attach-endpoint-observations.json", observations)
                     rejections[label] = {"verdict": reply["error"], "cause": reason,
                                          "challenger_absent": True, "original_process_preserved": True,
                                          "original_public_tcp_bytes_verified": 2}
