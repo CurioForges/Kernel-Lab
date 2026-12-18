@@ -5041,6 +5041,30 @@
           "0a6c5f2984d7bb216980c7201e9f76803989f1c50f7b91d83d56c260e2c75477"
         ]
       }
+    },
+    {
+      "batch": 192,
+      "module": "observer_history_eviction",
+      "tested_commit": "c56f7632f9932402ea861799e28cd9876deb7b62",
+      "tested_tree": "7fb792d81d47fa434b4bbfd2acf1e5b8c7ee442e",
+      "variants": {
+        "H14.01": [
+          {
+            "filters": "message_id"
+          }
+        ]
+      },
+      "limits": "Exact message_id through Python SDK only. Two independently executed business IDs yielded four ordered projected lifecycle events each while retained. An intervening batch of 2600 distinct successful requests evicted the older result while its durable audit remained. Target, source-domain, combined filtering and whole-family qualification are not claimed.",
+      "runs": {
+        "windows": [
+          "cb3d9a17e299cb853e1b72c4e8218138c20f72a4f6e236ae5ba7260d6e01935e",
+          "4fbdb4a0d382734c0c62f4b61464dfcba3d95991ddddac0ed14d9c782bcc13f6"
+        ],
+        "linux": [
+          "738f5da3dc5ccb824f46f59915d5593ba8626fe2750f26dde0d6cc6cd9550693",
+          "2bb746c927a6c2769b411eadd06c2bec6ece68fccdfc81a0834f495f9ea3192d"
+        ]
+      }
     }
   ]
 }
