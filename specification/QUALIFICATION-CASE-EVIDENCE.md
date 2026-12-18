@@ -900,3 +900,7 @@ B01.01–.04 listed Python variants on frozen ab9780cb, native Windows and Debia
 ### Batch 184: Document-local references and their ordinary no-reference control
 
 B04.02 listed Python SDK variants on frozen ab9780cb, native Windows and Debian PASS. A direct local reference and an acyclic shared reference both registered with the same legal example as the equivalent no-reference control. The full catalog preserved each declared schema, and three real calls preserved the integer through handler entry and response. Three distinct IDs matched the independent entry trace and persistent audit. No invalid reference, complexity, network observation or whole-family claim. Final Windows c77331e1a04112ec050163be9dc00ea8fae30b04, Debian 68c14923df3209a3173a2a36a5003487c8427d5d, shared tested tree 5738cd64cc01b39e52649bb7ac231cf42aaeb01b; seven matching source hashes.
+
+### Batch 185: Declared JSON values survive Python handler delivery
+
+B05.03, frozen ab9780cb, native Windows and Debian PASS. A public contract admitted an object, integer, explicit null, and string. For each real call, the independent handler trace retained the value and its JSON type, the response agreed, and the durable audit matched its distinct ID, target, and completed status. No claim for omitted or rejected data, Node/Rust, or the whole family. Final Windows 3a430719917a8f4236084451fb839c7961d47e83, Debian a69be8e9e148c0b270f254991edb940991c2ac2c, shared tested tree 39e7852e0cb9a457f969fa021adf6e8fc041cabf; seven matching source hashes.

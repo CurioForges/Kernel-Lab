@@ -4796,6 +4796,39 @@
           "80ed31256dfd5a4fb9fa702657a008bfe0e3b5e8a916f50537522a6dfb501bc4"
         ]
       }
+    },
+    {
+      "batch": 185,
+      "module": "typed_json_delivery",
+      "tested_commit": "3a430719917a8f4236084451fb839c7961d47e83",
+      "tested_tree": "39e7852e0cb9a457f969fa021adf6e8fc041cabf",
+      "variants": {
+        "B05.03": [
+          {
+            "input": "legal_object"
+          },
+          {
+            "input": "legal_integer"
+          },
+          {
+            "input": "legal_null"
+          },
+          {
+            "input": "other_declared_primitive"
+          }
+        ]
+      },
+      "limits": "Positive Python handler entry and receipt for object, integer, explicit null and string. No omitted data, negative input, Node/Rust, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "cb463e92d7bd8ee4022b9a7e1a71569241e2fe1a741a3431cb5972e0f20ac17a",
+          "b66818a26800b3182dadabb1946f551e955a789f468db0e4748be7d6bcb2d2a8"
+        ],
+        "linux": [
+          "8b477c02a5acbf484f62d87c86695d9612f9f7d2fe6be857ddd87c795db36621",
+          "8c0da5ee043da18ed630d24869bde2cd87b258766b8ec553332376627db22f66"
+        ]
+      }
     }
   ]
 }
