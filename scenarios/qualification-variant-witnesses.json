@@ -6962,6 +6962,35 @@
           "1b19f901d8cb0cd84a1abcec5035304d5e3d80e45bc34eb204da40588303ae95"
         ]
       }
+    },
+    {
+      "batch": 260,
+      "module": "notify_telemetry_semantics",
+      "tested_commit": "55ad70e0ba6fa291824b22974a0e7e1f3c31b0f8",
+      "tested_tree": "ffae91a4a6b06738c80aad62cbbf9e83089b46ce",
+      "variants": {
+        "H07.04": [
+          {
+            "termination": "domain_stop_if_supported",
+            "state": "before"
+          },
+          {
+            "termination": "domain_stop_if_supported",
+            "state": "after"
+          }
+        ]
+      },
+      "limits": "Notify only: positive subscription before control detach, old endpoint absent and no callback on one durable Notify while detached, positive fresh event and no replay after reattach. First Debian run hit a reset on the post-detach control list before the tested notification; same-source rerun passed. Not SDK self-exit, all streams, or a whole-family/transport verdict.",
+      "runs": {
+        "windows": [
+          "929133936c5f0e6cb4ee8877f76ad79276acfd0c76de6175dd6afa3f79f0e96c",
+          "12bae8fd8c55c9dc3ce19657f15778375be748c5a547850928f680bc4b0e417d"
+        ],
+        "linux": [
+          "72589bae6e9361c4e5e0d0d2e846eb5cc016b181d7a36bcff55e3b9d7edbd4c2",
+          "f7014adda1fb01fed34bd08423c11104c78784015ad7c880e8694380273a3f3e"
+        ]
+      }
     }
   ]
 }

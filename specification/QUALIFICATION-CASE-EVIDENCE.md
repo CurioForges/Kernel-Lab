@@ -1463,3 +1463,23 @@ Test commit 3d97db6ac4c24597da59d1c611a0a338ddcd46ff, tree f4213cda79d69243a6608
 | --- | --- | --- | --- | --- |
 | Windows x64 | 7642d0b1bbb9bb774bfc3963b8c2548822e6f4c668841807a01d3c2e43a0fcba | 49b3676fa9d3356cadfd6f5169c3843b64f2358487b85c3afc8b3c1138094058 | 34bb20a7611f9931b81251c517759c41153aee3ac2cfaeebe1f60228dd3e90a2 | 8737f0676b69a5d8e05352515fa785c9273569687271935a7c3b4918fade2401 |
 | Debian x64 | 852500ae57e276c4ccc0ce453f981aac4ce041f55e90171064124480fbba99ee | 1b19f901d8cb0cd84a1abcec5035304d5e3d80e45bc34eb204da40588303ae95 | 9c9f140f9b17358c4ac147d2c225196cc6e75b84ad9653b1a48ddbae41a6e7de | 2f8e5ec3822b12b7d3aa1d99413d836acecc6ff33ab92f64165597bc81f437b5 |
+
+
+## B260 — Notify subscription after explicit subscriber detach (H07.04)
+
+**Windows PASS, Debian same-source rerun PASS.** The original listener received a notification before detach. The one notification emitted while the original process was stopped was acknowledged and present in the read-only SQLite audit, but no callback was recorded. A reattached listener with a different PID received a fresh notification without replay of the missed one. Seven CLI business receipts, ordered control results, four SDK callbacks, three durable Notify rows and seven source digests were independently checked per successful run. This is scoped to Notify and explicit stopping of the subscriber domain, not SDK self-exit, all stream types or the whole family.
+
+The first Debian run failed before the detached-period notification, on the first post-detach `control list`: `Connection reset by peer`. The subsequent independent cleanup command succeeded. No source, artifact or test changes between the attempts. The initial run remains a control-plane anomaly of unconfirmed cause, not evidence about H07.04; the successful rerun does not erase it.
+
+Test commit `55ad70e0ba6fa291824b22974a0e7e1f3c31b0f8`, tree `ffae91a4a6b06738c80aad62cbbf9e83089b46ce`.
+
+| Native run | manifest.json SHA-256 | results.jsonl SHA-256 | client.jsonl SHA-256 |
+| --- | --- | --- | --- |
+| Windows x64 | 929133936c5f0e6cb4ee8877f76ad79276acfd0c76de6175dd6afa3f79f0e96c | 12bae8fd8c55c9dc3ce19657f15778375be748c5a547850928f680bc4b0e417d | 096dfcc842d3ca2595d7f55642a8fd371106c91266c5f41da8ad9f173e994545 |
+| Debian x64 rerun | 72589bae6e9361c4e5e0d0d2e846eb5cc016b181d7a36bcff55e3b9d7edbd4c2 | f7014adda1fb01fed34bd08423c11104c78784015ad7c880e8694380273a3f3e | 7908e554745a6cf7c8f4d29035dedb3d6a4ea3e974d18d7b5c08f662b6bbe94c |
+| Debian x64 first, not accepted | 5ad8044cc5f078a10fccff683e218eb59f7236a419f0df72d430b6859dd036eb | 1ba42fbf2a7aa3920d22af9422b0435f957b6e8cf6e4231c473b0025fb8b5094 | afa278c78b2c678941e2954cef3d881569c8a9fcf0e0af0ea3b7aeb80a1596a8 |
+
+| Successful native run | listener-detached.json SHA-256 | system-events.jsonl SHA-256 |
+| --- | --- | --- |
+| Windows x64 | f15f3bbca3fc09dd6f51c8c7ad0a3a4e7a9337c7bc9527766a87eb582495e6a6 | aec27b78b9f097791c3f12381dbe6c7b201c07c78837eea553f06b82848b4cea |
+| Debian x64 | 6431560c78a3a4b1b49b3c715856298038dd5a75eba615a8a4c745ae340907ee | da34f66c045c24e949c1cd1f65e4774c2220112e9f7f641184b446b569fc10e9 |
