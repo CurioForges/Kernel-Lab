@@ -6024,6 +6024,50 @@
           "4d44f0019c2f6985c0bd6f76acc0d023e8c4dd118093aa03870bd09a7696fcf5"
         ]
       }
+    },
+    {
+      "batch": 229,
+      "module": "storage_page_interleaved_writes",
+      "tested_commit": "6c357b5ed418cf5ded85794a5583791168c99025",
+      "tested_tree": "a146f0d4f8200ea6fc84b47b2f4afeefa80f4602",
+      "variants": {
+        "F10.01": [
+          {
+            "mutation": "insert_before"
+          },
+          {
+            "mutation": "insert_after"
+          },
+          {
+            "mutation": "delete"
+          },
+          {
+            "mutation": "move_key"
+          },
+          {
+            "mutation": "change_filter_membership"
+          }
+        ],
+        "F10.04": [
+          {
+            "movement": "already_read_record_moves_forward"
+          },
+          {
+            "movement": "unseen_record_moves_behind"
+          }
+        ]
+      },
+      "limits": "One ascending live keyset scenario with a combined committed mutation batch and independent per-page model. No per-mutation isolated run, simultaneous writer, other SDK, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "b8ea03187d3fce07a7b23a92734370f1b1e79dae8ea1ac40a75b9dd22f521ac9",
+          "3cfff9d98dee1556b87821156ef7e7a0b6eddcbbe90a876db0ff5abcc1ce8311"
+        ],
+        "linux": [
+          "e1a5e2a06e105ddd37fc73a78bc94ee2010c4a928cbd1896da5e1b851c754ebf",
+          "de9d266ea382eeb0477a11aa7f1ce1ab1e84676e6e546118249111451f4ca511"
+        ]
+      }
     }
   ]
 }
