@@ -6719,6 +6719,30 @@
           "1f566e2a1e04fc77f08bb7f86f7663c5fd9cbc3a664d58ad5b3ebd7f30febb29"
         ]
       }
+    },
+    {
+      "batch": 251,
+      "module": "empty_boot_existing_c4_root",
+      "tested_commit": "d185966d47a889b1003a3d1c622d8b45f44d8ecb",
+      "tested_tree": "4e2782c1ca6302c8474485974c67b8ebda698e05",
+      "variants": {
+        "A01.02": [
+          {
+            "entry": "control_zero_domains"
+          }
+        ]
+      },
+      "limits": "Isolated control boot with fresh ledger and a pre-existing physical C4 root. No config boot or automatic root creation at ping claim.",
+      "runs": {
+        "windows": [
+          "b36fd325be734e33848cc2be1aac81ea20eb7dbb80927e4242506e7fb0495cb6",
+          "16b9c70e0183c5870a92b836a91dd624d7f7983bad81788885f3a70267023e08"
+        ],
+        "linux": [
+          "411c06ce3bf6348c9c69fe41ccefc311a573109f90f0f8a8ea3722ba0d09bac2",
+          "d9ebd36deb019592096f8fc5162e899faddcda8b1c15e59e81f34fcad6f9e2ec"
+        ]
+      }
     }
   ]
 }
