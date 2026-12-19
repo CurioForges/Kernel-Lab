@@ -3,13 +3,15 @@ import shutil
 from oracles.ledger import executions, query, snapshot
 from scenarios.common import require
 
-CASE={'id':'instance_isolation','title':'Concurrent independent kernel instances','families':['A10'],'scope':'partial family sample','platforms':['linux'],'sources':['controller/lab.py','domains/python/probe.py','oracles/ledger.py','scenarios/common.py']}
+CASE={'id':'instance_isolation','title':'Concurrent independent kernel instances','families':['A10'],'scope':'partial family sample','platforms':['linux','windows'],'sources':['controller/lab.py','domains/python/probe.py','oracles/ledger.py','scenarios/common.py']}
 
 
 def run(lab):
     other=type(lab)(lab.args,lab.root/'second-instance',lab.sdk)
     try:
         other.start()
+        assert lab.pipe != other.pipe and lab.db.resolve() != other.db.resolve()
+        assert lab.ctl("ping")[0] == 0 and other.ctl("ping")[0] == 0
         lab.attach('worker0','first');other.attach('worker0','second')
         a=require(lab.echo('only-first','store'),'completed')
         b=require(other.echo('only-second','store'),'completed')
@@ -26,6 +28,7 @@ def run(lab):
         sa,sb=snapshot(lab.db),snapshot(other.db)
         assert all(s['integrity']==[('ok',)] and s['live']==s['outbox']==0 and not s['duplicate_terminal'] for s in (sa,sb)),(sa,sb)
         other.close()
+        assert lab.ctl("ping")[0] == 0 and other.ctl("ping")[0] != 0
         # Preserve the second host's independent observations in the shared exporter allowlist.
         for name in ('client.jsonl','worker0-executions.jsonl'):
             suffix='second-client-receipts.jsonl' if name=='client.jsonl' else 'second-'+name
