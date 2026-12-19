@@ -48,6 +48,20 @@ def run(lab):
     explicit = instance()
     assert explicit > cached
     check("explicit", "new")
+    # A well-formed explicit file reaches the supervisor. The retained
+    # spec is healthy, but must not be used to start another generation.
+    bad = json.loads((lab.root / "worker0-new.json").read_text(encoding="utf-8"))
+    bad["args"][2] = "must-not-run"
+    absent = lab.root / "missing-explicit-working-dir"
+    assert not absent.exists()
+    bad["working_dir"] = str(absent)
+    invalid = lab.root / "invalid-explicit-spec.json"
+    lab.save(invalid, bad)
+    rc, reply = lab.ctl("update", "worker0", "--spec", str(invalid))
+    assert rc != 0 and "working_dir" in json.dumps(reply), reply
+    assert instance() == explicit
+    check("invalid-explicit-no-fallback", "new")
+
     (lab.root / "worker0-new.json").rename(lab.root / "former-explicit-input.json")
     rc, reply = lab.ctl("update", "worker0")
     assert rc == 0, reply
