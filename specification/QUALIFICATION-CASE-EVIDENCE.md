@@ -1531,3 +1531,15 @@ Test commit dcbd516484b7739d0f7b754d91a4479ecada86cc, tree 438daf30deb37ba366dcd
 | --- | --- | --- | --- | --- | --- | --- |
 | Windows x64 | fc846ba1d5385fea66dd4a2c3470bb9339b3f53f43d5d007a00bd6ac27d7068b | 0d4e098ba219283b2e0904589dc02c2b0c84df6f9fa9872ff27d20d52efee5e3 | c93eadf02af62a958c8a710ba6a14b84b33fbeebf18f481dd4e7a6f7e441e219 | 2e348156adef2ec575d3e1365d76e9e5e7e4df778db961d29365ed3e9f398893 | 38028901a12ea3ebdf5826cc3b9a2828dee681c7faa1049909dab08e651a8f2e | 4beeea0c5d660189cd3380d54da62ec15f99e60e7e19a6519d3bc0cd8865a992 |
 | Debian x64 | 28488e831bd68cc3e77aa70ed5dc7bf5b3cc12260f35bcea2d450c7dbdc53912 | ce499c12317b8a532d6037ad9532ddef35e55bd9685be5fc5293ac5356798a92 | 65141dc6235c2cde057048b6f77c5fec231565d553853c248e133dad52e4e0b2 | 147161a879273b7468518fa21d07171b0acaa04b78982f9b3190f8cd08e7abed | 0f25198b3921319251edb9759e3d42478cfb4a7378f63f52862c8e9fa0700c77 | 6ab114f69ab6b41a8f657a361dd34c4aa56d401785511ae9fc66cc2fcea052a2 |
+
+
+## B265: Generated CLI example round-trip (B11.01–B11.04)
+
+**PASS on native Windows and Debian x64.** The generated PowerShell and POSIX examples preserve single and double quotes, a backslash, Unicode, nested JSON and the original message type. The fixture executes only an exact expected benign example after substituting the documented database or config selector. Two simultaneous isolated instances with the same target each execute just once, and reading help does not execute the handler. An independent verifier matched the exact displayed payload command to the script, both CLI receipts to actual execution records and separate SQLite audits, and checked six sources and both frozen artifacts per host. No inference about other shells or whole-family acceptance.
+
+Test commit d2a3276e5397264b7c3ff95733d84da4b8ab094b, tree 57e41380c0a87130576a1876c1a3090d20da6591.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | client.jsonl SHA-256 | example-db.json SHA-256 | example-config.json SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| Windows x64 | f6c8c8ea92d5d5241e0549b41caadc8ae7474f280803457ea5e5aeadf14d5b25 | c7e40afc6f7dde0cb7c9f7b6511105bd2354a4569db249c4fdcf7a7cb13e65ab | 05f5c2646b00695810f38900f1e706ea4f8eea522df5143ff91078e8f7ab4d58 | d33c1adc12a0b150a2fd376181e11c03501450f9bfa0b509a3c0e934a1fedaad | 3f0fcf0b4201f3bc25a02ae4c79db7f2d4766c463a306c528493c2b60fcb1665 |
+| Debian x64 | 636326898f44c6db397f06de7b9bc6bf5a63eb17d89eef3d050555e9980a3ad5 | 0cee2f9513000cbee36d04902197da74861e212a7ee2dd008dc1d4aebd04d783 | 1d9752b4df8cec3d79652b63fb304be59ee30a7f83ba3a37671f600562bf6c00 | ad02ce79328f94bbcab073f5ecb84475bfb8d4bdf307c151bf777a36374faf82 | b83b6b1ad0b05e675ee49e82148c399fde71ee8cd5977f2adc3d1f506c6fd659 |

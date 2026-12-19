@@ -7108,6 +7108,96 @@
           "ce499c12317b8a532d6037ad9532ddef35e55bd9685be5fc5293ac5356798a92"
         ]
       }
+    },
+    {
+      "batch": 265,
+      "module": "cli_example_roundtrip",
+      "tested_commit": "d2a3276e5397264b7c3ff95733d84da4b8ab094b",
+      "tested_tree": "57e41380c0a87130576a1876c1a3090d20da6591",
+      "variants": {
+        "B11.01": [
+          {
+            "shell": "POSIX",
+            "payload": "single_quote"
+          },
+          {
+            "shell": "POSIX",
+            "payload": "double_quote"
+          },
+          {
+            "shell": "POSIX",
+            "payload": "backslash"
+          },
+          {
+            "shell": "POSIX",
+            "payload": "unicode"
+          },
+          {
+            "shell": "POSIX",
+            "payload": "nested_json"
+          },
+          {
+            "shell": "PowerShell_7_3_plus",
+            "payload": "single_quote"
+          },
+          {
+            "shell": "PowerShell_7_3_plus",
+            "payload": "double_quote"
+          },
+          {
+            "shell": "PowerShell_7_3_plus",
+            "payload": "backslash"
+          },
+          {
+            "shell": "PowerShell_7_3_plus",
+            "payload": "unicode"
+          },
+          {
+            "shell": "PowerShell_7_3_plus",
+            "payload": "nested_json"
+          }
+        ],
+        "B11.02": [
+          {
+            "field": "params"
+          },
+          {
+            "field": "data"
+          },
+          {
+            "field": "message_type"
+          }
+        ],
+        "B11.03": [
+          {
+            "selector": "db",
+            "instances": "two"
+          },
+          {
+            "selector": "config",
+            "instances": "two"
+          }
+        ],
+        "B11.04": [
+          {
+            "operation": "help"
+          },
+          {
+            "operation": "explicit_copy"
+          }
+        ]
+      },
+      "limits": "Benign fixed fixture only; locally generated example accepted only if its whole text equals the expected safe command, replacing the documented instance locator. One execution in each of two native isolated instances. No alternate shells, arbitrary help commands, or entire family acceptance.",
+      "runs": {
+        "windows": [
+          "f6c8c8ea92d5d5241e0549b41caadc8ae7474f280803457ea5e5aeadf14d5b25",
+          "c7e40afc6f7dde0cb7c9f7b6511105bd2354a4569db249c4fdcf7a7cb13e65ab"
+        ],
+        "linux": [
+          "636326898f44c6db397f06de7b9bc6bf5a63eb17d89eef3d050555e9980a3ad5",
+          "0cee2f9513000cbee36d04902197da74861e212a7ee2dd008dc1d4aebd04d783"
+        ]
+      }
     }
   ]
 }
