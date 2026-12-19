@@ -21,7 +21,7 @@ INPUTS = (
     ("null_not_integer", {"type": "Primitive", "data": None}, ("invalid_handler_input", "data")),
     ("wrong_type", {"type": "NotRegistered", "data": {}}, ("unsupported_handler_message_type", "message_type")),
     ("params_not_object", {"type": "Object", "params": [1], "data": {"value": "ok"}},
-     ("invalid_handler_input", "params")),
+     ("contract_validation_failed", "params")),
     ("extra_params", {"type": "Object", "params": {"extra": True}, "data": {"value": "ok"}},
      ("invalid_handler_input", "params")),
 )
