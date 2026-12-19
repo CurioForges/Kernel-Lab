@@ -1441,3 +1441,15 @@ trials retained pre-overlap/post-activation snapshots and completed cleanup.
 | --- | --- | --- | --- |
 | Windows x64 | 7646412ab8631b7b62b61cbcf1edfa049a5b34cf796a8cc39ccd59336246b9bf | 887d985aba7f4940a29d876315e22a654ca6c77bfd8d3829dfaf5ff2953c5f34 | 9280bb7716200461dba5c1c40ad03d718b44ceb5efd7d5d04e3b9a53f00428ea |
 | Debian x64 | bbc5324f504e66e0ddad3338c6c3a027a725f20e80ccfabb3f6e8a6ac356e4fc | be485fe9360128c4d123e137e4b1d5ff2d40e73e49bf1b215fbd84251a04d201 | 42ec9652844ce44859fea6b98d6f1f3fa1ee347f522453d7410a6c50fbe24d9d |
+
+
+## B258 — Old in-flight result keeps its own contract across cutover (J03.04)
+
+**PASS on native Windows and Debian x64**, frozen candidate and identical test tree. A gated request entered the old Python handler before update. After switching, a new request returned the new schema while the old request was still held. The old request then completed with its original message ID and old-schema result. Independent comparison of CLI receipts, five recorded handler executions per host, and read-only SQLite confirmed one terminal row and one effect per ID. Eight source hashes and both frozen artifacts matched per platform. This is not a transport-failure or whole-family verdict.
+
+Test commit 3d97db6ac4c24597da59d1c611a0a338ddcd46ff, tree f4213cda79d69243a660824fa97dcfd4b35f925a.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | held-caller.json SHA-256 |
+| --- | --- | --- | --- |
+| Windows x64 | 4fae146779e7173af0e8a8b2e35317f0236985557e120dd6303982ea770860b0 | ddf6b39021664f99c62b13f631c5487dbead685d51bbdc068de49a61a8438695 | 65ec7fc6fba8860400f45f3a0bdd84065554b748b33497ed97347332dc611299 |
+| Debian x64 | 624cd0cd97260d1e9fa85389f5568a8b1261f0da6ecf220f60e99e6f3d074e4d | 65dc7a1c5d22336aa8578e8412062f259d82af72f7fd2221e45b3b4f2bb57891 | 9d853c431745d8b10bc4706bb192ffd897669e3aa19c9d5765011a2fb1e42d56 |

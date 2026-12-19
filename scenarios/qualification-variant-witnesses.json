@@ -6894,6 +6894,33 @@
           "be485fe9360128c4d123e137e4b1d5ff2d40e73e49bf1b215fbd84251a04d201"
         ]
       }
+    },
+    {
+      "batch": 258,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "3d97db6ac4c24597da59d1c611a0a338ddcd46ff",
+      "tested_tree": "f4213cda79d69243a660824fa97dcfd4b35f925a",
+      "variants": {
+        "J03.04": [
+          {
+            "request": "old_started_before"
+          },
+          {
+            "request": "old_finishes_after"
+          }
+        ]
+      },
+      "limits": "A gated in-flight request to old Python handler completes under the old result schema after a new-schema call has completed. Exact original message ID, execution counts and terminal ledger matched. Not a transport failure, concurrency limit, or whole-family result.",
+      "runs": {
+        "windows": [
+          "4fae146779e7173af0e8a8b2e35317f0236985557e120dd6303982ea770860b0",
+          "ddf6b39021664f99c62b13f631c5487dbead685d51bbdc068de49a61a8438695"
+        ],
+        "linux": [
+          "624cd0cd97260d1e9fa85389f5568a8b1261f0da6ecf220f60e99e6f3d074e4d",
+          "65dc7a1c5d22336aa8578e8412062f259d82af72f7fd2221e45b3b4f2bb57891"
+        ]
+      }
     }
   ]
 }
