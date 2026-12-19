@@ -47,6 +47,23 @@ async def inspect(msg):
     return outcome
 
 
+
+@domain.handler("replace", {"purpose": "Replace one ordinary C4 object with controlled bytes",
+                            "version": 1, "messages": [{
+    "message_type": "ObjectReplace", "params_schema": {"const": {}},
+    "data_schema": {"enum": [{"text": t} for t in ("alpha", "beta-replacement", "z")]},
+    "result_schema": SHAPE, "example": {"params": {}, "data": {"text": "alpha"}, "result": {}},
+}]})
+async def replace(msg):
+    name = "plain.bin"
+    with open("vfs://" + name, "wb") as file:
+        file.write(msg.data["text"].encode("ascii"))
+    item = await domain.get_object(name)
+    with open("vfs://" + name, "rb") as file:
+        digest = hashlib.sha256(file.read()).hexdigest()
+    return {"path": item["virtual_path"], "size": item["size"], "sha256": digest}
+
+
 async def start():
     domain.enable_file_interception()
 
