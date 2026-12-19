@@ -5878,6 +5878,50 @@
           "fd634dbfaad8ca7fd2dccf468314f31488a31eee46ea6de7ec42ae8604d39452"
         ]
       }
+    },
+    {
+      "batch": 225,
+      "module": "message_admission_contract",
+      "tested_commit": "5e06fffed552a3f5b9bfe9159b5e8b61669e9d94",
+      "tested_tree": "0ab6e594e0010324fdf5895ee06814eb3d1e3f54",
+      "variants": {
+        "B05.01": [
+          {
+            "input": "params_not_object"
+          },
+          {
+            "input": "data_illegal"
+          },
+          {
+            "input": "type_unknown"
+          },
+          {
+            "input": "extra_field"
+          },
+          {
+            "input": "missing_required"
+          }
+        ],
+        "B05.04": [
+          {
+            "input": "each_rejected"
+          },
+          {
+            "input": "valid_control"
+          }
+        ]
+      },
+      "limits": "Ordinary Python SDK requests only. Seven independent rejected requests, including non-object params, and four valid controls. Each rejection has a unique durable receipt and no handler entry; each control enters exactly once with original typed data. No malformed transport, other SDKs or whole-family claim.",
+      "runs": {
+        "windows": [
+          "2758d96c351f6cf980330992072b85a227d3d5ba2dd0ca0aae4d0bac739aa56c",
+          "43710d22ffba4da4bc7599ab06fe13c33d9cbe970ff8761eff5cc6de5ef62f9f"
+        ],
+        "linux": [
+          "82d2d561be9d1af7df379bfd9ed31ca0129e71cd58eb65ed06a744790d1177df",
+          "5d17c8a6500c03aaf3513b003c299b15d149ee3fa56440f014a6162f49002b07"
+        ]
+      }
     }
   ]
 }
