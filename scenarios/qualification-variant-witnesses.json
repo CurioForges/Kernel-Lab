@@ -6521,6 +6521,39 @@
           "9d354e22ade6f614eefe59096210318f69e813aa84a51b58081f182fccaa2daf"
         ]
       }
+    },
+    {
+      "batch": 245,
+      "module": "notify_sender_attribution",
+      "tested_tree": "2403b5c4974693cd87a93e474bf6d13aa0f0785a",
+      "tested_commit": "de2876c01168e00ef02e780cced4ddd39ae2227a",
+      "variants": {
+        "H13.03": [
+          {
+            "source": "two_registered_domains",
+            "classification": "legitimate_event"
+          }
+        ],
+        "H13.04": [
+          {
+            "subscribers": "none"
+          },
+          {
+            "subscribers": "healthy_control"
+          }
+        ]
+      },
+      "limits": "Short genuine Python SDK events. No subscriber case is before first listener, not a disconnect case. The delivered response does not prove callback; audit and callback checked separately. Not full H13.",
+      "runs": {
+        "windows": [
+          "dbccd2204b7efecbd04644f7fda308511f9f830b462fc09819d0024a95de58ea",
+          "69c15b70b432112a33ab1082449e3aedfbba9bd897f7ba40d4bc86dc2a312ab7"
+        ],
+        "linux": [
+          "1b96c00eedd419ae43d29c003e80ab0fb66037f2f86bc6a00d3af18e700a6837",
+          "d49434fadab52d8db108f19b4c7c11a6339dd5e870426728e06b8a0b91651a30"
+        ]
+      }
     }
   ]
 }

@@ -1332,3 +1332,9 @@ One sequential early-exit variant, not an application startup exception, a half-
   - query-intersection.json: `9665efbd5602aea52ee7df9a7d1c782c09eb4732ea489a5dae8a05c2c495be13`, `780ddb905ad0b5393ebd8a34e095ac1b44fb5946701d79f68fb63ec9e2db5f21`.
   - query-other_intersection.json: `f8d34d249a5e5050d5a48ff2281873efe9bad179f4271b5ef8bdaaa20acff6ec`, `71ba710b4aacd089272f07e16d4dadb06097e8d422bce2f46ed6f89367b9757b`.
   - query-no_prefix.json: `3e9d425f7f8bffba75076ccd1a1ba3138c57569f865c3860ae23cbfd0998810e`, `3e9d425f7f8bffba75076ccd1a1ba3138c57569f865c3860ae23cbfd0998810e`.
+
+### B245: Notification acceptance versus callback, with two registered senders
+
+- H13.03 two registered Python SDK senders and H13.04 no subscriber / healthy subscriber PASS on native Windows x64 and Debian x64. An isolated valid Notify before any listener returns `delivered` and creates its log audit; the listener, when attached, does not get that prior event. After subscribing, each sender emits the same rich Notify and primitive Telemetry sample; all four callbacks identify the correct sender and preserve the content.
+- Standalone verifier checked registration before send, listener attach strictly after the first receipt, all five durable CLI receipt IDs against read-only SQLite, three exact Notify audit rows, four raw SDK callbacks, and seven frozen source digests. Tested tree `2403b5c4974693cd87a93e474bf6d13aa0f0785a`, Windows `de2876c01168e00ef02e780cced4ddd39ae2227a`, Debian `b7c4f0f9c8207167761969fd6c8f6e93bd4d0e3c`. No claim of callback from the receipt alone, late disconnect behavior, or full H13.
+- Raw SHA-256 (Windows, Debian): CLI `94579a0e1341c722043dee019ef758e8a758212fb0a00835ee0d1bcb047d27ea`, `1b9f2b1891b10dc66f8358766571f9dedbd64c918f6d6075425caf10a75b8077`; callbacks `471435ea8c48093463cf3237a9a07caf99caf935d1db1171da91936ba1b5561a`, `ee6ebcf5505e025931ebf080a87bbd867fbb1abc20ed724ecf185189553936a7`.
