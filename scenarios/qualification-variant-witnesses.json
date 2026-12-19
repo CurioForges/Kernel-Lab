@@ -6334,6 +6334,31 @@
           "aae7641d1aed02a1c4df7434277212e39ddc96d34aaaec9cd97d1f6713c07952"
         ]
       }
+    },
+    {
+      "batch": 238,
+      "module": "dynamic_update_spec_sources",
+      "tested_commit": "f849caf58701c8bee57b261a2e2ce544f8e308ef",
+      "tested_tree": "d1a7a531d4ebf3158a7ed29a7e4307e9a40397c6",
+      "variants": {
+        "J06.03": [
+          {
+            "explicit": "invalid",
+            "default": "conflicting_control"
+          }
+        ]
+      },
+      "limits": "One well-formed explicit spec with a missing working directory on a healthy zero-bootstrap host; sequential control-pipe updates only. No concurrency or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "49723a403be67e4c96b3ab5f26b8149a63f35fbf016a223ab44c9563ff84b821",
+          "ab06abe4f041a99add867506ac96899ebc5d9cdfcb346a282aaaf3a6e85b38ce"
+        ],
+        "linux": [
+          "34891a3c93708e7fc286785e47f3dd15ed51dd75c0339a62e6e5282848db6429",
+          "6428575e51e3e03d3cb7dade90fa1b87a62993e286bee96a5e9b365556dbd339"
+        ]
+      }
     }
   ]
 }
