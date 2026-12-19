@@ -25,10 +25,12 @@ def run(lab):
                 "args": args, "env": {"PYTHONPATH": str(lab.sdk)}, "auto_restart": False}
     manager = spec("manager", [str(fixture / "boot_update_probe.py")])
 
-    def write(worker="old"):
+    def write(worker="old", *, invalid_working_dir=False):
         domains = [manager]
         if worker is not None:
             domains.append(spec("worker0", [str(fixture / "probe.py"), "worker0", worker, str(lab.root)]))
+        if invalid_working_dir:
+            domains[-1]["working_dir"] = str(lab.root / "absent-working-directory")
         lab.save(config, {"db_path": str(lab.db), "project_root": str(lab.root / "objects"), "domains": domains})
 
     write()
@@ -101,6 +103,13 @@ def run(lab):
         assert identity() == new_id
         echo("entry-removed", "new")
 
+        write("must-not-run", invalid_working_dir=True)
+        invalid_spec = api("update")
+        assert invalid_spec["status"] == "execution_failed" and invalid_spec["result"]["error"] == "update_failed", invalid_spec
+        assert "working_dir" in invalid_spec["result"]["reason"], invalid_spec
+        assert identity() == new_id
+        echo("spec-invalid", "new")
+
         write("restored")
         assert api("update")["status"] == "completed"
         assert identity() > new_id
@@ -108,5 +117,5 @@ def run(lab):
         assert [(r["id"], r["generation"]) for r in executions(lab.root)] == seen
     finally:
         api("stop")
-    return {"file_reload_changed_generation": True, "failed_file_variants_unchanged": 3,
+    return {"file_reload_changed_generation": True, "failed_file_variants_unchanged": 4,
             "restored_file_update_succeeded": True, "successful_business_calls": len(seen)}
