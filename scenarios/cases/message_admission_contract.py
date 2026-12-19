@@ -15,11 +15,13 @@ INPUTS = (
     ("present_null", {"type": "Object", "data": {"value": None}}, None),
     ("root_null", {"type": "Null", "data": None}, None),
     ("primitive", {"type": "Primitive", "data": 42}, None),
-    ("missing", {"type": "Object"}, ("invalid_handler_input", "data")),
+    ("missing", {"type": "Object", "data": {}}, ("invalid_handler_input", "data")),
     ("unknown_field", {"type": "Object", "data": {"value": "ok", "unknown": True}}, ("invalid_handler_input", "data")),
     ("invalid_value", {"type": "Object", "data": {"value": 7}}, ("invalid_handler_input", "data")),
     ("null_not_integer", {"type": "Primitive", "data": None}, ("invalid_handler_input", "data")),
     ("wrong_type", {"type": "NotRegistered", "data": {}}, ("unsupported_handler_message_type", "message_type")),
+    ("params_not_object", {"type": "Object", "params": [1], "data": {"value": "ok"}},
+     ("invalid_handler_input", "params")),
     ("extra_params", {"type": "Object", "params": {"extra": True}, "data": {"value": "ok"}},
      ("invalid_handler_input", "params")),
 )
@@ -41,5 +43,7 @@ def run(lab):
         else:
             assert result["status"] == "completed" and result["data"] == {"echo": payload["data"]}, result
             valid.append({"id": result["message_id"], "type": payload["type"], "value": payload["data"]})
-    assert jsonl(lab.root / "entered.jsonl") == valid, "invalid request entered handler, or valid payload changed"
+        assert jsonl(lab.root / "entered.jsonl") == valid, label
+    ids = [check["receipt"]["message_id"] for check in checks]
+    assert all(ids) and len(set(ids)) == len(INPUTS), ids
     return {"entered": len(valid), "rejected": len(checks) - len(valid)}
