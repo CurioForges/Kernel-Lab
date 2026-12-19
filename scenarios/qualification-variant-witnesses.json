@@ -6660,6 +6660,36 @@
           "f2d218568b4c453487cfa9c2071705aeae2585d42d05da6371a328597904a3ef"
         ]
       }
+    },
+    {
+      "batch": 249,
+      "module": "cli_instance_selectors",
+      "tested_commit": "d463c277109c2a85fe0de5bee962f5ac2df913f8",
+      "tested_tree": "421b2724bad9cc0208d40d15af4a8fcf4fa7d49f",
+      "variants": {
+        "A10.02": [
+          {
+            "select": "db"
+          },
+          {
+            "select": "config"
+          },
+          {
+            "select": "wrong_selector"
+          }
+        ]
+      },
+      "limits": "Unchanged fixture, direct CLI selectors for two isolated local Kernel instances. Wrong DB is unserved and wrong config is malformed. No generated-shell example or full A10 claim.",
+      "runs": {
+        "windows": [
+          "b3588b392c917576415e7cf8299961d80c874832fb5ab6937a5d1f37243f3d58",
+          "c5de78410db32045876d0f50ad2d3e1d47745caa283e07d38e4768a9470dc8ee"
+        ],
+        "linux": [
+          "a1f5259d0df2837a3920b07f157d7be4353fb395b5ff2c62339750eedd887217",
+          "8160c6b3d109852c9e13541211ad50aff5f26d2664cf68c375f30a63102ed1ed"
+        ]
+      }
     }
   ]
 }
