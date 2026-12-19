@@ -1483,3 +1483,15 @@ Test commit `55ad70e0ba6fa291824b22974a0e7e1f3c31b0f8`, tree `ffae91a4a6b06738c8
 | --- | --- | --- |
 | Windows x64 | f15f3bbca3fc09dd6f51c8c7ad0a3a4e7a9337c7bc9527766a87eb582495e6a6 | aec27b78b9f097791c3f12381dbe6c7b201c07c78837eea553f06b82848b4cea |
 | Debian x64 | 6431560c78a3a4b1b49b3c715856298038dd5a75eba615a8a4c745ae340907ee | da34f66c045c24e949c1cd1f65e4774c2220112e9f7f641184b446b569fc10e9 |
+
+
+## B261 — Normal startup rejects missing audit.data (A08.01)
+
+**PASS on native Windows and Debian x64.** A normal headless startup with the isolated copied ledger missing only the required audit.data column exits nonzero with SchemaDrift. The real business receipt preceding the copy identifies the retained audit row. A separate read-only oracle compared expected/actual schema in the diagnostic to both physical schemas; the retained audit row's full surviving projection and the business record matched the intact control, and SQLite integrity remained OK. The control passed the checker; no claim is made for other missing columns or the entire family. Six test source files and both frozen artifacts per host were checked.
+
+Test commit e78d8a06bb8306548d9500dc2d82d47f77ab55e2, tree 8e28c8c9aba7c92abd2396a916ef2484c914c498.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | client.jsonl SHA-256 | missing-audit-data.db SHA-256 |
+| --- | --- | --- | --- | --- |
+| Windows x64 | 0760350f209b69eb1372a074a0c40624acc01d0776e1692e9fe8966944d1d6f4 | b593d6290a37f04d18c5dcd75b71de83c2144b20fc26a075643ae9a4ff851fdb | e2b4f657a8662cc570b6166373f5b44696d75b2e73c54c1f722c99d94cdd37da | 87cc5fd7863fc75d3654d529419ce3ebb533db59c0beccc414a9c9f2cb4d15a7 |
+| Debian x64 | ff66d6e190ef29423e61ca54aa89b032e9aaac46ff3c7f6ab8a1e79b56ab1c04 | 42af12e8b9d4a43b4a464a5344464ae2694b0e021165e5eed125265137d77910 | 7ee8fbff75254ed49fbb9f02088c4d65d2c8b05f8f96801b3b611401b5e924ce | a8e03acaad957e046b21ea2ab10261d83c7223ca05400b37f34c02af46ba5a40 |

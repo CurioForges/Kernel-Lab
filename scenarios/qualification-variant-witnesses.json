@@ -6991,6 +6991,30 @@
           "f7014adda1fb01fed34bd08423c11104c78784015ad7c880e8694380273a3f3e"
         ]
       }
+    },
+    {
+      "batch": 261,
+      "module": "schema_and_history_checks",
+      "tested_commit": "e78d8a06bb8306548d9500dc2d82d47f77ab55e2",
+      "tested_tree": "8e28c8c9aba7c92abd2396a916ef2484c914c498",
+      "variants": {
+        "A08.01": [
+          {
+            "schema": "missing_core_required_column"
+          }
+        ]
+      },
+      "limits": "Normal --config startup on a disposable copy with audit.data removed. The exact expected/actual column difference, saved row projection and business record were independently verified. Covers one required core column, not every missing column or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "0760350f209b69eb1372a074a0c40624acc01d0776e1692e9fe8966944d1d6f4",
+          "b593d6290a37f04d18c5dcd75b71de83c2144b20fc26a075643ae9a4ff851fdb"
+        ],
+        "linux": [
+          "ff66d6e190ef29423e61ca54aa89b032e9aaac46ff3c7f6ab8a1e79b56ab1c04",
+          "42af12e8b9d4a43b4a464a5344464ae2694b0e021165e5eed125265137d77910"
+        ]
+      }
     }
   ]
 }
