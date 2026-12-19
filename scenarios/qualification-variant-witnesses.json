@@ -6248,6 +6248,31 @@
           "cb5af015adc44632228b964d2337144636194946c61b2e8e38e46359f9a1e1d4"
         ]
       }
+    },
+    {
+      "batch": 235,
+      "module": "duplicate_attach_preserves_worker",
+      "tested_commit": "154b001dfe132f4f6a5bc7f6b91ecd382418a466",
+      "tested_tree": "2304c56e0f64233a495902a7554366661b938591",
+      "variants": {
+        "J01.04": [
+          {
+            "operation": "attach_same_name",
+            "active": "old_running"
+          }
+        ]
+      },
+      "limits": "One sequential same-name attach through the native control pipe. Checks cached launch spec by a later no-spec update; no concurrent admission, other configuration sources, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "ad9b06c631f776357fca3ce72e166948b5fd4df318fccb9c4376db28769637b7",
+          "27e061ee062edef90d30a74f2587b6a71cc8171cab7fddda5b28dd6ef4849d1a"
+        ],
+        "linux": [
+          "9d2e13a0a2baf25d9ef1d48ac80d9081c123de4580c184204a3b37f55f59711f",
+          "448e15a8a979a4927b2d73ca823dbb84360fb05c8e48b0295fb4ab75208595ea"
+        ]
+      }
     }
   ]
 }
