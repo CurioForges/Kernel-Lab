@@ -42,7 +42,7 @@ def run(lab):
         expected.append({"stream": "notify", "event": {
             "notification_type": "LabAlert", "source_domain": role, "severity": "warning",
             "message": "lab-system-rich", "params": {"severity": "warning", "channel": "lab"},
-            "details": {"message": "lab-system-rich", "detail": {"ok": False, "values": [1, None, "\u8be6\u60c5"]}}}})
+            "details": {"message": "lab-system-rich", "detail": {"ok": False, "values": [1, None, "\u6c49\u5b57"]}}}})
         wait_for(lambda: expected[-1] in read_events(), role + " notify callback")
         assert fire(role, "primitive") == {
             "status": "recorded", "telemetry_type": "LabPrimitive", "source": role}
