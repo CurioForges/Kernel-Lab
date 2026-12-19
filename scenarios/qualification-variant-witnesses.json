@@ -6099,6 +6099,40 @@
           "9351bfbaff608968bbe85b16cce8bc38b6ed4a009a3d250c047c699ef80fce80"
         ]
       }
+    },
+    {
+      "batch": 231,
+      "module": "boot_file_update_specs",
+      "tested_commit": "f87fdd157c6d1db4a668b7915d5859bbed699f41",
+      "tested_tree": "8439870db0f728c5567856dd1ed75f006cec39dd",
+      "variants": {
+        "J05.01": [
+          {
+            "source": "assembly_file",
+            "operation": "update_no_spec",
+            "file": "changed_valid"
+          }
+        ],
+        "J05.02": [
+          {
+            "file": "domain_absent"
+          },
+          {
+            "file": "syntax_invalid"
+          }
+        ]
+      },
+      "limits": "Missing-file rejection is a separate ENOENT observation, not a permissions/unreadable-file witness. No invalid per-domain spec, concurrent reload, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "3114adf97812763892b01fd9f9deac1dcfde11a6af8cc792da093839fc45607c",
+          "54273b69d00e09c03acdaf1fbe845e2f5f710cb7a353c1fac7a09c016be90c39"
+        ],
+        "linux": [
+          "422625ce828c900498f8295f01bf320f160d5ff08bcd742d4ffd476188ba7f65",
+          "95b943fe6c4c729809527c0b8ef03b7e6249458aa12b197eeab7f87bd83c0372"
+        ]
+      }
     }
   ]
 }
