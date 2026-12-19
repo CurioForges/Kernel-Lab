@@ -1228,3 +1228,11 @@ Windows and Debian native PASS on frozen ab9780cb. Both domains owned `shared.bi
 Shared tested tree `9160ec9a7d02ee1b28181b86a1407028d5f8cf5a`.
 - Windows `8d76bcc9faaf46aff1f9f22ed9965a2bc8273850`: manifest `3b10c8756152765da83808c6a377823855e1e5f5d2ab8f70d18bb73ed8890cde`, results `7470a0a05f2f01889089954c1dc8aed3cb9b001859857ce6f0e0ce164e904ba2`, client.jsonl `d0d394e7e8176131ef9a4bf3fe8d034bb59b883a5a94be09bcb4cf6b8853b23d`.
 - Debian `36ecf3c3fde5b8f62697310738897a86b9f8aea3`: manifest `0f8a6d9d624f14f33e12db9a4044e7013e5504173c74bc9ff12936d797a419fe`, results `975f6681fd6c256abf1e9866cb3edbfd7412c1643b62388227d88318d15eba49`, client.jsonl `ee60a2d2cb5580fec2e3c03ad320ebbffa55bdb7b28617adc99c1c474de55f24`.
+
+## B233 — J03.03 committed rolling route projection
+
+Native Windows x64 and Debian x64 each passed on the frozen candidate. Before updating, the retained and retiring routes exposed the old schema and served positive calls; the new route was absent. After the control update returned success, discovery showed a new instance with the retained and added routes under the new schema. The removed route returned `target_invalid` with `target_not_found_or_inactive`; legacy payloads sent to the retained and added routes returned `contract_invalid`. The two new-schema calls completed. All eight distinct CLI call receipts matched independent SQLite audit rows; only the four positive calls appeared in the fsynced execution log.
+
+Windows tested commit `c11b901412b23918dc39f14fc7dd32cb54b82edb`; Debian tested commit `358a30e966a03741595bffd3211f4facb9bb66da`; shared tree `9b7f0ccbbb8575386cee2217547d16b04f9043ef`. Eight test sources and both frozen artifacts were independently verified on each run. Run fingerprints are in the witness file. CLI trace SHA-256: Windows `4017bab6f8475f8e38a9509ef804b20376a730c702102c7cda26de4dd6974fb9`, Debian `349e2ca1528eb26574c2668c25e7bb80fedbc9a718c71692d1cd0e703c389c5c`. Execution trace SHA-256: Windows `4be1b2a468266e4bd6afe2049d29f671ca86ff8ab0bde19a07dfc5070053da63`, Debian `2dbe2abb4075404f78b1295eecf9091c0033c4da3c3fbb10f1f9d54d7428bd2b`.
+
+Scope: one committed sequential cutover, ordinary CLI to Python SDK; removed route tested with the old contract. Not a witness for in-flight work, failed candidates, concurrent callers, other SDKs or whole-family acceptance.

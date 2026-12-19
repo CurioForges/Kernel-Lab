@@ -6173,6 +6173,52 @@
           "975f6681fd6c256abf1e9866cb3edbfd7412c1643b62388227d88318d15eba49"
         ]
       }
+    },
+    {
+      "batch": 233,
+      "module": "committed_route_cutover",
+      "tested_commit": "c11b901412b23918dc39f14fc7dd32cb54b82edb",
+      "tested_tree": "9b7f0ccbbb8575386cee2217547d16b04f9043ef",
+      "variants": {
+        "J03.03": [
+          {
+            "after": "committed_cutover",
+            "route": "removed",
+            "contract": "old"
+          },
+          {
+            "after": "committed_cutover",
+            "route": "retained",
+            "contract": "old"
+          },
+          {
+            "after": "committed_cutover",
+            "route": "retained",
+            "contract": "new"
+          },
+          {
+            "after": "committed_cutover",
+            "route": "new",
+            "contract": "old"
+          },
+          {
+            "after": "committed_cutover",
+            "route": "new",
+            "contract": "new"
+          }
+        ]
+      },
+      "limits": "One successful sequential rolling update, ordinary CLI calls to Python SDK handlers. Removed route exercised with the old contract; no in-flight, failed candidate, concurrent callers, other SDK, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "c61075bf8c19e16dff1f266a1430930958c59e0c8af5f0cbaac9cdd20eab4bd9",
+          "03f076ef1a54a6ed59a176d5dd4c76507320d2e047d335e2540dc4387d427506"
+        ],
+        "linux": [
+          "7048510de2217fe0f08cd874f99a397755a99c64737255b53593e907160c080f",
+          "458b2f74c205088c9d98782398f3701d96ff932f6df80ae7751054c16f1c1fc9"
+        ]
+      }
     }
   ]
 }
