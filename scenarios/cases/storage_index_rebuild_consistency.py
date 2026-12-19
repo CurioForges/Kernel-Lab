@@ -1,4 +1,5 @@
 """Public SDK queries remain correct through offline storage-index maintenance."""
+import json
 import sqlite3
 from contextlib import closing
 
@@ -46,14 +47,27 @@ def run(lab):
     attach_storage(lab, ROLE)
     config = lab.root / "offline-index-maintenance.json"
     lab.save(config, {"db_path": str(lab.db), "project_root": str(lab.root / "objects"), "domains": []})
-    phases = []
+    phases = {}
 
     def verify(label, columns, indexes, expected):
-        assert state(lab) == (set(columns), set(indexes)), state(lab)
+        seen_columns, seen_indexes = state(lab)
+        assert (seen_columns, seen_indexes) == (set(columns), set(indexes))
+        physical = {}
+        for key, data, params in query(lab.db, f"SELECT record_id,data,params FROM {TABLE}"):
+            physical[key] = {"data": json.loads(data), "params": json.loads(params)}
+        by_value = {
+            value: {key: row["data"] for key, row in physical.items()
+                    if row["data"].get(FIELD) == value or row["params"].get(FIELD) == value}
+            for value in ("match", "distractor", "absent")
+        }
+        assert by_value["match"] == expected
         assert matches(lab, "match") == expected
         assert matches(lab, "distractor") == {"other": {FIELD: "distractor"}}
         assert matches(lab, "absent") == {}
-        phases.append(label)
+        phases[label] = {
+            "columns": sorted(seen_columns), "indexes": sorted(seen_indexes),
+            "rows": physical, "query_matches": {value: sorted(rows) for value, rows in by_value.items()},
+        }
 
     def maintain():
         assert lab.p.poll() is not None
@@ -98,4 +112,5 @@ def run(lab):
     verify("data_index_rebuilt", ["data", "params"], [DATA_INDEX, PARAM_INDEX], expected)
     ledger = snapshot(lab.db)
     assert ledger["integrity"] == [("ok",)] and ledger["outbox"] == ledger["live"] == 0
-    return {"verified_phases": phases, "query_assertions": 3 * len(phases), "expression_indexes": 2}
+    lab.save(lab.root / "index-maintenance-phases.json", phases)
+    return {"verified_phases": list(phases), "query_assertions": 3 * len(phases), "expression_indexes": 2}
