@@ -1453,3 +1453,13 @@ Test commit 3d97db6ac4c24597da59d1c611a0a338ddcd46ff, tree f4213cda79d69243a6608
 | --- | --- | --- | --- |
 | Windows x64 | 4fae146779e7173af0e8a8b2e35317f0236985557e120dd6303982ea770860b0 | ddf6b39021664f99c62b13f631c5487dbead685d51bbdc068de49a61a8438695 | 65ec7fc6fba8860400f45f3a0bdd84065554b748b33497ed97347332dc611299 |
 | Debian x64 | 624cd0cd97260d1e9fa85389f5568a8b1261f0da6ecf220f60e99e6f3d074e4d | 65dc7a1c5d22336aa8578e8412062f259d82af72f7fd2221e45b3b4f2bb57891 | 9d853c431745d8b10bc4706bb192ffd897669e3aa19c9d5765011a2fb1e42d56 |
+
+
+## B259 — Separate ledgers and local endpoints with identical domain names (A10.01)
+
+**PASS on native Windows and Debian x64**, test commit `59ccf16b4cc91955ac2c07dd06a0e8d8d91822e2`, tree `fea26b33fb7a57ed41536e395123b927344363fc`. Two zero-domain kernels start concurrently and each attaches its own `worker0`. The two writes and subsequent reads stay in their respective ledgers; stopping the second kernel removes only its control endpoint, and another first-kernel call still succeeds. Each host independently linked five raw CLI receipts to read-only SQLite and all three handler effects; two endpoint names and all five message/logical IDs differ within each host. Six source digests and the frozen kernel and SDK digests match. This covers the database and control endpoint axes, not object-root writes, TCP ports, same-sequence instrumentation, or the whole family.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | first client.jsonl SHA-256 | second client.jsonl SHA-256 |
+| --- | --- | --- | --- | --- |
+| Windows x64 | 7642d0b1bbb9bb774bfc3963b8c2548822e6f4c668841807a01d3c2e43a0fcba | 49b3676fa9d3356cadfd6f5169c3843b64f2358487b85c3afc8b3c1138094058 | 34bb20a7611f9931b81251c517759c41153aee3ac2cfaeebe1f60228dd3e90a2 | 8737f0676b69a5d8e05352515fa785c9273569687271935a7c3b4918fade2401 |
+| Debian x64 | 852500ae57e276c4ccc0ce453f981aac4ce041f55e90171064124480fbba99ee | 1b19f901d8cb0cd84a1abcec5035304d5e3d80e45bc34eb204da40588303ae95 | 9c9f140f9b17358c4ac147d2c225196cc6e75b84ad9653b1a48ddbae41a6e7de | 2f8e5ec3822b12b7d3aa1d99413d836acecc6ff33ab92f64165597bc81f437b5 |

@@ -6921,6 +6921,47 @@
           "65dc7a1c5d22336aa8578e8412062f259d82af72f7fd2221e45b3b4f2bb57891"
         ]
       }
+    },
+    {
+      "batch": 259,
+      "module": "instance_isolation",
+      "tested_commit": "59ccf16b4cc91955ac2c07dd06a0e8d8d91822e2",
+      "tested_tree": "fea26b33fb7a57ed41536e395123b927344363fc",
+      "variants": {
+        "A10.01": [
+          {
+            "instance": "first",
+            "domain_name": "same",
+            "resources": "db"
+          },
+          {
+            "instance": "first",
+            "domain_name": "same",
+            "resources": "endpoint"
+          },
+          {
+            "instance": "second",
+            "domain_name": "same",
+            "resources": "db"
+          },
+          {
+            "instance": "second",
+            "domain_name": "same",
+            "resources": "endpoint"
+          }
+        ]
+      },
+      "limits": "Two separate ledgers and two distinct control endpoints with concurrent same-named worker0 domains; verified writes/reads and one endpoint going away without interrupting the other. No separate C4 object-root write, TCP binding, same-sequence instrumentation, or whole-family result.",
+      "runs": {
+        "windows": [
+          "7642d0b1bbb9bb774bfc3963b8c2548822e6f4c668841807a01d3c2e43a0fcba",
+          "49b3676fa9d3356cadfd6f5169c3843b64f2358487b85c3afc8b3c1138094058"
+        ],
+        "linux": [
+          "852500ae57e276c4ccc0ce453f981aac4ce041f55e90171064124480fbba99ee",
+          "1b19f901d8cb0cd84a1abcec5035304d5e3d80e45bc34eb204da40588303ae95"
+        ]
+      }
     }
   ]
 }
