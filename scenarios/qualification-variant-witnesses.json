@@ -6133,6 +6133,46 @@
           "95b943fe6c4c729809527c0b8ef03b7e6249458aa12b197eeab7f87bd83c0372"
         ]
       }
+    },
+    {
+      "batch": 232,
+      "module": "object_python_reference_roundtrip",
+      "tested_commit": "8d76bcc9faaf46aff1f9f22ed9965a2bc8273850",
+      "tested_tree": "9160ec9a7d02ee1b28181b86a1407028d5f8cf5a",
+      "variants": {
+        "G08.01": [
+          {
+            "source_sdk": "python",
+            "target_sdk": "python"
+          }
+        ],
+        "G08.03": [
+          {
+            "virtual_path": "same",
+            "owner": "source"
+          },
+          {
+            "virtual_path": "same",
+            "owner": "receiver"
+          }
+        ],
+        "G08.04": [
+          {
+            "resolution": "python_auto"
+          }
+        ]
+      },
+      "limits": "Python-to-Python only. Same virtual path held by two owners, routed as an ordinary nested SDK file reference with automatic resolution. No wire-volume measurement, other SDKs, third owner, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "3b10c8756152765da83808c6a377823855e1e5f5d2ab8f70d18bb73ed8890cde",
+          "7470a0a05f2f01889089954c1dc8aed3cb9b001859857ce6f0e0ce164e904ba2"
+        ],
+        "linux": [
+          "0f8a6d9d624f14f33e12db9a4044e7013e5504173c74bc9ff12936d797a419fe",
+          "975f6681fd6c256abf1e9866cb3edbfd7412c1643b62388227d88318d15eba49"
+        ]
+      }
     }
   ]
 }
