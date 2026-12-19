@@ -5966,6 +5966,31 @@
           "0d733b670b09d22b2e9e59698b288581ca4488ad8b6f1912e8ab7803dcacd097"
         ]
       }
+    },
+    {
+      "batch": 227,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "f6f32de95e4b3103ae54ae70243c369bc5ff9625",
+      "tested_tree": "195606c3a0c7d84dd8ef01e4df1dafe82c571099",
+      "variants": {
+        "B08.03": [
+          {
+            "old_request": "started_before_cutover_finishes_after",
+            "schemas": "incompatible"
+          }
+        ]
+      },
+      "limits": "One gated rolling update with public Python provider and CLI caller. Old request durably Started before update; new-schema call completes while old request remains held; old request completes once under old schema. No restart/replay beyond the observed transition, other SDK or whole-family claim.",
+      "runs": {
+        "windows": [
+          "d04dca7a85271978e8a5f8065ca44f9b080adcb8e3d86a3900f91dd7b7cadb7d",
+          "b6078f105ed8b3bb4efbd756dd39516abe1a3d1fe67dd4641e767b8601bbbfe9"
+        ],
+        "linux": [
+          "81e24b12fe4e20f4712277138409f4200808c5b5c52fdaf7a38351db234cb2db",
+          "a599c133e87b2442a6beb6a64bc0780ae78cd037c849ba3acebd4e044d2a8328"
+        ]
+      }
     }
   ]
 }
