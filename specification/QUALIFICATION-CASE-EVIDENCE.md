@@ -1404,3 +1404,30 @@ One sequential early-exit variant, not an application startup exception, a half-
 Native Windows and Debian x64 PASS with test commit `46fce22c4fbb95b44c7e8a2ccb897a5075ef62f1`, tree `592be2011ef374eda2a31b7bfa96a2d11840aaaa` and the frozen candidate. Public Python SDK close and readback confirmed an initial write and two replacements of different lengths. Three distinct CLI completions matched independent SQLite audit rows. Raw physical bytes matched all three payloads, one index row held the same object ID and physical path, and the owning directory contained only that file after each write. All seven observed source digests and both frozen artifact digests matched per platform. This does not assert inode stability, concurrent replacement, crash recovery, or a family-level verdict. The first test iteration incorrectly expected the SDK response to expose an internal ID; it was corrected to read that fact from the independent index and is not counted as a product failure.
 
 Physical snapshots SHA-256 (both platforms): `d7855d54328035641b85f5653ecaa335bf408902efee60fe015b6f3c0541ff39`. Public CLI JSONL SHA-256: Windows `19205ca025eb4013768c100d766a7cce06ce4fd801297b084cbce7095a5e4a86`, Debian `7958519e28cd866610ce6a41bc083205878d86d1c5ae0cd95b7aaa0ac7a5aaa6`.
+
+
+## B256 — H06.04 same-domain rolling generations reuse the same progress key
+
+**FAIL on native Windows x64 and Debian x64**, frozen Kernel candidate
+`ab9780cb1f42c665a1dec819b45ff2c82da157d9`. The old worker first published
+`roll-shared`. Its replacement published the same key from initialization
+while deliberately still gated before activation. Both public SDK live
+updates arrived, but the public active-progress query no longer contained
+the old row, showing the replacement before the cutover was released. The
+other domain's row remained unchanged. Releasing the gate still permitted
+the new handler to return a normal completed reply, corroborated by read-only
+SQLite. The historical log did not persist these ephemeral progress rows.
+The separate distinct-key rolling test passed on both hosts. This is a
+progress-view isolation discrepancy on this candidate, not a business
+routing, data loss, or current-master claim. No passing H06.04 witness was added.
+
+Identical test archive: commit `6aac0076ff7e741a15358842d182b0d7a923a40a`,
+tree `8ef5d364dc9cd45e5925b6fc30a048aa3974b18e`; nine case sources and both
+frozen artifacts verified per host. Initial trials also observed the
+overwrite, but exited the assertion before releasing the gate; the final
+trials retained pre-overlap/post-activation snapshots and completed cleanup.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | same-key-overlap.json SHA-256 |
+| --- | --- | --- | --- |
+| Windows x64 | 212d94902e42171b077f04ece02eab3733bf55a7def64841a68ac8450ba8671d | 5ab331b1c2478e1c8d00bfdafdf32badbc90d3c62ba2460b6e7183f721b23318 | 644bcce1b5d6fe356bb2bff062c56d4725c556fe064ab1ca81b9f6c0894d2987 |
+| Debian x64 | 09410a48a7a8cfb3933f3c7cb3f5fcb58aa4091af2af2c7a3376b45f9ced8b72 | 0d6591c5810b5a0854ec61bdce51a68cdc7971d72e61bdae121d51cecf1daa36 | dbb6e9ca68e8ae60f02cb8e85589d97a22069438502cfb87d47261066fa53fbd |
