@@ -6359,6 +6359,40 @@
           "6428575e51e3e03d3cb7dade90fa1b87a62993e286bee96a5e9b365556dbd339"
         ]
       }
+    },
+    {
+      "batch": 239,
+      "module": "rolling_missing_executable",
+      "tested_commit": "025a22d7c6132648f60ea7fc40c23dc3ec92f40a",
+      "tested_tree": "1ff6da51249b0c6af5708ccb50d464e72e53d323",
+      "variants": {
+        "J02.01": [
+          {
+            "failure": "missing_executable"
+          }
+        ],
+        "J02.03": [
+          {
+            "old_instance": "ready",
+            "phase": "before"
+          },
+          {
+            "old_instance": "ready",
+            "phase": "after_failure"
+          }
+        ]
+      },
+      "limits": "One sequential rolling update with a missing executable; before and after rejection only, no during-pending sample, observer, endpoint, other failure mode or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "e5e4abb4bde1cfdf5e8b40832d49ffffb10015ac67e4c421fcb7f9db934f881a",
+          "a1f9eaea4b5c859bfe877e0d9cb1acb92c970a71ad253c9b1e14cb5f52cf5184"
+        ],
+        "linux": [
+          "e43662adbb5d5826d401b76b0236b0f521b59c09a7839fd35b3cfef968c9609a",
+          "38c6b8ba7de0035eb7d470dfdbb9a34237408fddc2da527a36114a033211a790"
+        ]
+      }
     }
   ]
 }

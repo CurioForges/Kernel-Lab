@@ -1271,3 +1271,14 @@ Each platform independently reconciled six real CLI business receipts, SDK execu
 - Debian: `16f62031405837fa1c7a3bcd8320763d9b80422c1335512f7f0dfbece9f8ac3e` / `349cb87fa2375fdb522502465a324b8c5e4f44d5fcab1c9292694327646416fe` / `30b8cc67e225d9ce58afcc7d0fc46342903ff652c881cbc9638ee8b00dcfcf4a`
 
 Sequential single-domain sample only, not a J06 family or G2 pass.
+
+## B239: J02 rolling update rejects a missing candidate executable
+
+Native Windows x64 and Debian x64 passed `rolling_missing_executable` on the frozen candidate. The update reported `update_failed` with an explicit process-spawn diagnosis and OS error 2, not a readiness timeout. The prior route and instance remained active and handled a real request. Correcting just the executable then activated the replacement. The successful update named the prior PID; generation/PID cleanup diagnostics, three CLI receipts and six test sources were independently reconciled with SDK execution traces and SQLite audit rows on each platform.
+
+Tested Windows `025a22d7c6132648f60ea7fc40c23dc3ec92f40a`, Debian `8bdb1dfa073b4d70714c07dc107e24c84af65d9e`, common tree `1ff6da51249b0c6af5708ccb50d464e72e53d323`. Raw SHA-256 (CLI / SDK execution / kernel log):
+
+- Windows: `035ac0078781d3f429f186d5b863991262600b458e8c36d9d48b4df37c9d4ef5` / `21b1592c106d7b9d41148dc0c899e5a8201688f72d8a310d19d8a1f56dbef817` / `727fe6f93f59f9dd577effd379e01d9f4b8e0a3f55fe02eb13456eeb9d4ddc1e`
+- Debian: `cd9dacba7643d6ac8dc06b0994b5c30ba25fffc0e1834cfb756ab48270364a24` / `a73327b6baa30a114df33fa869b011377fb94a58b63410dfe041f23c0b7ed59a` / `b8bb19c2c0adcfcff6094e12913d3ef1d89f701c9604fe34d35f5fdfabf591d1`
+
+This is one spawn-failure variant, with pre- and post-rejection checks only. It does not cover the pending interval, observer advertising, independently bound endpoint cleanup or the full J02 family.
