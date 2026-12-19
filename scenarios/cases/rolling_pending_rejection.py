@@ -4,6 +4,7 @@ import subprocess
 import sys
 import time
 from contextlib import ExitStack
+from pathlib import Path
 
 from oracles.ledger import executions, query
 from scenarios.common import require
@@ -13,7 +14,8 @@ CASE = {
     "title": "Old generation handles calls while a candidate waits and then fails",
     "families": ["J02"], "scope": "partial family sample",
     "platforms": ["linux", "windows"],
-    "sources": ["controller/lab.py", "domains/python/probe.py", "oracles/ledger.py", "scenarios/common.py"],
+    "sources": ["controller/lab.py", "domains/python/probe.py", "oracles/ledger.py", "scenarios/common.py",
+                "domains/python/discovery_client.py"],
 }
 
 
@@ -28,6 +30,31 @@ def run(lab):
         rc, response = lab.ctl("handlers", "--target", "worker0.echo", "--json")
         assert rc == 0 and response["data"]["count"] == 1, response
         row, = response["data"]["handlers"]
+        assert row["status"] == "active", row
+        return row["instance_id"]
+
+    observer = lab.root / "observer.json"
+    fixture = Path(__file__).resolve().parents[2] / "domains/python/discovery_client.py"
+    lab.save(observer, {"domain_id": "observer", "command": sys.executable, "working_dir": str(lab.root),
+                        "args": [str(fixture), "observer"], "env": {"PYTHONPATH": str(lab.sdk)},
+                        "auto_restart": False})
+    assert lab.ctl("attach", "--spec", str(observer))[0] == 0
+    lab.names.add("observer")
+    for _ in range(30):
+        _, reply = lab.ctl("handlers", "--target", "observer.inspect", "--json")
+        if reply.get("data", {}).get("count") == 1:
+            break
+        time.sleep(.03)
+    else:
+        raise RuntimeError("SDK discovery fixture not ready")
+
+    def sdk_instance():
+        reply = require(lab.cli(*lab.call_args("observer.inspect", "Inspect",
+                                              {"view": "full", "scope": "business", "target": "worker0.echo",
+                                               "include_inactive": True}), timeout=3), "completed")["data"]
+        data = reply["data"]
+        assert data["routes"] == ["worker0.echo"] and data["count"] == 1, data
+        row, = data["handlers"]
         assert row["status"] == "active", row
         return row["instance_id"]
 
@@ -71,8 +98,9 @@ def run(lab):
                     break
             time.sleep(.01)
         assert pid > 0 and not gate.exists() and client.poll() is None, "candidate never entered held startup"
-        assert instance() == old
+        assert sdk_instance() == old
         mids = [call(label, "old") for label in ("held-1", "held-2")]
+        assert sdk_instance() == old
         assert not gate.exists() and client.poll() is None
         lab.save(lab.root / "pending-witness.json", {"candidate_pid": pid, "old_instance": old, "messages": mids,
                                                       "update_pending": True, "gate_open": False})
