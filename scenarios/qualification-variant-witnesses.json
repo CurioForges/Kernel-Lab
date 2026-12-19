@@ -6578,6 +6578,49 @@
           "98d5481ce67d538a44d824dd00ec08bc28ab34223571617e4c14e1c5bb364793"
         ]
       }
+    },
+    {
+      "batch": 247,
+      "module": "progress_state_isolation",
+      "tested_commit": "d3cdc7ddb7a3c746f52ba669f745a3807cb8cb38",
+      "tested_tree": "7a2d924deab59995844c5feef3f2f19d691c1fbd",
+      "variants": {
+        "H06.03": [
+          {
+            "stage": "terminal",
+            "status": "completed"
+          },
+          {
+            "stage": "terminal",
+            "status": "failed"
+          },
+          {
+            "stage": "terminal",
+            "status": "cancelled"
+          }
+        ],
+        "H06.04": [
+          {
+            "overlap": "two_domains_same_key"
+          }
+        ],
+        "H06.05": [
+          {
+            "transition": "detach"
+          }
+        ]
+      },
+      "limits": "Existing fixture rerun unchanged; independent CLI, callback and read-only SQLite witness limited to selected progress states, overlap of distinct domains, and explicit detach.",
+      "runs": {
+        "windows": [
+          "6797204fd090fff473a1f55e5175bef377be73afbfad51b9b7cd050b084a7919",
+          "5b92d4308b0c15cd14b9b6d562de7c8f913c4629dd89e0f42204b6cf81fadf75"
+        ],
+        "linux": [
+          "c43ac26b4512938e8c29e75dae07dd44d362744130fb3a1b260ddd1532102722",
+          "f6599e0cfb8fdb325f6e7061757b0434422f4ee9d3b38b0eff95c6480db6fed2"
+        ]
+      }
     }
   ]
 }
