@@ -4,13 +4,14 @@ import time
 from pathlib import Path
 
 from oracles.ledger import jsonl, query
+from scenarios.cases.candidate_startup_rejections import has_running_pid
 from scenarios.common import require
 
 CASE = {
     "id": "notify_telemetry_semantics", "title": "Notify audit, telemetry payload and no replay to a reattached subscriber",
-    "families": ["H13"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["H07", "H13"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/notify_telemetry_probe.py", "oracles/ledger.py",
-                "scenarios/common.py"],
+                "scenarios/common.py", "scenarios/cases/candidate_startup_rejections.py"],
 }
 
 
@@ -36,6 +37,7 @@ def attach(lab, role, route):
     lab.names.add(role)
     wait_for(lambda: lab.ctl("handlers", "--target", role + "." + route, "--json")[1]
              .get("data", {}).get("count"), role + " registered")
+    return result["data"]["pid"]
 
 
 def run(lab):
@@ -52,7 +54,7 @@ def run(lab):
         except ValueError:
             return []
 
-    attach(lab, "listener", "health")
+    original_pid = attach(lab, "listener", "health")
     attach(lab, "publisher", "fire")
     wait_for(lambda: subscribed(1), "first subscription")
     expected = [
@@ -78,10 +80,26 @@ def run(lab):
     assert fire("control") == {"status": "subscribed", "target": "kernel.telemetry"}
     assert fire("control_undo") == {"status": "unsubscribed", "target": "kernel.telemetry"}
 
-    assert lab.ctl("detach", "listener")[0] == 0
+    def list_listener():
+        rc, reply = lab.ctl("list")
+        assert rc == 0 and reply["ok"], reply
+        return [d["pid"] for d in reply["data"]["domains"] if d["domain_id"] == "listener"]
+
+    assert list_listener() == [original_pid] and has_running_pid(original_pid)
+    before = records()
+    assert before == expected
+    rc, reply = lab.ctl("detach", "listener")
+    assert rc == 0 and reply["ok"], reply
     lab.names.remove("listener")
+    wait_for(lambda: not has_running_pid(original_pid), "original listener stopped")
+    assert not list_listener()
     assert fire("unobserved") == {"status": "delivered", "notification_type": "LabDetached", "source": "publisher"}
-    attach(lab, "listener", "health")
+    assert records() == before
+    lab.save(lab.root / "listener-detached.json", {"original_pid": original_pid,
+             "old_pid_alive": has_running_pid(original_pid), "listener_pids": list_listener(),
+             "callbacks_while_detached": records()})
+    new_pid = attach(lab, "listener", "health")
+    assert new_pid != original_pid and list_listener() == [new_pid]
     wait_for(lambda: subscribed(2), "reconnected subscriber")
     assert fire("default") == {"status": "delivered", "notification_type": "LabInfo", "source": "publisher"}
     reconnect = {"stream": "notify", "event": {"notification_type": "LabInfo", "source_domain": "publisher",
@@ -102,4 +120,4 @@ def run(lab):
     ])
     assert not query(lab.db, "SELECT message FROM hub_logs WHERE message IN ('LabGauge','LabPrimitive')")
     return {"live_notify": 2, "live_telemetry": 2, "notification_audit": 3,
-            "ack_without_subscriber": True, "replayed_on_reattach": False, "controls_not_telemetry": 2}
+            "listener_stopped_for_unobserved_event": True, "ack_without_subscriber": True, "replayed_on_reattach": False, "controls_not_telemetry": 2}
