@@ -6466,6 +6466,31 @@
           "59d6e201803e3889714e137a401eac6e34b1576014b7935d443f904cd47a5555"
         ]
       }
+    },
+    {
+      "batch": 243,
+      "module": "log_history_cursors",
+      "tested_commit": "a60280583ae026affbaad741ffff0f21ea66e9b1",
+      "tested_tree": "7aa337ae59f82245e94c084a68602f3e88965e31",
+      "variants": {
+        "H05.02": [
+          {
+            "change": "filter_change",
+            "mode": "new_query"
+          }
+        ]
+      },
+      "limits": "Four filter predicates; snapshot of imported history only. No spool or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "7125d5b8babfb5a29f67ebafe26d6b9f2de646629a6765da756669e52b96c214",
+          "bc95804edd78a55bc507c22fade9de75d7ef6ebac9586c2eb00a3395312aa20e"
+        ],
+        "linux": [
+          "6b8101bfa344595b6057ff3573250d47dbe399da0fbdaf180d15ae0059bfb756",
+          "fd111f1d581777a3cc33d323f6632a0265469f54c37d7c53cb195d6a954c2dbc"
+        ]
+      }
     }
   ]
 }
