@@ -17,7 +17,7 @@ CASE = {
 def run(lab):
     lab.attach("worker0", "old")
     spec = json.loads((lab.root / "worker0-old.json").read_text(encoding="utf-8"))
-    path = lab.root / "replacement.json"
+    path = lab.root / "missing-executable.json"
     absent = lab.root / ("missing-lab-worker.exe" if sys.platform == "win32" else "missing-lab-worker")
     assert not absent.exists()
     spec["command"] = str(absent)
@@ -42,10 +42,13 @@ def run(lab):
     old = instance()
     call("before", "old")
     rc, denied = lab.ctl("update", "worker0", "--spec", str(path))
-    assert rc != 0, denied
+    assert rc != 0 and denied["error"] == "update_failed", denied
+    assert "failed to spawn process for domain 'worker0'" in denied["message"], denied
+    assert "(os error 2)" in denied["message"], denied
     assert instance() == old
     call("after-rejection", "old")
 
+    path = lab.root / "corrected-executable.json"
     spec["command"] = sys.executable
     lab.save(path, spec)
     rc, accepted = lab.ctl("update", "worker0", "--spec", str(path))
