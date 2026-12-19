@@ -6797,6 +6797,30 @@
           "0de97c519a7a00a1547f9739a391a5ae596d8ae140ab4e7742c1ce7fecf7d227"
         ]
       }
+    },
+    {
+      "batch": 254,
+      "module": "candidate_startup_rejections",
+      "tested_commit": "f906295639cda7781dcdedb3d2dd2e005a8f9e72",
+      "tested_tree": "029e2e3521f46b95f5179ccd84e2172b2f7fa073",
+      "variants": {
+        "J02.01": [
+          {
+            "failure": "registration_failed"
+          }
+        ]
+      },
+      "limits": "The normal SDK candidate omitted its result schema. The public update rejection named worker0.echo, result_schema and handler_contract_required, with the candidate PID and application-startup diagnostic. The candidate did not enter on_start; the old worker kept responding. No credit for the separate withheld-Ready case: its public diagnostic did not distinguish the cause. No half-connect or whole-family claim.",
+      "runs": {
+        "windows": [
+          "24d458f6ca144d8ee28febaa1a0be050902fdb707c985341bde2920af48bcda2",
+          "97013d3a35fcd9740ebe90761475ed6f2df64db375b796d888f14cdec37c4d03"
+        ],
+        "linux": [
+          "add646b497e0e700bd786f47ef96ff35cbfe2c68d91d4b87c3b407eabe345c12",
+          "61f011bd464ca5a5b4c082058e07be5e2c0917cad5aa9c845dc666baa069e5ba"
+        ]
+      }
     }
   ]
 }
