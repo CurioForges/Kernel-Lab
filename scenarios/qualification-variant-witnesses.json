@@ -6621,6 +6621,45 @@
           "f6599e0cfb8fdb325f6e7061757b0434422f4ee9d3b38b0eff95c6480db6fed2"
         ]
       }
+    },
+    {
+      "batch": 248,
+      "module": "storage_owner_crud_cross_read",
+      "tested_commit": "3fa29043fb4ee570b86d12db53fa0a37de4ffc53",
+      "tested_tree": "86f8537e00e62161f97988f4e39d02191ff9e168",
+      "variants": {
+        "F02.01": [
+          {
+            "actor": "other_owner",
+            "op": "query"
+          }
+        ],
+        "F02.03": [
+          {
+            "actor": "owner",
+            "op": "insert"
+          },
+          {
+            "actor": "owner",
+            "op": "update"
+          },
+          {
+            "actor": "owner",
+            "op": "delete"
+          }
+        ]
+      },
+      "limits": "Valid owner mutations and authorized cross-domain Python SDK read only. No denied-write, other SDK, or full-family claim.",
+      "runs": {
+        "windows": [
+          "012f5fa193888161cf872c9546fbf20d218db1fafc3880a6f43193dbe140d5a2",
+          "4eae999b120dc5eb29389aa26426214f26774bf0e4b1953181c9a869bd95f03f"
+        ],
+        "linux": [
+          "9e16e2b1f573da4ff051bf106262f3dc3afcd1761b1ded58506786ecc4e030e4",
+          "f2d218568b4c453487cfa9c2071705aeae2585d42d05da6371a328597904a3ef"
+        ]
+      }
     }
   ]
 }
