@@ -7233,6 +7233,31 @@
           "a0422c10ca6c30deaaea16dba07ae09758ca62696eaec536a0b060ddec5c745c"
         ]
       }
+    },
+    {
+      "batch": 267,
+      "module": "python_shutdown_peer_work",
+      "tested_commit": "6b28268d86abae7d940b2e5c48dc9af7e9776ee6",
+      "tested_tree": "9558a033cf21e897e5fb29ac3138fb77a2fc4c2a",
+      "variants": {
+        "L05.01": [
+          {
+            "fault": "normal_shutdown",
+            "phase": "after_submit"
+          }
+        ]
+      },
+      "limits": "Normal public Python SDK shutdown after target Started, without control detach or transport fault; a single gated target completes after source exit. No claim about pending waiters, loss of transport, other SDKs or family acceptance.",
+      "runs": {
+        "windows": [
+          "be8ac8e2fac8dc3f2f144184771f826473ba716112a66e5ec39afde39417a3ac",
+          "ed0b235ae564135d7d1665134c7cb2943bef9a8fdc0032efc2adfb399ff83d47"
+        ],
+        "linux": [
+          "ee63c9bb36bc9786c14ade81cfffbb1c9e54e22c6b26a9e8d16504a3d681eaec",
+          "7acf5d2de67f9ad1e933edb8872c63c1510b5b378d1f9ab072e898fafbc9e0f8"
+        ]
+      }
     }
   ]
 }

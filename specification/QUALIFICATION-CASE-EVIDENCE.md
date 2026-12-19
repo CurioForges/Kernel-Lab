@@ -1554,3 +1554,14 @@ Test commit `e94b81d606e8c5199b52701f1a3396e8b2ae1dba`, tree `2edc018bd3572b783c
 | --- | --- | --- | --- | --- |
 | Windows x64 | 18575c8b7411897cb35ba8a0008044c48e2b6df04a4e143905a01aa1e605def9 | 2c38faf1b1110af3d175b998de7b6be5dac221c962310c72e16450e7618b78b6 | fe5ccf6ec9a2282fbdfab7d261ccf170bd1aef73b7c137874c580930316e9eb4 | e8b4d2911b1b0c919e01ef9c168abf41cd0e76d723398578f75d90a7d3a6068f |
 | Debian x64 | 59b1c14f1c1d6934c5c7f90bd74e8a63fd88354d9ebc8e0c2712edc865461df1 | a0422c10ca6c30deaaea16dba07ae09758ca62696eaec536a0b060ddec5c745c | bac81d306373bd2f2608f26c4438cfab8b9c098d0b9c03036dbaeed569ec9699 | 83ea934e303ed083b309a32c55a4c0b58aafcf3a5135db7b91154c7e39f80061 |
+
+## Batch 267: Submitted peer work survives normal Python SDK shutdown (L05.01)
+
+Native Windows x64 and Debian Linux x64 passed against the same frozen candidate and eight case source files. Both CLI receipts and an independent read-only SQLite check tied the source's publicly returned child ID to the target. The target reached Started and was held at a file gate. The source called the SDK's normal shutdown API, reached the close callback without a transport fault, and its route and native process were gone before release. The target then recorded one effect and one authoritative completed audit for the original child ID, with a successful control call afterward. No controller-induced detach of the source, pending waiter claim, abrupt transport failure, or other SDK/family coverage.
+
+Tested `6b28268d86abae7d940b2e5c48dc9af7e9776ee6`, tree `9558a033cf21e897e5fb29ac3138fb77a2fc4c2a`; matching source manifest digest `ef507588f6dac5437f4c2fb80a7804f54e4c8285cf4844257ed708255eafa440`. Manifest and result digests are recorded in the variant witness index.
+
+| Platform | Raw CLI log SHA-256 | Before-release snapshot SHA-256 | Effects SHA-256 |
+|---|---|---|---|
+| Windows | `6f2ac2c4d00a24e27280b962f03dd4ed41d273dbf45c0f9526b8055834ed218e` | `2efdd7b7bf59998a47f2c7e12284aecdb2d1d90c3662a32e38ca9564c46b449d` | `2fe7318240202371c6c45791c2eca8b00f9d932475739d1f8f7427fb740f0ae7` |
+| Debian | `7d5010886a1ebfa996f2c579772ea52fe8148816430da3b7f1db5187148a8ffd` | `5b16d74f98f4e4399abe5a3eb25c53830d53b86cb9cd442dea15a5ae581160b7` | `5919d9ebb608bcb36905a03415e6b398e7d3e763dc3599e52abe7cccf6e3801b` |
