@@ -66,6 +66,18 @@ def run(lab):
             assert query(db, "SELECT * FROM audit") == rows
             steps[table]["runtime_refused_core_drift"] = True
 
+    missing_db, missing = copy("missing-audit-data", "ALTER TABLE audit DROP COLUMN data")
+    broken_schema = query(missing_db, "PRAGMA table_info(audit)")
+    broken_rows = query(missing_db, "SELECT * FROM audit ORDER BY rowid")
+    assert "data" not in {col[1] for col in broken_schema} and broken_rows
+    rc, start = lab.cli("--config", str(missing), "--headless", timeout=12)
+    reason = start.get("stdout", "") + start.get("stderr", "")
+    assert rc != 0 and "SchemaDrift" in reason and "audit" in reason and "data" in reason, start
+    assert query(missing_db, "PRAGMA table_info(audit)") == broken_schema
+    assert query(missing_db, "SELECT * FROM audit ORDER BY rowid") == broken_rows
+    assert query(clean_db, "SELECT data FROM audit WHERE message_id=?", (anchor,)) == baseline
+    steps["audit_missing_data"] = {"runtime_refused_core_drift": True, "rows_and_schema_unchanged": True}
+
     historical, config = copy("history", "UPDATE audit SET data=? WHERE message_id=?", ("{ invalid", anchor))
     rc, text = check(config)
     assert rc != 0 and anchor in text and "ledger" in text.lower(), text
