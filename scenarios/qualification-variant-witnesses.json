@@ -6310,6 +6310,30 @@
           "eaa4057ca4914e5bda42095a21a1b808af12f254f0e8c52aabfb062702756dd1"
         ]
       }
+    },
+    {
+      "batch": 237,
+      "module": "boot_file_update_specs",
+      "tested_commit": "4ff2ed36c2155e3f3469fa4f18222e78227a293e",
+      "tested_tree": "1a8ba62d87c44428c0d0da9352c96641fba745a6",
+      "variants": {
+        "J05.02": [
+          {
+            "file": "spec_invalid"
+          }
+        ]
+      },
+      "limits": "One valid-JSON boot file with an invalid worker working_dir on a healthy file-assembled host. No unreadable-file permission, concurrent updates, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "1f9758e4c331def96bef66f6b2d1f300c9f756b4a70e7594fe1bc773ef10d105",
+          "911fb7c3d4b00504211847652f6915bb72eef0602c6899546a55f1e0aca82135"
+        ],
+        "linux": [
+          "010c7fa2014d169041d0be94b44bd62cd8b6475951ad833e9a47aafef1be2668",
+          "aae7641d1aed02a1c4df7434277212e39ddc96d34aaaec9cd97d1f6713c07952"
+        ]
+      }
     }
   ]
 }
