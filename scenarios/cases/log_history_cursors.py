@@ -63,15 +63,24 @@ def run(lab):
 
     # Changing a filter is an explicit new predicate at the supplied cursor.
     cutoff = after[0][0]
-    for options, wanted in (
-        ({"domain_id": "logalpha"}, [r for r in after if r[0] < cutoff and r[2] == "logalpha"]),
-        ({"source_domain": "logbeta", "level": "warn"},
-         [r for r in after if r[0] < cutoff and r[2] == "logbeta" and r[3] == "WARNING"]),
-        ({"phase": "test-phase"}, [r for r in after if r[0] < cutoff and r[5] == "test-phase"]),
-        ({"layer": "SUBPROCESS"}, [r for r in after if r[0] < cutoff and r[4] == "SUBPROCESS"]),
+    fresh_only = {}
+    for options, matches in (
+        ({"domain_id": "logalpha"}, lambda row: row[2] == "logalpha"),
+        ({"source_domain": "logbeta", "level": "warn"}, lambda row: row[2] == "logbeta" and row[3] == "WARNING"),
+        ({"phase": "test-phase"}, lambda row: row[5] == "test-phase"),
+        ({"layer": "SUBPROCESS"}, lambda row: row[4] == "SUBPROCESS"),
     ):
+        all_matching = [r for r in after if matches(r)]
+        wanted = [r for r in all_matching if r[0] < cutoff]
         actual = history(limit=20, before_id=cutoff, **options)
         assert wanted and entries(actual) == wanted and not actual["has_more"], actual
+        fresh_filtered = history(limit=20, **options)
+        assert entries(fresh_filtered) == all_matching, fresh_filtered
+        assert fresh_filtered["total"] == len(all_matching) and not fresh_filtered["has_more"]
+        assert fresh_filtered["next_before_id"] is None, fresh_filtered
+        fresh_only[next(iter(options))] = [r[0] for r in all_matching if r[0] >= cutoff]
+    assert fresh_only["domain_id"] == [cutoff] and fresh_only["source_domain"] == [], fresh_only
+    lab.save(lab.root / "filter-refresh-witness.json", {"cutoff": cutoff, "fresh_only": fresh_only})
     empty = history(limit=1, before_id=original[-1][0])
     assert entries(empty) == [] and not empty["has_more"] and empty["next_before_id"] is None, empty
     return {"stable_original_rows": len(collected), "new_append_rows": 4, "filters": 4,
