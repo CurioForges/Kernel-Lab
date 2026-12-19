@@ -23,7 +23,11 @@ def run(lab):
         assert rc == 0 and reply["ok"], reply
         return reply["data"]["handlers"]
 
-    for version, schema in [(1, {"primary": ["First"]}), (2, {"primary": ["First", "Second"], "aux": ["Aux"]})]:
+    phases = [(1, {"primary": ["First"]}),
+              (2, {"primary": ["First", "Second"], "aux": ["Aux"]}),
+              (3, {"primary": ["First", "Second"], "aux": ["Aux", "Extra"]})]
+    rejected = []
+    for version, schema in phases:
         spec = lab.root / f"typed-{version}.json"
         lab.save(spec, {"domain_id": domain, "command": sys.executable, "working_dir": str(lab.root),
                         "args": [str(probe), domain, str(version), str(lab.root)],
@@ -55,18 +59,25 @@ def run(lab):
                              (response["message_id"],)) == [(target, "completed")]
             assert row["contract"] == {"name": handler, "purpose": f"{handler} fixture v{version}",
                                        "version": version, "messages": expected}, row
-        if version == 2:
-            # Aux's own contract must never be reused on primary.
-            reply = require(lab.call(domain + ".primary", "Aux", {"token": "Aux"}), "contract_invalid")
+        wrong = {2: [("primary", "Aux")], 3: [("primary", "Extra"), ("aux", "Second")]}
+        for handler, kind in wrong.get(version, ()):
+            target = domain + "." + handler
+            reply = require(lab.call(target, kind, {"token": kind}), "contract_invalid")
             assert reply["data"]["error"] == "unsupported_handler_message_type", reply
+            ident = reply["message_id"]
+            assert query(lab.db, "SELECT target,status FROM audit WHERE message_id=?",
+                         (ident,)) == [(target, "contract_invalid")]
+            rejected.append(ident)
         runs.append({"version": version, "instances": instances, "pid": pid})
-        if version == 1:
+        if version != phases[-1][0]:
             rc, out = lab.ctl("detach", domain)
             assert rc == 0 and out["data"]["was_running"], out
             lab.names.remove(domain)
             wait_for(lambda: not has_running_pid(pid), "former version exited")
             assert not catalog()
-    assert runs[0]["instances"]["primary"] != runs[1]["instances"]["primary"]
+    assert len({r["instances"]["primary"] for r in runs}) == len(phases)
     assert jsonl(lab.root / "entered.jsonl") == effects
-    assert len(effects) == len({row["id"] for row in effects}) == 4
+    passed = {row["id"] for row in effects}
+    assert len(effects) == len(passed) == 8
+    assert len(set(rejected)) == 3 and not passed.intersection(rejected)
     return {"registrations": runs, "effects": effects, "wrong_handler_type_rejected": True}

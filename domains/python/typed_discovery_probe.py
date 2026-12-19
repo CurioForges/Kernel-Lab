@@ -28,6 +28,6 @@ def install(handler, kinds):
 
 
 install("primary", ["First"] if version == 1 else ["First", "Second"])
-if version == 2:
-    install("aux", ["Aux"])
+if version in (2, 3):
+    install("aux", ["Aux"] if version == 2 else ["Aux", "Extra"])
 asyncio.run(domain.run_async())
