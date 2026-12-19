@@ -6393,6 +6393,30 @@
           "38c6b8ba7de0035eb7d470dfdbb9a34237408fddc2da527a36114a033211a790"
         ]
       }
+    },
+    {
+      "batch": 240,
+      "module": "rolling_on_start_failure",
+      "tested_commit": "8ad450efd015d552f55f66bf2ac5cbbaa1a11156",
+      "tested_tree": "338a884026f65a2637605e0a5967dd58b55137b4",
+      "variants": {
+        "J02.01": [
+          {
+            "failure": "on_start_failed"
+          }
+        ]
+      },
+      "limits": "Single deliberate Python SDK on_start exception, sequential reattempt; no observation during the failed candidate's startup window, independent endpoint checks, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "d04c9248ee8a39c814fb433039510afd2faa9f3fc08855f7a0fbe78f45752cdd",
+          "2c788249f1486163823674b09e7241dccfac5a82d18023783c8fba38efe60d25"
+        ],
+        "linux": [
+          "89fbd91d345baedf99155bb22524f280b72ce0d5d9d2b32dd3ce9f467a0579d4",
+          "fa6fb42d0285a0410521b83031f6ce5440a9328cdf1101f8f6ac285ef21c0d50"
+        ]
+      }
     }
   ]
 }

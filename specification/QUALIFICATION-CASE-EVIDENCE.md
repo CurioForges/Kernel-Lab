@@ -1282,3 +1282,14 @@ Tested Windows `025a22d7c6132648f60ea7fc40c23dc3ec92f40a`, Debian `8bdb1dfa073b4
 - Debian: `cd9dacba7643d6ac8dc06b0994b5c30ba25fffc0e1834cfb756ab48270364a24` / `a73327b6baa30a114df33fa869b011377fb94a58b63410dfe041f23c0b7ed59a` / `b8bb19c2c0adcfcff6094e12913d3ef1d89f701c9604fe34d35f5fdfabf591d1`
 
 This is one spawn-failure variant, with pre- and post-rejection checks only. It does not cover the pending interval, observer advertising, independently bound endpoint cleanup or the full J02 family.
+
+## B240: J02.01 reports the candidate SDK startup exception
+
+Both native Windows x64 and Debian x64 passed `rolling_on_start_failure` on the frozen candidate. The update returned `update_failed` including the first `application_startup` diagnostic and the SDK exception text; it did not substitute a generic timeout. The same candidate PID and generation were identified in the diagnostic and exit-code-1 record. The old instance completed real work after rejection. Changing only the fixture mode then allowed the replacement to become active. Each platform independently reconciled three CLI receipts, SDK executions, SQLite audit rows, process diagnostics and six source fingerprints.
+
+Tested Windows `8ad450efd015d552f55f66bf2ac5cbbaa1a11156`, Debian `89beaacf4c7eb8134e416a50c684cd87497375ec`, common tree `338a884026f65a2637605e0a5967dd58b55137b4`. Raw SHA-256 (CLI / SDK execution / kernel log):
+
+- Windows: `4b8be4c361da4f025eb18c4c853b99dcd01befcca9e8d2f25eab37be8c29d11d` / `e4ca5964b89b84583566b6301a7d1d0833b13c357b581222016cffa444c5bf63` / `acf67a16e69ea401bc470dc718b0814727a88dbbb45a2da6abc0a4681a9b5349`
+- Debian: `730ea37d8688ba244b4a13dad755e2b55b6fa4dc8c4ad7c3a8bd95eb06f88131` / `c9852440918624c9c75e1ead786fb1b8d3496dd1eeeae21d46a0417cb67ee90d` / `aecf3b1ebe3c84d0dacfac874e5d8e8da3dc05ebdb374cf34789ad876a68b3e1`
+
+This witness is only for a deliberate Python SDK startup exception, not a generic-ready timeout, observation during candidate startup, independently monitored endpoints, or full-family qualification.
