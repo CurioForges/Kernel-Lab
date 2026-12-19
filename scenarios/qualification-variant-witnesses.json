@@ -6773,6 +6773,30 @@
           "01fe96ed3ab614721e2bda07849c1fb70b8fc491def0a069c731613a38d006ff"
         ]
       }
+    },
+    {
+      "batch": 253,
+      "module": "storage_index_rebuild_consistency",
+      "tested_commit": "fefbbaff36b363762a6be9d0f20dbad855dfc411",
+      "tested_tree": "c4a57bbc65e1544fdde541973688a77402229c8c",
+      "variants": {
+        "F05.01": [
+          {
+            "state": "removed"
+          }
+        ]
+      },
+      "limits": "After both physical expression indexes were built and then removed offline, the public Python SDK query and two controls match the unchanged SQLite data. Registry fields are retained. No interrupted maintenance, query plan or whole-family claim.",
+      "runs": {
+        "windows": [
+          "965d5d23dcb9afe9d5b8ef5e3f43b6567c0aabbb07217b35bc941423d9f08542",
+          "7e314cb4aa835cdc51361c2815ef74d057987a8110641f1086311650052c961c"
+        ],
+        "linux": [
+          "fdcd26f08355b0731ee2c342d0f20fc0035bf1fe14fbf662d04798d5705c416f",
+          "0de97c519a7a00a1547f9739a391a5ae596d8ae140ab4e7742c1ce7fecf7d227"
+        ]
+      }
     }
   ]
 }

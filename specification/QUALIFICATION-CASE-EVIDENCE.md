@@ -1385,3 +1385,10 @@ One sequential early-exit variant, not an application startup exception, a half-
 
 - H13.02 explicit severity/params/details: native Windows x64 and Debian x64 B245 originals rechecked against the frozen candidate and seven source hashes. No new execution. Two exact SDK callbacks per platform retained the severity, params and nested values (including a null, a Boolean, and Unicode); both accepted submissions had completed business receipts and their corresponding SQLite Notify warnings.
 - Same tested tree and raw manifest, results, client, and callback hashes as B245. The default-severity variant and full H13 are not claimed.
+
+
+### B253: Queries after offline removal of both expression indexes
+
+- F05.01 removed: native Windows x64 and Debian x64 passed on frozen ab9780cb. Both expression indexes had been built; the test shuts down the isolated kernel, drops those two indexes, and restarts without rebuilding them. SQLite independently confirms that both indexes are absent, both field registry rows remain, and stored values have not changed.
+- The expected data-backed and params-only matches, distractor, and empty result stay correct. Per platform, independently correlated all 21 SDK query results across seven phases with outer CLI receipts and read-only SQLite audit; checked six source hashes and the frozen kernel and SDK hashes. This does not establish planner behavior, interrupted maintenance, or whole-family acceptance.
+- Both hosts tested archive commit `fefbbaff36b363762a6be9d0f20dbad855dfc411`, tree `c4a57bbc65e1544fdde541973688a77402229c8c`. Raw CLI / phase record SHA-256: Windows 17353b24c67b6a951f2aca52a303250a90ee71a5dddf73c00e687e9ad4258f99, 29b79dd119506c5ff7bf06c8b867becfbade831f5f799c35580ca24bf1b994b9; Debian 876bba747b0fd7f9c6bfb5033560857ccdce61cc05d2790bf841356959a6e315, c1180d689c3a78c454946c8bd4ed8a57d688db15d8825b603311e3e2522ab0f6.
