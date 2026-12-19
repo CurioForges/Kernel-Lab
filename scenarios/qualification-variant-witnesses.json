@@ -6743,6 +6743,31 @@
           "d9ebd36deb019592096f8fc5162e899faddcda8b1c15e59e81f34fcad6f9e2ec"
         ]
       }
+    },
+    {
+      "batch": 252,
+      "module": "text_handler_example",
+      "tested_commit": "343ff96270cd690b0470b3a5b5ce00997722f1c2",
+      "tested_tree": "0ad0cad54deae6591049de5dd575028ecda768cd",
+      "variants": {
+        "B09.04": [
+          {
+            "operation": "help",
+            "example": "would_change_fixture_if_called"
+          }
+        ]
+      },
+      "limits": "Live full text help advertises one business example without executing it. One separate ordinary CLI call is the positive control; no copy/paste shell, selector, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "7c61edc7dd9f34cdb7c9e956a759e5b14057b58c3b6852befa3b65b5e80bbc06",
+          "c8b365a1dcdffc0dbd427d14a3038eaf595b62c5bf0e738af4073c9f929ea746"
+        ],
+        "linux": [
+          "7930f2ca87242048d5126f547eee57f4fb996a6870ef43b83714cd1dc86b6d2a",
+          "01fe96ed3ab614721e2bda07849c1fb70b8fc491def0a069c731613a38d006ff"
+        ]
+      }
     }
   ]
 }
