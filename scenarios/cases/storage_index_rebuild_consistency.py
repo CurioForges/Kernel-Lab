@@ -110,6 +110,15 @@ def run(lab):
     maintain()
     restart()
     verify("data_index_rebuilt", ["data", "params"], [DATA_INDEX, PARAM_INDEX], expected)
+
+    # Keep all data and index registry rows; remove just the two physical indexes offline.
+    lab.close()
+    assert lab.p.poll() is not None
+    with closing(sqlite3.connect(lab.db, timeout=5)) as conn, conn:
+        conn.execute(f"DROP INDEX {DATA_INDEX}")
+        conn.execute(f"DROP INDEX {PARAM_INDEX}")
+    restart()
+    verify("both_indexes_removed", ["data", "params"], [], expected)
     ledger = snapshot(lab.db)
     assert ledger["integrity"] == [("ok",)] and ledger["outbox"] == ledger["live"] == 0
     lab.save(lab.root / "index-maintenance-phases.json", phases)
