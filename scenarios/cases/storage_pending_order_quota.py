@@ -1,4 +1,6 @@
 """Bound undiscovered page-order requests without dropping valid query results."""
+import json
+
 from oracles.ledger import query
 from oracles.storage import check_page
 from scenarios.storage_fixture import attach_storage, call, op, success
@@ -26,8 +28,11 @@ def run(lab):
                                   "order_by": {"column": "data", "key": key, "type": "integer"}})
 
     def registry(namespace):
-        return {raw for raw, in query(lab.db, "SELECT field_key FROM kernel_storage_index_fields "
+        keys = {raw for raw, in query(lab.db, "SELECT field_key FROM kernel_storage_index_fields "
                                              "WHERE table_name=? AND field_column='page_order'", (namespace,))}
+        with (lab.root / "pending-order-registry.jsonl").open("a", encoding="utf-8") as trace:
+            trace.write(json.dumps({"namespace": namespace, "keys": sorted(keys)}) + "\n")
+        return keys
 
     table = "store_queueorders"
     pending = table + ":pending_order"
