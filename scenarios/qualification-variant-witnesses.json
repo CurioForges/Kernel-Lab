@@ -6417,6 +6417,30 @@
           "fa6fb42d0285a0410521b83031f6ce5440a9328cdf1101f8f6ac285ef21c0d50"
         ]
       }
+    },
+    {
+      "batch": 241,
+      "module": "rolling_immediate_exit",
+      "tested_commit": "79aac0a4768b5317a6aa8527986ad6a5d2df5030",
+      "tested_tree": "8157e7b0ee10251da094c28c6db1aee6a35f814d",
+      "variants": {
+        "J02.01": [
+          {
+            "failure": "immediate_exit"
+          }
+        ]
+      },
+      "limits": "Single deliberate exit before Python SDK initialization; no half-connect, startup exception, independent endpoint observation or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "d2f9adca178decfaaa4c73d52054ff72bbec773fd6c3bfe4f26eefcad8e9391d",
+          "de27fb53750c14c06dc80857dfd8d0f0ce816aeade36eede0b4d0024e6fdcef1"
+        ],
+        "linux": [
+          "45af68fb467619cdbaf6412225fca50c686b3b348258ec8af98d440d1f73f162",
+          "cb0afee95ffa21dd2b3ebce28a69376ef10d952f8d2a528f0f80badfd3e334ff"
+        ]
+      }
     }
   ]
 }

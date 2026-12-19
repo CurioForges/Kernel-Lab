@@ -1293,3 +1293,14 @@ Tested Windows `8ad450efd015d552f55f66bf2ac5cbbaa1a11156`, Debian `89beaacf4c7eb
 - Debian: `730ea37d8688ba244b4a13dad755e2b55b6fa4dc8c4ad7c3a8bd95eb06f88131` / `c9852440918624c9c75e1ead786fb1b8d3496dd1eeeae21d46a0417cb67ee90d` / `aecf3b1ebe3c84d0dacfac874e5d8e8da3dc05ebdb374cf34789ad876a68b3e1`
 
 This witness is only for a deliberate Python SDK startup exception, not a generic-ready timeout, observation during candidate startup, independently monitored endpoints, or full-family qualification.
+
+## B241: J02.01 distinguishes early process exit from startup failure
+
+On both native Windows x64 and Debian x64 the replacement entered the fixture, recorded its PID and exited with code 37 before loading the SDK. The control request returned `update_failed` with the same candidate PID and an exit status rather than a generic timeout; the independent diagnostic showed child exit code 37 without cleanup or an SDK startup fault. The old route and instance still handled real work afterward; the following valid update switched generations. Each platform reconciled three CLI receipts, SDK executions, SQLite audit rows, process diagnostics and six source fingerprints.
+
+Tested Windows `79aac0a4768b5317a6aa8527986ad6a5d2df5030`, Debian `967680ab23bb5c8a15ab04470f065de6282a01b1`, common tree `8157e7b0ee10251da094c28c6db1aee6a35f814d`. Raw SHA-256 (CLI / SDK execution / kernel log / candidate PID marker):
+
+- Windows: `0b828771bac1bc8fb68ac70b87ed1284092baf24e05f967301ab18dd483dd5b6` / `9a5cf7c811aca4b3eebbc12f093a78b6ad9df4ce1fcbc5d0b9df510f01242f6b` / `115e5923004749f1ca54d0fb1a094b6b53c4839a5cf64d3535e6af77431d4b5f` / `072e71e0fb0805d23cb80d89690ebca3c389d787ef5dd8a97fa2d448866ef239`
+- Debian: `aef728c45d2277bdb6383bd3ff1fabab8e399d6b652ceed6fd8e4f2a833c75b9` / `31acc60e39f9caa996ebd34f1e5698c37511827b83f1728d202c644e450ffdd3` / `a05da4f1b39dae4dadb8bfa9f947ca975db0f28023628bf0bc07bb3b074b1e75` / `2ce6b9e2ce199270bcce84a9ab65b7bb1ffe18072162eb1fa4fefbc1ebd8e13b`
+
+One sequential early-exit variant, not an application startup exception, a half-connection, an independent endpoint cleanup check, or family qualification.
