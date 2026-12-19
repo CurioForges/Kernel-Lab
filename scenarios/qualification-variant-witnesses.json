@@ -6219,6 +6219,35 @@
           "458b2f74c205088c9d98782398f3701d96ff932f6df80ae7751054c16f1c1fc9"
         ]
       }
+    },
+    {
+      "batch": 234,
+      "module": "zero_boot_ignores_assembly",
+      "tested_commit": "64c693f8b3b33a2d43f931942d754266a92aee09",
+      "tested_tree": "33484a964db83ca6193d5a443f14b9bfc5c9cb53",
+      "variants": {
+        "J06.02": [
+          {
+            "entry": "zero_boot_pipe",
+            "assembly": "absent"
+          },
+          {
+            "entry": "zero_boot_pipe",
+            "assembly": "irrelevant_file"
+          }
+        ]
+      },
+      "limits": "Two isolated sequential starts with the harness's explicit pipe flags, one without a JSON file and one beside an unselected assembly file. No claim about parsing that file under --config or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "074f80e6e76587454ddd403da6d8b5f9fd49a8ef959372ded39ce3a533b24955",
+          "b8a43cd57be279ae21aae1271a882c6ef95ab9a87bc2bb8bd28ca3ae867d6138"
+        ],
+        "linux": [
+          "00586a920fc543dce8a7e7f53542e26b23da7f1e8f53391553d1c266815c90c6",
+          "cb5af015adc44632228b964d2337144636194946c61b2e8e38e46359f9a1e1d4"
+        ]
+      }
     }
   ]
 }
