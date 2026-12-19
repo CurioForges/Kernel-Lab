@@ -7079,6 +7079,35 @@
           "2f0b03e8a3a3dc7dbdef5a9f89e4a79e1a70dc922d7d5433d8d7745249f3d497"
         ]
       }
+    },
+    {
+      "batch": 264,
+      "module": "log_transfer_history_boundary",
+      "tested_commit": "dcbd516484b7739d0f7b754d91a4479ecada86cc",
+      "tested_tree": "438daf30deb37ba366dcdb84002062e93eaadb5f",
+      "variants": {
+        "H05.03": [
+          {
+            "event": "main_imported",
+            "phase": "before_or_after_transfer"
+          },
+          {
+            "event": "still_in_spool",
+            "phase": "before_or_after_transfer"
+          }
+        ]
+      },
+      "limits": "Actual isolated SQLite writer lock with preexisting imported control, independent committed journal and public Python SDK QueryLogs before and after lock release. No claims about other SDKs, response budgets, crash boundaries, or full family.",
+      "runs": {
+        "windows": [
+          "fc846ba1d5385fea66dd4a2c3470bb9339b3f53f43d5d007a00bd6ac27d7068b",
+          "0d4e098ba219283b2e0904589dc02c2b0c84df6f9fa9872ff27d20d52efee5e3"
+        ],
+        "linux": [
+          "28488e831bd68cc3e77aa70ed5dc7bf5b3cc12260f35bcea2d450c7dbdc53912",
+          "ce499c12317b8a532d6037ad9532ddef35e55bd9685be5fc5293ac5356798a92"
+        ]
+      }
     }
   ]
 }

@@ -1519,3 +1519,15 @@ Test commit e165f74e49b6c3883b34953a49a08ceaa3ca250b, tree 574f90f501b98274c009b
 | --- | --- | --- | --- | --- | --- |
 | Windows x64 | ca5d941f3e808cbcbf90f3d06a2e8bb026488b53289f9e5abc0d29d850d682b0 | 916f31c47b6f3fdcb4ecac29fa9fe121a335697e7573b916f532a7f1c67e0ee8 | d00198e72b89e272f44b57ab14ca74123bca327541c32ba7ec71c6e120d7ff9f | d68ac18987b222c5e8290f2b500bfadcaff066096335c11f163a19a5451c803e | 41c7d4a79e77f0b6cb4a423ff7e98fe605ebe15f42748532c55dc4decf934493 |
 | Debian x64 | 288dff756b3c1ceb85b00ea3b173f3728dbb4c1b011a922e07214149ed4e7605 | 2f0b03e8a3a3dc7dbdef5a9f89e4a79e1a70dc922d7d5433d8d7745249f3d497 | 313be1ebe9b643f4226bce2c322d43cea75f782449e801f800ec3add287dc537 | 5ee66c1662a4d615f33af5f5f51053121d08a95d525219be50fa436497b2b350 | b5d7e5149d579fb54b317dcb33b0bd19b55c4c8b3e3fe104467a006d12e89a24 |
+
+
+## B264: Public log history at the journal import boundary (H05.03)
+
+**PASS on native Windows and Debian x64.** With an isolated main SQLite writer lock, one ordinary log was committed to the separate spool and the public Python SDK query returned only the already-imported control log. After releasing the lock, the import cursor crossed the exact pending sequence, the spool entry cleared, and the next public query returned both logs exactly once. A separate verifier reconciled the two raw SDK replies against the phase-specific SQLite readings and final read-only main and spool databases; seven source digests and both frozen artifacts matched per host. The initial Windows fixture omitted a required handler declaration and was rejected before it ran; only the corrected source is credited. Not a claim about other SDKs, crash cutpoints, or the entire family.
+
+Test commit dcbd516484b7739d0f7b754d91a4479ecada86cc, tree 438daf30deb37ba366dcdb84002062e93eaadb5f.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | before.json SHA-256 | after.json SHA-256 | before SQL SHA-256 | after SQL SHA-256 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Windows x64 | fc846ba1d5385fea66dd4a2c3470bb9339b3f53f43d5d007a00bd6ac27d7068b | 0d4e098ba219283b2e0904589dc02c2b0c84df6f9fa9872ff27d20d52efee5e3 | c93eadf02af62a958c8a710ba6a14b84b33fbeebf18f481dd4e7a6f7e441e219 | 2e348156adef2ec575d3e1365d76e9e5e7e4df778db961d29365ed3e9f398893 | 38028901a12ea3ebdf5826cc3b9a2828dee681c7faa1049909dab08e651a8f2e | 4beeea0c5d660189cd3380d54da62ec15f99e60e7e19a6519d3bc0cd8865a992 |
+| Debian x64 | 28488e831bd68cc3e77aa70ed5dc7bf5b3cc12260f35bcea2d450c7dbdc53912 | ce499c12317b8a532d6037ad9532ddef35e55bd9685be5fc5293ac5356798a92 | 65141dc6235c2cde057048b6f77c5fec231565d553853c248e133dad52e4e0b2 | 147161a879273b7468518fa21d07171b0acaa04b78982f9b3190f8cd08e7abed | 0f25198b3921319251edb9759e3d42478cfb4a7378f63f52862c8e9fa0700c77 | 6ab114f69ab6b41a8f657a361dd34c4aa56d401785511ae9fc66cc2fcea052a2 |
