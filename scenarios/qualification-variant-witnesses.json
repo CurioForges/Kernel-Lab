@@ -6491,6 +6491,36 @@
           "fd111f1d581777a3cc33d323f6632a0265469f54c37d7c53cb195d6a954c2dbc"
         ]
       }
+    },
+    {
+      "batch": 244,
+      "module": "observer_filter_intersections",
+      "tested_commit": "b2a3c8cd361c80c07922dce12171223f89dcedde",
+      "tested_tree": "1b2c1af50fc9888f7473c0fd2e5ebd2056249bad",
+      "variants": {
+        "H14.01": [
+          {
+            "filters": "target"
+          },
+          {
+            "filters": "source_domain"
+          },
+          {
+            "filters": "exact_and"
+          }
+        ]
+      },
+      "limits": "Python SDK, finite ring with two live source domains and two echo targets; independent baseline accounts for registration events. Not whole H14.",
+      "runs": {
+        "windows": [
+          "c8dc501925854a92a2351dfa3d69c2d32e7ac110070bb25a6a4aeecf4f502dd1",
+          "b686a5a469c1a13b286008ee4f490b5e50b3ca72b3886dff0c88b11f01d617d6"
+        ],
+        "linux": [
+          "adaf6d350945ecebb9bb333e42445f9ef54a1d29827fa012af9715221d2afb0a",
+          "9d354e22ade6f614eefe59096210318f69e813aa84a51b58081f182fccaa2daf"
+        ]
+      }
     }
   ]
 }
