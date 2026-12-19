@@ -38,6 +38,19 @@ def run(lab):
 
     attach("driver2", "probe.py", ["driver2", "old", str(lab.root)], "batch")
     attach("sampler", "observer_query_probe.py", [], "query")
+    def observe(label, filters):
+        receipt = require(lab.call("sampler.query", "Query",
+                                   {"label": label, "params": {"limit": 100, **filters}}), "completed")
+        qid = receipt["data"]["id"]
+        assert not query(lab.db, "SELECT status FROM audit WHERE message_id=?", (qid,))
+        data = json.loads((lab.root / f"query-{label}.json").read_text(encoding="utf-8"))
+        events = data["events"]
+        assert len(events) == data["count"]
+        assert [e["event_id"] for e in events] == sorted({e["event_id"] for e in events})
+        return qid, events
+
+    _, baseline = observe("source_before_work", {"source_domain": "driver"})
+    assert baseline and all(e["source_domain"] == "driver" and e["target"] == "kernel.registry" for e in baseline)
     expected = {}
     for sender in ("driver", "driver2"):
         reply = require(lab.call(sender + ".batch", "Batch", {"n": 4, "concurrency": 2}), "completed")
@@ -66,15 +79,13 @@ def run(lab):
                   if all(dict(zip(("source_domain", "target"), pair))[field] == value
                          for field, value in filters.items())}
         assert len(chosen) == n
-        receipt = require(lab.call("sampler.query", "Query",
-                                   {"label": label, "params": {"limit": 100, **filters}}), "completed")
-        qid = receipt["data"]["id"]
-        assert qid not in identities and not query(lab.db, "SELECT status FROM audit WHERE message_id=?", (qid,))
+        qid, events = observe(label, filters)
+        assert qid not in identities
         identities.add(qid)
-        data = json.loads((lab.root / f"query-{label}.json").read_text(encoding="utf-8"))
-        events = data["events"]
-        assert len(events) == data["count"] == 4 * n
-        assert [e["event_id"] for e in events] == sorted({e["event_id"] for e in events})
+        if label == "source_only":
+            assert events[:len(baseline)] == baseline
+            events = events[len(baseline):]
+        assert len(events) == 4 * n, (label, events)
         by_id = {}
         for event in events:
             mid = event["message_id"]
