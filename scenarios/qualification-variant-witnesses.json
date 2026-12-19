@@ -7198,6 +7198,41 @@
           "0cee2f9513000cbee36d04902197da74861e212a7ee2dd008dc1d4aebd04d783"
         ]
       }
+    },
+    {
+      "batch": 266,
+      "module": "storage_field_registration_atomicity",
+      "tested_commit": "e94b81d606e8c5199b52701f1a3396e8b2ae1dba",
+      "tested_tree": "2edc018bd3572b783cc16306488d082e431f4013",
+      "variants": {
+        "F06.01": [
+          {
+            "point": "field_registration",
+            "fault": "statement_abort"
+          }
+        ],
+        "F06.02": [
+          {
+            "commit": "confirmed"
+          }
+        ],
+        "F06.04": [
+          {
+            "phase": "after_dependency_restored"
+          }
+        ]
+      },
+      "limits": "One isolated SDK upsert encounters a field-registration statement abort after the row was written in the transaction. Byte-for-byte SQL row and field registry rollback; same-process retry and final SQLite agree. No failed-COMMIT, power-loss, process-exit, index maintenance, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "18575c8b7411897cb35ba8a0008044c48e2b6df04a4e143905a01aa1e605def9",
+          "2c38faf1b1110af3d175b998de7b6be5dac221c962310c72e16450e7618b78b6"
+        ],
+        "linux": [
+          "59b1c14f1c1d6934c5c7f90bd74e8a63fd88354d9ebc8e0c2712edc865461df1",
+          "a0422c10ca6c30deaaea16dba07ae09758ca62696eaec536a0b060ddec5c745c"
+        ]
+      }
     }
   ]
 }
