@@ -1507,3 +1507,15 @@ Test commit d05086e597e0f08bf92d48fb9721f76864d185a3, tree 77dffb3a2413ae4322866
 | --- | --- | --- | --- | --- |
 | Windows x64 | 848599f5599508241315a0217b1aad2a0e10ef33caec3a96c8921754ff89bb8d | 80553f9a8cad5ef7e0b5a335ee4f2e366d2eb504f6076c6a1ba883e21dcdf3fd | c517f20668456952ce6b517fa4fb7b901a12cff1979e2f030c8a38de945963fb | ee245a4d2e92dcccf55e448773ff0b962caa3bfcbbc7dd2e19d899635b744dd9 |
 | Debian x64 | 7201f833f7cc796276c26c70024647b17c96b69a58c7a0323f681998db627cc2 | 15cad7388ccf5ee26795c0283ee874acf57bf7cd2c1b89385f44c5837ddc863a | 875175f26591ffef1392508cc5e8c525f4d836e43f464467b87adf648dc3753b | b8a926c75fdd18e641d4ad5607c59932ab18a19d111833b76e1b1a78fc8d0181 |
+
+
+## B263: Handler availability and reattachment (C08.01, C08.02)
+
+**PASS on native Windows and Debian x64.** An ordinary CLI call to an absent route, a worker held before registration, or a just-detached worker is durably rejected as target_invalid. Active controls execute once. After a same-name reattach, the catalog shows a different instance, and only the newly submitted legal call executes on it. Independent verification reconciled six raw CLI receipts (four rejections and two completions), two execution and two effect records, ordered control/catalog replies, and matching read-only SQLite audit with no live or outbox residue. Nine source digests and both frozen artifacts were checked per host. This does not claim concurrent registration/unregistration or whole-family acceptance.
+
+Test commit e165f74e49b6c3883b34953a49a08ceaa3ca250b, tree 574f90f501b98274c009b7eecf7bed0119b93d81. Reused the existing module without changing its source.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | client.jsonl SHA-256 | new-effect.jsonl SHA-256 | old-effect.jsonl SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| Windows x64 | ca5d941f3e808cbcbf90f3d06a2e8bb026488b53289f9e5abc0d29d850d682b0 | 916f31c47b6f3fdcb4ecac29fa9fe121a335697e7573b916f532a7f1c67e0ee8 | d00198e72b89e272f44b57ab14ca74123bca327541c32ba7ec71c6e120d7ff9f | d68ac18987b222c5e8290f2b500bfadcaff066096335c11f163a19a5451c803e | 41c7d4a79e77f0b6cb4a423ff7e98fe605ebe15f42748532c55dc4decf934493 |
+| Debian x64 | 288dff756b3c1ceb85b00ea3b173f3728dbb4c1b011a922e07214149ed4e7605 | 2f0b03e8a3a3dc7dbdef5a9f89e4a79e1a70dc922d7d5433d8d7745249f3d497 | 313be1ebe9b643f4226bce2c322d43cea75f782449e801f800ec3add287dc537 | 5ee66c1662a4d615f33af5f5f51053121d08a95d525219be50fa436497b2b350 | b5d7e5149d579fb54b317dcb33b0bd19b55c4c8b3e3fe104467a006d12e89a24 |

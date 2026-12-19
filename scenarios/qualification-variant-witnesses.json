@@ -7040,6 +7040,45 @@
           "15cad7388ccf5ee26795c0283ee874acf57bf7cd2c1b89385f44c5837ddc863a"
         ]
       }
+    },
+    {
+      "batch": 263,
+      "module": "target_lifecycle_admission",
+      "tested_commit": "e165f74e49b6c3883b34953a49a08ceaa3ca250b",
+      "tested_tree": "574f90f501b98274c009b7eecf7bed0119b93d81",
+      "variants": {
+        "C08.01": [
+          {
+            "target": "nonexistent",
+            "control": "ready"
+          },
+          {
+            "target": "not_active",
+            "control": "ready"
+          },
+          {
+            "target": "just_stopped",
+            "control": "ready"
+          }
+        ],
+        "C08.02": [
+          {
+            "target": "reappears_with_same_name",
+            "prior": "invalid"
+          }
+        ]
+      },
+      "limits": "Authorized ordinary CLI calls with the actual SDK worker. Not Active is a running fixture before registration; stopped is explicit detach. After same-name reattach with a different instance, only a new valid call runs. No concurrent register or unregister claim, raw IPC, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "ca5d941f3e808cbcbf90f3d06a2e8bb026488b53289f9e5abc0d29d850d682b0",
+          "916f31c47b6f3fdcb4ecac29fa9fe121a335697e7573b916f532a7f1c67e0ee8"
+        ],
+        "linux": [
+          "288dff756b3c1ceb85b00ea3b173f3728dbb4c1b011a922e07214149ed4e7605",
+          "2f0b03e8a3a3dc7dbdef5a9f89e4a79e1a70dc922d7d5433d8d7745249f3d497"
+        ]
+      }
     }
   ]
 }
