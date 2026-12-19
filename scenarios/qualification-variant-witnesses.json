@@ -6690,6 +6690,35 @@
           "8160c6b3d109852c9e13541211ad50aff5f26d2664cf68c375f30a63102ed1ed"
         ]
       }
+    },
+    {
+      "batch": 250,
+      "module": "domain_log_origin",
+      "tested_commit": "c989baa880c8b099e2e6c30e77e256868ff215d5",
+      "tested_tree": "ed90fb85edeeeb01796e8ae4c8b66b5135818a6d",
+      "variants": {
+        "A06.02": [
+          {
+            "stream": "stdout",
+            "line": "plain"
+          },
+          {
+            "stream": "stderr",
+            "line": "plain"
+          }
+        ]
+      },
+      "limits": "Plain complete lines only; no partial EOF or decoding claim. Existing fixture and frozen artifacts.",
+      "runs": {
+        "windows": [
+          "8e8e576b21cdbf3b8d6f9185c8997a4a21613d55079afdd6683fbda20ca95f0e",
+          "6a7b4f7c2283b328e537385115d99072528ad204d8c894d94190bb77d1f77b22"
+        ],
+        "linux": [
+          "25ea1e6f4006d51816a5ff12286f358e9b308f107fb694fc16589b6e3b3ee2ec",
+          "1f566e2a1e04fc77f08bb7f86f7663c5fd9cbc3a664d58ad5b3ebd7f30febb29"
+        ]
+      }
     }
   ]
 }
