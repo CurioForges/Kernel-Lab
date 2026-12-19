@@ -12,7 +12,7 @@ from scenarios.recovery_fixture import state
 
 CASE = {
     "id": "rolling_generation_contracts", "title": "Old in-flight result and new calls use their own generation schemas",
-    "families": ["A05", "B08", "B10", "K10"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["A05", "B08", "B10", "J03", "K10"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/rolling_contract_probe.py", "scenarios/common.py",
                 "scenarios/recovery_fixture.py", "oracles/ledger.py", "domains/python/discovery_client.py"],
 }
@@ -57,7 +57,7 @@ def run(lab):
         out_path = lab.root / (label + ".json")
         out = stack.enter_context(out_path.open("wb"))
         err = stack.enter_context((lab.root / (label + ".stderr")).open("wb"))
-        p = subprocess.Popen([str(lab.args.kernel), *args], cwd=lab.root, env=lab.env, stdout=out, stderr=err)
+        p = subprocess.Popen([str(lab.args.kernel), *args], cwd=lab.root, env=lab.env, stdout=out, stderr=err, **({"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}))
 
         def stop():
             if p.poll() is None:
@@ -114,6 +114,14 @@ def run(lab):
         require(call({"current": "too-early"}), "contract_invalid")
         assert rows("new", "entered") == [] and rows("old", "effect") == [] and held.poll() is None
         during_id = complete(call({"legacy": "while-candidate"}), {"old_result": "while-candidate"})
+        before_ready = [{"id": during_id, "generation": "old", "input": "while-candidate"}]
+        for label in ("held-gate-second", "held-gate-third"):
+            assert not (lab.root / "candidate-ready").exists()
+            assert update.poll() is None and visible_contract("old") == old_instance
+            mid = complete(call({"legacy": label}), {"old_result": label})
+            before_ready.append({"id": mid, "generation": "old", "input": label})
+        assert not rows("new", "entered") and rows("old", "effect") == before_ready
+        lab.save(lab.root / "pre-ready-witness.json", before_ready)
         assert held.poll() is None and update.poll() is None
 
         # Cut over with the old business call held independently of the new request.
@@ -130,7 +138,7 @@ def run(lab):
         else:
             raise RuntimeError("fixture deadline: new contract did not become callable")
         new_id = complete(result, {"new_result": "new-positive"})
-        assert held.poll() is None and rows("old", "effect")[-1]["id"] == during_id
+        assert held.poll() is None and rows("old", "effect") == before_ready
         assert [r[0] for r in state(lab.db, old_id)["live"]] == ["started"]
         new_instance = visible_contract("new")
         assert new_instance != old_instance
@@ -140,11 +148,11 @@ def run(lab):
         assert update.wait(timeout=5) == 0, update_path.read_text(encoding="utf-8")
         assert visible_contract("new") == new_instance
         require(call({"legacy": "too-late"}), "contract_invalid")
-        expected_old = [{"id": old_id, "generation": "old", "input": "held"},
-                        {"id": during_id, "generation": "old", "input": "while-candidate"}]
+        initial = {"id": old_id, "generation": "old", "input": "held"}
+        expected_old = [initial, *before_ready]
         expected_new = [{"id": new_id, "generation": "new", "input": "new-positive"}]
         assert len({old_id, during_id, new_id}) == 3
-        assert rows("old", "entered") == expected_old and rows("old", "effect") == expected_old[::-1]
+        assert rows("old", "entered") == expected_old and rows("old", "effect") == [*before_ready, initial]
         assert rows("new", "entered") == rows("new", "effect") == expected_new
     ledger = snapshot(lab.db)
     assert ledger["integrity"] == [("ok",)] and not ledger["duplicate_terminal"], ledger
@@ -153,4 +161,4 @@ def run(lab):
             "new_call_completed_while_old_held": new_id, "candidate_rejected_before_ready": True,
             "public_full_discovery": {"candidate": "old_active_only", "draining": "new_active_only",
                                       "active": "new_active_only", "include_inactive": "same_projection"},
-            "old_schema_rejected_after_update": True, "effects": 3, "ledger": ledger}
+            "old_schema_rejected_after_update": True, "effects": 5, "pre_ready_calls": len(before_ready), "ledger": ledger}
