@@ -6441,6 +6441,31 @@
           "cb0afee95ffa21dd2b3ebce28a69376ef10d952f8d2a528f0f80badfd3e334ff"
         ]
       }
+    },
+    {
+      "batch": 242,
+      "module": "rolling_pending_rejection",
+      "tested_commit": "23a7d3382bcab474410657322f474e94b9b8c856",
+      "tested_tree": "0dd0271f4b01cb2e53d39cce35d99bf7fa1aaf72",
+      "variants": {
+        "J02.03": [
+          {
+            "old_instance": "ready",
+            "phase": "during"
+          }
+        ]
+      },
+      "limits": "Old business route and SDK discovery only; initial concurrent control query failed on both platforms and is not credited. No observer-event, endpoint cleanup or family verdict.",
+      "runs": {
+        "windows": [
+          "d38fd913468393eb7c3ce649a7eae54ec600133edd641a46d40193fbe2000976",
+          "1c121d30aa40b0f77f43996d7db750c94d95236dc79b4f4bd8927031525ff3ce"
+        ],
+        "linux": [
+          "ffde8e6812f560401d4b676e1b603165c8838133d9c2bfc0348af1854f6327ed",
+          "59d6e201803e3889714e137a401eac6e34b1576014b7935d443f904cd47a5555"
+        ]
+      }
     }
   ]
 }
