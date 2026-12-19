@@ -6541,9 +6541,14 @@
           {
             "subscribers": "healthy_control"
           }
+        ],
+        "H13.02": [
+          {
+            "notice": "with_severity_params_details"
+          }
         ]
       },
-      "limits": "Short genuine Python SDK events. No subscriber case is before first listener, not a disconnect case. The delivered response does not prove callback; audit and callback checked separately. Not full H13.",
+      "limits": "Short genuine Python SDK events. No subscriber case is before first listener, not a disconnect case. The delivered response does not prove callback; audit and callback checked separately. Not full H13. Rich explicit severity, params and nested details re-verified against B245 original callbacks and audit; default severity not covered.",
       "runs": {
         "windows": [
           "dbccd2204b7efecbd04644f7fda308511f9f830b462fc09819d0024a95de58ea",

@@ -1380,3 +1380,8 @@ One sequential early-exit variant, not an application startup exception, a half-
 - Windows x64 and native Debian x64 PASS for B09.04, help only. Live full text help showed the Primitive 42 example and its request envelope without invoking the provider. A separate ordinary call using that envelope completed and echoed 42.
 - Independent verification linked the CLI ordering and advertised payload to one provider execution and one read-only SQLite audit row, and verified both frozen Kernel/SDK artifacts plus seven test sources. No copied command execution, alternate instance selector, or whole family acceptance.
 - Tested tree `0ad0cad54deae6591049de5dd575028ecda768cd` (Windows `343ff96270cd690b0470b3a5b5ce00997722f1c2`; Debian `bf075138e0ff7204d058be577b38bcc80deda5bf`). Raw CLI/execution SHA-256: Windows 7ea8e574a706a6ad4a9dc1c115b0499e5da7ed9a820c90d86beb5c7c87f5d79d, 115a953036697aed76d2e0d924f0a4b8debe2b22c4df48d293a1f54643c84c95; Debian 2102ce5dc99ce27b0b4b2076cf0f6a9e6a389bdcb886d5cac931ee4056ab9608, 74c9e692b0e94be8a909460bd89e265d956643b33ffb216242b7db2399a51118.
+
+### B245 evidence review: Rich Notify payload integrity
+
+- H13.02 explicit severity/params/details: native Windows x64 and Debian x64 B245 originals rechecked against the frozen candidate and seven source hashes. No new execution. Two exact SDK callbacks per platform retained the severity, params and nested values (including a null, a Boolean, and Unicode); both accepted submissions had completed business receipts and their corresponding SQLite Notify warnings.
+- Same tested tree and raw manifest, results, client, and callback hashes as B245. The default-severity variant and full H13 are not claimed.
