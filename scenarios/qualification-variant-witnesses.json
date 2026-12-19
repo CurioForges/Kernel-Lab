@@ -6554,6 +6554,30 @@
           "d49434fadab52d8db108f19b4c7c11a6339dd5e870426728e06b8a0b91651a30"
         ]
       }
+    },
+    {
+      "batch": 246,
+      "module": "unicode_sdk_roundtrip",
+      "tested_commit": "982130ed494f6e7322415038d77d5a20e2b77838",
+      "tested_tree": "6def9ad02006b913608a280d853b5dcd6d2e27b2",
+      "variants": {
+        "C13.01": [
+          {
+            "framing": "valid_unicode"
+          }
+        ]
+      },
+      "limits": "Public Python SDK valid Unicode and ASCII controls only. No assumptions about physical bytes, fragmentation, coalescing, transport CRLF or malformed input.",
+      "runs": {
+        "windows": [
+          "7f309d4e59848e25d60f8264c6b2e117c3af039e77a8ec7081cecd611acb497c",
+          "5684e09a9e5b44d4fbe2d9837d2e650ce4a897b472072b3732908d1ed8f080f2"
+        ],
+        "linux": [
+          "fc5f017810860aec871b58fac71f1edab346ace0610a58f775168298407c9fdc",
+          "98d5481ce67d538a44d824dd00ec08bc28ab34223571617e4c14e1c5bb364793"
+        ]
+      }
     }
   ]
 }
