@@ -1431,3 +1431,13 @@ trials retained pre-overlap/post-activation snapshots and completed cleanup.
 | --- | --- | --- | --- |
 | Windows x64 | 212d94902e42171b077f04ece02eab3733bf55a7def64841a68ac8450ba8671d | 5ab331b1c2478e1c8d00bfdafdf32badbc90d3c62ba2460b6e7183f721b23318 | 644bcce1b5d6fe356bb2bff062c56d4725c556fe064ab1ca81b9f6c0894d2987 |
 | Debian x64 | 09410a48a7a8cfb3933f3c7cb3f5fcb58aa4091af2af2c7a3376b45f9ced8b72 | 0d6591c5810b5a0854ec61bdce51a68cdc7971d72e61bdae121d51cecf1daa36 | dbb6e9ca68e8ae60f02cb8e85589d97a22069438502cfb87d47261066fa53fbd |
+
+
+## B257 — Schema diagnostics and historical check boundaries (A08)
+
+**PASS on native Windows and Debian x64** using the existing `schema_and_history_checks` case, test commit `6348301a4f349ae6dec49bfb3dd42d564bdbcc01`, tree `a3dca026edcc2c67f504fdcc499f9100661c431d`, and frozen artifacts. The clean copy passes the checker. Adding one synthetic column to an isolated audit-table copy is flagged by the checker and refused at startup. The checker reports an added column on the domain-table copy and leaves it alone. One malformed historical audit JSON value is reported by exact message ID in explicit check mode; ordinary zero-domain startup still answers its control-plane ping and leaves that history row as-is. A separate verifier cross-checked six sources, both frozen artifacts, raw CLI outcomes, and the original and copied SQLite tables in read-only mode. Missing columns, unrelated drift forms, repair, and complete boot-time history scans were not tested.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | client.jsonl SHA-256 |
+| --- | --- | --- | --- |
+| Windows x64 | 7646412ab8631b7b62b61cbcf1edfa049a5b34cf796a8cc39ccd59336246b9bf | 887d985aba7f4940a29d876315e22a654ca6c77bfd8d3829dfaf5ff2953c5f34 | 9280bb7716200461dba5c1c40ad03d718b44ceb5efd7d5d04e3b9a53f00428ea |
+| Debian x64 | bbc5324f504e66e0ddad3338c6c3a027a725f20e80ccfabb3f6e8a6ac356e4fc | be485fe9360128c4d123e137e4b1d5ff2d40e73e49bf1b215fbd84251a04d201 | 42ec9652844ce44859fea6b98d6f1f3fa1ee347f522453d7410a6c50fbe24d9d |

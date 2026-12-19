@@ -6850,6 +6850,50 @@
           "2391bb9c9d549d5fe22718f212122f9cc9cb79dd733a01abe598abb4e5c8fc78"
         ]
       }
+    },
+    {
+      "batch": 257,
+      "module": "schema_and_history_checks",
+      "tested_commit": "6348301a4f349ae6dec49bfb3dd42d564bdbcc01",
+      "tested_tree": "a3dca026edcc2c67f504fdcc499f9100661c431d",
+      "variants": {
+        "A08.01": [
+          {
+            "schema": "altered_core_columns"
+          }
+        ],
+        "A08.02": [
+          {
+            "schema": "domain_extra_column",
+            "entry": "check"
+          }
+        ],
+        "A08.03": [
+          {
+            "row": "invalid_history",
+            "entry": "check"
+          },
+          {
+            "row": "invalid_history",
+            "entry": "normal_boot"
+          },
+          {
+            "row": "valid_control",
+            "entry": "check"
+          }
+        ]
+      },
+      "limits": "Native read-only SQLite and raw CLI corroboration on isolated DB copies. One added audit column and one added domain-table column; one invalid historical JSON row reported by check but not scanned or modified by zero-domain boot. No missing-column, other schema drift, repair, or full history scan claim.",
+      "runs": {
+        "windows": [
+          "7646412ab8631b7b62b61cbcf1edfa049a5b34cf796a8cc39ccd59336246b9bf",
+          "887d985aba7f4940a29d876315e22a654ca6c77bfd8d3829dfaf5ff2953c5f34"
+        ],
+        "linux": [
+          "bbc5324f504e66e0ddad3338c6c3a027a725f20e80ccfabb3f6e8a6ac356e4fc",
+          "be485fe9360128c4d123e137e4b1d5ff2d40e73e49bf1b215fbd84251a04d201"
+        ]
+      }
     }
   ]
 }
