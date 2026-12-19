@@ -5991,6 +5991,39 @@
           "a599c133e87b2442a6beb6a64bc0780ae78cd037c849ba3acebd4e044d2a8328"
         ]
       }
+    },
+    {
+      "batch": 228,
+      "module": "storage_pending_order_quota",
+      "tested_commit": "528d6e14837cdb932ffa54c7ee81af3fdb439713",
+      "tested_tree": "92d6813e03eb934b81787cd11ac82b4a65884612",
+      "variants": {
+        "F12.01": [
+          {
+            "pending": "63"
+          },
+          {
+            "pending": "64"
+          },
+          {
+            "pending": "65th_request"
+          },
+          {
+            "pending": "after_promotion_reuse"
+          }
+        ]
+      },
+      "limits": "Offline maintenance only. Physical registry keys and ordinary Python SDK pages verified. No structured diagnostic (F12.02), online promotion, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "909d1f89c90721988feaba23b79452b9f50eca0d6e54ee8b19452502e2ce32d2",
+          "b6c8a02945e73c37057cd2c907057f86005daf8064eb52c9597816e4eff9479c"
+        ],
+        "linux": [
+          "6c6aa9bf8cd688c78aff2b8b5ee760e78dd0dfb7c41d5b125492714c325b783d",
+          "4d44f0019c2f6985c0bd6f76acc0d023e8c4dd118093aa03870bd09a7696fcf5"
+        ]
+      }
     }
   ]
 }
