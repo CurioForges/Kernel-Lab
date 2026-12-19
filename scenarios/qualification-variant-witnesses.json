@@ -5922,6 +5922,50 @@
           "5d17c8a6500c03aaf3513b003c299b15d149ee3fa56440f014a6162f49002b07"
         ]
       }
+    },
+    {
+      "batch": 226,
+      "module": "storage_index_rebuild_consistency",
+      "tested_commit": "500ec540d5da5f0bf56505dadc0629bbfc6f9084",
+      "tested_tree": "464c4f5b62e5af01ad44ad2861224114efc87b8f",
+      "variants": {
+        "F05.01": [
+          {
+            "state": "absent"
+          },
+          {
+            "state": "built"
+          },
+          {
+            "state": "new_column_without_index"
+          },
+          {
+            "state": "both_built"
+          }
+        ],
+        "F05.02": [
+          {
+            "observation": "registry"
+          },
+          {
+            "observation": "physical_index"
+          },
+          {
+            "observation": "public_query"
+          }
+        ]
+      },
+      "limits": "Public Python SDK path; SQLite registry, schema and rows independently checked per phase. Dropped data index while params index remained, not both removed on the same fixture. No interruption, planner, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "ed1c3c88b669ef4cb151e9f779fb4678f22eb723c1350bed8dbc04d0e3a0986d",
+          "67b5086de67bfde004c97e142dfa0924f9004e616b0b5254317baf97d4c781fd"
+        ],
+        "linux": [
+          "7ec210376a9cc9ad15b51e3207bffe8176950619d08b95e3197d68fc750c97ac",
+          "0d733b670b09d22b2e9e59698b288581ca4488ad8b6f1912e8ab7803dcacd097"
+        ]
+      }
     }
   ]
 }
