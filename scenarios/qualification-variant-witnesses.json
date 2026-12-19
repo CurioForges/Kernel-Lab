@@ -6821,6 +6821,35 @@
           "61f011bd464ca5a5b4c082058e07be5e2c0917cad5aa9c845dc666baa069e5ba"
         ]
       }
+    },
+    {
+      "batch": 255,
+      "module": "object_python_replacement_identity",
+      "tested_commit": "46fce22c4fbb95b44c7e8a2ccb897a5075ef62f1",
+      "tested_tree": "592be2011ef374eda2a31b7bfa96a2d11840aaaa",
+      "variants": {
+        "G01.03": [
+          {
+            "write": "initial",
+            "content": "distinct"
+          },
+          {
+            "write": "overwrite_same_virtual_path",
+            "content": "distinct"
+          }
+        ]
+      },
+      "limits": "Public Python SDK sequential writes only. Independent C4 index and actual bytes establish a stable object ID and physical path, not a stable OS inode. No concurrency, crash, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "545b34e0417d7065feb7956096ec7f7c13d3c4671b9565de2ca44da3d6d0cedb",
+          "28630a78d2aa5637e2a625e9c4dbc460c503b0374a8e7a386e163c07b5ceaf7b"
+        ],
+        "linux": [
+          "9f00347b3eac5fd34683f8aab217d20e0ef83f8469abe7dfd454aa095d76f8ab",
+          "2391bb9c9d549d5fe22718f212122f9cc9cb79dd733a01abe598abb4e5c8fc78"
+        ]
+      }
     }
   ]
 }
