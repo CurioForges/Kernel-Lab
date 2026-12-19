@@ -10,7 +10,7 @@ from scenarios.cases.candidate_startup_rejections import has_running_pid
 
 CASE = {
     "id": "duplicate_attach_preserves_worker", "title": "A valid duplicate attach leaves the original worker active",
-    "families": ["A02", "A05"], "scope": "partial family sample", "platforms": ["linux", "windows"],
+    "families": ["A02", "A05", "J01"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "domains/python/startup_marker_probe.py",
                 "oracles/ledger.py", "scenarios/cases/delivery_policy_trajectories.py", "scenarios/common.py",
                 "scenarios/cases/candidate_startup_rejections.py"],
@@ -56,6 +56,15 @@ def run(lab):
     second = call("after_duplicate", "original")
     assert not marker.exists(), "duplicate candidate reached its entry point"
 
+    # A separate no-spec operation reads the authoritative saved launch spec,
+    # rather than inferring it from the still-running process.
+    rc, reply = lab.ctl("update", role)
+    assert rc == 0 and reply["ok"], reply
+    assert instance() != original_instance and not marker.exists()
+    [(name, reloaded_pid)] = listed()
+    assert name == role and reloaded_pid != original_pid and has_running_pid(reloaded_pid)
+    reloaded = call("after_no_spec_update", "original")
+
     rc, reply = lab.ctl("detach", role)
     assert rc == 0 and listed() == [], reply
     lab.names.remove(role)
@@ -68,8 +77,8 @@ def run(lab):
     assert json.loads(marker.read_text(encoding="utf-8"))["pid"] == reply["data"]["pid"]
     assert instance() != original_instance
     third = call("after_real_attach", "candidate")
-    assert [x["message_id"] for x in executions(lab.root)] == [first, second, third]
+    assert [x["message_id"] for x in executions(lab.root)] == [first, second, reloaded, third]
     return {"duplicate_status": "already_attached", "old_pid_unchanged": True,
             "old_instance_unchanged": True,
             "candidate_entered_on_duplicate": False, "same_candidate_registered_after_detach": True,
-            "independent_terminal_rows": 3}
+            "cached_spec_retained": True, "independent_terminal_rows": 4}
