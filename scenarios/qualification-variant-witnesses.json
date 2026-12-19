@@ -7015,6 +7015,31 @@
           "42af12e8b9d4a43b4a464a5344464ae2694b0e021165e5eed125265137d77910"
         ]
       }
+    },
+    {
+      "batch": 262,
+      "module": "registration_typed_discovery",
+      "tested_commit": "d05086e597e0f08bf92d48fb9721f76864d185a3",
+      "tested_tree": "77dffb3a2413ae4322866785486747f276c23a88",
+      "variants": {
+        "B01.02": [
+          {
+            "message_types": "multiple",
+            "handler": "separate"
+          }
+        ]
+      },
+      "limits": "Python SDK: two registered handlers in the same active domain, each with two distinct types; all four declared calls execute once and cross-target calls reject. No same-type overlap between handlers, other SDKs, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "848599f5599508241315a0217b1aad2a0e10ef33caec3a96c8921754ff89bb8d",
+          "80553f9a8cad5ef7e0b5a335ee4f2e366d2eb504f6076c6a1ba883e21dcdf3fd"
+        ],
+        "linux": [
+          "7201f833f7cc796276c26c70024647b17c96b69a58c7a0323f681998db627cc2",
+          "15cad7388ccf5ee26795c0283ee874acf57bf7cd2c1b89385f44c5837ddc863a"
+        ]
+      }
     }
   ]
 }

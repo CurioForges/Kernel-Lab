@@ -1495,3 +1495,15 @@ Test commit e78d8a06bb8306548d9500dc2d82d47f77ab55e2, tree 8e28c8c9aba7c92abd239
 | --- | --- | --- | --- | --- |
 | Windows x64 | 0760350f209b69eb1372a074a0c40624acc01d0776e1692e9fe8966944d1d6f4 | b593d6290a37f04d18c5dcd75b71de83c2144b20fc26a075643ae9a4ff851fdb | e2b4f657a8662cc570b6166373f5b44696d75b2e73c54c1f722c99d94cdd37da | 87cc5fd7863fc75d3654d529419ce3ebb533db59c0beccc414a9c9f2cb4d15a7 |
 | Debian x64 | ff66d6e190ef29423e61ca54aa89b032e9aaac46ff3c7f6ab8a1e79b56ab1c04 | 42af12e8b9d4a43b4a464a5344464ae2694b0e021165e5eed125265137d77910 | 7ee8fbff75254ed49fbb9f02088c4d65d2c8b05f8f96801b3b611401b5e924ce | a8e03acaad957e046b21ea2ab10261d83c7223ca05400b37f34c02af46ba5a40 |
+
+
+## B262: Separate handlers each register multiple message types (B01.02)
+
+**PASS on native Windows and Debian x64.** The Python SDK fixture exposes two handlers, each with a disjoint pair of message types. The four valid calls each execute once through the declared handler; swapping target/type across the two handlers gives an explicit contract rejection without any handler execution. Prior single-handler and mixed cases remain controls. An independent verifier matched 11 raw CLI receipts against the SQLite audit and eight actual handler entries and checked the live full catalog, eight source digests, and both frozen artifacts per host. This does not cover overlapping declared types or other SDKs.
+
+Test commit d05086e597e0f08bf92d48fb9721f76864d185a3, tree 77dffb3a2413ae4322866785486747f276c23a88.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | client.jsonl SHA-256 | entered.jsonl SHA-256 |
+| --- | --- | --- | --- | --- |
+| Windows x64 | 848599f5599508241315a0217b1aad2a0e10ef33caec3a96c8921754ff89bb8d | 80553f9a8cad5ef7e0b5a335ee4f2e366d2eb504f6076c6a1ba883e21dcdf3fd | c517f20668456952ce6b517fa4fb7b901a12cff1979e2f030c8a38de945963fb | ee245a4d2e92dcccf55e448773ff0b962caa3bfcbbc7dd2e19d899635b744dd9 |
+| Debian x64 | 7201f833f7cc796276c26c70024647b17c96b69a58c7a0323f681998db627cc2 | 15cad7388ccf5ee26795c0283ee874acf57bf7cd2c1b89385f44c5837ddc863a | 875175f26591ffef1392508cc5e8c525f4d836e43f464467b87adf648dc3753b | b8a926c75fdd18e641d4ad5607c59932ab18a19d111833b76e1b1a78fc8d0181 |
