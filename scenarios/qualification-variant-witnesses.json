@@ -6273,6 +6273,43 @@
           "448e15a8a979a4927b2d73ca823dbb84360fb05c8e48b0295fb4ab75208595ea"
         ]
       }
+    },
+    {
+      "batch": 236,
+      "module": "rolling_generation_contracts",
+      "tested_commit": "59e5ae8354f9a361de5d2dab732a3c0f7a4dd27f",
+      "tested_tree": "80292379e87c2b6afd3e497c126b2e6e9becfc59",
+      "variants": {
+        "J03.01": [
+          {
+            "ready": "held",
+            "traffic": "repeated_calls"
+          },
+          {
+            "ready": "then_released",
+            "traffic": "repeated_calls"
+          }
+        ],
+        "J03.02": [
+          {
+            "candidate": "registered_not_ready"
+          },
+          {
+            "candidate": "ready_control"
+          }
+        ]
+      },
+      "limits": "One successful Python SDK rolling update, discovery scoped to worker.work. Registration occurs before on_start in the frozen SDK. No failed candidate, other SDK or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "7fa75a95a3bf34bdd66f60987e8e521d0b54a8753990e827f9a48a5bd2a6ca1d",
+          "b1c7c958080390f7988199cef01905c3b0c1d8e1a52638191b68991217101c4e"
+        ],
+        "linux": [
+          "c5fb5186140f716fbb4b67d4c2d69d3076436630f7370072517d292a31a38d9f",
+          "eaa4057ca4914e5bda42095a21a1b808af12f254f0e8c52aabfb062702756dd1"
+        ]
+      }
     }
   ]
 }
