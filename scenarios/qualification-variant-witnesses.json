@@ -7258,6 +7258,65 @@
           "7acf5d2de67f9ad1e933edb8872c63c1510b5b378d1f9ab072e898fafbc9e0f8"
         ]
       }
+    },
+    {
+      "batch": 268,
+      "module": "registration_reject_atomic",
+      "tested_commit": "fb2867c772eb30673715ad3b05eac764b427eddd",
+      "tested_tree": "475ba09d2155ff515a5fcd85ef262adc6d1e52f0",
+      "variants": {
+        "B02.01": [
+          {
+            "invalid": "duplicate_handler",
+            "mix": "one_invalid_plus_valid"
+          },
+          {
+            "invalid": "duplicate_type",
+            "mix": "one_invalid_plus_valid"
+          },
+          {
+            "invalid": "purpose_empty",
+            "mix": "one_invalid_plus_valid"
+          },
+          {
+            "invalid": "version_wrong",
+            "mix": "one_invalid_plus_valid"
+          },
+          {
+            "invalid": "schema_absent",
+            "mix": "one_invalid_plus_valid"
+          },
+          {
+            "invalid": "example_absent",
+            "mix": "one_invalid_plus_valid"
+          },
+          {
+            "invalid": "example_invalid",
+            "mix": "one_invalid_plus_valid"
+          }
+        ],
+        "B02.02": [
+          {
+            "invalid_position": "last",
+            "view": "before"
+          },
+          {
+            "invalid_position": "last",
+            "view": "after"
+          }
+        ]
+      },
+      "limits": "Seven ordinary public Python SDK registration failures with one valid entry followed by one invalid entry. Normal initial registration was the valid-only control. Listing and call verify no partial new route; the old route remains callable. No invalid-first or invalid-middle, actual attempted replacement of an old route, other SDK, or family acceptance.",
+      "runs": {
+        "windows": [
+          "3cfd396efdc2305fd2810b942510ca07ee93a69bfe2315811f05c54d037cb06e",
+          "31887a4c5788aba16feb56f41684eb58044265c3b8f822df42dbdf6810392017"
+        ],
+        "linux": [
+          "9ac53704e8ec4a3b0e978d7e4dedb573463350caaddbebd0c69ce07af6ef3beb",
+          "ec7b794637a87733f646f488419dfcc336a527839c1fc385e43fe9253690443b"
+        ]
+      }
     }
   ]
 }
