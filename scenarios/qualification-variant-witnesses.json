@@ -6068,6 +6068,37 @@
           "de9d266ea382eeb0477a11aa7f1ce1ab1e84676e6e546118249111451f4ca511"
         ]
       }
+    },
+    {
+      "batch": 230,
+      "module": "dynamic_update_spec_sources",
+      "tested_commit": "17037f2d2f550aadbcbbb0f60d286a05ec53a842",
+      "tested_tree": "c80d4cd85f2914fc383dfa1861fab8244c23f29f",
+      "variants": {
+        "J06.01": [
+          {
+            "source": "dynamic_attach_spec",
+            "operation": "update_no_spec"
+          }
+        ],
+        "J06.03": [
+          {
+            "explicit": "valid",
+            "default": "conflicting_control"
+          }
+        ]
+      },
+      "limits": "One control-pipe dynamic domain, changed original attach file, valid explicit override and reuse of the last successful spec. Missing explicit file was a local CLI rejection, not malformed spec admission by Supervisor; no J06.02, concurrency, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "d16a1fae1e4bdbe600780d67e8d1bd4e7dc6cc6e2c7aa57dcbd0c6aeaf33617f",
+          "db4efb3b20fcac39f298c77c398a720fafc26118e308f29caa491c0d150f39c9"
+        ],
+        "linux": [
+          "d137682f4f1abde99528d6b29e9e4f377f69987da812440c540ed08635b199d5",
+          "9351bfbaff608968bbe85b16cce8bc38b6ed4a009a3d250c047c699ef80fce80"
+        ]
+      }
     }
   ]
 }
