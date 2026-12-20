@@ -1,4 +1,4 @@
-"""Ordinary SDK fixture with one bounded-lived child for native reaping tests."""
+"""Ordinary SDK fixture with bounded-lived children for native reaping tests."""
 import asyncio
 import ctypes
 import json
@@ -10,7 +10,8 @@ from ctypes import wintypes
 
 from atelier_sdk import AtelierDomain
 
-role, root_arg, owner = sys.argv[1:]
+role, root_arg, owner, *extra = sys.argv[1:]
+child_count = int(extra[0]) if extra else 1
 root = Path(root_arg)
 domain = AtelierDomain(role)
 contract = {"purpose": "Describe the owned lab process tree", "version": 1, "messages": [
@@ -37,8 +38,11 @@ def immediate_job_contains_owner():
     if not 0 < members.count <= len(members.ids) or members.assigned != members.count:
         return {"query_error": "incomplete membership snapshot"}
     ids = set(members.ids[:members.count])
-    return {"owns_self": os.getpid() in ids, "owns_child": tree["child"] in ids,
-            "contains_kernel": int(owner) in ids}
+    ownership = {"owns_self": os.getpid() in ids, "owns_child": tree["child"] in ids,
+                 "contains_kernel": int(owner) in ids}
+    if child_count > 1:
+        ownership["owns_siblings"] = [pid in ids for pid in tree["siblings"]]
+    return ownership
 
 
 @domain.handler("probe", contract)
@@ -48,8 +52,11 @@ async def probe(msg):
 
 async def start():
     flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
-    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(45)"], **flags)
-    tree.update(parent=os.getpid(), child=child.pid)
+    children = [subprocess.Popen([sys.executable, "-c", "import time; time.sleep(45)"], **flags)
+                for _ in range(child_count)]
+    tree.update(parent=os.getpid(), child=children[0].pid)
+    if child_count > 1:
+        tree["siblings"] = [child.pid for child in children[1:]]
     tmp = root / (role + ".tmp")
     tmp.write_text(json.dumps(tree), encoding="utf-8")
     tmp.replace(root / (role + "-tree.json"))
