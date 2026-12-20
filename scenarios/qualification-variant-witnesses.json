@@ -8287,6 +8287,30 @@
           "6eaac3ae8fd197a5d1f662884381aa3a6ffae7df34a334606966808bafca3244"
         ]
       }
+    },
+    {
+      "batch": 302,
+      "module": "observer_initial_existing_set",
+      "tested_commit": "b76f1828547d09bc3af0910b819a3d943973e35a",
+      "tested_tree": "2d2c3774fbe68557cd316cfc5ca1ad330e9d238b",
+      "variants": {
+        "H10.01": [
+          {
+            "subscription": "after_existing_domains"
+          }
+        ]
+      },
+      "limits": "First real public Python SDK subscription after two existing workers and the subscriber were active. All four visible entries including the invocation service agreed with the independent pre-subscription QueryRuntime; control directory and both business terminal audits agreed for managed domains. No initial-empty or concurrent transition claim.",
+      "runs": {
+        "windows": [
+          "205b45ca1f8739b23ba7b984b4ffa0e076267930c740d54b6a55c2c8770b5d12",
+          "ef0ba7a836443a8e769bf23a60b473827c4d09e66b73245f0f96b7ca85bc981f"
+        ],
+        "linux": [
+          "8bc4dd832f007f42d860e6945a16759fa08796596239c7520e2e9aaa70022832",
+          "2e6e26075aa35d8d62326c27d6cd9540bdce9d0e59cbaeab00294a5544e0069d"
+        ]
+      }
     }
   ]
 }
