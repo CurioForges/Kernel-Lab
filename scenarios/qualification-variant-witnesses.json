@@ -7891,6 +7891,28 @@
           "b46ac57a6c9cba818b02366e2a178e798744b1e17036d3cc71b6bb8bf97037a3"
         ]
       }
+    },
+    {
+      "batch": 288,
+      "module": "windows_job_owner_exit_multiple",
+      "tested_commit": "06d2f480073946e92cf22263b76dd5cc1be6b238",
+      "tested_tree": "a0bef336d21df053f85e35db8ba50b1c960a3018",
+      "variants": {
+        "J12.03": [
+          {
+            "windows_job": "enabled",
+            "supervised_descendants": "multiple",
+            "platform": "windows_x64"
+          }
+        ]
+      },
+      "limits": "Native Windows x64 only; a registered domain and three direct children each belonged to the immediate Job; four original handles signaled after abruptly ending the isolated kernel. Does not cover deeper trees, Windows Job opt-out, Linux, or the whole family.",
+      "runs": {
+        "windows": [
+          "9c508bdcc59f31cd61ac18cd52a067602bf52a7ebebcc2abc5968dae487d1f56",
+          "9a84a5d5a2e08d1b5cd04f2f3e045009a1c83558dcbdec64628ffee29f6345f7"
+        ]
+      }
     }
   ]
 }

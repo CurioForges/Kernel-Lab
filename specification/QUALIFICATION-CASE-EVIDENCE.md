@@ -1720,3 +1720,11 @@ On each native host, one public Durable SDK send to three registered receivers p
 |---|---|---|---|
 | Windows x64 | `1a7e93ce5287b81d6ef76429afd866da5a4895f8ea4eec5d8aa5b46dea0c8449` | `cf64f3bfcc5dbd9e9477cf932f5ebbbb2a3eec3d773a0e832b974a094eb1fb76` | `17a807fe3119c3544ee2425d6589220668fb4f0821684002e407cc45a5c7e419` |
 | Debian x64 | `b986218047d7d47ef3871a83561efa6d0cad6f70e8f685f663cc15322d23bcb7` | `cb15ab2e370df4ff74cf83baf4ba1a7b2ddea9b884d5371e41e509588b7d6b8b` | `dea3b05ed5b268f3269e906fb5767460b9519dbd1d2bb50e103520b32f91e269` |
+
+## B288: Three supervised children outlive neither the Windows Job nor its owner (J12.03)
+
+On native Windows x64, a public probe confirmed the domain and three direct children belonged to the immediate Job, with the isolated kernel not in that Job. Four separate process handles verified they were alive before the owned kernel was terminated and all signaled 12 ms after termination began. No domain detach or direct termination of any descendant. The same isolated ledger restarted with zero domains; a newly attached bystander handled the recovery call. Independent checking matched both CLI receipts to read-only SQLite, the bystander execution to its ID, ten source digests and the frozen binary/wheel. No deeper-tree, Job opt-out, Linux or whole-family claim.
+
+- Process evidence SHA-256: `512653b6c8591147866c42dd2ae990b2ae54ed85cac917c941756d4917b47801`
+- Restart evidence SHA-256: `a59e8ed5827807534db28976b13ab3893a266dee46e931c6a4b8e0018522956b`
+- CLI trace SHA-256: `72af03581c35ea4029da7d0ecf376f66bf0ab842890ae39dd17366ea42cfeaea`
