@@ -7705,6 +7705,35 @@
           "45a03bb25b7a1dfae9835e7e43a229036bcf9763111520c6e189a661d5bdcbea"
         ]
       }
+    },
+    {
+      "batch": 280,
+      "module": "domain_env_invalid_pair",
+      "tested_commit": "731ca44bbbc5fcfc8aa10591faf7660b50c307b4",
+      "tested_tree": "9954e7085e67a80b2487ec710bf1eabfdc56b3f1",
+      "variants": {
+        "A03.02": [
+          {
+            "class": "invalid_key",
+            "control": "synthetic_valid_pair"
+          },
+          {
+            "class": "invalid_value",
+            "control": "synthetic_valid_pair"
+          }
+        ]
+      },
+      "limits": "Public dynamic attach only: one invalid ordinary environment name and one invalid value, prelaunch invalid_spec and no process marker or route; same fixture starts with a legal pair, PID and received value verified. No static boot, other environment classes or family acceptance.",
+      "runs": {
+        "windows": [
+          "cadb25c35bbd81f127d98ce9c49d4862c326b31b9357a265f4f6191243464933",
+          "8d5d88b56c1511641a3762f46a2045046b1db2d7a471ec030574f7e8197ff38b"
+        ],
+        "linux": [
+          "12932de99b805a095d08f65e5701f61867334d20ec34799c390dce86dbb9c447",
+          "96a295a50b1d10821e84bf65dbc8e590b6411bac80a8656f078d9d6274fc7136"
+        ]
+      }
     }
   ]
 }

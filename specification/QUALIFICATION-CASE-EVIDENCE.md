@@ -1653,3 +1653,12 @@ Native Windows x64 and Debian x64 passed test revision `05c11b5c9a954a3063849371
 |---|---|---|---|
 | Windows | `a9b4b25633e4bdae5d2bdcc9fcdab447d5dd4b77b0cc5b42c1fbdca4ed50b7ef` | `dc5fb0c78228f39d9b8902b0aa3192901f506436ba6b2ce42e774c0994a55d54` | `0b3d91aaa2bc0a43eac2b3ea27b02f7e57cd624b62c1b420d5028d8840c2039e` |
 | Debian | `077d8af19db4b523405339b8e0266c922307ddc3b8788ccebab9ff5226ca2f39` | `a10919c2262f675e5615d9aa972d5778eba2624809afc70bdb363722f3870595` | `e901ee98f20a2ce57e322e729b7d33d7fc5f7382b2d7690b0f6aec81c22ee949` |
+
+## B280: Invalid environment pair rejected before child startup (A03.02 partial)
+
+Windows x64 and native Debian x64 passed `731ca44bbbc5fcfc8aa10591faf7660b50c307b4`, tree `9954e7085e67a80b2487ec710bf1eabfdc56b3f1`, using frozen `ab9780cb`. Two ordinary invalid configurations returned prelaunch `invalid_spec`; there was no child startup marker or active route and the existing worker kept responding. The same fixture with a valid synthetic pair registered and reported the exact value and PID. The independent pass compares launch/status records, PID marker, SDK result, and three public CLI calls against read-only SQLite; nine source hashes and both frozen artifacts were checked on each host. The first run hit an unsupported wait-helper keyword in the fixture; only the corrected same-source runs count. No static boot or whole-family claim.
+
+| Host | Raw CLI SHA-256 | Rejection and control checkpoint SHA-256 |
+|---|---|---|
+| Windows | `679626a34bf9e26fe0057ff382261c0353bd1705c4fb584c419787788ce7fafe` | `5f9c6d9851d2196bc38a6c6a3174352f8e34ed9a0b5823a7c26cf6b6c51e3d4a` |
+| Debian | `a4747d7b108fe72cb2662ca602b14613f8a6d73afe17e3dd29651e09d59a84d8` | `1d983e7d93aa2664844d24b6a2b193edcc67f15aea3d89a9dd7f49bb16a95730` |
