@@ -2729,9 +2729,15 @@
             "shutdown": "normal",
             "platform": "windows_x64"
           }
+        ],
+        "J11.04": [
+          {
+            "platform": "windows_x64",
+            "resource": "pid"
+          }
         ]
       },
-      "limits": "Windows documented headless host event only. Original worker handle was signaled at observed host exit with a durable handler interrupted. Linux CLI graceful shutdown and admission during drain were not tested.",
+      "limits": "Windows documented headless host event only. Original worker handle was signaled at observed host exit with a durable handler interrupted. Linux CLI graceful shutdown and admission during drain were not tested. B311 read-only recheck: attach PID, pre-shutdown route, the original worker process handle's not-signaled/signaled assertions, matching child_exit_after_cleanup event, and the interrupted call's ID and non-success terminal in the original SQLite ledger all corroborate Windows PID reclamation. It does not show port reuse, generic handle reclamation, or a Linux result.",
       "runs": {
         "windows": [
           "8ba1ba1a55f680d1b24540e5393a82f2e3fae0a1cbdb55c8bf12419fb3b3570f",
