@@ -8311,6 +8311,37 @@
           "2e6e26075aa35d8d62326c27d6cd9540bdce9d0e59cbaeab00294a5544e0069d"
         ]
       }
+    },
+    {
+      "batch": 303,
+      "module": "subprocess_json_diagnostics",
+      "tested_commit": "97744ffed785336b82ead8a75796be9cc212d879",
+      "tested_tree": "fd946ef5ec9ac0c249baa4f762ce99aafb2d8e53",
+      "variants": {
+        "A06.01": [
+          {
+            "stream": "stdout",
+            "content": "json",
+            "load": "declared_lines"
+          },
+          {
+            "stream": "stderr",
+            "content": "json",
+            "load": "declared_lines"
+          }
+        ]
+      },
+      "limits": "Twelve ordinary JSON diagnostics per process stream, exact persisted markers and attribution. Two deliberate worker invocations and the emitter invocation have exactly matching terminal audit rows. No protocol-shaped input, malformed encoding or family-wide claim.",
+      "runs": {
+        "windows": [
+          "8b2775f110294e09227a8885771c6e1e47d7e6f549431336879ac4da9b962e8c",
+          "eeb9bad04fd44483f248a27188191ad87c92776632f29d5c7cb89dcf0b95ac01"
+        ],
+        "linux": [
+          "acf836a0c91c664b6b0f4724ae19b1610bafd808e0fbefb191123b10a35d0e9a",
+          "8cca5d2789a4479e3ec20d5e5290e08ceb863b40977e196e84cd8cef60cd1c7e"
+        ]
+      }
     }
   ]
 }
