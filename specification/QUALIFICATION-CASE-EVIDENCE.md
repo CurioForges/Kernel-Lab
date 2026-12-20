@@ -1753,3 +1753,9 @@ Native Windows x64 and Debian x64 accepted six separate legal source files: publ
 |---|---|---|
 | Windows x64 | `25605e1cd8b74dca16c74811f7561fe6295bb4d71fd0c9618d4e0e69ff0464d6` | `c4acdf937f498b5c6cdda28124e626a37f66c33e3fc5401bcfbfe096d43f5b1d` |
 | Debian x64 | `dda6c206b4c37078eb81fcf6a247078bc8e0d8f377dd0996e368632c9d905899` | `7ae2c00b9a360ebff722fbb0e5a9a683f5e3c846b08d27f6e0603c4795d89fbb` |
+
+## B292: Calls before and after explicit route changes
+
+- `registration_call_boundaries`: native Windows x64 and Debian x64 on frozen candidate `ab9780cb`; test commit `4d1937a`. Adds the four sequential `B08.01` before/after combinations for registration and unregistration.
+- In each run, the target was absent before attach and after detach (full route/contract view empty; explicit call returned `target_invalid`, no handler entry). After attach and before detach, both calls completed against the same registered generation and its public Echo contract. The similarly named peer handler completed at all four checkpoints; there was no accidental peer execution for the absent target.
+- Independent readback checked eight CLI receipts and catalog snapshots, six execution records, all eight corresponding SQLite terminal rows, the two frozen artifacts and six test-source hashes per host. This does not cover a call concurrent with attach/detach, a live observer stream, or the full family.

@@ -8003,6 +8003,43 @@
           "f3ffe7b9c561d43ac7b88a682bef3a397a0a0cb2ca5e78f3afa4cbcbb9f92df6"
         ]
       }
+    },
+    {
+      "batch": 292,
+      "module": "registration_call_boundaries",
+      "tested_commit": "4d1937adbc0fd15e9de5ca5db0b968b0e040aa85",
+      "tested_tree": "6cb0c4d0f1aef3752cb0eae9cf08bd452b4d8d27",
+      "variants": {
+        "B08.01": [
+          {
+            "operation": "register",
+            "race": "call_before"
+          },
+          {
+            "operation": "register",
+            "race": "call_after"
+          },
+          {
+            "operation": "unregister",
+            "race": "call_before"
+          },
+          {
+            "operation": "unregister",
+            "race": "call_after"
+          }
+        ]
+      },
+      "limits": "Sequential checkpoints before and after completed operations on the public control surface. Full contract views, ordinary durable Echo receipts, execution logs and an independent SQLite readback. No call_during races, observer stream or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "3f27f73d864ed10ad826dcfbe44036798030cac06a9a3bcd8bbd6cd41490a592",
+          "03335396f14592d63eb1dfa3d126a4615874795cd43233b7b45adedba9ea39f8"
+        ],
+        "linux": [
+          "93ca16c6b1bb83b5814ce51731f250eab3b06105e17b964e1c468142c68ecda6",
+          "cc5790eee320928491673892e6bc5df25ad5d638ba854ab7aee476b73db0f293"
+        ]
+      }
     }
   ]
 }
