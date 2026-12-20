@@ -8419,6 +8419,35 @@
           "14e69002761636e5c0100b4356e156d03e33adc26c23558328b6cf08131b2129"
         ]
       }
+    },
+    {
+      "batch": 307,
+      "module": "supervisor_idle_route_pid_baseline",
+      "tested_commit": "b0d014239ee32fe2e90bf7435c4fd5353a620330",
+      "tested_tree": "f1af97600fe2b39df5ce3efba52e20489070e6a6",
+      "variants": {
+        "J14.02": [
+          {
+            "observation": "idle_after_rounds",
+            "resource": "routes"
+          },
+          {
+            "observation": "idle_after_rounds",
+            "resource": "pids"
+          }
+        ]
+      },
+      "limits": "Each native host completed 20 rounds (10 successful and 10 rejected updates), compared 20 idle domain/route projections to one pre-cycle baseline, and confirmed exit of 30 distinct tracked worker PIDs via native observation and independent process diagnostics. The sentinel domain stayed up and all 42 calls reconcile with real executions and SQLite. Windows combined console stream interleaved 10 diagnostic lines; the exit events used as corroboration were intact. No observations of rejected pre-Ready process identity, listener/observer residue, resource trends, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "f38542e444dae6e852a047dcffc3f87d39d98430879ca1a6fd1da6ed5d1cf24f",
+          "281319de6a8001734256d177a310444e7e3bfa7970a94f4f02fbcaaf9f3568d8"
+        ],
+        "linux": [
+          "658d3d089fef253f8ac1ff153ae2b70da2f1449432f6d872b928aa4ed730b9ec",
+          "a94b3259e0edbc70cf62291c7ee91379341750ef92f57f71fe7b53a11633f366"
+        ]
+      }
     }
   ]
 }
