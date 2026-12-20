@@ -8153,6 +8153,35 @@
           "e131c3be99fa83177ebe836dcb5f5a1b65800cfb35ebcb853bfc7ab5c71d979d"
         ]
       }
+    },
+    {
+      "batch": 297,
+      "module": "rolling_rejected_endpoint",
+      "tested_commit": "54c658d122776c79442743ba1b93ba17cf2df8a1",
+      "tested_tree": "33c899c78f04ca8534e9df2acae8faf2b4a7f8be",
+      "variants": {
+        "J02.04": [
+          {
+            "resource": "pid",
+            "phase": "after_candidate_exit_and_drain"
+          },
+          {
+            "resource": "endpoint",
+            "phase": "after_candidate_exit_and_drain"
+          }
+        ]
+      },
+      "limits": "One gated SDK startup rejection on native Windows and Debian. The private loopback socket was occupied while candidate PID was live; exact bind/listen succeeds after rejection and PID exit. Old route and calls before/after stayed intact. Not an observer or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "7b8b9070ac877537d0a5aa3417e649eb12b91ac1d9d157a032203f0697fe8615",
+          "ef5f9796f5d1235e558690f43282fbd360ccc962e4a212a95a2da187ec7ca2be"
+        ],
+        "linux": [
+          "75dfa6403a9b04d6a2a83f3f18a2347567d380655d04f82b8a07bbe0b7dc9ff5",
+          "285ce29a04abf2844b0f4064792cad233ae3aaf899467d007db1cb2a8e0fc6a5"
+        ]
+      }
     }
   ]
 }
