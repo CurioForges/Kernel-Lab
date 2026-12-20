@@ -3,6 +3,7 @@ import asyncio
 import json
 from pathlib import Path
 import sys
+import time
 
 from atelier_sdk import AtelierDomain, DomainExecutionFailed, DomainRequestError
 
@@ -84,7 +85,13 @@ else:
                     "data": {"label": label, "accept": not fail}}
         local = []
         values = []
-        if mode == "request":
+        wait_elapsed_ns = None
+        if mode == "wait_none":
+            before = time.monotonic_ns()
+            (root / (label + "-unbounded-wait")).write_text(str(before), encoding="ascii")
+            values = [await outcome(domain.wait_result(mid, timeout=None))]
+            wait_elapsed_ns = time.monotonic_ns() - before
+        elif mode == "request":
             release.touch(exist_ok=False)
             values = [await requested]
         elif mode in {"request_timeout", "request_cancel", "manual_cancel"}:
@@ -177,7 +184,8 @@ else:
         assert gone["status"] == "unknown_message" and gone["id"] == mid
         assert domain.stats()["results"] == baseline
         return {"expected": expected, "local": local, "consumers": len(values),
-                "slots_before": baseline, "slots_after": domain.stats()["results"]}
+                "slots_before": baseline, "slots_after": domain.stats()["results"],
+                "wait_elapsed_ns": wait_elapsed_ns}
 
 
 asyncio.run(domain.run_async())

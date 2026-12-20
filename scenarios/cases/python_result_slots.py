@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 from oracles.ledger import jsonl, query
 from scenarios.common import require
@@ -16,31 +17,46 @@ CASE = {
 }
 MODES = (("request", False), ("request", True), ("manual", False), ("manual", True),
          ("parallel", False), ("in_use", False), ("timeout", False), ("forget", False),
-         ("request_timeout", False), ("request_cancel", True), ("manual_cancel", False))
+         ("request_timeout", False), ("request_cancel", True), ("manual_cancel", False), ("wait_none", False))
 LOCAL_CUTS = ("request_timeout", "request_cancel", "manual_cancel")
 
 
 def exercise(lab, mode, fail, label):
     data = {"case": label, "mode": mode, "fail": fail}
-    if mode not in LOCAL_CUTS:
+    if mode not in LOCAL_CUTS and mode != "wait_none":
         return require(lab.call("source.test", "Test", data), "completed")["data"]
-    caller = subprocess.Popen([str(lab.args.kernel), *lab.call_args("source.test", "Test", data)],
+    args = lab.call_args("source.test", "Test", data)
+    caller = subprocess.Popen([str(lab.args.kernel), *args],
                               cwd=lab.root, env=lab.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     try:
         def observe_cut():
             if caller.poll() is not None:
                 stdout, _ = caller.communicate(timeout=2)
                 raise AssertionError(f"caller exited before local stop checkpoint: {stdout}")
-            return (lab.root / (label + "-local-stop")).exists()
+            marker = "-unbounded-wait" if mode == "wait_none" else "-local-stop"
+            return (lab.root / (label + marker)).exists()
 
         wait_for(observe_cut, label + " local wait ended")
         mid = json.loads((lab.root / (label + "-entered.json")).read_text(encoding="utf8"))["id"]
+        gate_start = time.monotonic_ns()
+        if mode == "wait_none":
+            time.sleep(2.75)
+            assert caller.poll() is None, "caller exited with timeout=None before release"
+        gate_elapsed = time.monotonic_ns() - gate_start
         assert query(lab.db, "SELECT status FROM messages WHERE message_id=?", (mid,)) == [("started",)]
         assert query(lab.db, "SELECT count(*) FROM kernel_outbox WHERE delivery_id=?", (mid,)) == [(1,)]
         assert not query(lab.db, "SELECT status FROM audit WHERE message_id=?", (mid,))
         (lab.root / (label + "-release")).touch(exist_ok=False)
         stdout, _ = caller.communicate(timeout=10)
-        return require((caller.returncode, json.loads(stdout)), "completed")["data"]
+        raw = json.loads(stdout)
+        if mode == "wait_none":
+            lab.save(lab.root / "wait-none-checkpoint.json", {
+                "args": args, "returncode": caller.returncode, "reply": raw,
+                "inner_id": mid, "gate_elapsed_ns": gate_elapsed,
+                "started_and_no_terminal_before_release": True,
+            })
+            assert raw["data"]["wait_elapsed_ns"] >= 2_750_000_000
+        return require((caller.returncode, raw), "completed")["data"]
     finally:
         if caller.poll() is None:
             caller.kill()
