@@ -8234,6 +8234,32 @@
           "fb5abcfee67a80a534602cb11accf7855ca00a5fabc8f1782b4f8a093aaf5a5c"
         ]
       }
+    },
+    {
+      "batch": 300,
+      "module": "supervisor_thousand_lifecycles",
+      "tested_commit": "38452ded9edfaf32a39dc0a140dce859fed1e7a2",
+      "tested_tree": "56577a3d1c09203e53b91530a3bfe5dc8c5d7c89",
+      "variants": {
+        "J14.01": [
+          {
+            "iterations": "1000",
+            "outcome": "normal_and_injected_failures",
+            "sequence": "attach_update_detach"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian, each exactly 1,000 attach/update/detach cycles alternating 500 healthy cutovers and 500 explicit SDK startup rejections. Respective expected generation, PID cleanup, post-detach directory, and 3,000 distinct calls reconciled against raw CLI, handler execution records, and audit. Does not measure J14.02 resource trends or listeners and is not a whole-family verdict.",
+      "runs": {
+        "windows": [
+          "5587a344a4e4f51a36e136bed1c8d580775f6ed50d3fb27cad3c89c9dcc2580b",
+          "ce3565f456defbccdffc300baf096ec8416479b2bea6f50eb7280f960371e381"
+        ],
+        "linux": [
+          "2e05f9be86ecfb160912c399a5779d9881cd07a6be89126d56542c9122c81241",
+          "4c3505d3aaf871081972f9bb3d21e364c44d3244a9313e4ed95171e656fa09c8"
+        ]
+      }
     }
   ]
 }
