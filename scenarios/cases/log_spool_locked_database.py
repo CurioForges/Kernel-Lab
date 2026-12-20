@@ -79,9 +79,14 @@ def run(lab):
             end_seq = rows[-1][0]
             assert query(spool, "PRAGMA journal_mode") == [("wal",)]
             locked_seconds = time.monotonic() - before
+            # Retain the independent SQLite reader's exact committed rows for
+            # comparison with the final history and SDK readback, not just a count.
+            lab.save(lab.root / "locked-journal-rows.json", rows)
             lab.save(lab.root / "locked-journal-checkpoint.json",
                      {"verified_commit_count": len(actual), "before_unlock_history_count": 0,
-                      "first_seq": rows[0][0], "last_seq": end_seq, "elapsed_seconds": locked_seconds})
+                      "first_seq": rows[0][0], "last_seq": end_seq, "elapsed_seconds": locked_seconds,
+                      "source_id": source_id, "other_writer_error": sqlite3.SQLITE_BUSY,
+                      "journal_mode": "wal"})
         finally:
             lock.execute("ROLLBACK")
 
