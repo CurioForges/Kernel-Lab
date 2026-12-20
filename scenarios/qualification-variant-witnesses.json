@@ -7519,6 +7519,70 @@
           "9fdf15593c7601410533d4cdd858b9cf9e3ab74aee3475da883fe56260310e79"
         ]
       }
+    },
+    {
+      "batch": 275,
+      "module": "supervisor_public_lifecycle",
+      "tested_commit": "f0d7fda63498342df917658a153d6993a220262a",
+      "tested_tree": "1d55d1762b8ff64db1623010455b2f81c47c8615",
+      "variants": {
+        "J01.01": [
+          {
+            "operation": "attach",
+            "initial": "applicable_registered_state"
+          },
+          {
+            "operation": "stop",
+            "initial": "applicable_registered_state"
+          },
+          {
+            "operation": "start",
+            "initial": "applicable_registered_state"
+          },
+          {
+            "operation": "restart",
+            "initial": "applicable_registered_state"
+          },
+          {
+            "operation": "update",
+            "initial": "applicable_registered_state"
+          }
+        ],
+        "J01.02": [
+          {
+            "operation": "start",
+            "target": "unknown"
+          },
+          {
+            "operation": "stop",
+            "target": "unknown"
+          },
+          {
+            "operation": "restart",
+            "target": "unknown"
+          },
+          {
+            "operation": "update",
+            "target": "unknown"
+          }
+        ],
+        "J01.03": [
+          {
+            "operation": "repeat_stop"
+          }
+        ]
+      },
+      "limits": "Sequential SDK supervisor actions and real control queries; OS liveness, monotonic route generations, four actual worker entries, sixteen CLI/audit results per host. Repeated stop is the only new repeat witness; no concurrent actions or full-family conclusion.",
+      "runs": {
+        "windows": [
+          "b9bb7127a63cdf454823c678b1bdfc090657fe74c909cae12b3c10c746f7773e",
+          "fad9fcc3f2bd43c848ce91517e7486e4e12e63409e15d3e47abbd135f243e0de"
+        ],
+        "linux": [
+          "57e6d17db3f0b521517aeb970f1be0df118e7eb4f8ca1aab49582c777705229e",
+          "75886f5898ff0bed413f554121d2d732ff0c60d97ebfc16d4812cbfbcc5075cb"
+        ]
+      }
     }
   ]
 }

@@ -1608,3 +1608,12 @@ Native Windows x64 and native Debian x64 passed the same test at `e8ba79c5618410
 |---|---|---|
 | Windows | `5d293593ac4b216514bc4167134ca7096742a9313e939d2f1b45b5e4164e81ea` | `b2e0720bc16638ee636bb75108b5c88cfef392bc62882d3d0db463f4c2530210` |
 | Debian | `7d58dd168185f7ed985b394758e84e8fa1eb46aad0c17e2e8e5741591c6b2390` | `ab8815ec859543dd515b07eb597c3fcc79d30ea5e6fa01b2117166856dae3917` |
+
+## B275: Public supervisor transitions (J01 partial)
+
+The Windows x64 and native Debian x64 runs passed `f0d7fda63498342df917658a153d6993a220262a`, tree `1d55d1762b8ff64db1623010455b2f81c47c8615`, under frozen `ab9780cb`. An ordinary Python SDK manager stopped a registered fixture, then started, restarted and updated it; attach supplied the initial active fixture. The OS reported retired PIDs no longer running, and each subsequent active generation had a distinct PID and incremented route instance. Repeat stop reported `was_running=false` with no route recreation. For the unregistered name, stop was a no-op; start, restart and update reported the applicable unknown-spec failure and did not add a domain or route. The original detach evidence is not counted again. Ten control list snapshots, four actual entries and sixteen outer CLI/SQLite audit results per host were independently reconciled. Eight source hashes and native artifact digests matched. This is sequential, not a concurrent or whole-family verdict.
+
+| Host | Raw CLI SHA-256 | Lifecycle checkpoints SHA-256 |
+|---|---|---|
+| Windows | `315f9c702ee4bc0e81f1b8c29f1f2e10267543282424225a80edb7919be96ab1` | `cd6d7425a42fd892b6d9110ba7af7e9181f743423461f0000568a7ecc2f6f37d` |
+| Debian | `425567ff77d8c76f05f3ed6178728de81a69a59c87f8c6181353f055bf68f442` | `ae19756e849f7155be1c16c540a522928e35577443afe10ce825caf20dc79de7` |
