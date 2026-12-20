@@ -7616,6 +7616,38 @@
           "e853f58303b90f538aeb4b09d3c2906318af560947358c494d87b12a761f7779"
         ]
       }
+    },
+    {
+      "batch": 277,
+      "module": "log_spool_locked_database",
+      "tested_commit": "32d9e0280b633150c4ca276b7bb35568fbe86b2f",
+      "tested_tree": "65b729caacfe2f907364c2e6ca910630fccf4e0d",
+      "variants": {
+        "H02.01": [
+          {
+            "main_db": "write_locked",
+            "events_min": "12500",
+            "buffer": "separate_wal"
+          }
+        ],
+        "H02.03": [
+          {
+            "expected": "all_independently_confirmed_ids",
+            "actual": "after_drain"
+          }
+        ]
+      },
+      "limits": "Exact held-lock, WAL-accepted sequence rows independently reconciled to final SQLite and all seven public SDK history pages on each host. Reads occur after observed import; not a read-triggered drain, flush, crash, or whole-family pass.",
+      "runs": {
+        "windows": [
+          "9717e62e08a816ef356f51aaf6afac8f6869ac62c3e37b3b5a4366554696448f",
+          "1221467040b732f5522c75e51d35049690a0b91f33776218d8758080545e14ff"
+        ],
+        "linux": [
+          "d0a43aa41f48c04dba55186729d74af3fa64bda52035c22c54ef562b1c6e2f70",
+          "28d46d870779c263f105445014a1bf5c6f1377a8ff4ba4452741a62754c86570"
+        ]
+      }
     }
   ]
 }

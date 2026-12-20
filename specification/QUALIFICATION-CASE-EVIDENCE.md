@@ -1626,3 +1626,12 @@ Windows x64 and native Debian x64 first runs passed `8d040aaa8a0b3afe9d67d8df85a
 |---|---|---|
 | Windows | `15609912b3cb45f3437d77f03021f8a22b6ae59ac0cb55af45878fd0845b9fc2` | `65e8fb7b3efb1e33a6d5a0d0b56627f9b89f7a54dd386693f4c7b8ee10ddf2e8` |
 | Debian | `2b649b79cf24fd260fa968d0400b803be01318741e8bcfb59f7d5ed409aac644` | `8b8e0c96b0fa1570372e239cf4240a918e3b17b9c0594a9ddf9ffec7566c675b` |
+
+## B277: Accepted log identities under a held main database lock (H02.01, H02.03 partial)
+
+Windows x64 and native Debian x64 passed `32d9e0280b633150c4ca276b7bb35568fbe86b2f`, tree `65b729caacfe2f907364c2e6ca910630fccf4e0d`, under frozen `ab9780cb`. A competing writer saw SQLite BUSY; the independent WAL reader recorded all 12,500 accepted sequence rows while the main history had none. After unlocking, a separate verifier reconciled every accepted identity and multiplicity with seven real SDK history pages and the ordered, read-only SQLite history, and checked the import watermark and empty fixture range in the spool. Reads occurred after observed drain; neither a read-triggered drain nor an official flush is claimed. No crash, latency bound or whole-family acceptance.
+
+| Host | Raw CLI SHA-256 | Locked WAL rows SHA-256 |
+|---|---|---|
+| Windows | `7b672fb52e9389d9b705dc9e355a38d265c7636083007a2cd3ab280fbae5cf76` | `dc60f68ed3c60f01cde37afa469e3684ed09d49dd1f23cbc8f85d3b352cd5fde` |
+| Debian | `23b55f6028d3099e2a539b110bc9c00c6f06408f6f4f4c99c9406ae4277a4f80` | `3785a379c29979e9b8c377bca3c0e8bd9bcdaf87ede9875b531e74bee985a301` |
