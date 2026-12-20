@@ -1681,3 +1681,12 @@ Windows x64 and native Debian x64 passed `e4d70ca0816070ed0246ee86a4aa7f833c58ef
 |---|---:|---|---|
 | Windows | 2.794 | `1f02e551ea8b8763952687e5abb7e1b20860114cd9556485fd340c59abbe6c48` | `ac9c484baceee606e35357a2ed6c22068d8db877984ae01295e21b85d3f1dd64` |
 | Debian | 2.784 | `bca81db7e1bbba714e6582143cba02889b671484457ddd81336cfb93f6173d67` | `fa6d034cc6365a31c1cebd53a0d67957f765501300b4c036bd08e3f410e9e76d` |
+
+## B283: Concurrent C4 root isolation (A10.01 partial)
+
+Windows x64 and native Debian x64 passed `59ac161e8c243d9a0c7ab347f258b38bad7b43a7`, tree `b874c3f7ede18aa1ac43bafb02ecda58872e65a4`, on frozen `ab9780cb`. Two kernels used the same domain and virtual pathname in separate C4 roots. The second kernel did not find the first kernel's committed file before creating its own; the first retained its original bytes after that independent write. Overwriting the first left the second index and bytes unchanged. Independent verification matched nine public CLI receipts to their read-only SQLite audit and confirmed both physical paths, exact bytes, distinct endpoints, seven source digests and the two frozen artifacts per host. Both initial runs stopped on a test-side tuple unpacking error; the corrected fixture passed. No claim about TCP ports, shared root configurations, or whole-family qualification.
+
+| Host | First CLI SHA-256 | Second CLI SHA-256 | Checkpoint SHA-256 |
+|---|---|---|---|
+| Windows | `709f0db99620a9593be9cd70429a7d660b43cc2334d54e32fa963f1a735b0906` | `48e436cb108dc7108c4e90c5c135e23b2839214e4e41e10b0944b7ad078d00a2` | `b30d7b1191ac1dfb97d810c60e6c7cd6ef2dc6088b6fd0127af852da63cbad41` |
+| Debian | `75b553a40dc4fdc3e81d2c40bb9f73b93799f1b6bafa2f491afa0b39450033c5` | `8c1d7374becceb7461846c6976063b933a3f6a4678c31166f638c7d5a8851f0f` | `d8cebfd2e4e321d24f4cbe35cf93d14fdae313789f539ccd7b580f5327bd8a45` |

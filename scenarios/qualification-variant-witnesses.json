@@ -7789,6 +7789,37 @@
           "b1484ef5582771880226823e0a128908d892e3357a49c628d59af323df7180e4"
         ]
       }
+    },
+    {
+      "batch": 283,
+      "module": "instance_c4_root_isolation",
+      "tested_commit": "59ac161e8c243d9a0c7ab347f258b38bad7b43a7",
+      "tested_tree": "b874c3f7ede18aa1ac43bafb02ecda58872e65a4",
+      "variants": {
+        "A10.01": [
+          {
+            "instance": "first",
+            "domain_name": "same",
+            "resources": "root"
+          },
+          {
+            "instance": "second",
+            "domain_name": "same",
+            "resources": "root"
+          }
+        ]
+      },
+      "limits": "Two concurrent independent kernels with separate C4 roots and the same owner and virtual path. First-path overwrite did not change the second path. Python SDK and physically inspected bytes. No TCP port, shared-root behavior, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "5b842e3a40437d6f958eb7483df03c23de3d3835baa35097388c384879e92c2c",
+          "968aec8d9a8fba8adb0f11bed441267184a75d0a1606c887437cf86b0a55c1d0"
+        ],
+        "linux": [
+          "17676c52ef03861c16cfbd54c891591a9fd2644a3b71a20c3af09b3ff1f8aa29",
+          "2c76962508b5416e36e8c31800f12a7e0cf90e1eb239cb32f9c6cbc0934689cd"
+        ]
+      }
     }
   ]
 }
