@@ -7734,6 +7734,36 @@
           "96a295a50b1d10821e84bf65dbc8e590b6411bac80a8656f078d9d6274fc7136"
         ]
       }
+    },
+    {
+      "batch": 281,
+      "module": "storage_index_maintenance_retry",
+      "tested_commit": "8870d526470b241c134dcc0b00763cd8a31b318b",
+      "tested_tree": "427ca1f9c387ac99d09b9641c198b914980b7b30",
+      "variants": {
+        "F05.03": [
+          {
+            "maintenance": "interrupted"
+          },
+          {
+            "maintenance": "retry"
+          },
+          {
+            "maintenance": "control"
+          }
+        ]
+      },
+      "limits": "Offline maintenance refused by independently confirmed SQLite writer lock, followed by successful retry and a clean equivalent clone. Data, field registry, index definitions and three public filters per clone independently checked. Not process kill, interruption after index writes, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "2ddcc4ee7427832ce80bc71c11333cbaeb08639ea350f71be67e1efc8ebd3568",
+          "cbbd3d4e1f4f6b1f64562caf5174d66406fa9db1c01b5f9a810d58459bf35583"
+        ],
+        "linux": [
+          "5dbbc310593db85a95ab5398d26848a61b0e8fd6e5f762ab2f450591bbd1b370",
+          "68055d948dbb7c2178fbe57a3a2aac32264db9b8df6a7d30aa5ca115f26e7c0a"
+        ]
+      }
     }
   ]
 }

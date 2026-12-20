@@ -1662,3 +1662,12 @@ Windows x64 and native Debian x64 passed `731ca44bbbc5fcfc8aa10591faf7660b50c307
 |---|---|---|
 | Windows | `679626a34bf9e26fe0057ff382261c0353bd1705c4fb584c419787788ce7fafe` | `5f9c6d9851d2196bc38a6c6a3174352f8e34ed9a0b5823a7c26cf6b6c51e3d4a` |
 | Debian | `a4747d7b108fe72cb2662ca602b14613f8a6d73afe17e3dd29651e09d59a84d8` | `1d983e7d93aa2664844d24b6a2b193edcc67f15aea3d89a9dd7f49bb16a95730` |
+
+## B281: Offline storage-index maintenance after a writer lock (F05.03 partial)
+
+Windows x64 and native Debian x64 passed `8870d526470b241c134dcc0b00763cd8a31b318b`, tree `427ca1f9c387ac99d09b9641c198b914980b7b30`, on frozen `ab9780cb`. A second SQLite writer independently confirmed the isolated write lock. The documented offline rebuild was refused with DatabaseBusy and left existing rows, registry and target indexes untouched. After lock release, the retry and an unlocked clone produced the same index definitions and public filter results (match, distractor and no match). Independent verification matched three maintenance replies, six public query receipts to their respective read-only SQLite audit and exact field results, seven test-source digests and the two frozen artifacts on each host. The initial fixture assumed the global count was two; maintenance also builds other registered fields. The corrected run uses the physical indexes and compares the reported count with the clean control; no product defect inferred from that fixture error. No kill, mid-write interruption, or whole-family verdict.
+
+| Host | Raw CLI SHA-256 | Checkpoint SHA-256 |
+|---|---|---|
+| Windows | `661236abfc127d6e4189bf6140f5325e5cb84f1bec97ab644e708712822cf287` | `8ed04a374bf8bf14a5951f1652822fca56f17a8a7af901e1026f93187a545445` |
+| Debian | `7744edec2bdce6e5e087ad3d7b8655350c326c6cda56f28531fda469f5c3e693` | `3007d0aa6f0b77b1b0b02a967e27017ea69c3691f3a079026d7341b113824799` |
