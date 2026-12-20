@@ -1690,3 +1690,11 @@ Windows x64 and native Debian x64 passed `59ac161e8c243d9a0c7ab347f258b38bad7b43
 |---|---|---|---|
 | Windows | `709f0db99620a9593be9cd70429a7d660b43cc2334d54e32fa963f1a735b0906` | `48e436cb108dc7108c4e90c5c135e23b2839214e4e41e10b0944b7ad078d00a2` | `b30d7b1191ac1dfb97d810c60e6c7cd6ef2dc6088b6fd0127af852da63cbad41` |
 | Debian | `75b553a40dc4fdc3e81d2c40bb9f73b93799f1b6bafa2f491afa0b39450033c5` | `8c1d7374becceb7461846c6976063b933a3f6a4678c31166f638c7d5a8851f0f` | `d8cebfd2e4e321d24f4cbe35cf93d14fdae313789f539ccd7b580f5327bd8a45` |
+
+## B284: One Windows Job child after abrupt kernel exit (J12.03 partial)
+
+Native Windows x64 passed `d3984871617a85d18657350ff80b2187b63e7564`, tree `84a0ae27237ce1c344d3055f82229e775ff1e6dc`, on frozen `ab9780cb`. The enabled domain Job contained both the domain and its sole child, not the kernel. The fixture held the original Win32 process handles and observed both alive before the isolated owner kill and signaled afterward (11 ms from kill request through observation). No explicit detach or direct child termination occurred. The isolated kernel restarted with zero domains and completed fresh business after attaching a control domain. Independent verification checked both public CLI receipts and their read-only SQLite audit rows, one recovery execution, nine sources, and both frozen artifacts. The initial test import required a dependency absent from the runner; it was removed before the measured run. Windows-specific, no Linux substitution or claim about multiple descendants.
+
+| Raw CLI SHA-256 | Job observation SHA-256 | Restart observation SHA-256 |
+|---|---|---|
+| `b765e73d46d76d86d10f46b3e31283cc79240c44a27025a45082d0672e8430aa` | `29ad31cf23b8c7dd2a61304bed98131ae8c653f8a56a162f434601b48df04536` | `d80fbd4bead60c9803e5e365f9aa5155cc71faed1caeaaceaa0e1e78a460943c` |

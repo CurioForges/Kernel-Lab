@@ -7820,6 +7820,28 @@
           "2c76962508b5416e36e8c31800f12a7e0cf90e1eb239cb32f9c6cbc0934689cd"
         ]
       }
+    },
+    {
+      "batch": 284,
+      "module": "windows_job_owner_exit",
+      "tested_commit": "d3984871617a85d18657350ff80b2187b63e7564",
+      "tested_tree": "84a0ae27237ce1c344d3055f82229e775ff1e6dc",
+      "variants": {
+        "J12.03": [
+          {
+            "windows_job": "enabled",
+            "supervised_descendants": "one",
+            "platform": "windows_x64"
+          }
+        ]
+      },
+      "limits": "Native Windows only; two original process handles (domain and one supervised child) signaled after an abrupt exit of the owned kernel, without explicit detach. No multiple descendants, Job opt-out, Linux equivalence, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "9e0c827b1d6b94d2d61f2cd62322c0543855e7b54fd04db90b336d3c757bff10",
+          "b32c701f8323193c4f19f69e8b89136c91ab62a7c5c17230e1b7635292a5b0ce"
+        ]
+      }
     }
   ]
 }

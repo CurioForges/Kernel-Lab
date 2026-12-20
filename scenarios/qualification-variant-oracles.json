@@ -4559,6 +4559,9 @@
         "supervised_descendants": [
           "one",
           "multiple"
+        ],
+        "platform": [
+          "windows_x64"
         ]
       },
       "rule": "independent Job/PID liveness after owner exits; don't substitute POSIX signal proof."

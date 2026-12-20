@@ -470,7 +470,7 @@
 | J11.04 | platform=linux_x64 / windows_x64；resource=pid / endpoint / handle_where_available | OS observation matches platform contract; record if handle evidence unavailable. |
 | J12.01 | linux_child=original_group / original_group_sigstop；parent=forced_exit | only lab-owned processes, independent PID/group and disappearance or reaped status within declared envelope. |
 | J12.02 | linux_guard=initialization_failed / success_control | controlled fixture failure prevents admission, no leaked process; positive successfully starts. |
-| J12.03 | windows_job=enabled；supervised_descendants=one / multiple | independent Job/PID liveness after owner exits; don't substitute POSIX signal proof. |
+| J12.03 | windows_job=enabled；supervised_descendants=one / multiple；platform=windows_x64 | independent Job/PID liveness after owner exits; don't substitute POSIX signal proof. |
 | J12.04 | descendant=detached_or_unmanaged；assurance=documentation_boundary | mark unsupported paths rather than assume automatic cleanup; separately account for fixture resources. |
 | J13.01 | os=macos；operation=explicit_stop；round=outside_scope | retained specification obligation; N/A for current x64 Linux/Windows round, never auto-pass. |
 | J13.02 | os=windows；job=false；assurance=documented_limit | disabled-Job condition not credited with Job containment guarantee. |
