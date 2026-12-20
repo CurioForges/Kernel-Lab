@@ -7958,6 +7958,51 @@
           "efd0c82fbf226d38bd38ff3ca2090ee6767e5827ff014aa545f1107d4801c4f0"
         ]
       }
+    },
+    {
+      "batch": 291,
+      "module": "constitution_legal_imports",
+      "tested_commit": "b894c92893d06849a38deb700b1676e8dd446164",
+      "tested_tree": "d266b4622c69352baf8a01ae3467715686ba5a42",
+      "variants": {
+        "A07.02": [
+          {
+            "language": "python",
+            "sample": "public_sdk"
+          },
+          {
+            "language": "python",
+            "sample": "allowed_third_party"
+          },
+          {
+            "language": "node",
+            "sample": "public_sdk"
+          },
+          {
+            "language": "node",
+            "sample": "allowed_third_party"
+          },
+          {
+            "language": "rust",
+            "sample": "public_sdk"
+          },
+          {
+            "language": "rust",
+            "sample": "allowed_third_party"
+          }
+        ]
+      },
+      "limits": "Standalone static checker cases only. No language runtime, third-party package installation, indirect import detection, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "0422991f1a7afc7c3d53e6159736de266360fc19e9f01c5c16593b7d532c52eb",
+          "681d57cc21c15946ab6d106295ce0c3e0fc4acbab32ec132c7737db5e073e0ef"
+        ],
+        "linux": [
+          "fddcb8cc0eecc6a6e08ea720a981541c47771a41f000724ba6f64ddf5bfce25a",
+          "f3ffe7b9c561d43ac7b88a682bef3a397a0a0cb2ca5e78f3afa4cbcbb9f92df6"
+        ]
+      }
     }
   ]
 }

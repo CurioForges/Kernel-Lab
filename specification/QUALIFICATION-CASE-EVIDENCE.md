@@ -1744,3 +1744,12 @@ Native Windows x64 and Debian x64 passed on frozen `ab9780cb`. Four public Durab
 |---|---|---|---|
 | Windows x64 | `4d6dbb653f1af9be16a8f474db2ded402bb7a56b6919a2261a997055623c1a13` | `4187fb2c01d07cf2295c0bda0117a3be45a7bbc880fa27e133615d8bbc19a6f0` | `bd043e473a945f6e39125f03cd59681caa53ce89fd089ff109b47bfff870b525` |
 | Debian x64 | `024219d72fca82c5e139c67baac0b9a9089a024af5795074dcaa88787b5158b7` | `99e7a14bf2ab58bc86138b77f456864d6108428b57fb9f2bd16fdbd3b862a2a7` | `3986d3954eaef98e2159190d99667e0677b513fb97faa9bbc2ae80255257fd25` |
+
+## B291: Legal source imports under the static checker (A07.02)
+
+Native Windows x64 and Debian x64 accepted six separate legal source files: public Python, Node and Rust SDK imports and separate NumPy, Zod and serde_json imports. Per host an independent reader verified each raw single-file CLI report returned zero violations, matched the original and retained file digests, and checked three fixture/source digests and both frozen artifacts. Only the static checker ran; no source fixture or third-party dependency was executed or installed. No claim about indirect imports or full-family coverage.
+
+| Native host | Raw CLI SHA-256 | Source before/after digests SHA-256 |
+|---|---|---|
+| Windows x64 | `25605e1cd8b74dca16c74811f7561fe6295bb4d71fd0c9618d4e0e69ff0464d6` | `c4acdf937f498b5c6cdda28124e626a37f66c33e3fc5401bcfbfe096d43f5b1d` |
+| Debian x64 | `dda6c206b4c37078eb81fcf6a247078bc8e0d8f377dd0996e368632c9d905899` | `7ae2c00b9a360ebff722fbb0e5a9a683f5e3c846b08d27f6e0603c4795d89fbb` |
