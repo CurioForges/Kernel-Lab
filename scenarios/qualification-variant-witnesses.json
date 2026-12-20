@@ -8500,6 +8500,33 @@
           "2c66c5cf37ee809cb3f4857308aa736e2c8b96fe1c0497986bc17347d85d1a10"
         ]
       }
+    },
+    {
+      "batch": 310,
+      "module": "linux_control_descriptor_budget",
+      "tested_commit": "2667d096b4d3fcbced77c08933a5c6bc30eeba2f",
+      "tested_tree": "fbe78134e57c485b57fe5ec744248ef124e24b44",
+      "variants": {
+        "E09.01": [
+          {
+            "resource": "fd",
+            "position": "below",
+            "platform": "linux_x64"
+          },
+          {
+            "resource": "fd",
+            "position": "at",
+            "platform": "linux_x64"
+          }
+        ]
+      },
+      "limits": "Native Debian, disposable zero-domain startups only. Before and after a bounded normal control Ping, procfs showed the same live kernel at its actual inherited limit, and the matching private listener's bind logged OS EMFILE. The CLI returned a connection error rather than a pong; fresh below-budget controls on either side passed. Covers below and at; not an above-budget occupancy measurement, existing-process recovery, product threshold, Windows, or whole-family acceptance.",
+      "runs": {
+        "linux": [
+          "04947ab9b011cda2e4a88c6472c31db11f5ca882bdf1dfaaec477119b3792e4b",
+          "70904b50ea8a54ad00b24799526196dafe9790632e5f8aeca002c1ae4663ae5b"
+        ]
+      }
     }
   ]
 }

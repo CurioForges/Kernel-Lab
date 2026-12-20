@@ -285,7 +285,7 @@
 | E08.01 | driver=long_write_lock / long_paged_scan / log_import；schedule=alone / overlapping_declared_combo | OS and DB timestamps show overlap; no purported competition after workload complete. |
 | E08.02 | observer=unrelated_route / query / control；phase=lock_held / drained | a live unrelated probe reaches execution before release, or explicit documented concurrency guarantee falsified. |
 | E08.03 | query=allowed_same_source_serialized / unrelated_query | report allowed serialization separately; no global stall inferred from permitted ordering. |
-| E09.01 | resource=fd / windows_handle / threads / domain_limit；position=below / at / above | actual maximum configured/instrumented, test only applicable resource/platform in isolation. |
+| E09.01 | resource=fd / windows_handle / threads / domain_limit；position=below / at / above；platform=linux_x64 / windows_x64 | actual maximum configured/instrumented, test only applicable resource/platform in isolation. |
 | E09.02 | resource=exhausted；action=new_attach_or_call | clear failure/deferral contract and no unbounded pending operation; condition distinguished from process crash. |
 | E09.03 | resource=exhausted；target=pre_existing_healthy_domain | retains binding and completes authorized probe, no collateral shutdown. |
 | E09.04 | state=after_capacity_release；action=new_attach_then_call | new healthy domain appears and confirms use; closed resource indicator backed by OS not just counter. |

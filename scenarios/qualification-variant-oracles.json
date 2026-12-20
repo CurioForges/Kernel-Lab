@@ -2393,6 +2393,10 @@
           "below",
           "at",
           "above"
+        ],
+        "platform": [
+          "linux_x64",
+          "windows_x64"
         ]
       },
       "rule": "actual maximum configured/instrumented, test only applicable resource/platform in isolation."
