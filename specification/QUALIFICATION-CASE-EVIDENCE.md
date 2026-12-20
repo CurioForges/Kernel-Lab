@@ -1735,3 +1735,12 @@ No new execution. In the existing dual-native Python SDK B223 runs, full view wi
 
 - Windows raw CLI SHA-256: `ca8ff78d4d2eccfa1628c81c6b9110fcef28160a0f8ba1b33afba8aca06068c9`
 - Debian raw CLI SHA-256: `571a1917e258ce9d7e0aa66c5e87801179f639b02d14879818321a486baafad7`
+
+## B290: Refused sibling does not suppress a valid target (B07.02/B07.03)
+
+Native Windows x64 and Debian x64 passed on frozen `ab9780cb`. Four public Durable Python SDK sends each contain one valid recipient plus one absent route or one registered recipient whose declared input requires a field not present in the shared payload. Both target positions are exercised for both refusal causes. Per host, the independent reader matched five outer calls, nine child terminal rows in read-only SQLite, 24 SDK stages, and five actual entries; each refusal had only its own precise terminal result and no processor entry. Each valid sibling executed once with the original marker. A separate valid request executed the strict processor. Directory controls, seven source digests, and both frozen artifacts matched per host. Positions are input order, not an ordering guarantee for receipt arrival. No other SDK/policy or whole-family claim.
+
+| Native host | SDK receipt trace SHA-256 | Handler entry trace SHA-256 | CLI trace SHA-256 |
+|---|---|---|---|
+| Windows x64 | `4d6dbb653f1af9be16a8f474db2ded402bb7a56b6919a2261a997055623c1a13` | `4187fb2c01d07cf2295c0bda0117a3be45a7bbc880fa27e133615d8bbc19a6f0` | `bd043e473a945f6e39125f03cd59681caa53ce89fd089ff109b47bfff870b525` |
+| Debian x64 | `024219d72fca82c5e139c67baac0b9a9089a024af5795074dcaa88787b5158b7` | `99e7a14bf2ab58bc86138b77f456864d6108428b57fb9f2bd16fdbd3b862a2a7` | `3986d3954eaef98e2159190d99667e0677b513fb97faa9bbc2ae80255257fd25` |

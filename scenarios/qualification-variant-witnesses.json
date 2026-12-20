@@ -7919,6 +7919,45 @@
           "9a84a5d5a2e08d1b5cd04f2f3e045009a1c83558dcbdec64628ffee29f6345f7"
         ]
       }
+    },
+    {
+      "batch": 290,
+      "module": "sdk_fanout_admission_order",
+      "tested_commit": "8942214c7bc39039b412320ecd1812cb353da5d6",
+      "tested_tree": "2ab2e7e837cceab669496ec8e979e40c9bd792a5",
+      "variants": {
+        "B07.02": [
+          {
+            "target": "bad_target",
+            "mix": "positive_sibling"
+          },
+          {
+            "target": "contract_invalid",
+            "mix": "positive_sibling"
+          }
+        ],
+        "B07.03": [
+          {
+            "target": "good_sibling",
+            "bad_sibling": "before"
+          },
+          {
+            "target": "good_sibling",
+            "bad_sibling": "after"
+          }
+        ]
+      },
+      "limits": "Public Python SDK, Durable only. Four ordinary mixed sends, unknown route or declared input mismatch in either position, and a separate valid call to the strict receiver. Order refers to target list position, not receipt arrival. No whole-family claim.",
+      "runs": {
+        "windows": [
+          "64401791f8847c0a5a867dcd9f57cd695493305f8d09b8fc1574e284fe6c31a0",
+          "02ece4c130d6ab45d7913578a0ff4b85febc8abbc4b28b515f8b3da65842e7cb"
+        ],
+        "linux": [
+          "5a3936bcadfecea36a1bf267b053373ba1d9ee6f73c5de74ca97c235cc38ae7e",
+          "efd0c82fbf226d38bd38ff3ca2090ee6767e5827ff014aa545f1107d4801c4f0"
+        ]
+      }
     }
   ]
 }
