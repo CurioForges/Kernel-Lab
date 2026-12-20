@@ -1617,3 +1617,12 @@ The Windows x64 and native Debian x64 runs passed `f0d7fda63498342df917658a153d6
 |---|---|---|
 | Windows | `315f9c702ee4bc0e81f1b8c29f1f2e10267543282424225a80edb7919be96ab1` | `cd6d7425a42fd892b6d9110ba7af7e9181f743423461f0000568a7ecc2f6f37d` |
 | Debian | `425567ff77d8c76f05f3ed6178728de81a69a59c87f8c6181353f055bf68f442` | `ae19756e849f7155be1c16c540a522928e35577443afe10ce825caf20dc79de7` |
+
+## B276: Isolated storage record statement aborts (F06.01 partial)
+
+Windows x64 and native Debian x64 first runs passed `8d040aaa8a0b3afe9d67d8df85ac3fca001c880a`, tree `d5562b0ba4565c40fb5f7da77c57273f303838d3`, under frozen `ab9780cb`. Isolated SQLite after-row statement aborts during ordinary Python SDK insert, update and delete emitted three distinct failure markers. Each preserved the complete pre-failure record and field snapshots; public queries agreed. Removing each fixture trigger let the same request succeed via the same process, without changing the control record. Per host, an independent verifier reconciled 13 SDK receipts, 13 outer CLI results, and their persisted outer audit outcomes, retained pre/post snapshots, final read-only SQLite state, seven source digests and the native binaries/wheels. This is statement abort, not COMMIT failure, process loss or whole-family acceptance.
+
+| Host | Raw CLI SHA-256 | Raw SDK receipts SHA-256 |
+|---|---|---|
+| Windows | `15609912b3cb45f3437d77f03021f8a22b6ae59ac0cb55af45878fd0845b9fc2` | `65e8fb7b3efb1e33a6d5a0d0b56627f9b89f7a54dd386693f4c7b8ee10ddf2e8` |
+| Debian | `2b649b79cf24fd260fa968d0400b803be01318741e8bcfb59f7d5ed409aac644` | `8b8e0c96b0fa1570372e239cf4240a918e3b17b9c0594a9ddf9ffec7566c675b` |

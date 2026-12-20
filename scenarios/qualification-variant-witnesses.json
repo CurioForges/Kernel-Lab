@@ -7583,6 +7583,39 @@
           "75886f5898ff0bed413f554121d2d732ff0c60d97ebfc16d4812cbfbcc5075cb"
         ]
       }
+    },
+    {
+      "batch": 276,
+      "module": "storage_record_statement_atomicity",
+      "tested_commit": "8d040aaa8a0b3afe9d67d8df85ac3fca001c880a",
+      "tested_tree": "d5562b0ba4565c40fb5f7da77c57273f303838d3",
+      "variants": {
+        "F06.01": [
+          {
+            "point": "record_insert",
+            "fault": "statement_abort"
+          },
+          {
+            "point": "record_update",
+            "fault": "statement_abort"
+          },
+          {
+            "point": "record_delete",
+            "fault": "statement_abort"
+          }
+        ]
+      },
+      "limits": "After-row SQLite statement aborts in disposable fixture databases only. Exact record/field rollback and same-process ordinary SDK retry verified. Not a transaction COMMIT error, process death, or whole-family conclusion.",
+      "runs": {
+        "windows": [
+          "f805933edffb1cb7f427e32bc24b8a9198ab93eead89556714c2acfa729c8730",
+          "1551a5f6656a5d1c699eed516bb6dfba77f3059a3abee93a3189d196f7460c53"
+        ],
+        "linux": [
+          "c8a015975cbb5c4ef1858b0b1f0fb1d463988e94ff9c48ebb6404dee476b79e0",
+          "e853f58303b90f538aeb4b09d3c2906318af560947358c494d87b12a761f7779"
+        ]
+      }
     }
   ]
 }
