@@ -8182,6 +8182,33 @@
           "285ce29a04abf2844b0f4064792cad233ae3aaf899467d007db1cb2a8e0fc6a5"
         ]
       }
+    },
+    {
+      "batch": 298,
+      "module": "rolling_rejected_visibility",
+      "tested_commit": "a682b246d61191d940c2343dff0a09aa67c65252",
+      "tested_tree": "cd096a92ea282658ae6d427bf7dd80dc8c31a88f",
+      "variants": {
+        "J02.02": [
+          {
+            "phase": "while_candidate_invalid"
+          },
+          {
+            "phase": "after_rejection"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian, one registered candidate with a distinct contract deliberately held in failing startup. Full SDK Directory (both include_inactive values), live DomainStateSnapshot subscription through an independent post-rejection lifecycle barrier, and actual calls agree on the old generation; healthy replacement is a positive control for the same stream. No whole-family claim.",
+      "runs": {
+        "windows": [
+          "02c26c43051c27667b59c081c46e5ef4de6d500ca6e6943cc7d0ff5e00b718c3",
+          "faeb593418f912575482efd6565aca391e11d78fd19aa546fe37f8ebd766b055"
+        ],
+        "linux": [
+          "b5e08ffda46e55d12609100647af9c1768492d87aa44120a02999f7c0aaf576d",
+          "4bafe8db0e416c5adbb3e906c9e0925c5d9994fc33fc1e562b5d80972e05827f"
+        ]
+      }
     }
   ]
 }
