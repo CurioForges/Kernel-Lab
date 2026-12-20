@@ -1586,3 +1586,12 @@ Frozen Windows x64 and native Debian x64 both passed with test commit `11c7be06b
 |---|---|---|---|
 | Windows | `e81b620bbceda1ecadf771a3e24eb84440ac31187979fe363441565f3f97974c` | `e2fb5292f585f973bc1281e4e35ab20a054429f6775bab19ea3bee48518fdfcd` | `b3353d02f85aa6d30f984ed2002047f62d91c9da66e6cf0e973eca0fff70f74a` |
 | Debian | `725c5970ad57b26dfdb361aa27f65633b6e24801cbb7e1f5842a02cdd4449ed7` | `01e52ff8b087d52fbefc82697704245c0841de88b1cead77824f9145118fd253` | `09b0979b6744d40a565b1a3f008fe2e081a035d86dfe02822a5bbac735244f44` |
+
+## Batch 272: SDK send/wait across all delivery policies (C01 partial)
+
+Frozen Windows x64 and native Debian x64 passed unchanged `delivery_policy_trajectories` at `70be79ba5d3acbbf91b4ea26a6b0adbc8bee540c`, tree `1e5777b2ae390347f250bfff7e588a413d6fefb5`. For Durable, Volatile and Ephemeral, normal Python SDK send/wait kept the same ID from submission to outcome. Success and business failure each produced the ordered sent/received/started/terminal stages and one actual target entry. An unregistered target had only its applicable terminal and did not execute. Each host independently reconciled nine outer calls, nine inner results and 27 SDK callbacks with submissions and six execution records. Read-only SQLite after terminal contained the three Durable inner results and no transient inner audit, live or outbox rows. Inflight assertions ran, but no standalone inflight snapshots are credited here. No direct request API, other SDK, or whole-family verdict.
+
+| Platform | SDK callbacks SHA-256 | Target entries SHA-256 | SQLite WAL SHA-256 |
+|---|---|---|---|
+| Windows | `492ea367ce4ec4490576a2436b1c461d46a1c5c152d7231e5f81548699eacda9` | `7604ca4bc76a7060133f91e96ba45bd0d85901f420cd61794d22f924f934e578` | `7975a23c8b4b0baf7e98921338df1c8877d02ec3db68baf86dbda327ad451547` |
+| Debian | `6edc7d94e64dcccc262c2930d580e265e2915fc59a03832bc0eae8549315744d` | `3191ec2bbd45980f83b673bf2495e2d66e052d7c26bf62958867c94f92e79717` | `e700fc182b92f6fafd291db6643ff56e9b72fbb8c9a846bb696786884daebcc1` |

@@ -7397,6 +7397,91 @@
           "e7faf270340c7d666f4861dc049070fa266820ab518a2b9324334ca914154d57"
         ]
       }
+    },
+    {
+      "batch": 272,
+      "module": "delivery_policy_trajectories",
+      "tested_commit": "70be79ba5d3acbbf91b4ea26a6b0adbc8bee540c",
+      "tested_tree": "1e5777b2ae390347f250bfff7e588a413d6fefb5",
+      "variants": {
+        "C01.01": [
+          {
+            "policy": "durable",
+            "entry": "send_wait"
+          },
+          {
+            "policy": "volatile",
+            "entry": "send_wait"
+          },
+          {
+            "policy": "ephemeral",
+            "entry": "send_wait"
+          }
+        ],
+        "C01.02": [
+          {
+            "outcome": "success",
+            "phase": "sent"
+          },
+          {
+            "outcome": "success",
+            "phase": "received"
+          },
+          {
+            "outcome": "success",
+            "phase": "started"
+          },
+          {
+            "outcome": "success",
+            "phase": "terminal_as_applicable"
+          },
+          {
+            "outcome": "business_failure",
+            "phase": "sent"
+          },
+          {
+            "outcome": "business_failure",
+            "phase": "received"
+          },
+          {
+            "outcome": "business_failure",
+            "phase": "started"
+          },
+          {
+            "outcome": "business_failure",
+            "phase": "terminal_as_applicable"
+          },
+          {
+            "outcome": "invalid_target_control",
+            "phase": "terminal_as_applicable"
+          }
+        ],
+        "C01.03": [
+          {
+            "policy": "durable",
+            "read": "after_terminal"
+          },
+          {
+            "policy": "volatile",
+            "read": "after_terminal"
+          },
+          {
+            "policy": "ephemeral",
+            "read": "after_terminal"
+          }
+        ]
+      },
+      "limits": "Python SDK send/wait only. Native traces cover nine logical submissions and six actual target entries per host; rejected target has only its applicable terminal. Read-only SQLite independently confirms post-terminal persistence and empty live/outbox; test checks inflight inline but no externally retained inflight snapshot is credited. No request API, other SDK or full family verdict.",
+      "runs": {
+        "windows": [
+          "ce3c8f4310919f556e1d42412d302e2a05681cabf1d713a1055e7f66da6c167c",
+          "a583294eafcbb2d14ae2e70c128304946ba220e265032c457b64aeea506a1dc9"
+        ],
+        "linux": [
+          "d692d5922f35c4985d00e54bbf9fdeae468e37e5400a6cf6e31cb1e328257e8a",
+          "ae569c8e7df62d3e92dcc59cfaa09069b24802da32b8b51f5016370fb76eefd5"
+        ]
+      }
     }
   ]
 }
