@@ -7494,6 +7494,31 @@
           "ae569c8e7df62d3e92dcc59cfaa09069b24802da32b8b51f5016370fb76eefd5"
         ]
       }
+    },
+    {
+      "batch": 274,
+      "module": "log_history_stable_reads",
+      "tested_commit": "e8ba79c56184105b6b4e82ce18a4d8f753394ce2",
+      "tested_tree": "3bc24f6a5358aaae89898dffb9a2bbfc1b0f3ef4",
+      "variants": {
+        "H09.01": [
+          {
+            "operation": "other_documented_read",
+            "repetitions": "many"
+          }
+        ]
+      },
+      "limits": "Four identical public Python SDK QueryLogs reads over 2,003 fixed committed logs; six outer CLI/audit rows and before/after read-only SQLite corroborate. One limit=1 control within the same run is not an independent single-request workload. No other SDK, concurrent writers or family verdict.",
+      "runs": {
+        "windows": [
+          "5f47c6012a65c6bfc2ac6823d2aa06d77ccea639d6611f37d15dbec16830f2af",
+          "f0f7c95e04c93b277ff6766b5c9fb3a34d6798f450c07a619d2c2b1b8554a1e2"
+        ],
+        "linux": [
+          "cbae4733885375e608765b9319dd45e81abe07db7964d3049972b5247dda8692",
+          "9fdf15593c7601410533d4cdd858b9cf9e3ab74aee3475da883fe56260310e79"
+        ]
+      }
     }
   ]
 }

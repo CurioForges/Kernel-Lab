@@ -1599,3 +1599,12 @@ Frozen Windows x64 and native Debian x64 passed unchanged `delivery_policy_traje
 ## B273: Existing native witnesses mapped to A10.03
 
 Re-audited retained B159 and B199 Windows x64 and Debian x64 records against the frozen build and the original tested trees; no Kernel was re-run. B159 uses two live instances with separate control endpoints and databases. Each database has only its own business result; both first Python SDK calls use sequence 2, but their logical and message IDs are distinct. B199 reuses the same database after controlled replacement with different process IDs; both ordinary first SDK calls use sequence 2 and both distinct completions survive in that database. For each variant and platform, two real CLI results, receiver entry/effect records and read-only SQLite terminals match. The existing B159 and B199 witness entries now carry the corresponding A10.03 variants with the original run fingerprints. No simultaneous sends, shared database between live Kernels, replay, or family verdict.
+
+## B274: Repeated public QueryLogs over fixed committed history (H09.01 partial)
+
+Native Windows x64 and native Debian x64 passed the same test at `e8ba79c56184105b6b4e82ce18a4d8f753394ce2`, tree `3bc24f6a5358aaae89898dffb9a2bbfc1b0f3ef4`, under frozen `ab9780cb`. A Python SDK domain emitted 2,003 numbered ordinary logs; four distinct QueryLogs calls returned the same ordered 2,000-row prefix, count and exclusive continuation ID. An independent read-only SQLite comparison matched all numbered rows, before/after snapshots, and all six CLI/audit outcomes per host. Seven test-source digests plus the native binary and wheel digests matched on each host. The limit-one request is an in-run control, not a separate one-request acceptance. No concurrent writers, other SDK, or whole-family verdict.
+
+| Host | CLI capture SHA-256 | Before and after snapshots SHA-256 |
+|---|---|---|
+| Windows | `5d293593ac4b216514bc4167134ca7096742a9313e939d2f1b45b5e4164e81ea` | `b2e0720bc16638ee636bb75108b5c88cfef392bc62882d3d0db463f4c2530210` |
+| Debian | `7d58dd168185f7ed985b394758e84e8fa1eb46aad0c17e2e8e5741591c6b2390` | `ab8815ec859543dd515b07eb597c3fcc79d30ea5e6fa01b2117166856dae3917` |
