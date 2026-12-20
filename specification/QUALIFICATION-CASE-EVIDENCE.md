@@ -1759,3 +1759,9 @@ Native Windows x64 and Debian x64 accepted six separate legal source files: publ
 - `registration_call_boundaries`: native Windows x64 and Debian x64 on frozen candidate `ab9780cb`; test commit `4d1937a`. Adds the four sequential `B08.01` before/after combinations for registration and unregistration.
 - In each run, the target was absent before attach and after detach (full route/contract view empty; explicit call returned `target_invalid`, no handler entry). After attach and before detach, both calls completed against the same registered generation and its public Echo contract. The similarly named peer handler completed at all four checkpoints; there was no accidental peer execution for the absent target.
 - Independent readback checked eight CLI receipts and catalog snapshots, six execution records, all eight corresponding SQLite terminal rows, the two frozen artifacts and six test-source hashes per host. This does not cover a call concurrent with attach/detach, a live observer stream, or the full family.
+
+## B293: Log spool recovery after a failed main history insert
+
+- `log_spool_main_insert_retry`: Windows x64 and native Debian x64 both passed on frozen candidate `ab9780cb`; test commit `f91fa1c`. Covers `H03.01` import_write/write_failure and `H03.03` main_abort/retry.
+- One ordinary Python SDK log was committed in the isolated spool. The SQLite main-history INSERT failed with the fixture diagnostic, with no matching main row or cursor advance. After removing the scoped fault, the spool drained and the same log appeared exactly once in main history.
+- Independent read-only verification reconciled the raw CLI receipt, SQLite audit and final history, cursor, pending row snapshot, kernel diagnostic, seven test sources and two frozen artifacts per host. Not a media fault, crash, flush RPC, or whole-family verdict.

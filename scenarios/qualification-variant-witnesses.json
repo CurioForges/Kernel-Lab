@@ -8040,6 +8040,37 @@
           "cc5790eee320928491673892e6bc5df25ad5d638ba854ab7aee476b73db0f293"
         ]
       }
+    },
+    {
+      "batch": 293,
+      "module": "log_spool_main_insert_retry",
+      "tested_commit": "f91fa1cf133c4f7c2cfef62c221df26a67b25e8c",
+      "tested_tree": "0d537ccfb5ef15157da3ba63148543b9d1177a20",
+      "variants": {
+        "H03.01": [
+          {
+            "point": "import_write",
+            "fault": "write_failure"
+          }
+        ],
+        "H03.03": [
+          {
+            "fault": "main_abort",
+            "recovery": "retry"
+          }
+        ]
+      },
+      "limits": "One ordinary synthetic SDK log and a calibrated SQLite BEFORE INSERT statement abort on isolated main history. Not a media fault, crash, flush RPC, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "82b57a409d715fc984c9b29050119dc5351589877133d56251ae256cefb5e10d",
+          "c87b719910845266fc4d09d3410182925dc1b07905d3b5a10651e07aebffa224"
+        ],
+        "linux": [
+          "15018a1870c9e8869c0c6d81168b34cebcef5eb38d416d9da1c5d03cc76abf3d",
+          "bd72a95e2bf0e1d321eb951fb65f987d1df377af9c5d60d4b793706e9284695a"
+        ]
+      }
     }
   ]
 }
