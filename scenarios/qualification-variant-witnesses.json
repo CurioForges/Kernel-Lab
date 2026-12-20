@@ -7341,6 +7341,35 @@
           "a33e7f194cb3f63b84baaac4f0f030c81d317ebee9f965fced20e2a1f8a20126"
         ]
       }
+    },
+    {
+      "batch": 270,
+      "module": "notify_telemetry_semantics",
+      "tested_commit": "3ea3b8c93ad16486806e54e0588348795346cbb7",
+      "tested_tree": "bcbef77f816937402528be96c3ee951f7b8f4f48",
+      "variants": {
+        "H13.01": [
+          {
+            "message_type": "custom_telemetry",
+            "outcome": "sample"
+          },
+          {
+            "message_type": "reserved_control",
+            "outcome": "control"
+          }
+        ]
+      },
+      "limits": "Python SDK normal custom object and primitive telemetry versus documented subscribe and unsubscribe controls. Seven outer CLI completions reconcile to SQLite; system stream is the separate observation. No raw or malformed inputs, other SDKs, or family verdict.",
+      "runs": {
+        "windows": [
+          "bc114f83b7b9e13f6e30a0b97bc667ca7665f711708d306c900c986c2c54d622",
+          "c1571eea20e78ff2815676f98da9793c1e8894dd2ed3efceeb614f2ff4c39249"
+        ],
+        "linux": [
+          "83b12878d4185f928a459a524e78b402cf1e4f9a7dda11fb3ba18a0ce4151a4b",
+          "9b39d31dc3b24e34b52146228b0cc98cea9fafbcca721b7c0d01524f52163235"
+        ]
+      }
     }
   ]
 }
