@@ -1577,3 +1577,12 @@ Frozen Windows x64 and native Debian x64 passed the same `supervisor_normal_reap
 ## Batch 270: Telemetry events and reserved controls (H13.01 partial)
 
 Frozen Windows x64 and native Debian x64 PASS with unchanged `notify_telemetry_semantics` at `3ea3b8c93ad16486806e54e0588348795346cbb7`, tree `bcbef77f816937402528be96c3ee951f7b8f4f48`. An independent listener saw one object and one primitive telemetry sample, carrying exact values and the producing domain. The two documented subscription controls completed with subscribed/unsubscribed outcomes but produced no telemetry samples on the listener. Independent verification compared the exact stream and reconciled seven outer CLI results to read-only SQLite audit rows on each host, and checked seven test sources and frozen artifacts. No raw protocol, other SDK, family acceptance, or durability claim for telemetry. Callback streams SHA-256: Windows `aec27b78b9f097791c3f12381dbe6c7b201c07c78837eea553f06b82848b4cea`, Debian `da34f66c045c24e949c1cd1f65e4774c2220112e9f7f641184b446b569fc10e9`.
+
+## Batch 271: Alternating rolling-update outcomes (J04.02)
+
+Frozen Windows x64 and native Debian x64 both passed with test commit `11c7be06bd7e0ba1d0cdd8e465d344808df9c98d`, tree `4785a94326bb802af8d8abaffbf3bf1e78043e15`. On one continuously mounted Python SDK domain, the serial failure/success/failure/success sequence realizes both three-step variants. At each rejection the serving PID and route instance stay unchanged; successful updates switch to a different PID and advance the route instance. Five actual calls, fixture execution records and read-only SQLite terminal rows agree on each host, including which generation handled each call. Independent verification checked the four update receipts and the six source digests and pinned artifacts. This is not evidence for simultaneous updates, transient states inside an update, or family acceptance.
+
+| Platform | Control and call log SHA-256 | Executions SHA-256 | SQLite WAL SHA-256 |
+|---|---|---|---|
+| Windows | `e81b620bbceda1ecadf771a3e24eb84440ac31187979fe363441565f3f97974c` | `e2fb5292f585f973bc1281e4e35ab20a054429f6775bab19ea3bee48518fdfcd` | `b3353d02f85aa6d30f984ed2002047f62d91c9da66e6cf0e973eca0fff70f74a` |
+| Debian | `725c5970ad57b26dfdb361aa27f65633b6e24801cbb7e1f5842a02cdd4449ed7` | `01e52ff8b087d52fbefc82697704245c0841de88b1cead77824f9145118fd253` | `09b0979b6744d40a565b1a3f008fe2e081a035d86dfe02822a5bbac735244f44` |

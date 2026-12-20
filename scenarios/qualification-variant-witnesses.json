@@ -7370,6 +7370,33 @@
           "9b39d31dc3b24e34b52146228b0cc98cea9fafbcca721b7c0d01524f52163235"
         ]
       }
+    },
+    {
+      "batch": 271,
+      "module": "rolling_alternating_updates",
+      "tested_commit": "11c7be06bd7e0ba1d0cdd8e465d344808df9c98d",
+      "tested_tree": "4785a94326bb802af8d8abaffbf3bf1e78043e15",
+      "variants": {
+        "J04.02": [
+          {
+            "sequence": "success_failure_success"
+          },
+          {
+            "sequence": "failure_success_failure"
+          }
+        ]
+      },
+      "limits": "One serial failure/success/failure/success trajectory on a single mounted domain, with overlapping three-step sequences. Native PID and route instance projections plus five CLI, execution and audit correlations. No simultaneous management operations or family verdict.",
+      "runs": {
+        "windows": [
+          "ef038406110c46891aa20163a032edef762f60ac393f782b05360e8f73aaa311",
+          "3fab5b373f0d603878d9945cfb100262d3e7a1fa9957d2b67ea318685546e518"
+        ],
+        "linux": [
+          "0655a83ae1cb8e83807a86576a2ed523448557eddea1d39cac6b1e36749e5086",
+          "e7faf270340c7d666f4861dc049070fa266820ab518a2b9324334ca914154d57"
+        ]
+      }
     }
   ]
 }
