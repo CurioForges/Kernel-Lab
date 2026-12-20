@@ -8395,6 +8395,30 @@
           "01b625b32074633933fa38387f22556a31d30a3b69a95c58668d7ff0cff2c1a1"
         ]
       }
+    },
+    {
+      "batch": 306,
+      "module": "business_during_subprocess_noise",
+      "tested_commit": "b723b7908ab5e0e11669f4072451661220daafe6",
+      "tested_tree": "9cefd5454c8cb64a6bbcd6433db62044e833dc4c",
+      "variants": {
+        "A06.03": [
+          {
+            "traffic": "deliberate_valid_call_during_noisy_output"
+          }
+        ]
+      },
+      "limits": "Five calls per phase (quiet, ordinary JSON subprocess diagnostics, recovered), with measured emission overlap for all five noisy calls per native platform. CLI receipts, worker records, diagnostics, and SQLite independently agreed; no overload, frame injection, or family acceptance.",
+      "runs": {
+        "windows": [
+          "515afc320e8e1914f7c388d5c5356a499fb756fa3314d832125ec2a1723c5ef5",
+          "2037f002a50cc26f076b696ca01d6c57bb15a940c87ebdf4f9da96c389cf92e0"
+        ],
+        "linux": [
+          "35c292237ee1622f5b455ff0232a331f2b4ff10ffd13500238ff0afe8e2348c0",
+          "14e69002761636e5c0100b4356e156d03e33adc26c23558328b6cf08131b2129"
+        ]
+      }
     }
   ]
 }
