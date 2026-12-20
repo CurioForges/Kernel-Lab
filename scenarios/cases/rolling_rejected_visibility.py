@@ -36,6 +36,14 @@ def run(lab):
         rc, reply = lab.ctl("attach", "--spec", str(spec))
         assert rc == 0, reply
         lab.names.add(role)
+        handler = {"witness": "ready", "discovery": "inspect"}[role]
+        end = time.monotonic() + 6
+        while time.monotonic() < end:
+            _, listing = lab.ctl("handlers", "--target", role + "." + handler, "--json")
+            if listing.get("data", {}).get("count") == 1:
+                return
+            time.sleep(.025)
+        raise AssertionError("fixture not ready: " + role)
 
     attach("witness", "observer_lifecycle_probe.py")
     attach("discovery", "discovery_client.py", ("discovery",))
