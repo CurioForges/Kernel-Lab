@@ -1635,3 +1635,12 @@ Windows x64 and native Debian x64 passed `32d9e0280b633150c4ca276b7bb35568fbe86b
 |---|---|---|
 | Windows | `7b672fb52e9389d9b705dc9e355a38d265c7636083007a2cd3ab280fbae5cf76` | `dc60f68ed3c60f01cde37afa469e3684ed09d49dd1f23cbc8f85d3b352cd5fde` |
 | Debian | `23b55f6028d3099e2a539b110bc9c00c6f06408f6f4f4c99c9406ae4277a4f80` | `3785a379c29979e9b8c377bca3c0e8bd9bcdaf87ede9875b531e74bee985a301` |
+
+## B278: C4 unlink failure and successful owner-local retry (G06.01, G06.04 partial)
+
+Windows x64 and native Debian x64 passed `b0767c72e10ff3e5539cee67e267b3acb0d7bd80`, tree `e7083fb6f32cd0387ef06d3526880f2393ad06a7`, under frozen `ab9780cb`. An isolated fixture provoked a native unlink error (Windows 5, Debian 21). The Python caller retained `execution_failed/object_unlink_failed`; the fixture's outer call completed so the inner result remained visible. The index stayed identical on failure. After restoring the file, SDK readback returned the original contents and retry removed both the file and index row. Independent verification matched four CLI calls to read-only SQLite, checked final integrity, and verified seven test sources and both artifacts on each host. The initial fixture let the SDK exception escape and recorded a generic outer error; only the corrected dual-native runs count. No rename or stat fault, disk-full claim, or whole-family acceptance.
+
+| Host | Raw CLI SHA-256 | Before/after index SHA-256 |
+|---|---|---|
+| Windows | `cfc57b31ed5b4d39f2f79434a27cb57f439d888f508c2b42baa281f5a2c2e14d` | `7fb275b8d0e384699311e6f7b9aeca3a561e2efafdc714979642746e1c6ce636` |
+| Debian | `734e5f92ced9119c90431044971413449947f164662d59cb998e597ee1aaadcb` | `c330c7461baa5cf9d096b0f3ab2526aecd8f08d4a217e8f24f63917076076ee1` |

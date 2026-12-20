@@ -7648,6 +7648,39 @@
           "28d46d870779c263f105445014a1bf5c6f1377a8ff4ba4452741a62754c86570"
         ]
       }
+    },
+    {
+      "batch": 278,
+      "module": "object_python_unlink_failure",
+      "tested_commit": "b0767c72e10ff3e5539cee67e267b3acb0d7bd80",
+      "tested_tree": "e7083fb6f32cd0387ef06d3526880f2393ad06a7",
+      "variants": {
+        "G06.01": [
+          {
+            "operation": "unlink",
+            "fault": "isolated_fs_failure"
+          }
+        ],
+        "G06.04": [
+          {
+            "phase": "after_failure"
+          },
+          {
+            "phase": "after_recovery"
+          }
+        ]
+      },
+      "limits": "Owner-local Python SDK deletion only. Native filesystem returned unlink errors; the SDK fixture explicitly retained the inner failure in a completed outer envelope. Read-only SQLite and the original bytes matched after restoring the fixture, and the next delete cleared the row and physical file. No rename/stat/permission-management or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "352babe617413ea3f4f4dee5b0422159e256ea0177a97448cd40c4b47c72ff1a",
+          "1c8de63c17f6675634d202e2a494d1782d627fcb7bf4e3fe69fc9ea1c5e9cd7b"
+        ],
+        "linux": [
+          "f53b997ab5d9564f3687859e60ec446c6836693492192b222b3fc68f5012c387",
+          "26a3af408943f608135dc8df701c94d63b67e1ef9b88fe206e978ba843e6f3ba"
+        ]
+      }
     }
   ]
 }
