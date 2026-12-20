@@ -6292,6 +6292,14 @@
       "tested_commit": "59e5ae8354f9a361de5d2dab732a3c0f7a4dd27f",
       "tested_tree": "80292379e87c2b6afd3e497c126b2e6e9becfc59",
       "variants": {
+        "B08.02": [
+          {
+            "candidate": "registered_not_ready"
+          },
+          {
+            "candidate": "ready_control"
+          }
+        ],
         "J03.01": [
           {
             "ready": "held",
