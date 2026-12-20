@@ -1644,3 +1644,12 @@ Windows x64 and native Debian x64 passed `b0767c72e10ff3e5539cee67e267b3acb0d7bd
 |---|---|---|
 | Windows | `cfc57b31ed5b4d39f2f79434a27cb57f439d888f508c2b42baa281f5a2c2e14d` | `7fb275b8d0e384699311e6f7b9aeca3a561e2efafdc714979642746e1c6ce636` |
 | Debian | `734e5f92ced9119c90431044971413449947f164662d59cb998e597ee1aaadcb` | `c330c7461baa5cf9d096b0f3ab2526aecd8f08d4a217e8f24f63917076076ee1` |
+
+## B279: Final business receipt on natural target exit (J09.01 partial)
+
+Native Windows x64 and Debian x64 passed test revision `05c11b5c9a954a3063849371abdadb2e3a8155fc`, tree `1441e0c59b3a422bd3530df3625cddb383e8b1cd`, using frozen `ab9780cb`. An SDK handler records its entry, emits a single complete result, and initiates ordinary SDK shutdown. Independently check the retained 4,096-byte payload and ID against CLI and read-only SQLite, the attached PID's exit and route removal, late target rejection, and an unrelated worker's success. Nine source hashes and both frozen artifacts were independently checked on each host. No faulty frame, transport close while the process is alive, strict receipt-versus-cleanup timing, or whole-family claim.
+
+| Host | Raw CLI SHA-256 | PID/route checkpoint SHA-256 | Handler entries SHA-256 |
+|---|---|---|---|
+| Windows | `a9b4b25633e4bdae5d2bdcc9fcdab447d5dd4b77b0cc5b42c1fbdca4ed50b7ef` | `dc5fb0c78228f39d9b8902b0aa3192901f506436ba6b2ce42e774c0994a55d54` | `0b3d91aaa2bc0a43eac2b3ea27b02f7e57cd624b62c1b420d5028d8840c2039e` |
+| Debian | `077d8af19db4b523405339b8e0266c922307ddc3b8788ccebab9ff5226ca2f39` | `a10919c2262f675e5615d9aa972d5778eba2624809afc70bdb363722f3870595` | `e901ee98f20a2ce57e322e729b7d33d7fc5f7382b2d7690b0f6aec81c22ee949` |

@@ -7681,6 +7681,30 @@
           "26a3af408943f608135dc8df701c94d63b67e1ef9b88fe206e978ba843e6f3ba"
         ]
       }
+    },
+    {
+      "batch": 279,
+      "module": "domain_natural_tail_receipt",
+      "tested_commit": "05c11b5c9a954a3063849371abdadb2e3a8155fc",
+      "tested_tree": "1441e0c59b3a422bd3530df3625cddb383e8b1cd",
+      "variants": {
+        "J09.01": [
+          {
+            "trigger": "natural_exit"
+          }
+        ]
+      },
+      "limits": "Public Python SDK natural target shutdown only. A single complete final receipt with 4,096 payload bytes survives in the persisted audit; process reaped and route absent, new target request rejected, independent worker successful. No intentional transport-close variant, incomplete frames, strict persistence-versus-cleanup ordering, or family acceptance.",
+      "runs": {
+        "windows": [
+          "63f218380aea2fac1f4dd607202b7c2118928103f26b2afcfb0d4a9847b8a327",
+          "756f2c6c2015bd1e8c9e94605a2d2fa4bcbf078c4a616a63b28453359957d5b3"
+        ],
+        "linux": [
+          "deb9d6298ff056bbb7262743584bea96633fe4a8c224448e8a6cea9490b4fd7c",
+          "45a03bb25b7a1dfae9835e7e43a229036bcf9763111520c6e189a661d5bdcbea"
+        ]
+      }
     }
   ]
 }
