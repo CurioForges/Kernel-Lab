@@ -3561,6 +3561,10 @@
           "buffer_volume_full",
           "main_readonly",
           "flush_timeout_if_available"
+        ],
+        "platform": [
+          "linux_x64",
+          "windows_x64"
         ]
       },
       "rule": "record health/status and exact failure; isolated temporary volume only."

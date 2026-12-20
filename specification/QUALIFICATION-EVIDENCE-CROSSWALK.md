@@ -386,7 +386,7 @@
 | H03.02 | phase=before_durable_accept / after_durable_accept；observer=receipt / wal | acknowledged accepted records already readable at committed WAL boundary. |
 | H03.03 | fault=cursor_abort / main_abort / cleanup_abort；recovery=retry | before commit both cursor and rows roll back; after commit cleanup retry does not duplicate. |
 | H03.04 | flush=registered_if_supported；outcome=complete / error / timeout | return states align with independently observed accepted/write progress, unsupported RPC not invented. |
-| H04.01 | failure=buffer_volume_full / main_readonly / flush_timeout_if_available | record health/status and exact failure; isolated temporary volume only. |
+| H04.01 | failure=buffer_volume_full / main_readonly / flush_timeout_if_available；platform=linux_x64 / windows_x64 | record health/status and exact failure; isolated temporary volume only. |
 | H04.02 | phase=media_access_restored；baseline=acknowledged_readable_logs | persisted confirmed IDs all imported exactly once after recovery; invalid medium promises not assumed. |
 | H05.01 | limit=0 / 1 / 2000 / 2001；cursor=before_id / initial；payload=small | verify recorded boundary semantics and exact sorted IDs independently of byte cap. |
 | H05.02 | change=concurrent_append / filter_change；mode=original_cursor / new_query | documented bounded next page compares ID/filter match, refresh can reveal newly added rows. |

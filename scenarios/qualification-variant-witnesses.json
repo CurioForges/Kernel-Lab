@@ -8132,6 +8132,27 @@
           "077813ec2af18f108f18ec503c5a13b3b6de8a1447990b999e70b4304f40d3f4"
         ]
       }
+    },
+    {
+      "batch": 295,
+      "module": "log_spool_full_volume",
+      "tested_commit": "4a3648a839c72d2e17d969570f9ee79b5ad8c125",
+      "tested_tree": "10f505658ba42dca98f6c1a360e2fedd4fd67e66",
+      "variants": {
+        "H04.01": [
+          {
+            "failure": "buffer_volume_full",
+            "platform": "linux_x64"
+          }
+        ]
+      },
+      "limits": "Native Debian only. Real ENOSPC on a disposable 4 MiB private tmpfs backing only the log journal. Public QueryRuntime reports the actual SQLite failure; new logs persist after freeing space, but the reported append failure remains set. No main readonly, flush timeout, previously pending replay or whole-family verdict.",
+      "runs": {
+        "linux": [
+          "3ee477d8b1ffd1d10168826f25e575fa7dee1e03a52bc34815d9123309dbcbb7",
+          "e131c3be99fa83177ebe836dcb5f5a1b65800cfb35ebcb853bfc7ab5c71d979d"
+        ]
+      }
     }
   ]
 }
