@@ -2090,6 +2090,10 @@
         "rate": [
           "slow",
           "paused"
+        ],
+        "platform": [
+          "linux_x64",
+          "windows_x64"
         ]
       },
       "rule": "actual temporary spill file or authorized instrumentation proves overflow for each policy."
@@ -2102,6 +2106,10 @@
         "phase": [
           "before_drain",
           "after_drain"
+        ],
+        "platform": [
+          "linux_x64",
+          "windows_x64"
         ]
       },
       "rule": "domain remains registered and callable once allowed, no kill solely due to legal temporary overflow."
@@ -2115,6 +2123,10 @@
         "phase": [
           "spill",
           "drain"
+        ],
+        "platform": [
+          "linux_x64",
+          "windows_x64"
         ]
       },
       "rule": "business audit and durable outbox for those targets remain absent, separate from temporary metadata."

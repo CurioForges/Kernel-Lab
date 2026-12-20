@@ -8071,6 +8071,67 @@
           "bd72a95e2bf0e1d321eb951fb65f987d1df377af9c5d60d4b793706e9284695a"
         ]
       }
+    },
+    {
+      "batch": 294,
+      "module": "transient_sdk_spill",
+      "tested_commit": "d6dc90df48b4f1a750848a0b41639be33ef4c1fb",
+      "tested_tree": "a9510fc71bd3b1ad7c6b604769cd3f0c8dad83f0",
+      "variants": {
+        "E02.01": [
+          {
+            "policy": "volatile",
+            "rate": "paused",
+            "platform": "linux_x64"
+          },
+          {
+            "policy": "ephemeral",
+            "rate": "paused",
+            "platform": "linux_x64"
+          }
+        ],
+        "E02.02": [
+          {
+            "queue": "exceeds_memory_limit",
+            "phase": "before_drain",
+            "platform": "linux_x64"
+          },
+          {
+            "queue": "exceeds_memory_limit",
+            "phase": "after_drain",
+            "platform": "linux_x64"
+          }
+        ],
+        "E02.03": [
+          {
+            "policy": "volatile",
+            "phase": "spill",
+            "platform": "linux_x64"
+          },
+          {
+            "policy": "volatile",
+            "phase": "drain",
+            "platform": "linux_x64"
+          },
+          {
+            "policy": "ephemeral",
+            "phase": "spill",
+            "platform": "linux_x64"
+          },
+          {
+            "policy": "ephemeral",
+            "phase": "drain",
+            "platform": "linux_x64"
+          }
+        ]
+      },
+      "limits": "Native Debian x64 only. Separate normal Volatile and Ephemeral SDK workloads with an isolated registered receiver paused at OS level, observed SQLite temporary file, ordered drain, independent traffic and durable-ledger exclusion. No slow-but-running, Windows, fault or whole-family verdict.",
+      "runs": {
+        "linux": [
+          "9ae121826ae70035fcd3bdfb6774861b58d076574c8c7de43d0b2ebc2fbfe5a7",
+          "077813ec2af18f108f18ec503c5a13b3b6de8a1447990b999e70b4304f40d3f4"
+        ]
+      }
     }
   ]
 }

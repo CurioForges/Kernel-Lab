@@ -262,9 +262,9 @@
 | E01.03 | phase=drain_after_resume；policy=durable | compare target execution IDs and ordering to policy, no unexpected duplicates or omissions. |
 | E01.04 | payload=small / large；occupancy=overflow；metric=rss | predeclare platform bound and envelope, measure independently; process memory doesn't grow as copy of all pending payload bytes. |
 | E01.05 | workload=slow_or_paused_target；observer=unrelated_probe | actual independent target replies while the first is gated, no global stall. |
-| E02.01 | policy=volatile / ephemeral；rate=slow / paused | actual temporary spill file or authorized instrumentation proves overflow for each policy. |
-| E02.02 | queue=exceeds_memory_limit；phase=before_drain / after_drain | domain remains registered and callable once allowed, no kill solely due to legal temporary overflow. |
-| E02.03 | policy=volatile / ephemeral；phase=spill / drain | business audit and durable outbox for those targets remain absent, separate from temporary metadata. |
+| E02.01 | policy=volatile / ephemeral；rate=slow / paused；platform=linux_x64 / windows_x64 | actual temporary spill file or authorized instrumentation proves overflow for each policy. |
+| E02.02 | queue=exceeds_memory_limit；phase=before_drain / after_drain；platform=linux_x64 / windows_x64 | domain remains registered and callable once allowed, no kill solely due to legal temporary overflow. |
+| E02.03 | policy=volatile / ephemeral；phase=spill / drain；platform=linux_x64 / windows_x64 | business audit and durable outbox for those targets remain absent, separate from temporary metadata. |
 | E02.04 | point=temporary_write / transport / delete / retire_generation；termination=normal / allowed_fault | each stage independently witnessed, no old frame delivery and temporary resources empty after drain. |
 | E03.01 | response_bytes=12582912；page=disabled；control=small_reply | independent digest and full length match; transport success is not sufficient without payload verification. |
 | E03.02 | backlog_entries=1499 / 1500 / 1501；queue_type=business_non_observation | measure true pending count, legal business work not silently dropped or accidental extra memory mode. |
