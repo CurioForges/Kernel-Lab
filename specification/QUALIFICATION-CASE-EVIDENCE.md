@@ -1711,3 +1711,12 @@ Rechecked native Windows x64 and Debian x64 B236 on the frozen candidate, test c
 |---|---|---|
 | Windows x64 | `449b1bc508b6514e577f206a4b0886e2011c02767d0e92c7ff6af943aa65e558` | `3d84e19879d7dbb46ca46604038391e7df2191aecf71aec8bd9ef935e333c5d9` |
 | Debian x64 | `058943ae0d86c423ec7c78a36ce7f679166e918ad8157b92cfd3381ce481b41c` | `6f342e2b5f612fdc61f1885105709d7ac97912e9be54e2a7618ca0eef057123c` |
+
+## B287: Target-bound contracts in one SDK fan-out (B07.01)
+
+On each native host, one public Durable SDK send to three registered receivers produced three IDs sharing one logical send. A string result and an integer result each matched its own declared schema; the third receiver explicitly declined at the business layer. Independent checking linked the raw public directory contracts, actual handler entries, all 12 SDK receipt stages, the outer CLI result and four terminal read-only SQLite rows, plus seven source and both frozen-artifact digests per host. Exactly one entry per receiver. This does not cover invalid-target/contract admission rejection, sibling-order variation, other delivery policies/SDKs or the whole family.
+
+| Native host | SDK receipt trace SHA-256 | Handler entry trace SHA-256 | CLI trace SHA-256 |
+|---|---|---|---|
+| Windows x64 | `1a7e93ce5287b81d6ef76429afd866da5a4895f8ea4eec5d8aa5b46dea0c8449` | `cf64f3bfcc5dbd9e9477cf932f5ebbbb2a3eec3d773a0e832b974a094eb1fb76` | `17a807fe3119c3544ee2425d6589220668fb4f0821684002e407cc45a5c7e419` |
+| Debian x64 | `b986218047d7d47ef3871a83561efa6d0cad6f70e8f685f663cc15322d23bcb7` | `cb15ab2e370df4ff74cf83baf4ba1a7b2ddea9b884d5371e41e509588b7d6b8b` | `dea3b05ed5b268f3269e906fb5767460b9519dbd1d2bb50e103520b32f91e269` |

@@ -7858,6 +7858,39 @@
           "b32c701f8323193c4f19f69e8b89136c91ab62a7c5c17230e1b7635292a5b0ce"
         ]
       }
+    },
+    {
+      "batch": 287,
+      "module": "sdk_fanout_target_contracts",
+      "tested_commit": "75e0d94d7e9b8be19ab39d3567abe5e3fccc9582",
+      "tested_tree": "2f3dba2a32fa4d05d2e4578f0112d7f32f809c3c",
+      "variants": {
+        "B07.01": [
+          {
+            "target": "accepting",
+            "dispatch": "one_fanout"
+          },
+          {
+            "target": "rejecting",
+            "dispatch": "one_fanout"
+          },
+          {
+            "target": "different_contract",
+            "dispatch": "one_fanout"
+          }
+        ]
+      },
+      "limits": "A single Durable Python SDK fan-out to three active receivers with different result schemas; rejecting means an explicit business failure, not routing/contract admission rejection. No bad-target, sibling-order, other policies or SDKs, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "76cd4f1842299206a45e8df54fa06c1a0543f35b523bf7a02a9481c0d49d154a",
+          "9a5d82e2717ba240f2c6ab4623ffd23e50a6bf5aa65fd9880c3079b64ae25fdc"
+        ],
+        "linux": [
+          "b871551499832476c248698d15c5b19759bf3776a5922a5055ddf60de8b2334c",
+          "b46ac57a6c9cba818b02366e2a178e798744b1e17036d3cc71b6bb8bf97037a3"
+        ]
+      }
     }
   ]
 }
