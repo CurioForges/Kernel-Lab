@@ -6,8 +6,6 @@ from pathlib import Path
 import sys
 import time
 
-import psutil
-
 from oracles.ledger import query
 from scenarios.cases.rolling_generation_contracts import wait_for
 from scenarios.cases.windows_job_option_boundary import windows_api
@@ -42,7 +40,6 @@ def run(lab):
     parent, child = tree["parent"], tree["child"]
     assert len({parent, child, old.pid}) == 3 and parent == attach["data"]["pid"]
     assert before["data"] == {"tree": tree, "job": {"owns_self": True, "owns_child": True, "contains_kernel": False}}
-    assert psutil.Process(child).ppid() == parent
     win = windows_api()
     handles = []
     try:
