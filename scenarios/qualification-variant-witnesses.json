@@ -8260,6 +8260,33 @@
           "4c3505d3aaf871081972f9bb3d21e364c44d3244a9313e4ed95171e656fa09c8"
         ]
       }
+    },
+    {
+      "batch": 301,
+      "module": "storage_cursor_query_binding",
+      "tested_commit": "02b8cc804e9eab1825008dcfcee58f82fbdca391",
+      "tested_tree": "ba27eb3916914020d72726130df06b199bbeef11",
+      "variants": {
+        "F09.02": [
+          {
+            "change": "filter"
+          },
+          {
+            "change": "sort"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian. Authentic, unchanged server continuation rejects an independently changed filter or sort direction with no partial page. Both changed queries work without the continuation, and the original continuation produces its exact remaining row after each refusal. Reconciled 11 outer CLI receipts per platform with SDK receipts and retained SQLite audit. No altered cursor, other domain, independent DB or whole-family claim.",
+      "runs": {
+        "windows": [
+          "ce870be58ad669a9d413642345965e526d5541b0f049b69d21edfa728d109d4f",
+          "61f18e5e2d880cec9869fdb8c53353af2c7969b7a6f52520b8abb3ee77a7370a"
+        ],
+        "linux": [
+          "63cc0c611c0a40725c8d8c4b88a407e993a6291e7a8fb577c14306141d3b18a9",
+          "6eaac3ae8fd197a5d1f662884381aa3a6ffae7df34a334606966808bafca3244"
+        ]
+      }
     }
   ]
 }
