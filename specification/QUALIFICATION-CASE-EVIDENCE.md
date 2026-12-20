@@ -1698,3 +1698,7 @@ Native Windows x64 passed `d3984871617a85d18657350ff80b2187b63e7564`, tree `84a0
 | Raw CLI SHA-256 | Job observation SHA-256 | Restart observation SHA-256 |
 |---|---|---|
 | `b765e73d46d76d86d10f46b3e31283cc79240c44a27025a45082d0672e8430aa` | `29ad31cf23b8c7dd2a61304bed98131ae8c653f8a56a162f434601b48df04536` | `d80fbd4bead60c9803e5e365f9aa5155cc71faed1caeaaceaa0e1e78a460943c` |
+
+## B285: Link B281 storage records and retry to F06.03 (same execution)
+
+Reopened both B281 native runs rather than repeating the work. Their manifest/result digests, seven source digests and both frozen artifacts per host still match. For F06.03, the failed offline build request was refused by a separately confirmed SQLite write lock before DDL. Original business rows and field registry matched byte-for-byte logical SQL snapshots before rejection, after rejection, and after retry; only the expected expression indexes appeared. After release, the retry and uninterrupted clone had the same physical index definitions and the same three public filter results (positive match, distractor, and no match), independently linked to six CLI/audit receipts per host. The original B281 witness now links these two bounded variants as well as F05.03. No added test run, failure during DDL, storage page-write claim, or whole-family credit.

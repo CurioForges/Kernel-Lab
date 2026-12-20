@@ -7751,9 +7751,17 @@
           {
             "maintenance": "control"
           }
+        ],
+        "F06.03": [
+          {
+            "maintenance": "index_build_failure"
+          },
+          {
+            "maintenance": "post_restore_retry"
+          }
         ]
       },
-      "limits": "Offline maintenance refused by independently confirmed SQLite writer lock, followed by successful retry and a clean equivalent clone. Data, field registry, index definitions and three public filters per clone independently checked. Not process kill, interruption after index writes, or whole-family qualification.",
+      "limits": "Offline maintenance refused by independently confirmed SQLite writer lock, followed by successful retry and a clean equivalent clone. Data, field registry, index definitions and three public filters per clone independently checked. Not process kill, interruption after index writes, or whole-family qualification. F06.03 shares this evidence for a failed build request before DDL and usable indexes after retry; not a failure during DDL or an assertion about page writes.",
       "runs": {
         "windows": [
           "2ddcc4ee7427832ce80bc71c11333cbaeb08639ea350f71be67e1efc8ebd3568",
