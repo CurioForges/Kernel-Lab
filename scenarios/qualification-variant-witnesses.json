@@ -8371,6 +8371,30 @@
           "7c614c3cd24ba30726643858c6f12934f7f64eab9ae3099de62b16d7520e5e84"
         ]
       }
+    },
+    {
+      "batch": 305,
+      "module": "observer_staggered_counter_samples",
+      "tested_commit": "de77b3b95c8c126062fcdeae29ee6b98e34c4dbe",
+      "tested_tree": "9b108ce97c570ee3e9862a4870e656d67a7fe660",
+      "variants": {
+        "H12.04": [
+          {
+            "sampling": "staggered"
+          }
+        ]
+      },
+      "limits": "Staggered samples across four sequential workload intervals (1, 3, 2, 4). Each platform independently reconciles all 11 ordinary CLI completions, domain executions, observer callbacks, and durable receipts from a read-only ledger. No concurrent sampling, induced drop, throughput or atomic multi-metric guarantee.",
+      "runs": {
+        "windows": [
+          "bec11ed8f2430abe77f855c3f559a8a442cba481d824208927c6b5708023f9c8",
+          "688fac1c096a5048bfd93c71ea14b89a722a3710a09837ceea4caa9c171acce5"
+        ],
+        "linux": [
+          "f57211044399eba93a5c16ea7279e1d02495b3184526af323025ca8e4d263895",
+          "01b625b32074633933fa38387f22556a31d30a3b69a95c58668d7ff0cff2c1a1"
+        ]
+      }
     }
   ]
 }
