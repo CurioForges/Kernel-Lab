@@ -36,11 +36,12 @@ def run(lab):
         reply = require(instance.call(owner + ".inspect", "ObjectInspect", {"name": name}), "completed")
         got = reply["data"]
         if text is None:
-            assert got["status"] == "execution_failed" and got["listed"] == [] and rows == []
+            assert got == {"status": "execution_failed", "error": "object_not_found", "listed": []} and rows == []
             assert not root.exists() or not list(root.iterdir())
         else:
             data = text.encode("ascii")
-            who, virt, ident, where, size = row, = rows
+            row, = rows
+            who, virt, ident, where, size = row
             file = Path(where).resolve()
             assert (who, virt, size) == (owner, name, len(data))
             assert file.parent == root and file.name == ident and list(root.iterdir()) == [file]
