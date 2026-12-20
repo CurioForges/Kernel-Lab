@@ -3902,9 +3902,15 @@
             "kernel_instance": "parallel_if_applicable",
             "seq": "same"
           }
+        ],
+        "A10.03": [
+          {
+            "seq": "same",
+            "instances": "parallel"
+          }
         ]
       },
-      "limits": "Two simultaneously live independent Kernels with separate databases and control endpoints, both mounting the same Python domain names. Ordinary first requests are issued sequentially. No same-database, concurrent-send, restart, or family verdict.",
+      "limits": "Two simultaneously live independent Kernels with separate databases and control endpoints, both mounting the same Python domain names. Ordinary first requests are issued sequentially. No same-database, concurrent-send, restart, or family verdict. B273 retrospective: separately correlated raw CLI, target effects and read-only SQLite for A10.03; reused original run pair without counting a new execution.",
       "runs": {
         "windows": [
           "8d8f2c61b7e1621ccf52fcdb25192197c7fb9162b28a3953ed16e7a905c1e75c",
@@ -5281,9 +5287,15 @@
             "kernel_instance": "restarted",
             "seq": "same"
           }
+        ],
+        "A10.03": [
+          {
+            "seq": "same",
+            "instances": "restarted_if_in_scope"
+          }
         ]
       },
-      "limits": "Normal SDK first requests before and after detaching domains and replacing the isolated Kernel on the same database. No interrupted-write, request replay or graceful Kernel shutdown claim.",
+      "limits": "Normal SDK first requests before and after detaching domains and replacing the isolated Kernel on the same database. No interrupted-write, request replay or graceful Kernel shutdown claim. B273 retrospective: separately correlated raw CLI, target effects and read-only SQLite for A10.03; reused original run pair without counting a new execution.",
       "runs": {
         "windows": [
           "63e039129b0b8e1805040589ca60a8c402f6eb5b0884a029cd03d2cc28fd610c",

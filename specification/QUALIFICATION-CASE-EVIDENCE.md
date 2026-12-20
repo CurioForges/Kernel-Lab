@@ -1595,3 +1595,7 @@ Frozen Windows x64 and native Debian x64 passed unchanged `delivery_policy_traje
 |---|---|---|---|
 | Windows | `492ea367ce4ec4490576a2436b1c461d46a1c5c152d7231e5f81548699eacda9` | `7604ca4bc76a7060133f91e96ba45bd0d85901f420cd61794d22f924f934e578` | `7975a23c8b4b0baf7e98921338df1c8877d02ec3db68baf86dbda327ad451547` |
 | Debian | `6edc7d94e64dcccc262c2930d580e265e2915fc59a03832bc0eae8549315744d` | `3191ec2bbd45980f83b673bf2495e2d66e052d7c26bf62958867c94f92e79717` | `e700fc182b92f6fafd291db6643ff56e9b72fbb8c9a846bb696786884daebcc1` |
+
+## B273: Existing native witnesses mapped to A10.03
+
+Re-audited retained B159 and B199 Windows x64 and Debian x64 records against the frozen build and the original tested trees; no Kernel was re-run. B159 uses two live instances with separate control endpoints and databases. Each database has only its own business result; both first Python SDK calls use sequence 2, but their logical and message IDs are distinct. B199 reuses the same database after controlled replacement with different process IDs; both ordinary first SDK calls use sequence 2 and both distinct completions survive in that database. For each variant and platform, two real CLI results, receiver entry/effect records and read-only SQLite terminals match. The existing B159 and B199 witness entries now carry the corresponding A10.03 variants with the original run fingerprints. No simultaneous sends, shared database between live Kernels, replay, or family verdict.
