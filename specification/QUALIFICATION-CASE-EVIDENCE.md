@@ -1671,3 +1671,13 @@ Windows x64 and native Debian x64 passed `8870d526470b241c134dcc0b00763cd8a31b31
 |---|---|---|
 | Windows | `661236abfc127d6e4189bf6140f5325e5cb84f1bec97ab644e708712822cf287` | `8ed04a374bf8bf14a5951f1652822fca56f17a8a7af901e1026f93187a545445` |
 | Debian | `7744edec2bdce6e5e087ad3d7b8655350c326c6cda56f28531fda469f5c3e693` | `3007d0aa6f0b77b1b0b02a967e27017ea69c3691f3a079026d7341b113824799` |
+
+
+## B282: Explicit no-timeout Python wait (L06.01 bounded control)
+
+Windows x64 and native Debian x64 passed `e4d70ca0816070ed0246ee86a4aa7f833c58efbd`, tree `3c081851d4018024fa9c3b46a41fbcf7e25f75c8`, on frozen `ab9780cb`. Public Python `wait_result(timeout=None)` was pending while the isolated target was held behind a predeclared 2.75-second gate. Before release, the caller remained alive, SQLite showed started with a single outbox entry and no terminal row. After release the original request completed once, the caller received the genuine receipt and the result slot returned to baseline. An explicit 1.25-second request timeout in the same module remained a local timeout; it did not cancel target execution. Independent verification matched the raw CLI reply against the read-only SQLite ledger, one target entry for that logical case, all 12 unique executions, seven source digests and both frozen artifacts per host. This verifies only the bounded window; neither indefinite wait nor other SDKs were tested.
+
+| Host | SDK wait (s) | Gate and raw CLI SHA-256 | Target execution log SHA-256 |
+|---|---:|---|---|
+| Windows | 2.794 | `1f02e551ea8b8763952687e5abb7e1b20860114cd9556485fd340c59abbe6c48` | `ac9c484baceee606e35357a2ed6c22068d8db877984ae01295e21b85d3f1dd64` |
+| Debian | 2.784 | `bca81db7e1bbba714e6582143cba02889b671484457ddd81336cfb93f6173d67` | `fa6d034cc6365a31c1cebd53a0d67957f765501300b4c036bd08e3f410e9e76d` |

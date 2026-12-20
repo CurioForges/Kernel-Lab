@@ -7764,6 +7764,31 @@
           "68055d948dbb7c2178fbe57a3a2aac32264db9b8df6a7d30aa5ca115f26e7c0a"
         ]
       }
+    },
+    {
+      "batch": 282,
+      "module": "python_result_slots",
+      "tested_commit": "e4d70ca0816070ed0246ee86a4aa7f833c58efbd",
+      "tested_tree": "3c081851d4018024fa9c3b46a41fbcf7e25f75c8",
+      "variants": {
+        "L06.01": [
+          {
+            "policy": "none_explicit",
+            "target": "declared_long_control"
+          }
+        ]
+      },
+      "limits": "Public Python wait_result(timeout=None) survived a predeclared 2.75-second closed target gate and returned the unique successful terminal receipt, with a shorter explicit cap exercised in the same module. No claim beyond this bounded window or for other SDKs.",
+      "runs": {
+        "windows": [
+          "61d5e090859a9d649f57573909dbe2e31c1ce3febb20f6fbc1b1dad5e3611041",
+          "f1de99bf5cbe552f3581a3341b4d12f62c82c0aa0431dd8e232dbbf977d694cc"
+        ],
+        "linux": [
+          "2a79f82c8ed396ff678de2447ad0b9c5f08804e81309c7427629d9545d40a173",
+          "b1484ef5582771880226823e0a128908d892e3357a49c628d59af323df7180e4"
+        ]
+      }
     }
   ]
 }
