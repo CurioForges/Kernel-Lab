@@ -8342,6 +8342,35 @@
           "8cca5d2789a4479e3ec20d5e5290e08ceb863b40977e196e84cd8cef60cd1c7e"
         ]
       }
+    },
+    {
+      "batch": 304,
+      "module": "schema_diagnostics_no_repair",
+      "tested_commit": "dd24806cdd7af07e5d7dd249266af2fbee578b11",
+      "tested_tree": "cbd2b1649bcf1b818dc471a1a5fe31a43bbbba34",
+      "variants": {
+        "A08.04": [
+          {
+            "entry": "check",
+            "operation": "refuse_or_read"
+          },
+          {
+            "entry": "boot",
+            "operation": "refuse_or_read"
+          }
+        ]
+      },
+      "limits": "Logical SQLite dump comparisons before and after clean --check, drift-rejected --check, and drift-rejected normal startup. Added audit column with sentinel default on a disposable copy; original business row and terminal receipt retained. No byte-for-byte filesystem, schema repair, or successful normal startup assertion.",
+      "runs": {
+        "windows": [
+          "013b3944ee825c7e4b3b49042a4098525a4cdcbfd77c28ec96500abcbd00023b",
+          "d3228c1d0c25234d839ac507c6627b5d72cbee9e94c6f09d0943178e92d4d9f2"
+        ],
+        "linux": [
+          "9186679753963e22c568f2e621e69e7493220b431d7f37b5d1605bc04ac9c73c",
+          "7c614c3cd24ba30726643858c6f12934f7f64eab9ae3099de62b16d7520e5e84"
+        ]
+      }
     }
   ]
 }
