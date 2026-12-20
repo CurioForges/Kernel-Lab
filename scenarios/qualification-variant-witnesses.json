@@ -7317,6 +7317,30 @@
           "ec7b794637a87733f646f488419dfcc336a527839c1fc385e43fe9253690443b"
         ]
       }
+    },
+    {
+      "batch": 269,
+      "module": "supervisor_normal_reap",
+      "tested_commit": "6e5698f51907c5d30c9eabeef54118c22b9b6623",
+      "tested_tree": "b67b6d7d691c956204e8c5dde1cec363c8d65ad1",
+      "variants": {
+        "J08.02": [
+          {
+            "wait_result": "success_control"
+          }
+        ]
+      },
+      "limits": "Successful detach and immediate same-name attach only. No injected wait interruption, wait error, held reap gate, or family acceptance.",
+      "runs": {
+        "windows": [
+          "de286b63bd8e0e277da654704747950bf44bd7c5ae7a08c613ac5cb8e85c4846",
+          "4ac7e68da4c5c25d0e619249d6ec43486544e64b2cc8c1a9d4fcdd8a383d3ac6"
+        ],
+        "linux": [
+          "6b295f3fc83f29e192331db1ca1ba7914bae3a93f7aecd69fa112d878d918a97",
+          "a33e7f194cb3f63b84baaac4f0f030c81d317ebee9f965fced20e2a1f8a20126"
+        ]
+      }
     }
   ]
 }
