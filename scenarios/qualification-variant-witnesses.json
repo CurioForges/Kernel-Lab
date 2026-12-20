@@ -8209,6 +8209,31 @@
           "4bafe8db0e416c5adbb3e906c9e0925c5d9994fc33fc1e562b5d80972e05827f"
         ]
       }
+    },
+    {
+      "batch": 299,
+      "module": "log_history_during_drain",
+      "tested_commit": "797ce3bc47d920ef68746e72456e89834449fa1d",
+      "tested_tree": "4b07489a2386bf55095fc4c14e2fd9f7c257fbd9",
+      "variants": {
+        "H02.02": [
+          {
+            "entry": "read_to_drain",
+            "phase": "lock_released"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian, 12,500 uniquely marked rows committed to dedicated spool under a verified writer lock; public SDK history returned partial committed pages after release and all rows exactly once after drain. Intermediate page prefixes independently bounded by main ledger counts and reconciled to raw responses and final SQLite. Reads observed asynchronous drain; no claim that a query triggers a flush or that the whole family passes.",
+      "runs": {
+        "windows": [
+          "d9141c494a59f2907db7e85360ade3b1630af733b8bc482fa8bd958e92cdc37e",
+          "ea08cf63c1309360dd768ebb38146042919f9d5969ca5a05a95d7bbf35e7e98e"
+        ],
+        "linux": [
+          "503d8a455461420b7754e6dce25363ad2fac5f8aeded7b01fb1a52860e2c7bcf",
+          "fb5abcfee67a80a534602cb11accf7855ca00a5fabc8f1782b4f8a093aaf5a5c"
+        ]
+      }
     }
   ]
 }
