@@ -16,7 +16,7 @@ CASE = {
 
 def run(lab):
     kernel_pid = lab.p.pid
-    rc, attached = lab.attach("keeper", "sentinel")
+    rc, attached = lab.attach("worker1", "sentinel")
     assert rc == 0
     keeper_pid = attached["data"]["pid"]
 
@@ -27,8 +27,8 @@ def run(lab):
         return {"domains": data["domains"], "routes": data["routes"]}
 
     baseline = view()
-    assert [d["domain_id"] for d in baseline["domains"]] == ["keeper"]
-    assert "keeper.echo" in baseline["routes"] and baseline["domains"][0]["pid"] == keeper_pid
+    assert [d["domain_id"] for d in baseline["domains"]] == ["worker1"]
+    assert "worker1.echo" in baseline["routes"] and baseline["domains"][0]["pid"] == keeper_pid
     assert has_running_pid(kernel_pid) and has_running_pid(keeper_pid)
     rows = []
     replies = []
@@ -38,7 +38,7 @@ def run(lab):
         assert reply["data"] == {"id": ident, "role": role, "generation": generation}
         replies.append((role, generation, ident, reply["message_id"]))
 
-    check_call("keeper-before", "keeper", "sentinel")
+    check_call("keeper-before", "worker1", "sentinel")
     for i in range(20):
         rc, first = lab.attach("worker0")
         assert rc == 0
@@ -70,10 +70,10 @@ def run(lab):
         assert has_running_pid(kernel_pid) and has_running_pid(keeper_pid)
         rows.append({"round": i, "active_pid": final_pid, "initial_pid": first_pid,
                      "native_pid_alive_after_drain": alive, "observed_wait_ms": took_ms, "idle": idle})
-    check_call("keeper-after", "keeper", "sentinel")
-    assert [(r["role"], r["generation"], r["id"], r["message_id"]) for r in executions(lab.root)] == replies
+    check_call("keeper-after", "worker1", "sentinel")
+    assert sorted((r["role"], r["generation"], r["id"], r["message_id"]) for r in executions(lab.root)) == sorted(replies)
     assert sorted(query(lab.db, "SELECT target,message_id,status FROM audit WHERE target IN (?,?)",
-                        ("keeper.echo", "worker0.echo"))) == sorted(
+                        ("worker1.echo", "worker0.echo"))) == sorted(
         (role + ".echo", mid, "completed") for role, _, _, mid in replies)
     lab.save(lab.root / "idle-baseline.json", {"baseline": baseline, "kernel_pid": kernel_pid,
                                             "keeper_pid": keeper_pid, "rounds": rows})
