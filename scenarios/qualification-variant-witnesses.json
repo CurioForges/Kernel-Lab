@@ -8448,6 +8448,33 @@
           "a94b3259e0edbc70cf62291c7ee91379341750ef92f57f71fe7b53a11633f366"
         ]
       }
+    },
+    {
+      "batch": 308,
+      "module": "storage_cursor_backup_restore",
+      "tested_commit": "d767b362962854d6d738d4d9515ebc48db998e36",
+      "tested_tree": "7002030b8de222eb810748211a408656a98df474",
+      "variants": {
+        "F09.04": [
+          {
+            "copy": "complete_db_with_identity"
+          },
+          {
+            "copy": "independent_id_control"
+          }
+        ]
+      },
+      "limits": "Complete SQLite backup of an isolated four-record fixture continues an ordinary Python SDK query on another native process with the exact original cursor; the source and restored second pages match. An independent database with equal business rows rejects that continuation with no partial results and serves its own two-page query. Per native host, six SDK query replies, 14 outer receipts and stored data reconcile independently. No partial backup, concurrent mutation, token manipulation, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "ed4dfba8f1183dfa6e7639b8ef0426948df0155e8ebf8800f20a30b399100882",
+          "d69ae4021d442220b9579f77539e5ebfd8f458e4900b373236433e4eb0c488ab"
+        ],
+        "linux": [
+          "584801b3c7062f0fa775daae9c40d8adf2c50fd1836b47e78d02323efe6fa22d",
+          "2cb5ecb4ba50fc4b5b7dfc92465c1d65c99faaf79fb0be461561715539d4a79a"
+        ]
+      }
     }
   ]
 }
