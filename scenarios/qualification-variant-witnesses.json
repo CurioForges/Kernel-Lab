@@ -5846,6 +5846,12 @@
           {
             "entry": "python_sdk"
           }
+        ],
+        "B09.02": [
+          {
+            "view": "full",
+            "filters": "exact_and"
+          }
         ]
       },
       "limits": "Public Python SDK entry against a genuinely registered active business handler. Exact directory/full field shapes differ as documented; same route and live generation, full contracts with all three message types, no example execution, independent positive-call durable receipt. No raw protocol or whole-family verdict.",

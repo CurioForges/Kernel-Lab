@@ -1728,3 +1728,10 @@ On native Windows x64, a public probe confirmed the domain and three direct chil
 - Process evidence SHA-256: `512653b6c8591147866c42dd2ae990b2ae54ed85cac917c941756d4917b47801`
 - Restart evidence SHA-256: `a59e8ed5827807534db28976b13ab3893a266dee46e931c6a4b8e0018522956b`
 - CLI trace SHA-256: `72af03581c35ea4029da7d0ecf376f66bf0ab842890ae39dd17366ea42cfeaea`
+
+## B289: Link B223 raw discovery evidence to full-view exact conjunction (B09.02)
+
+No new execution. In the existing dual-native Python SDK B223 runs, full view with target `provider.incoming` and type `Null` returned exactly that active handler with its complete contract. Changing the type case, specifying a differently cased domain, or combining the target with the separately registered outgoing handler each produced a successful empty result. The frozen source defaults those three queries to full view. The independent check matched all four SDK results per host to CLI and read-only SQLite, checked the active directory controls, and verified the original manifest/result digests, eight source digests and frozen artifacts. Credit only the full-view exact conjunction; no directory-view conjunction, protocol entry, or whole-family verdict.
+
+- Windows raw CLI SHA-256: `ca8ff78d4d2eccfa1628c81c6b9110fcef28160a0f8ba1b33afba8aca06068c9`
+- Debian raw CLI SHA-256: `571a1917e258ce9d7e0aa66c5e87801179f639b02d14879818321a486baafad7`
