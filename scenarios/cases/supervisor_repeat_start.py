@@ -80,7 +80,7 @@ def run(lab):
     peer_pid = domains()["worker1"]["pid"]
     assert echo("before-first-start")["data"]["id"] == "before-first-start"
 
-    starts = []
+    starts, peers = [], []
     previous = initial
     for label in ("first-start", "second-start"):
         reply = require(lab.call("manager.action", "Action", {"op": "start", "domain": "worker0"}), "completed")
@@ -94,14 +94,17 @@ def run(lab):
         peer_reply = require(lab.echo("peer-" + label, target="worker1.echo"), "completed")
         assert peer_reply["data"]["id"] == "peer-" + label
         starts.append(reply)
+        peers.append(peer_reply)
         previous = now
     assert len({v["pid"] for v in snapshots.values()}) == 3
     assert len({v["instance"] for v in snapshots.values()}) == 3
     for label, reply in results.items():
         assert query(lab.db, "select target,status from audit where message_id=?", (reply["message_id"],)) == [
             ("worker0.echo", "completed")]
-    assert [(x["id"], x["message_id"]) for x in executions(lab.root)] == [
+    assert [(x["id"], x["message_id"]) for x in executions(lab.root) if x["role"] == "worker0"] == [
         (label, r["message_id"]) for label, r in results.items()]
+    assert [(x["id"], x["message_id"]) for x in executions(lab.root) if x["role"] == "worker1"] == [
+        (r["data"]["id"], r["message_id"]) for r in peers]
     lab.save(lab.root / "repeat-start-witness.json", {"snapshots": snapshots, "starts": starts,
              "peer_pid": peer_pid, "peer_instance": peer_route})
     return {"starts": 2, "distinct_target_generations": 3, "unaffected_peer": True}
