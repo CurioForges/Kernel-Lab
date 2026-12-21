@@ -8169,9 +8169,16 @@
             "failure": "buffer_volume_full",
             "platform": "linux_x64"
           }
+        ],
+        "H04.02": [
+          {
+            "phase": "media_access_restored",
+            "baseline": "acknowledged_readable_logs",
+            "platform": "linux_x64"
+          }
         ]
       },
-      "limits": "Native Debian only. Real ENOSPC on a disposable 4 MiB private tmpfs backing only the log journal. Public QueryRuntime reports the actual SQLite failure; new logs persist after freeing space, but the reported append failure remains set. No main readonly, flush timeout, previously pending replay or whole-family verdict.",
+      "limits": "Native Debian only. Real ENOSPC on a disposable 4 MiB private tmpfs backing only the log journal. Public QueryRuntime reports the actual SQLite failure; the same already-readable baseline log ID is retained exactly once and a new log persists after freeing space, but the reported append failure remains set. No main readonly, flush timeout, previously pending replay or whole-family verdict.",
       "runs": {
         "linux": [
           "3ee477d8b1ffd1d10168826f25e575fa7dee1e03a52bc34815d9123309dbcbb7",

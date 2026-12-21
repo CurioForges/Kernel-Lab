@@ -3580,6 +3580,10 @@
         ],
         "baseline": [
           "acknowledged_readable_logs"
+        ],
+        "platform": [
+          "linux_x64",
+          "windows_x64"
         ]
       },
       "rule": "persisted confirmed IDs all imported exactly once after recovery; invalid medium promises not assumed."
