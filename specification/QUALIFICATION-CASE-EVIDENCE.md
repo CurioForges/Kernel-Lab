@@ -1832,3 +1832,9 @@ Native Windows x64 and Debian x64 accepted six separate legal source files: publ
 - Windows x64 and Debian x64 PASS on frozen ab9780cb for H09.01 other_documented_read × one. After 2,003 ordinary logs committed, a single SDK QueryLogs request returned the newest 2,000 IDs and the correct continuation cursor. The independently read SQLite history remained unchanged and the two CLI business calls matched durable audit.
 - Independently rechecked 11 Windows/8 Debian CLI records, seven pinned sources and both frozen artifacts per host. A new isolated run on each host supplied the single-query control, not a query taken from a repeated-query run. No latency claim, other SDK or family qualification.
 - Tested commit 315726b3f3fa8cecdd5bbe34844d346b9f985fcb, tree 6bae7682493a1b04c0cd6ef2e8dd1848ab323dc5. Fingerprints are in the B318 variant witness.
+
+## B319: Native control replies are not business receipts
+
+- Windows x64 and Debian x64 PASS on frozen ab9780cb for K07.04: successful ping, list and detach use native control replies without business stage or message identifiers and add no durable business audit rows. List confirms worker1 was detached; worker0 completes the three distinct business calls once each.
+- Independent readback covered 24 Windows and 19 Debian CLI records, five explicit control replies, three durable business receipts per host, six pinned sources and both frozen artifacts per host. This covers valid private control and local business calls only, not TCP, handshake errors, concurrency, or the entire family.
+- Tested commit 10181ea9941f5fa95e94823634d75c470745a081, tree a3f66774b81a795988f03987ce6a20d8e29791e1. Fingerprints are in the B319 variant witness.

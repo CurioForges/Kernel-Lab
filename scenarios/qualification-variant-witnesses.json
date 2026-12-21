@@ -8641,6 +8641,39 @@
           "091ac76c221077380c27b422e22860d8c0aab3e2a4b82c50daab6ca9c3306003"
         ]
       }
+    },
+    {
+      "batch": 319,
+      "module": "control_reply_business_boundary",
+      "tested_commit": "10181ea9941f5fa95e94823634d75c470745a081",
+      "tested_tree": "a3f66774b81a795988f03987ce6a20d8e29791e1",
+      "variants": {
+        "K07.04": [
+          {
+            "control_action": "ping",
+            "business": "request_control"
+          },
+          {
+            "control_action": "query",
+            "business": "request_control"
+          },
+          {
+            "control_action": "lifecycle",
+            "business": "request_control"
+          }
+        ]
+      },
+      "limits": "Native private control pipe and local business CLI only. Five control responses (ping, three lists, detach) have no business receipt fields and leave durable audit unchanged. Three business calls reconcile exactly once. No TCP, handshake, concurrency, other platforms, or full-family claim.",
+      "runs": {
+        "windows": [
+          "53f9facd87aa0ac20abe596b8854f750f657ae522f45cd4afd3cb61c33abdd23",
+          "039bb114f7205d4b2cfbbbf5cdaefed0e047ad212621467f26e8d4bde1e61b81"
+        ],
+        "linux": [
+          "fec234d93dc2f49acce92151bc9453ecc1fce4101bcb5dfc22d8693b52f80c06",
+          "95f125d9367e246a09ffc99bf9d21f47edf051a619010f00263dd80165251243"
+        ]
+      }
     }
   ]
 }
