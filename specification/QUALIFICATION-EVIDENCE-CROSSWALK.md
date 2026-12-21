@@ -124,7 +124,7 @@
 | A08.04 | entry=check / boot；operation=refuse_or_read | independent schema and prior raw row snapshots identical before and after, unless separately authorized fixture step. |
 | A09.01 | path=same / canonically_equivalent / symlink_or_supported_alias；contender=active_instance | only one process owns physical database identity, refused peer does no recovery write. |
 | A09.02 | operation=offline_index_maintenance；holder=running_kernel | maintenance fails while lock held, index and rows unchanged by failed command. |
-| A09.03 | termination=process_exit / forced_exit；contender=after_release | fresh eligible owner can acquire lock and serve a verified call; no overlapping successful owners. |
+| A09.03 | termination=process_exit / forced_exit；contender=after_release；platform=windows_x64 / linux_x64 | fresh eligible owner can acquire lock and serve a verified call; no overlapping successful owners. |
 | A10.01 | instance=first / second；domain_name=same；resources=db / root / endpoint / port | read/write in one fixture does not reach other; verify actual bindings where enabled. |
 | A10.02 | select=db / config / wrong_selector | correct selector reaches only intended instance, incorrect one returns explicit failure with neither side effect. |
 | A10.03 | seq=same；instances=parallel / restarted_if_in_scope | independent logical and message IDs do not collide; capture actual declared seq, not merely duplicate payload. |

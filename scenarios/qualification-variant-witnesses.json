@@ -4389,7 +4389,13 @@
         "A09.03": [
           {
             "termination": "forced_exit",
-            "contender": "after_release"
+            "contender": "after_release",
+            "platform": "windows_x64"
+          },
+          {
+            "termination": "forced_exit",
+            "contender": "after_release",
+            "platform": "linux_x64"
           }
         ]
       },
@@ -8812,6 +8818,28 @@
         "linux": [
           "54228f0e1db8d7068c43e5330c85aa24520affcc73204332384b7b99b843f368",
           "4a2c5b03e6f0aa4e97e1a7d65c17373ea6a21e8fcf3be6d9d6df09e5f2928e94"
+        ]
+      }
+    },
+    {
+      "batch": 328,
+      "module": "database_owner_orderly_exit",
+      "tested_commit": "06cf0bc20609b4623670cedf754dfe60b8db71b5",
+      "tested_tree": "91d620984e61fd1c1c87428fb969cb608bb89502",
+      "variants": {
+        "A09.03": [
+          {
+            "termination": "process_exit",
+            "contender": "after_release",
+            "platform": "windows_x64"
+          }
+        ]
+      },
+      "limits": "Windows x64 only: the documented host shutdown event causes clean exit and the fresh owner serves a call on the same DB after a live contender had been explicitly rejected. The frozen Debian source has no corresponding orderly signal handler; no Linux process_exit, forced_exit or whole-family acceptance is claimed.",
+      "runs": {
+        "windows": [
+          "b5cdee56df2bc3b8586dc60007fbce5c81d25444623c420a9c0671da0fcb130a",
+          "553f60b2898a41bd7065f25b6a3d5f5fedf578ad84bbc37148cca1792c9a1c83"
         ]
       }
     }

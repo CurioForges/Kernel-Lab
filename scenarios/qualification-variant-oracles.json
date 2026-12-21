@@ -410,6 +410,10 @@
         ],
         "contender": [
           "after_release"
+        ],
+        "platform": [
+          "windows_x64",
+          "linux_x64"
         ]
       },
       "rule": "fresh eligible owner can acquire lock and serve a verified call; no overlapping successful owners."
