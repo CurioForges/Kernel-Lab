@@ -7994,6 +7994,20 @@
             "target": "good_sibling",
             "bad_sibling": "after"
           }
+        ],
+        "C02.03": [
+          {
+            "target": "valid",
+            "order": "varied"
+          },
+          {
+            "target": "invalid",
+            "order": "varied"
+          },
+          {
+            "target": "incompatible_contract",
+            "order": "varied"
+          }
         ]
       },
       "limits": "Public Python SDK, Durable only. Four ordinary mixed sends, unknown route or declared input mismatch in either position, and a separate valid call to the strict receiver. Order refers to target list position, not receipt arrival. No whole-family claim.",
