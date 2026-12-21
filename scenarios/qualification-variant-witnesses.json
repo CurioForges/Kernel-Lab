@@ -8703,6 +8703,33 @@
           "f011270c62408d6771c18ce1c3b1fb0b555c1b90e9960ec6bbc8d654dee15d41"
         ]
       }
+    },
+    {
+      "batch": 322,
+      "module": "sdk_endpoint_lifecycle_identity",
+      "tested_commit": "710faf1d1a967fdffe12c035bb8dcee74366a10e",
+      "tested_tree": "291e795e5f412441f435518b6191418dd4fa3c72",
+      "variants": {
+        "A05.04": [
+          {
+            "instances": "concurrent_distinct"
+          },
+          {
+            "instances": "successive_generations"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64; two active SDK domains and one successful rolling replacement, proving uniqueness for both directional assignments and stability for the unchanged peer. Run-keyed equality labels only, no endpoint names or credentials in the published evidence. No stale endpoint access, host restart, duplicate attach, other SDK, or full-family verdict.",
+      "runs": {
+        "windows": [
+          "5a3c76e734f766f20632070764598a15b40516cf8038beecc18ed34c018397e1",
+          "a7ff2293938a38b05cf805ba6a7f9843613a00495c013612f5b3e3e874173750"
+        ],
+        "linux": [
+          "bba49c0c478e1a351b1739741607ca81c457bf9f596326d96174d64d8e6ac46d",
+          "441f219fd75be14288627ffad53e920ed44f1b5259c982966059d602b580500e"
+        ]
+      }
     }
   ]
 }
