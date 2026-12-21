@@ -3281,6 +3281,10 @@
         "phase": [
           "failed",
           "recovered"
+        ],
+        "platform": [
+          "linux_x64",
+          "windows_x64"
         ]
       },
       "rule": "exact error surface and restored positive control. No failure injection on live machine volumes."

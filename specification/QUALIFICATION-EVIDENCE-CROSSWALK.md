@@ -362,7 +362,7 @@
 | G05.03 | point=before_index_commit / after_index_commit；exit=isolated_host_termination | compare index and bytes after restart to actual commit side; committed and uncommitted outcomes distinguished. |
 | G05.04 | location=staging / domain_root / index | reconcile file/registry state: no unindexed domain-root artifact, staging remainder explicitly separate. |
 | G06.01 | operation=rename / stat / unlink；fault=isolated_fs_failure | named actual FS failure produces contract outcome, not a synthetic application error. |
-| G06.02 | fault=missing_file / full_volume / permission_denied；phase=failed / recovered | exact error surface and restored positive control. No failure injection on live machine volumes. |
+| G06.02 | fault=missing_file / full_volume / permission_denied；phase=failed / recovered；platform=linux_x64 / windows_x64 | exact error surface and restored positive control. No failure injection on live machine volumes. |
 | G06.03 | state=index_entry_present_file_missing | report documented status and leave other entries intact; don't claim missing means silently deleted. |
 | G06.04 | phase=after_failure / after_recovery | reconcile index to data and receipts, no new unindexed root object or false success. |
 | G07.01 | restart=domain_only / kernel；op=get / list | same bytes, owner/path and file presence after each independently witnessed restart on same volume. |

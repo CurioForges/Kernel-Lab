@@ -1905,3 +1905,7 @@ H07.04 `termination=sdk_exit`, before and after, native Windows and Debian x64 o
 ## B333: Three distinct children of one logical send (B287 evidence reused)
 
 Added C02.02 `targets=two_or_more, logical_submission=one` to the original B287 witness. On native Windows and Debian x64 with frozen ab9780cb, one ordinary Python SDK send to three active targets yielded three distinct child IDs with the same nonempty logical ID and positive sequence. For each host, all 12 SDK phases, three actual handler entries and three child audit rows plus the one initiating call matched. Both original run fingerprints, seven original Git source blobs and both frozen artifact digests were rechecked. No rerun, repeat-target check, routing rejection, policy matrix or whole-family acceptance.
+
+## B334: Restore an unreadable C4 object without replacing it
+
+G06.02 fault=permission_denied, failed/recovered on native Debian x64, frozen ab9780cb. Run this case as an unprivileged user with an owned lab output directory. The actual filesystem returned EACCES after mode 000 on one fixture file. Its Python SDK handler returned execution_failed / handler_exception with permission denial; the adjacent object remained readable. Restoring the original mode restored identical content under the original index entry; all three files and index entries were reconciled. Independently verified 15 CLI calls or commands, four durable inspection receipts, seven source hashes and both frozen artifacts. No Windows ACL, write-path fault, or whole-family acceptance.

@@ -1809,11 +1809,23 @@
         "G06.02": [
           {
             "fault": "missing_file",
-            "phase": "failed"
+            "phase": "failed",
+            "platform": "linux_x64"
           },
           {
             "fault": "missing_file",
-            "phase": "recovered"
+            "phase": "failed",
+            "platform": "windows_x64"
+          },
+          {
+            "fault": "missing_file",
+            "phase": "recovered",
+            "platform": "linux_x64"
+          },
+          {
+            "fault": "missing_file",
+            "phase": "recovered",
+            "platform": "windows_x64"
           }
         ],
         "G06.03": [
@@ -8930,6 +8942,33 @@
         "linux": [
           "9c96959dac132d1e3ac0c6693d94e30e0723ec1bb12599c619fa5bd9092b5385",
           "b57faf34f432063b0eeac8185c42864fcf827f701cf67d0fa748f922c0e784db"
+        ]
+      }
+    },
+    {
+      "batch": 334,
+      "module": "object_python_read_permission",
+      "tested_commit": "800e5d575494c02f8f5bd06d922216fb2807c7c8",
+      "tested_tree": "0e0243fea154defc0bc088515e20449f56f7f220",
+      "variants": {
+        "G06.02": [
+          {
+            "fault": "permission_denied",
+            "phase": "failed",
+            "platform": "linux_x64"
+          },
+          {
+            "fault": "permission_denied",
+            "phase": "recovered",
+            "platform": "linux_x64"
+          }
+        ]
+      },
+      "limits": "Native Debian x64, unprivileged Python SDK reader, mode change on one owned test file only. No ACL, write, full-volume, or family acceptance.",
+      "runs": {
+        "linux": [
+          "6266b1ae70f75073f929cdbbdd0164f25ee2643c64ef0d23c07e747de8976f8b",
+          "9f1c9cab7ee4f3dd987aa95cf0235b07304ec973a23e55033d46db609189cab3"
         ]
       }
     }
