@@ -8867,6 +8867,31 @@
           "4358043ef29edf3d862cee1cdaebc4d6220e299580f31a9a5806b84645d33ec1"
         ]
       }
+    },
+    {
+      "batch": 330,
+      "module": "domain_check_missing_column",
+      "tested_commit": "7c024f13171b73d356bef283ed7c121a89954ad9",
+      "tested_tree": "dae02c0f455dcb7fffa60fd488359250a0ba93cf",
+      "variants": {
+        "A08.02": [
+          {
+            "schema": "missing_expected_column",
+            "entry": "check"
+          }
+        ]
+      },
+      "limits": "Explicit offline checker, one missing data column in a disposable store_worker0 database copy. Preserved both logical dumps, the original record and terminal receipt. Not normal boot, every domain table, or a family verdict.",
+      "runs": {
+        "windows": [
+          "15d2b4adb3b98c66682498b081a36612eb2c11ccd8f911dfc0c13cd08aa99597",
+          "12db78582d5f3d19c0944a36b1f596f5b0d922a7524e6bb66118e31665fe3a9f"
+        ],
+        "linux": [
+          "ec07e84739c569c45c251a7656b9e6e3df26063b5ec5c3f1001bf1d7f211c9ed",
+          "f4b21cbe9932a25712da18ca4b9e56e3ebd33bd62e4677919023d321193681e0"
+        ]
+      }
     }
   ]
 }
