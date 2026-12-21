@@ -1790,3 +1790,14 @@ Native Windows x64 and Debian x64 accepted six separate legal source files: publ
 - Native Windows x64 and Debian x64, frozen candidate ab9780cb, test commit eb7e0fbb4a0834861f464ecb58e8812ffe01abfb. J07.02 tested only one pair: ordinary CLI rolling update of one domain held in SDK startup, plus ordinary CLI detach of another. The first operation was still pending with no release marker, and both original domain processes were alive when the second CLI either failed to connect (Windows) or was still waiting after three seconds (Debian; later connection reset).
 - After the gate opened, the update completed, the new generation served a normal durable call, and an explicit fresh detach of the second domain succeeded with route and PID gone. Independent review checked 20 Windows and 16 Debian CLI records, nine source hashes per host, both frozen artifacts, the gate, native PID records and SQLite. These are failures against the tested CLI overlap expectation, not a passing witness for J07.02. No finding here about the SDK control path, the precise code responsible, other operation pairs, or latest main.
 - Windows manifest/result SHA-256: 702336a5bcda83207ea32b34caa6d6a1012d3a1b973b7fb586b834587fdbe185 / 744e8cbfa0921bb6c77183c7df653789e7883725878f61e562bff5492f103661. Debian: 963c35864d1aa570383d2c65fe25776aa0d2a673c630191dd012868fec7da08a / 0c8aa8e4c1492954242a9bf28bdfb783ab6fef09f3433c3c5f94b84f273ace8a.
+
+## B313：同一虚拟路径的第三个独立归属，G08.03
+
+冻结内核 `ab9780cb` 和配对 Python SDK，原生 Windows x64 / Debian x64。三个域均写入 `shared.bin`，各自字节不同。接收方先后读第一来源、第三方独立来源、第一来源的正常 SDK 引用，每次同时读取自己同名对象。三个目标回执与 SQLite 终态逐条一致，三个物理对象的 ID、路径及内容在每次调用后均不变。独立脚本另核对 9 条业务终态、7 份源码及冻结制品。只新增 `independent_owner_if_applicable`，不计 IPC 字节量、其他 SDK 或整族。
+
+测试提交 `990d0a117f40ac9a3c6a00d1fcd870ecbb06551b`，tree `87c6cc356b1e5ac74a9c2add582127c22c7f0a3c`。
+
+| 平台 | manifest SHA-256 | results SHA-256 |
+|---|---|---|
+| Windows x64 | `cd9ab569945ea945989f6a207a4c4ae6638771b313fb79b08d1dd8464771a14b` | `d6771d37d955b984fb8c4c63c05453000874391b6431c723227546970622eb2d` |
+| Debian x64 | `099249182e44eff33c780d24b73315219228c7d24e93d0acb5051bd0c3d7d662` | `92ef97999c26a4ca0d06ea6ebe21740e583347caf94db36b84d7363d43644491` |

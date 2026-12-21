@@ -8533,6 +8533,31 @@
           "70904b50ea8a54ad00b24799526196dafe9790632e5f8aeca002c1ae4663ae5b"
         ]
       }
+    },
+    {
+      "batch": 313,
+      "module": "object_python_three_owners",
+      "tested_commit": "990d0a117f40ac9a3c6a00d1fcd870ecbb06551b",
+      "tested_tree": "87c6cc356b1e5ac74a9c2add582127c22c7f0a3c",
+      "variants": {
+        "G08.03": [
+          {
+            "virtual_path": "same",
+            "owner": "independent_owner_if_applicable"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian, ordinary Python SDK. Three simultaneously present owners of the same virtual filename write different bytes. The receiver resolves an ordinary reference from the first sender, then the independent sender, then the first again, while its own content and all three physical object identities remain unchanged. Only the independent-owner tuple is newly credited. No wire-volume, other SDKs, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "cd9ab569945ea945989f6a207a4c4ae6638771b313fb79b08d1dd8464771a14b",
+          "d6771d37d955b984fb8c4c63c05453000874391b6431c723227546970622eb2d"
+        ],
+        "linux": [
+          "099249182e44eff33c780d24b73315219228c7d24e93d0acb5051bd0c3d7d662",
+          "92ef97999c26a4ca0d06ea6ebe21740e583347caf94db36b84d7363d43644491"
+        ]
+      }
     }
   ]
 }
