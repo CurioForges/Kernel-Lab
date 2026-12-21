@@ -26,7 +26,8 @@ CASE = {
 
 def retired(path):
     if os.name != "nt":
-        return not os.path.lexists(path)
+        with open("/proc/net/unix", encoding="utf-8") as sockets:
+            return all(line.rstrip().split(maxsplit=7)[-1] != path for line in sockets)
     import ctypes
     import ctypes.wintypes as types
     wait = ctypes.WinDLL("kernel32", use_last_error=True).WaitNamedPipeW
@@ -55,12 +56,12 @@ def run(lab):
         return result["data"]["handlers"]
 
     def capture():
-        wait_for(lambda: len(handlers("specimen.sample")) == 1, "SDK probe ready")
-        handler, = handlers("specimen.sample")
-        receipt = require(lab.call("specimen.sample", "Sample", {}), "completed")
+        wait_for(lambda: len(handlers("worker0.sample")) == 1, "SDK probe ready")
+        handler, = handlers("worker0.sample")
+        receipt = require(lab.call("worker0.sample", "Sample", {}), "completed")
         row = dict(receipt["data"], instance=handler["instance_id"], message_id=receipt["message_id"])
-        R = lab.root / f'endpoint-private-{row["pid"]}.json'
-        assigned = json.loads(R.read_text(encoding="utf-8"))
+        marker = lab.root / f'endpoint-private-{row["pid"]}.json'
+        assigned = json.loads(marker.read_text(encoding="utf-8"))
         assert len(assigned) == len(set(assigned)) == 2
         assert all(not retired(path) for path in assigned)
         assert query(lab.db, "SELECT status FROM audit WHERE message_id=?",
@@ -72,9 +73,9 @@ def run(lab):
         k.write_bytes(secrets.token_bytes(32))
         attach("manager", "lifecycle_action_probe.py", [])
         wait_for(lambda: len(handlers("manager.action")) == 1, "manager ready")
-        attach("specimen", "endpoint_restart_probe.py", ["specimen", "fixed-spec", "--inspect-endpoint-lifetime"])
+        attach("worker0", "endpoint_restart_probe.py", ["worker0", "fixed-spec", "--inspect-endpoint-lifetime"])
         old, old_paths = capture()
-        action = require(lab.call("manager.action", "Action", {"domain": "specimen", "op": "restart"}),
+        action = require(lab.call("manager.action", "Action", {"domain": "worker0", "op": "restart"}),
                          "completed")
         assert action["data"]["status"] == "completed"
         assert action["data"]["result"]["status"] == "restarted"
@@ -88,7 +89,7 @@ def run(lab):
         lab.save(lab.root / "endpoint-retirement.json",
                  {"old": old, "fresh": new, "retired_count": 2, "restart_message": action["message_id"]})
         return {"old_endpoints_gone": 2, "fresh_labels": 2, "business_receipts": 2,
-                "namespace_observer": "WaitNamedPipe" if os.name == "nt" else "lexists"}
+                "namespace_observer": "WaitNamedPipe" if os.name == "nt" else "proc_net_unix"}
     finally:
         k.unlink(missing_ok=True)
         for raw in lab.root.glob("endpoint-private-*.json"):
