@@ -16,7 +16,7 @@ class CountWrites:
     def write(self, data):
         frame = json.loads(data)
         sent = self.pipe.write(data)
-        if frame.get("frame_type") == "send":
+        if frame.get("frame_type") == "send" and "target.finish" in frame["targets"]:
             assert sent == len(data)
             with (root / "sdk-wire-count.jsonl").open("a", encoding="utf-8") as file:
                 file.write(json.dumps({"seq": frame["seq"]}) + "\n")
