@@ -9147,6 +9147,31 @@
           "3b2307f9684794fcb7bd139b41a7658231e72ef2811526d980646af49411edd6"
         ]
       }
+    },
+    {
+      "batch": 340,
+      "module": "sdk_restart_endpoint_retirement",
+      "tested_commit": "2506a2f7e126ecff5408f8856fe3897764f598fa",
+      "tested_tree": "1b1b4beda6d97e8c872bfecaf66eb7a1f0ca2752",
+      "variants": {
+        "A05.01": [
+          {
+            "transition": "domain_restart",
+            "endpoint": "retired_vs_fresh"
+          }
+        ]
+      },
+      "limits": "Native Windows/Debian frozen candidate. Retired original process and both OS transport objects without using old paths; new registered generation uses distinct endpoints and answers. No kernel restart, stale credential reuse, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "c48dd8c4925bf58923008c77144878c5ff03891086cba1d4071bfa43b88ea508",
+          "93996a077f69916c2eb5eb0eabe9ec04883d99e5bec6ca016dfeb3f9dfc12b11"
+        ],
+        "linux": [
+          "28881e0c98ca71111fb3d155bcd59a5579be21bbc22565e742d642f1dc50c5fc",
+          "2a22a2cd5945cb6319f88c56e7f8318f7370132d6501939335bbe7acf15b66ff"
+        ]
+      }
     }
   ]
 }

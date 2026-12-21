@@ -1936,3 +1936,14 @@ On native Windows x64 and Debian x64 with the frozen ab9780cb binary and matchin
 ## B339: Confirmed SQLite data survives abrupt process exit (M09.03)
 
 On native Windows x64 and Debian x64 with frozen ab9780cb and the matching Python wheel, one ordinary durable SDK operation stored a business row and received a Completed receipt. An independent read verified both committed records and the WAL mode. After TerminateProcess on Windows or SIGKILL on Debian, a new process reopened the same database file; its read returned the original business row and a new write succeeded. The existing receipt and row stayed byte-identical, the earlier operation did not execute twice, and SQLite integrity_check returned ok. Reconciled 16/14 raw CLI records, three business calls and eight tested source files per host, plus the frozen artifacts. This is process-exit evidence only; no controlled VM power cut, measured filesystem cache mode, C4 durability or whole-family acceptance is claimed.
+
+## B340: SDK endpoint retirement after a supervised domain restart (A05.01)
+
+Frozen ab9780cb on native Windows x64 and Debian x64. A normal authorized SDK
+restart ended the original test domain and retired both old transport objects.
+Windows checked their absence with WaitNamedPipe; Debian checked the native
+socket table, not merely whether filesystem names were unlinked. The fresh
+registered instance used two different opaque endpoint labels and completed
+the original business operation. Three durable receipts matched SQLite;
+32 Windows and 29 Debian CLI records and nine source blobs per run were
+reconciled. No kernel restart, stale-credential scenario or whole-family pass.
