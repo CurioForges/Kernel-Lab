@@ -1865,3 +1865,9 @@ Native Windows and Debian x64 on frozen ab9780cb: an old request entered before 
 ### B324: H04.02 restored spool media, existing B295 witness
 
 Native Debian only; reused the original B295 run, no new injection or duplicate fingerprint. A successful normal SDK emit was independently followed by one readable baseline row in main history. The same ID and body remained alone while the private journal volume was full, then survived exactly once alongside a newly persisted row after freeing blocks. The retained spool contained none of the fixture records. Six CLI results matched the read-only audit, and the original run fingerprint, seven source blobs and both frozen artifacts revalidated. The rejected full-volume log was never admitted; this does not demonstrate replay of pending logs, Windows behavior, or whole-family acceptance.
+
+## B325: Public directory intersections and full business scope
+
+- B09.02 directory `exact_and` and `message_type`, full `scope`: Windows and Debian x64, frozen `ab9780cb`. Seven actual SDK listings across four independently declared business routes. Matched route ordering and shapes, a conflicting domain and case mismatch returned no rows, and full business scope retained contracts without builtin routes.
+- Separate positive call executed exactly once; the listing itself executed no examples. Independently checked 31/25 native CLI records, eight terminal audit rows per host, nine tested source files and both frozen artifacts. First Windows attempt used a fixture role that does not register the requested handler; corrected native runs are the evidence.
+- No inactive projection, raw protocol, other SDK or whole-family credit.

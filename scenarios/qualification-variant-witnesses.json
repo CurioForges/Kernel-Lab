@@ -8751,6 +8751,39 @@
           "441f219fd75be14288627ffad53e920ed44f1b5259c982966059d602b580500e"
         ]
       }
+    },
+    {
+      "batch": 325,
+      "module": "handler_directory_intersections",
+      "tested_commit": "a0238986069b0b8e49a1f03218f7eb1ab222e9d7",
+      "tested_tree": "be13e0a7259fe47aaa31a1335da76f138b677b0d",
+      "variants": {
+        "B09.02": [
+          {
+            "view": "directory",
+            "filters": "exact_and"
+          },
+          {
+            "view": "directory",
+            "filters": "message_type"
+          },
+          {
+            "view": "full",
+            "filters": "scope"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64. Actual ordinary Python SDK directory intersections and full business scope on a known four-route catalog, including an incompatible domain, a case mismatch and a builtin scope with a business target. Querying did not execute a fixture example; a separate positive call executed once. No inactive view, protocol or whole-family result.",
+      "runs": {
+        "windows": [
+          "405c66f521ccf04d5f28c7e97ec6d2d3434e35d3f0d1fd88ce97794b49ffe31c",
+          "eb567f70cdb03096121d33247d90b6482a3a54b5789f49a098dc70e1d82d5a0a"
+        ],
+        "linux": [
+          "ef2b8d7e755bf3516ed218a359090edcfd4a2059288a249b27959ad4083c393c",
+          "e633741e845eb2ba26d1c915acac0a1bb18dcd2099a0a8148cc914324f033633"
+        ]
+      }
     }
   ]
 }
