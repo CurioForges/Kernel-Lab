@@ -8790,6 +8790,30 @@
           "e633741e845eb2ba26d1c915acac0a1bb18dcd2099a0a8148cc914324f033633"
         ]
       }
+    },
+    {
+      "batch": 327,
+      "module": "notify_default_severity",
+      "tested_commit": "eab4a95b70c68896a8901bdb74c72f1e85139652",
+      "tested_tree": "1fc3777dc3a3e468c34b5990480aa1f5ceab6226",
+      "variants": {
+        "H13.02": [
+          {
+            "notice": "default_severity"
+          }
+        ]
+      },
+      "limits": "Ordinary Python SDK Notify omits severity with nonempty params, preserving submitted params and nested details in callback; SQLite matches default INFO and explicit WARNING. No other SDK or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "8cb85874244ff739fa529ffcc64f66fdca520595b86b4ebaf50f1b011fb38897",
+          "7e0842a15ad324d84d101b5009b6570b2b7e2e525ce8adcf10243412c4216404"
+        ],
+        "linux": [
+          "54228f0e1db8d7068c43e5330c85aa24520affcc73204332384b7b99b843f368",
+          "4a2c5b03e6f0aa4e97e1a7d65c17373ea6a21e8fcf3be6d9d6df09e5f2928e94"
+        ]
+      }
     }
   ]
 }
