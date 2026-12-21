@@ -8592,6 +8592,30 @@
         ]
       },
       "limits": "Native Windows and Debian. A disposable config path still exists but is temporarily a directory and cannot be read as a file. Ordinary SDK supervisor update reports a read failure and rolled_back; the same active generation still executes the durable call. Restoring a valid file allows replacement. Only this unreadable-path variant, not ACL or device failure, physical PID invariance at the rejection boundary, or the whole family."
+    },
+    {
+      "batch": 317,
+      "module": "object_python_normalizable_name",
+      "tested_commit": "a9407f1b86c9979f1bc6cbbf90e637a1e355e376",
+      "tested_tree": "ca607e79f4b70ad370600df80c9b6b9796239140",
+      "variants": {
+        "G04.01": [
+          {
+            "path": "normalizable"
+          }
+        ]
+      },
+      "limits": "Frozen Python SDK strips extra leading separators on the intercepted C4 path; this sample covers only that supported spelling. Interior duplicate separators, dot segments, other SDKs and full-family acceptance are not claimed.",
+      "runs": {
+        "windows": [
+          "1e1b975fd1da3037928f3f39b393319dd589a62bf7f97f79dc1d5d2843c6a36c",
+          "4e5a0971a7c51f86535005c76b0f34176f3f8a246fa13b3a1aa7652df70a4270"
+        ],
+        "linux": [
+          "e10420f65c6b7f82eaa525b15460670837d66ed4cf129c98ebd0cfd9cc4432e0",
+          "9c4eae750562a8f9bf6619f6df731b981483aca224ea548a9498a3e8a2b2dcd1"
+        ]
+      }
     }
   ]
 }
