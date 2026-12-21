@@ -1893,3 +1893,7 @@ J14.02 `observation=idle_after_rounds, resource=observer_entries`, native Window
 ## B330: Checker reports one missing domain-table column
 
 A08.02 `schema=missing_expected_column, entry=check`, native Windows and Debian x64, frozen ab9780cb. On each host the clean copy passed. The offline checker rejected a disposable copy missing only `store_worker0.data` and reported the exact expected and found columns. Read-only SQLite independently matched the column lists, saved business record, terminal receipt and complete logical dumps before and after checking. Raw readback covered 13 Windows and 9 Debian CLI records, six source hashes and both frozen artifacts. No normal boot, repair, other missing column or whole-family acceptance is claimed.
+
+## B331: Unchanged continuation against an independent database (B308 evidence reused)
+
+Added F09.02 `change=independent_db` to the original B308 witness; no rerun or separate run fingerprint. On native Windows and Debian x64, the exact original Python SDK continuation returned `contract_invalid / invalid_storage_query` with no partial rows or next cursor on a separately created database with identical business rows. The same continuation worked on the original and its complete backup; the independent database served both pages using its own continuation. Rechecked 44/32 CLI records, 14 current outer audit receipts and six SDK query receipts per host, seven original Git blobs and both frozen artifacts. This does not cover another domain, modified cursors, or the entire F09 family.

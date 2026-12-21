@@ -8499,6 +8499,11 @@
       "tested_commit": "d767b362962854d6d738d4d9515ebc48db998e36",
       "tested_tree": "7002030b8de222eb810748211a408656a98df474",
       "variants": {
+        "F09.02": [
+          {
+            "change": "independent_db"
+          }
+        ],
         "F09.04": [
           {
             "copy": "complete_db_with_identity"
