@@ -7010,9 +7010,14 @@
             "termination": "domain_stop_if_supported",
             "state": "after"
           }
+        ],
+        "H13.04": [
+          {
+            "subscribers": "disconnected"
+          }
         ]
       },
-      "limits": "Notify only: positive subscription before control detach, old endpoint absent and no callback on one durable Notify while detached, positive fresh event and no replay after reattach. First Debian run hit a reset on the post-detach control list before the tested notification; same-source rerun passed. Not SDK self-exit, all streams, or a whole-family/transport verdict.",
+      "limits": "Notify only: positive subscription before control detach, old endpoint absent and no callback on one durable Notify while detached, positive fresh event and no replay after reattach. First Debian run hit a reset on the post-detach control list before the tested notification; same-source rerun passed. Not SDK self-exit, all streams, or a whole-family/transport verdict. B315 recheck also maps the same evidence to H13.04 subscribers=disconnected (explicit detach, not unexpected loss); no additional run.",
       "runs": {
         "windows": [
           "929133936c5f0e6cb4ee8877f76ad79276acfd0c76de6175dd6afa3f79f0e96c",
