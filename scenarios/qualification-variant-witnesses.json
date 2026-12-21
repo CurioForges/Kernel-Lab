@@ -8558,6 +8558,30 @@
           "92ef97999c26a4ca0d06ea6ebe21740e583347caf94db36b84d7363d43644491"
         ]
       }
+    },
+    {
+      "batch": 314,
+      "module": "boot_file_unreadable_update",
+      "tested_commit": "cdd4eb2d9c4fde8b1d8d1357a9a785e219092bbe",
+      "tested_tree": "a04afcca77a1b5c0990a803f32605c2f0683d981",
+      "variants": {
+        "J05.02": [
+          {
+            "file": "unreadable"
+          }
+        ]
+      },
+      "runs": {
+        "windows": [
+          "a6aff3afd188d84c94d9535dd8c8c8673bdcc90911c980ac75091cee407c9d48",
+          "d7ffd82c9fcd7a5a1cb682b08cb85716a30dfb7b0e53943fe6ee3677acfd4ebc"
+        ],
+        "linux": [
+          "0ed40c2ba8679a833bb7692ac9fec7546008e1df4a967d0d76951eb368a848d4",
+          "1791ab27c93527c6aecacf81de9cb8a80d2f2f1de6e7c8aee32fd6ee0c9bb8e4"
+        ]
+      },
+      "limits": "Native Windows and Debian. A disposable config path still exists but is temporarily a directory and cannot be read as a file. Ordinary SDK supervisor update reports a read failure and rolled_back; the same active generation still executes the durable call. Restoring a valid file allows replacement. Only this unreadable-path variant, not ACL or device failure, physical PID invariance at the rejection boundary, or the whole family."
     }
   ]
 }

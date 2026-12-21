@@ -1801,3 +1801,9 @@ Native Windows x64 and Debian x64 accepted six separate legal source files: publ
 |---|---|---|
 | Windows x64 | `cd9ab569945ea945989f6a207a4c4ae6638771b313fb79b08d1dd8464771a14b` | `d6771d37d955b984fb8c4c63c05453000874391b6431c723227546970622eb2d` |
 | Debian x64 | `099249182e44eff33c780d24b73315219228c7d24e93d0acb5051bd0c3d7d662` | `92ef97999c26a4ca0d06ea6ebe21740e583347caf94db36b84d7363d43644491` |
+
+## B314: File-backed update rejects an unreadable configuration path
+
+- Native Windows x64 and Debian x64 PASS on frozen ab9780cb for J05.02 file=unreadable only. The config path continued to exist but was a directory, independently shown unreadable as a file. An ordinary Python SDK update returned an explicit boot-config read error and rolled_back, not a parse rejection or a fallback to the previous spec. The old active instance ID and ordinary call generation stayed unchanged; a subsequent valid file yielded a new active instance and a successful call.
+- The independent verifier reconciled 24 Windows and 14 Debian CLI records (10 and 9 completed CLI/audit pairs), three execution records per host, native error codes, eight pinned source hashes and both frozen artifacts. This is not an ACL, device failure, or entire-family result.
+- Tested commit cdd4eb2d9c4fde8b1d8d1357a9a785e219092bbe, tree a04afcca77a1b5c0990a803f32605c2f0683d981. Manifest/results SHA-256: Windows a6aff3afd188d84c94d9535dd8c8c8673bdcc90911c980ac75091cee407c9d48 / d7ffd82c9fcd7a5a1cb682b08cb85716a30dfb7b0e53943fe6ee3677acfd4ebc; Debian 0ed40c2ba8679a833bb7692ac9fec7546008e1df4a967d0d76951eb368a848d4 / 1791ab27c93527c6aecacf81de9cb8a80d2f2f1de6e7c8aee32fd6ee0c9bb8e4.
