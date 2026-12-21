@@ -9123,6 +9123,30 @@
           "6b90235e1a3d6e6dd2fa03df1e67ea36adf95d6abd9d4e0b3a9a9851e2a163b3"
         ]
       }
+    },
+    {
+      "batch": 339,
+      "module": "confirmed_sqlite_process_exit",
+      "tested_commit": "fecf68c256e2aece76fd77550ea1cfa75c03aacb",
+      "tested_tree": "fec367f7fd1b8fa50c974f6f335be91875244fec",
+      "variants": {
+        "M09.03": [
+          {
+            "state": "confirmed_durable_sqlite"
+          }
+        ]
+      },
+      "limits": "Abrupt process exit on native Debian (SIGKILL) and Windows (TerminateProcess) only, not VM power cut, measured cache behavior, C4 or family qualification. Exact same file and pre-existing durable receipt and business row were observed before exit and after restart.",
+      "runs": {
+        "windows": [
+          "e004360bd8611b8423ff1404f4d16134f7877c4adcc8e9ad1b36c5d038ab3a41",
+          "2fd7679a4e9f3a0b038ad7a2a909dae43a31feba7983d0e3a05d874802751de8"
+        ],
+        "linux": [
+          "38307bd0ee14e081995bd1a4d7651862d0c6cfd609571a96b7b21b69d0b42d36",
+          "3b2307f9684794fcb7bd139b41a7658231e72ef2811526d980646af49411edd6"
+        ]
+      }
     }
   ]
 }
