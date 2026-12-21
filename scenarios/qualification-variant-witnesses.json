@@ -7915,9 +7915,15 @@
             "target": "different_contract",
             "dispatch": "one_fanout"
           }
+        ],
+        "C02.02": [
+          {
+            "targets": "two_or_more",
+            "logical_submission": "one"
+          }
         ]
       },
-      "limits": "A single Durable Python SDK fan-out to three active receivers with different result schemas; rejecting means an explicit business failure, not routing/contract admission rejection. No bad-target, sibling-order, other policies or SDKs, or whole-family claim.",
+      "limits": "A single Durable Python SDK fan-out to three active receivers with different result schemas; rejecting means an explicit business failure, not routing/contract admission rejection. Also indexes distinct child IDs under one logical submission. No duplicate-target, bad-target, sibling-order, other policies or SDKs, or whole-family claim.",
       "runs": {
         "windows": [
           "76cd4f1842299206a45e8df54fa06c1a0543f35b523bf7a02a9481c0d49d154a",

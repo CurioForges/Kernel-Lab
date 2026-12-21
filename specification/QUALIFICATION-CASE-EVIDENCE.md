@@ -1901,3 +1901,7 @@ Added F09.02 `change=independent_db` to the original B308 witness; no rerun or s
 ## B332: Notify subscription across voluntary Python SDK exit
 
 H07.04 `termination=sdk_exit`, before and after, native Windows and Debian x64 on frozen ab9780cb. Two real subscribers received the first notification. The subject then invoked its own SDK shutdown, returned from the SDK, exited, and disappeared from handler discovery without administrative detach. A second notification still reached the peer on its original route, and the subject callback file did not change. Independently reconciled 38/23 CLI records, eight source hashes and both frozen artifacts, two notification audit rows, two durable call receipts and three callbacks per host. Python Notify only; does not describe internal subscription records, other streams, reconnect or whole-family acceptance.
+
+## B333: Three distinct children of one logical send (B287 evidence reused)
+
+Added C02.02 `targets=two_or_more, logical_submission=one` to the original B287 witness. On native Windows and Debian x64 with frozen ab9780cb, one ordinary Python SDK send to three active targets yielded three distinct child IDs with the same nonempty logical ID and positive sequence. For each host, all 12 SDK phases, three actual handler entries and three child audit rows plus the one initiating call matched. Both original run fingerprints, seven original Git source blobs and both frozen artifact digests were rechecked. No rerun, repeat-target check, routing rejection, policy matrix or whole-family acceptance.
