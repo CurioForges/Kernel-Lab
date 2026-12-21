@@ -1922,3 +1922,9 @@ On both native Windows x64 and Debian x64 with the frozen `ab9780cb` kernel and 
 |---|---|---|---|
 | Windows x64 | `2b78a92554ff3fe566d71cc65ac87bdc660e83cc626110b9b2b381a01ef5290a` | `94250433f9475f61481f40dc462a6c07620918519d9975a3f364dcf68b25791b` | `9233a627ee001a789ea95e11ed0dfbeca737476836e4d2815a46506450712000` |
 | Debian x64 | `84ee5d7d67e322439fcf1fd80f7e15ba4ed39708fb6a8fba4ae4a3ea3b890979` | `df8199217e0940c6564b0c892b807e47efe98fb413475866c07e16cc2f4f98c6` | `905cfe61e138ecd79cd3c09edd2870273ae62f2a039c68b3031c4785e6dba093` |
+
+### B337：注册批次上限的原生边界
+
+冻结候选 `ab9780cb`，Windows x64 与原生 Debian x64，测试树 `55aa0da4bd28d2f25cf9377bea5652a7e0757543`。每端 15 个公开 Python SDK 样本：处理器数 128、消息类型数 32、处理器名和消息类型名各 128 UTF-8 字节、批次紧凑 JSON 1 MiB，分别测下界相邻值、上限和超一。上限可接受，五个超限请求明确拒绝且旧处理器目录不变。
+
+独立核对两端 125 / 106 条 CLI 记录、各 15 条外层 SQLite 终态、五份测试源与冻结制品；运行指纹见见证索引。覆盖 B03.01 与 B03.02 有旧路由的变体；未验证无旧路由、其他 SDK 或整族。

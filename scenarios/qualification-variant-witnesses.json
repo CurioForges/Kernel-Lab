@@ -9018,6 +9018,81 @@
           "3f43f7a19d25fbbc2228b4b98b8748c329e37c9770ccfc4ff9b784eed0b5a923"
         ]
       }
+    },
+    {
+      "batch": 337,
+      "module": "registration_limits",
+      "tested_commit": "e78e8cba2fb0842a4c91d1dba709229eae0bca8d",
+      "tested_tree": "55aa0da4bd28d2f25cf9377bea5652a7e0757543",
+      "variants": {
+        "B03.01": [
+          {
+            "dimension": "128_handlers",
+            "input": "below"
+          },
+          {
+            "dimension": "128_handlers",
+            "input": "at"
+          },
+          {
+            "dimension": "128_handlers",
+            "input": "above"
+          },
+          {
+            "dimension": "32_types",
+            "input": "below"
+          },
+          {
+            "dimension": "32_types",
+            "input": "at"
+          },
+          {
+            "dimension": "32_types",
+            "input": "above"
+          },
+          {
+            "dimension": "128_utf8_bytes",
+            "input": "below"
+          },
+          {
+            "dimension": "128_utf8_bytes",
+            "input": "at"
+          },
+          {
+            "dimension": "128_utf8_bytes",
+            "input": "above"
+          },
+          {
+            "dimension": "1048576_declared_bytes",
+            "input": "below"
+          },
+          {
+            "dimension": "1048576_declared_bytes",
+            "input": "at"
+          },
+          {
+            "dimension": "1048576_declared_bytes",
+            "input": "above"
+          }
+        ],
+        "B03.02": [
+          {
+            "input": "above",
+            "active_old": "yes"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian, public Python SDK. The 128 UTF-8 byte boundary was checked independently for handler names and message types. Above-limit requests preserved the already-active single fixture route and its directory; the no-active-route variant, alternate SDKs and entire family are not accepted.",
+      "runs": {
+        "windows": [
+          "74f8b22dd39ad540595b71b9973d58465572f886c6d7861ddb0f66a78d0cbdbd",
+          "583fbe1699fa882bb1aca3d27a3d9881dfba2bf1bd8ec46535fcda4d2f23be0b"
+        ],
+        "linux": [
+          "e590877a9397dedaaff885093658b48fe60fda719bc1afe564caa2170b68395d",
+          "bd3837575748f652f0783916fea133ca1bb083b0fdb1451db113ed63b0730b9a"
+        ]
+      }
     }
   ]
 }
