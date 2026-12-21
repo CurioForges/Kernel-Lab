@@ -8985,6 +8985,39 @@
           "9f1c9cab7ee4f3dd987aa95cf0235b07304ec973a23e55033d46db609189cab3"
         ]
       }
+    },
+    {
+      "batch": 336,
+      "module": "delivery_policy_inflight_storage",
+      "tested_commit": "c518af526fbc7fd43e9bfe8981b209bc06a134ec",
+      "tested_tree": "0be34eb59a4d6c7ad4f61c3a52b06359a5da03aa",
+      "variants": {
+        "C01.03": [
+          {
+            "policy": "durable",
+            "read": "while_inflight"
+          },
+          {
+            "policy": "volatile",
+            "read": "while_inflight"
+          },
+          {
+            "policy": "ephemeral",
+            "read": "while_inflight"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian, public Python SDK, single successful target per policy held at Started. The snapshot records lifecycle rows and outbox only, not absence from all telemetry, dropped deliveries, recovery, other SDKs or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "270b428ec6a7218f408a1f18decaf04d39ea4ec50a4e44a8b5c252262e32074d",
+          "531590702fb49a876f5d2037812bc4a54af4e1a920a461f7a066a562b3a9d796"
+        ],
+        "linux": [
+          "79db24c407c7666c5ef49cffa88d43d40233591c45a07ef22545666094e00063",
+          "3f43f7a19d25fbbc2228b4b98b8748c329e37c9770ccfc4ff9b784eed0b5a923"
+        ]
+      }
     }
   ]
 }

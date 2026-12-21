@@ -1913,3 +1913,12 @@ G06.02 fault=permission_denied, failed/recovered on native Debian x64, frozen ab
 ## B335: Reuse B290 for per-child fan-out admission (C02.03)
 
 The original native Windows x64 and Debian x64 runs of B290 also witness C02.03. Each host used four ordinary Durable Python SDK sends, pairing a valid sibling with an absent route or an incompatible input contract in both target positions. The per-child terminal results, nine unique child IDs, five actual handler entries, and their read-only SQLite audit records matched. The valid sibling always ran once; refused children never entered a handler. All seven source hashes match the original Git tree. This is one reuse of the existing run pair, not a rerun or evidence for duplicate targets, receipt-arrival order, another SDK or delivery policy, or whole-family qualification.
+
+## B336: Storage visibility while a real delivery is Started (C01.03)
+
+On both native Windows x64 and Debian x64 with the frozen `ab9780cb` kernel and matching Python wheel, the normal SDK sender submitted one ordinary request per policy. Each target entered the handler and the source observed Started. Before the fixture gate was opened, a read-only SQLite snapshot found a Started message and one outbox row only for Durable. Volatile and Ephemeral had neither; no policy had a terminal audit row or a recorded effect yet. After release, each handler executed once and returned Completed. Final read-only SQLite contained only the Durable child terminal; all three outer controls and 12 SDK receipt stages per host matched. Both binaries, both wheels, eight source blobs and the per-run native records were independently checked. This adds the inflight variant without replacing B272's separate post-terminal witness.
+
+| Native host | Durable Started checkpoint SHA-256 | Volatile Started checkpoint SHA-256 | Ephemeral Started checkpoint SHA-256 |
+|---|---|---|---|
+| Windows x64 | `2b78a92554ff3fe566d71cc65ac87bdc660e83cc626110b9b2b381a01ef5290a` | `94250433f9475f61481f40dc462a6c07620918519d9975a3f364dcf68b25791b` | `9233a627ee001a789ea95e11ed0dfbeca737476836e4d2815a46506450712000` |
+| Debian x64 | `84ee5d7d67e322439fcf1fd80f7e15ba4ed39708fb6a8fba4ae4a3ea3b890979` | `df8199217e0940c6564b0c892b807e47efe98fb413475866c07e16cc2f4f98c6` | `905cfe61e138ecd79cd3c09edd2870273ae62f2a039c68b3031c4785e6dba093` |
