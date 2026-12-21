@@ -1826,3 +1826,9 @@ Native Windows x64 and Debian x64 accepted six separate legal source files: publ
 - Windows x64 and Debian x64 PASS on the frozen candidate ab9780cb for G04.01 path=normalizable (extra leading separators only). Writing with the alternate spelling and reading with both spellings produced identical bytes. Canonical get/list, one SQLite index row, and one flat physical file agreed.
 - Independent verification matched 16 Windows and 11 Debian CLI records, the durable receipt on each host, seven pinned sources and both frozen artifacts per host. The first two fixture runs did not count: they attempted unsupported interior separator normalization, then attempted to read the internal object ID from the public view. This does not qualify other spellings, other SDKs, or the whole family.
 - Tested commit a9407f1b86c9979f1bc6cbbf90e637a1e355e376, tree ca607e79f4b70ad370600df80c9b6b9796239140. Fingerprints are in the B317 variant witness.
+
+## B318: One native QueryLogs request over a fixed history
+
+- Windows x64 and Debian x64 PASS on frozen ab9780cb for H09.01 other_documented_read × one. After 2,003 ordinary logs committed, a single SDK QueryLogs request returned the newest 2,000 IDs and the correct continuation cursor. The independently read SQLite history remained unchanged and the two CLI business calls matched durable audit.
+- Independently rechecked 11 Windows/8 Debian CLI records, seven pinned sources and both frozen artifacts per host. A new isolated run on each host supplied the single-query control, not a query taken from a repeated-query run. No latency claim, other SDK or family qualification.
+- Tested commit 315726b3f3fa8cecdd5bbe34844d346b9f985fcb, tree 6bae7682493a1b04c0cd6ef2e8dd1848ab323dc5. Fingerprints are in the B318 variant witness.

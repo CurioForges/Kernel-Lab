@@ -8616,6 +8616,31 @@
           "9c4eae750562a8f9bf6619f6df731b981483aca224ea548a9498a3e8a2b2dcd1"
         ]
       }
+    },
+    {
+      "batch": 318,
+      "module": "log_history_single_read",
+      "tested_commit": "315726b3f3fa8cecdd5bbe34844d346b9f985fcb",
+      "tested_tree": "6bae7682493a1b04c0cd6ef2e8dd1848ab323dc5",
+      "variants": {
+        "H09.01": [
+          {
+            "operation": "other_documented_read",
+            "repetitions": "one"
+          }
+        ]
+      },
+      "limits": "One public Python SDK QueryLogs request over 2,003 separately committed ordinary logs; exact 2,000 returned IDs, cursor, durable audit and unchanged read-only SQLite history verified independently. Does not qualify repeat reads, other SDKs, latency, or the whole family.",
+      "runs": {
+        "windows": [
+          "fd4ed7fe542ac2fb5d9b89d4bfec588c08f9aa14960a6fe70507cba802a7b593",
+          "80abde8d348a5db4ebae64abea7d6ce49f7faa62dbccee9692487833039b7085"
+        ],
+        "linux": [
+          "a4e50d53fa34a4b7a1bf4de33c930deb12bed136cc4b176f24e5afe2d4bc2c10",
+          "091ac76c221077380c27b422e22860d8c0aab3e2a4b82c50daab6ca9c3306003"
+        ]
+      }
     }
   ]
 }
