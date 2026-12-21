@@ -9093,6 +9093,36 @@
           "bd3837575748f652f0783916fea133ca1bb083b0fdb1451db113ed63b0730b9a"
         ]
       }
+    },
+    {
+      "batch": 338,
+      "module": "storage_pending_order_diagnostics",
+      "tested_commit": "6ce393d546ddef7d07118ecc0a10f6c836a16efa",
+      "tested_tree": "cf4ffb966a4cfb757dda9304f6779dac73aeb644",
+      "variants": {
+        "F12.01": [
+          {
+            "pending": "63"
+          },
+          {
+            "pending": "64"
+          },
+          {
+            "pending": "65th_request"
+          }
+        ]
+      },
+      "limits": "Ordinary online Python SDK reads only. The physical pending registry stays at 64 and 32 requests for the same 65th key leave it unchanged. One matching console warning is supplemental text evidence, not structured observer diagnostics (F12.02). No promotion, later capacity reuse, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "93588e4150a5868461b396cfd16b26f9bdb5c8db03630bd5c89674cc6de63a5e",
+          "c821b4502c9d1b301cf97ee92485f5891633a7acdc4459b5ed15368d1ece91de"
+        ],
+        "linux": [
+          "f47a070416cbc94d0187ca3a715a037f7147022a5c5a5ee007ae68560da736e6",
+          "6b90235e1a3d6e6dd2fa03df1e67ea36adf95d6abd9d4e0b3a9a9851e2a163b3"
+        ]
+      }
     }
   ]
 }

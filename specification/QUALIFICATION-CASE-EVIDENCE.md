@@ -1928,3 +1928,7 @@ On both native Windows x64 and Debian x64 with the frozen `ab9780cb` kernel and 
 冻结候选 `ab9780cb`，Windows x64 与原生 Debian x64，测试树 `55aa0da4bd28d2f25cf9377bea5652a7e0757543`。每端 15 个公开 Python SDK 样本：处理器数 128、消息类型数 32、处理器名和消息类型名各 128 UTF-8 字节、批次紧凑 JSON 1 MiB，分别测下界相邻值、上限和超一。上限可接受，五个超限请求明确拒绝且旧处理器目录不变。
 
 独立核对两端 125 / 106 条 CLI 记录、各 15 条外层 SQLite 终态、五份测试源与冻结制品；运行指纹见见证索引。覆盖 B03.01 与 B03.02 有旧路由的变体；未验证无旧路由、其他 SDK 或整族。
+
+## B338: Online storage queries at a full pending ordering registry (F12.01)
+
+On native Windows x64 and Debian x64 with the frozen ab9780cb binary and matching Python wheel, each host ran 111 ordinary SDK page queries. The physical pending registry progressed from 63 to 64 unique keys, then stayed identical through 32 requests for the same 65th key. Queries against the known ordering returned the same two records in SQLite order. The isolated console recorded one matching warning; this does not establish structured observer diagnostics (F12.02). Independently reconciled 20/17 CLI records, 11 persistent outer receipts per host, seven test sources and both frozen artifacts. Online capacity is covered; promotion remains separate B228 evidence. No whole-family acceptance.
