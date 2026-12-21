@@ -8897,6 +8897,35 @@
           "f4b21cbe9932a25712da18ca4b9e56e3ebd33bd62e4677919023d321193681e0"
         ]
       }
+    },
+    {
+      "batch": 332,
+      "module": "notify_subscriber_sdk_exit",
+      "tested_commit": "0db5672d88b9919339dd580bf3bbcb5349a4aa3d",
+      "tested_tree": "fcf106c5c42da74252860f206a29648f9ff4b3cd",
+      "variants": {
+        "H07.04": [
+          {
+            "termination": "sdk_exit",
+            "state": "before"
+          },
+          {
+            "termination": "sdk_exit",
+            "state": "after"
+          }
+        ]
+      },
+      "limits": "Native Python SDK Notify only. Before voluntary shutdown both subscribers receive the same qualified event. The subject returns from the SDK and exits; its directory route is gone without an administrative detach. Its callback file is unchanged after the second notification, which the remaining subscriber receives. This does not inspect internal subscription tables, other stream types or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "c851dc05a594d5ac19ba5ce3f34fe2953a0dd4824fd08a40069eac3ae6c3405c",
+          "34cc837575e24115fe16ee00716ef5a30d29f3b116dfd41ef8cdc81ebf7dfe6b"
+        ],
+        "linux": [
+          "9c96959dac132d1e3ac0c6693d94e30e0723ec1bb12599c619fa5bd9092b5385",
+          "b57faf34f432063b0eeac8185c42864fcf827f701cf67d0fa748f922c0e784db"
+        ]
+      }
     }
   ]
 }
