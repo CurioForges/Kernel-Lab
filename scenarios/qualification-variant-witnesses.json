@@ -9172,6 +9172,31 @@
           "2a22a2cd5945cb6319f88c56e7f8318f7370132d6501939335bbe7acf15b66ff"
         ]
       }
+    },
+    {
+      "batch": 341,
+      "module": "sdk_wait_cancel_wire_count",
+      "tested_commit": "b3c162fbe75f3ca08afeaebee3202d5d95334c31",
+      "tested_tree": "fb7a16f8b43e074bd66c6c34ced76464872932df",
+      "variants": {
+        "L02.02": [
+          {
+            "retry": "not_called",
+            "phase": "after_stop_waiting"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian frozen candidate, Python SDK only. Counted successful writes of the actual business Send frame at the source transport boundary; forwarded unchanged. Cancelling a pending local wait on the known ID left no pre-release terminal and no extra send through independently observed completion. No relay-level byte tracing, indefinite observation, reconnect, other SDK, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "16295374f6aa5a2cb5a7952886a80b0cc513071a6a333b67348083166ebad41b",
+          "c5c873fe0e214bfbbdc036aee54ad117809dac32090aececa29d6762517d96f5"
+        ],
+        "linux": [
+          "183e103fd1b5394f6af066aec2c2661681dc12e128cb687c5a3caf9b8db11442",
+          "a39e34fc9b05c11ebc22db86b29ba5fff07befb8de5cb956fab6590819378a79"
+        ]
+      }
     }
   ]
 }

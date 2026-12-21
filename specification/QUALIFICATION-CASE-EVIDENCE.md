@@ -1947,3 +1947,17 @@ registered instance used two different opaque endpoint labels and completed
 the original business operation. Three durable receipts matched SQLite;
 32 Windows and 29 Debian CLI records and nine source blobs per run were
 reconciled. No kernel restart, stale-credential scenario or whole-family pass.
+
+## B341: Local Python wait cancellation does not resend (L02.02)
+
+Frozen ab9780cb on native Windows x64 and Debian x64. The source used the
+ordinary Python SDK to send once, waited on the known ID, and cancelled only
+its local wait while the target was held at an execution gate. At that point
+SQLite showed Started, one outbox entry and no terminal; the SDK had emitted
+no terminal callback. On release, both the SDK callback and the independent
+SQLite audit recorded Completed for the same ID and the target executed once.
+A transparent counter on the source's real native transport counted exactly
+one successful business Send write through completion; it neither changed
+nor retained frame contents. Independently reconciled 19/11 CLI records,
+two persistent receipts per host, ten source blobs and both frozen artifacts.
+No reconnect, other SDK, or whole-family result is claimed.
