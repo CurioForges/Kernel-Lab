@@ -8842,6 +8842,31 @@
           "553f60b2898a41bd7065f25b6a3d5f5fedf578ad84bbc37148cca1792c9a1c83"
         ]
       }
+    },
+    {
+      "batch": 329,
+      "module": "supervisor_idle_observer_baseline",
+      "tested_commit": "84bc7a061141382ce6a94fae8de49a53ab6e6b87",
+      "tested_tree": "464a22f761f006196a34e8e801e4f05278f6ef1d",
+      "variants": {
+        "J14.02": [
+          {
+            "observation": "idle_after_rounds",
+            "resource": "observer_entries"
+          }
+        ]
+      },
+      "limits": "Per native host, one live observer stream returned to the same complete idle generation/status projection after four healthy and four rejected replacement cycles; the transient worker was removed, unchanged baseline entries remained, and control snapshots, 18 calls, handler executions and SQLite audit reconcile. This is not evidence of historical observer retention, listener cleanup, a resource trend, the 1,000-round workload or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "b1255c3859cf885d7255c7e3550936fd3e9138f8b72299fe494cca88870dd5d6",
+          "6ca97567a0101dc8cf6fedb95cda944ec7c7d171e326cb276146bf806a16008c"
+        ],
+        "linux": [
+          "8f23c71e6cea10530c629359bf0b3091ba89ec43d0f46702a8e46306ce6ea4fb",
+          "4358043ef29edf3d862cee1cdaebc4d6220e299580f31a9a5806b84645d33ec1"
+        ]
+      }
     }
   ]
 }
