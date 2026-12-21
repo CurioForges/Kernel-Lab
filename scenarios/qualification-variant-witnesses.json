@@ -8674,6 +8674,35 @@
           "95f125d9367e246a09ffc99bf9d21f47edf051a619010f00263dd80165251243"
         ]
       }
+    },
+    {
+      "batch": 321,
+      "module": "observer_runtime_single_reads",
+      "tested_commit": "c0833e38003afa7412edb38e894ade6eea7534e1",
+      "tested_tree": "f3cab79909b068b560a4217dfc6ebf03a07de554",
+      "variants": {
+        "H09.01": [
+          {
+            "operation": "query_observer",
+            "repetitions": "one"
+          },
+          {
+            "operation": "query_runtime",
+            "repetitions": "one"
+          }
+        ]
+      },
+      "limits": "One exact-ID QueryObserver and one domain-filtered QueryRuntime in an isolated native lab after 280 independently checked business calls per host. Control-plane listing and handler discovery serve only as runtime cross-checks. No multi-read stability, large-return sizing, concurrent transitions, or whole-family claim.",
+      "runs": {
+        "windows": [
+          "4ad69971b01092a72188a1c4291de1c3775fbbb1f66241aa33685d593589f8ce",
+          "9c4287d6c0af2658d4ce1d2bbfc78aa0e3dbf514004980440c446e6ab2f3e38b"
+        ],
+        "linux": [
+          "d742b645acc111b1ee5695f045e9196ef4f1370b2698a0d3e266187fd2f17fbf",
+          "f011270c62408d6771c18ce1c3b1fb0b555c1b90e9960ec6bbc8d654dee15d41"
+        ]
+      }
     }
   ]
 }
