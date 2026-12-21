@@ -6940,9 +6940,23 @@
           {
             "request": "old_finishes_after"
           }
+        ],
+        "J04.03": [
+          {
+            "request": "precutover",
+            "target": "bound_instance"
+          },
+          {
+            "request": "inflight",
+            "target": "bound_instance"
+          },
+          {
+            "request": "postcutover",
+            "target": "bound_instance"
+          }
         ]
       },
-      "limits": "A gated in-flight request to old Python handler completes under the old result schema after a new-schema call has completed. Exact original message ID, execution counts and terminal ledger matched. Not a transport failure, concurrency limit, or whole-family result.",
+      "limits": "A gated in-flight request to old Python handler completes under the old result schema after a new-schema call has completed. Exact original message ID, execution counts and terminal ledger matched. Not a transport failure, concurrency limit, or whole-family result. B323 rechecks J04.03 on the same raw runs: dispatch target and message ID match the generation-marked execution and sole SQLite terminal row, with public directory instance IDs bracketing cutover. The terminal reply does not itself expose an instance ID.",
       "runs": {
         "windows": [
           "4fae146779e7173af0e8a8b2e35317f0236985557e120dd6303982ea770860b0",
