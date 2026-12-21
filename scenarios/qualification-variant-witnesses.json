@@ -8221,6 +8221,12 @@
       "tested_commit": "a682b246d61191d940c2343dff0a09aa67c65252",
       "tested_tree": "cd096a92ea282658ae6d427bf7dd80dc8c31a88f",
       "variants": {
+        "B09.02": [
+          {
+            "view": "full",
+            "filters": "inactive"
+          }
+        ],
         "J02.02": [
           {
             "phase": "while_candidate_invalid"
@@ -8230,7 +8236,7 @@
           }
         ]
       },
-      "limits": "Native Windows and Debian, one registered candidate with a distinct contract deliberately held in failing startup. Full SDK Directory (both include_inactive values), live DomainStateSnapshot subscription through an independent post-rejection lifecycle barrier, and actual calls agree on the old generation; healthy replacement is a positive control for the same stream. No whole-family claim.",
+      "limits": "Native Windows and Debian, one registered candidate with a distinct contract deliberately held in failing startup. Full SDK Directory (both include_inactive values), live DomainStateSnapshot subscription through an independent post-rejection lifecycle barrier, and actual calls agree on the old generation; healthy replacement is a positive control for the same stream. B326 reuses the same run for four paired full SDK business queries with include_inactive=false/true, scoped to the same exact target before, during and after the rejected candidate, and after a healthy takeover. The full results are pairwise identical and show only the active generation with its contract. No historical inactive row, directory view, other filter/SDK or whole-family claim.",
       "runs": {
         "windows": [
           "02c26c43051c27667b59c081c46e5ef4de6d500ca6e6943cc7d0ff5e00b718c3",
