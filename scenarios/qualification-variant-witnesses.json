@@ -9417,6 +9417,31 @@
           "35eb67fd37694cd75e5e464d39d8a006d0e950a9a2fff01d917c38926dc2e039"
         ]
       }
+    },
+    {
+      "batch": 354,
+      "module": "object_node_to_rust",
+      "tested_commit": "dbc399a8d9720013cbd83a2f4aa0d569656a6037",
+      "tested_tree": "c2922f5df64cfa66bcdfddd7f8b5ec6ab90ae7ea",
+      "variants": {
+        "G08.01": [
+          {
+            "source_sdk": "node",
+            "target_sdk": "rust"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Normal Node VFS handle transmitted through its SDK; unchanged native Rust receiver from B342 explicitly reads its original owner/path and compares all 1 MiB bytes, with independent same-name 18-byte local control. Exact byte comparison is stronger than a matching digest; no separate digest returned by Rust. Independently reconciled 13/14 CLI, four full audit results, two fixture objects, ten source hashes, four pinned Node SDK sources and exact retained Rust binary fingerprint. No transport-volume measurement, other language pairs or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "35a3b721ff77537dd794df6a4e6ad0e7a15cf23a6b931a1d325e5e50b2507e3c",
+          "3f6c3c5afafaaaa5d238ace6db7bd957a7f5113c64b05c93407b174a9c773a96"
+        ],
+        "linux": [
+          "7011c6f0a5c17a7b793e006f2fba512afba365038423731f953e4270c0027db8",
+          "53b0a7f82a3a0c0a29db8cf250c8bd519cb29cc5d8dec79bea35ce35cca7425c"
+        ]
+      }
     }
   ]
 }

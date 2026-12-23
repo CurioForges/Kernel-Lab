@@ -2009,3 +2009,7 @@ Frozen ab9780cb native Windows x64 and Debian x64: PASS. Two independent Node SD
 ## B353: Node SDK registration and ordinary typed dispatch (B01.01, B01.04)
 
 Frozen ab9780cb native Windows x64 and Debian x64: PASS. Two independent Node domains register one and two handlers; exact full public discovery lists each declared message type and schema. Four ordinary legal typed calls have one real handler entry each, exact results and matching SQLite audit. Independent verification reconciled 17/20 CLI records, four audits per host, eight source hashes, four pinned Node SDK files and both frozen artifacts. Does not credit negative routing, other SDKs or a whole family.
+
+## B354: Ordinary Node-to-Rust file reference (G08.01)
+
+Frozen ab9780cb native Windows x64 and Debian x64: PASS. Ordinary Node SDK VFS handle reaches the unchanged B342 Rust fixture, which explicitly resolves the received original owner/path and compares every byte of the 1 MiB fixture. Its separate same-name 18-byte object stays independent. Verified 13/14 CLI records, four full audit results per host, two independent physical files, ten source hashes, four pinned Node SDK files and exact retained Rust binary fingerprints. No separate returned digest, physical transport-volume claim, other direction or family qualification.
