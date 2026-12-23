@@ -9357,6 +9357,31 @@
           "f560c7765d6adea2aa1d9060f695b67b286d9108d17957000f7184ede64ba241"
         ]
       }
+    },
+    {
+      "batch": 352,
+      "module": "object_node_to_node",
+      "tested_commit": "42e815116bfda32a752cf978fa79c0284f13fa38",
+      "tested_tree": "5b27226c052f61c42e15cb64b9394c5ba70840e1",
+      "variants": {
+        "G08.01": [
+          {
+            "source_sdk": "node",
+            "target_sdk": "node"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb, pinned Node SDK in two independent registered domains. A normal VFS handle is sent to the receiver, which reads the nested file object with its original owner/path and calculates SHA-256 of exactly 1 MiB. The receiver's independent same-name 18-byte object is unchanged. Independently reconciled four full audit results per platform, two physical fixture objects, nine case source files and four frozen Node SDK files. No transport byte-count measurement, other language pair or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "c19c855af22159e9727365a113e284cfea8ef19cf7d0a57b48dc7bb9d1376592",
+          "72a53d33fed6ac689fb3b085f5904f14810315e28def568d4483b61a2f700d5c"
+        ],
+        "linux": [
+          "693d2af96d52b24caa718f235c1f5d64a7c890db9ae166787d469f469a58289b",
+          "189e43f68a9796671bb0da7f2ffc99dc5ad9639310233c297fc9c8002157e211"
+        ]
+      }
     }
   ]
 }
