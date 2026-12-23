@@ -9237,9 +9237,15 @@
           {
             "resolution": "rust_explicit"
           }
+        ],
+        "G08.01": [
+          {
+            "source_sdk": "python",
+            "target_sdk": "rust"
+          }
         ]
       },
-      "limits": "Native Windows and Debian x64, frozen ab9780cb and pinned Rust SDK. Ordinary Python VFS handle sends a 1 MiB synthetic object to a Rust receiver that invokes open_file_reference on the incoming marker and compares every byte. The receiver's own 18-byte same-name object stays distinct. Independently verified the two physical fixture files, matching four audit receipts, original SDK source and native build evidence. Python to Rust only; no reverse direction, other SDK, transport size, or whole-family acceptance.",
+      "limits": "Native Windows and Debian x64, frozen ab9780cb and pinned Rust SDK. Ordinary Python VFS handle sends a 1 MiB synthetic object to a Rust receiver that invokes open_file_reference on the incoming marker and compares every byte. The receiver's own 18-byte same-name object stays distinct. Independently verified the two physical fixture files, matching four audit receipts, original SDK source and native build evidence. Python to Rust only; no reverse direction, other SDK, transport size, or whole-family acceptance. B349 retrospective indexing: original sender uses a real VFS handle, Rust returns the exact received owner/path marker and compares every byte, not inline substitution; both original evidence fingerprints remain unchanged. No physical wire-size assertion.",
       "runs": {
         "windows": [
           "b9cf0740c5930971ac1734cd190199240c7ed7a6e83ffd5b323f6d303087d41d",
