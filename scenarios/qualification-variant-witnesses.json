@@ -7438,9 +7438,15 @@
             "message_type": "reserved_control",
             "outcome": "control"
           }
+        ],
+        "H08.04": [
+          {
+            "flow": "notify_audit_if_documented",
+            "observer": "persisted_vs_realtime"
+          }
         ]
       },
-      "limits": "Python SDK normal custom object and primitive telemetry versus documented subscribe and unsubscribe controls. Seven outer CLI completions reconcile to SQLite; system stream is the separate observation. No raw or malformed inputs, other SDKs, or family verdict.",
+      "limits": "Python SDK normal custom object and primitive telemetry versus documented subscribe and unsubscribe controls. Seven outer CLI completions reconcile to SQLite; system stream is the separate observation. No raw or malformed inputs, other SDKs, or family verdict. B344 retrospective: exact prior B270 native records preserve two live Notify callbacks and three persisted NOTIFY rows (including notification while subscriber detached), two live telemetry records without persisted telemetry log rows, and only seven completed outer publisher.fire business audit rows; reconciliation of every audit ID/target/result, no duplicate run, no general observer history/drop claims.",
       "runs": {
         "windows": [
           "bc114f83b7b9e13f6e30a0b97bc667ca7665f711708d306c900c986c2c54d622",
