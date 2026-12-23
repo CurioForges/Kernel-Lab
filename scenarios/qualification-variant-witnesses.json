@@ -9288,6 +9288,39 @@
           "269c435a52446f1ccf05bae17e035f8374b6632a9a761858b80a9853bdbc35cf"
         ]
       }
+    },
+    {
+      "batch": 347,
+      "module": "delivery_request_policy",
+      "tested_commit": "586041b7b7cc6fd79e4aaaf4a4bf72621115d5f2",
+      "tested_tree": "1ebc2a9403903ac1e23e7baa2e2b3c179d993683",
+      "variants": {
+        "C01.01": [
+          {
+            "policy": "durable",
+            "entry": "request"
+          },
+          {
+            "policy": "volatile",
+            "entry": "request"
+          },
+          {
+            "policy": "ephemeral",
+            "entry": "request"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. A normal Python SDK request once per Durable/Volatile/Ephemeral successful policy, all three request returns, 12 stage callbacks and independent target execution IDs/context/payload agree; one durable child audit plus three outer durable receipts, no volatile/ephemeral child persistent receipts. Seven source hashes and both frozen artifacts independently reconciled. No other SDK, invalid input, failure, cancellation, loss, concurrency or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "670390522abf522295d020814da685e5062ff1be769d1741fa2f6a51481aab35",
+          "2eb90a40977088c13603549f8fcda947669d73674adc5d60d1130e764cd642f1"
+        ],
+        "linux": [
+          "e5f4e8834e22c2392bc8f37b71c30b56870c997f0f17f780c07fa6e24ac78e0e",
+          "f560c7765d6adea2aa1d9060f695b67b286d9108d17957000f7184ede64ba241"
+        ]
+      }
     }
   ]
 }
