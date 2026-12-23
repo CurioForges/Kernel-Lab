@@ -2135,9 +2135,23 @@
             "issuer": "rust",
             "receiver": "rust"
           }
+        ],
+        "L01.03": [
+          {
+            "check": "message_id"
+          },
+          {
+            "check": "status"
+          },
+          {
+            "check": "payload"
+          },
+          {
+            "check": "physical_execution"
+          }
         ]
       },
-      "limits": "Five Rust-involved single-target Durable success pairs on the frozen candidate only. Four Python/Node regression pairs also passed in the same manifests. No fanout, failure, other policy or full normalization coverage.",
+      "limits": "Five Rust-involved single-target Durable success pairs on the frozen candidate only. Four Python/Node regression pairs also passed in the same manifests. No fanout, failure, other policy or full normalization coverage. B350 retrospective: the original B109 manifests contain both four Python/Node pairs and five Rust-involved pairs. All nine ordinary Durable success calls independently reconcile the sent and returned message ID, target, Completed status, exact typed nested payload (null/false/zero/Unicode), one target entry and effect, and both child/outer audit rows. Six Python/Node-issued replies retain logical IDs; the original Rust fixture projects these out, so logical_id is not credited across all SDKs. No failure/status matrix or full normalization claim.",
       "runs": {
         "windows": [
           "41d1ac8760cd2cf72de4630624620e9177831a3784899f15c8a8608bdadaec91",
