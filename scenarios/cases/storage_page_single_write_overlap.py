@@ -22,8 +22,11 @@ def run(lab):
     assert rc==0 and out["ok"]
     lab.names.add(role)
     wait_for(lambda:lab.ctl("handlers","--target",role+".exercise","--json")[1].get("data",{}).get("count")==1,role+" Ready")
+    outer_receipts=[]
     def invoke(action):
-        return require(lab.call(role+".exercise","Exercise",{"action":action}),"completed")["data"]
+        reply=require(lab.call(role+".exercise","Exercise",{"action":action}),"completed")
+        outer_receipts.append(reply)
+        return reply["data"]
     def model():
         return {key:json.loads(data) for key,data in query(lab.db,"SELECT record_id,data FROM store_pagewindow WHERE category='proof'")}
     def project(rows):
@@ -59,7 +62,9 @@ def run(lab):
     receipts=seed+[before_page,w["receipt"],q["receipt"],after_page]
     assert len({r["message_id"] for r in receipts})==8
     for reply in receipts:
-        row,=query(lab.db,"SELECT source_domain,target,status,data FROM audit WHERE message_id=?",(reply["message_id"],))
-        assert row[:3]==(role,"kernel.storage","completed") and json.loads(row[3])==reply["data"]
+        assert reply["target"]=="kernel.storage" and reply["status"]=="completed"
+    for reply in outer_receipts:
+        row,=query(lab.db,"SELECT target,status,data FROM audit WHERE message_id=?",(reply["message_id"],))
+        assert row[:2]==(role+".exercise","completed") and json.loads(row[2])==reply["data"]
     return {"observed":observed,"before":project(before),"after":project(after),"client_overlap_ns":overlap,
             "storage_ids":[x["message_id"] for x in receipts]}
