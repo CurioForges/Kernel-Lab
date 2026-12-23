@@ -2168,9 +2168,20 @@
             "policy": "ephemeral",
             "result": "fanout"
           }
+        ],
+        "C02.04": [
+          {
+            "policy": "durable"
+          },
+          {
+            "policy": "volatile"
+          },
+          {
+            "policy": "ephemeral"
+          }
         ]
       },
-      "limits": "Python SDK only. One send to two active compatible targets per policy; mixed success and handled failure. No distributed atomicity, missing target, duplicate target, scale, or other SDK evidence.",
+      "limits": "Python SDK only. One send to two active compatible targets per policy; mixed success and handled failure. No distributed atomicity, missing target, duplicate target, scale, or other SDK evidence. B348 rechecked original evidence for the C02.04 homogeneous-policy fan-out cases: same logical identity and sequence for two distinct children, six independent target entries and three completed business effects; both Durable child audits exact, neither other policy persists a child, three outer durable receipts exact. No mixed-per-child policy tuple or new run.",
       "runs": {
         "windows": [
           "0fbe2a62169c32e93b60a37403f118156b65ec00f2c89e37b2aadeca1c202a9c",
