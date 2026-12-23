@@ -9540,6 +9540,39 @@
           "5d92fd9c143367354a9205333472014d0d5e0ad609eab1c582d3816f1640d2bb"
         ]
       }
+    },
+    {
+      "batch": 358,
+      "module": "sdk_fanout_deduplicated_order",
+      "tested_commit": "f0e35b293848d927da88d6d05f9067841dd8a7f5",
+      "tested_tree": "2a9ca7597e5989b6472d9afd22f5acf19a94ab09",
+      "variants": {
+        "C02.01": [
+          {
+            "targets": "unique",
+            "order": "mixed"
+          },
+          {
+            "targets": "duplicate_adjacent",
+            "order": "mixed"
+          },
+          {
+            "targets": "duplicate_separated",
+            "order": "mixed"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Ordinary Python SDK fanout to three registered successful fixture destinations in mixed order, with unique, adjacent duplicate and separated duplicate lists. First-occurrence destination order is preserved in returned child IDs/results and each destination executes once per submission; nine child entries with 36 phases and three distinct logical groups. Independently verified 38/40 CLI, twelve full persistent audits per host, seven case source hashes and pinned artifacts. No raw transport, other SDK/policy, execution scheduling order or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "d988bfb0349ab4d20a5e0a744df5a251a65c4c42c41ec1ca034b017dc11b6c3f",
+          "a892850356107864cb111a5afcf79c439c1d7eaffe1ee961293e90efe86c1505"
+        ],
+        "linux": [
+          "8013398c4ff99c9562ba12f090d631567ba436c7368b97b8f2b404750cc0f7b2",
+          "4e1c68e3b9565ca7e18bfbf9958863957eb99547469921e8e98a420def1d5fda"
+        ]
+      }
     }
   ]
 }

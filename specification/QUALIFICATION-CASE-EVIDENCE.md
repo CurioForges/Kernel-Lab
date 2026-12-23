@@ -2025,3 +2025,7 @@ Frozen ab9780cb native Windows x64 and Debian x64: PASS for Rust to Python, Node
 ## B357: Valid existing schema and history normal boot (A08.01, A08.03)
 
 Frozen ab9780cb native Windows x64 and Debian x64: PASS. Two genuine terminal audit outcomes and one stored business row exist before detach and fresh normal control-plane startup. The complete 25-entry schema and tracked history are identical before/after startup; ping succeeds, domain list initially empty, fresh worker reads the original record and commits another. Five full audited returns, two independent entries, 20/19 CLI records, six test source hashes and two frozen artifacts verified. Not a full historical scan, config-entry proof, physical database-byte guarantee or whole-family qualification.
+
+## B358: Ordinary SDK fanout destination order (C02.01)
+
+Frozen ab9780cb native Windows x64 and Debian x64: PASS. Three registered ordinary destinations and three mixed-order input shapes: unique, adjacent duplicate, separated duplicate. Normal Python SDK send/wait_results preserves first-occurrence order in returned IDs/results, with exactly one real execution per destination per submission, nine independent child IDs, 36 receipt stages, three distinct logical groups. Independently reconciled 38/40 CLI records, twelve full audit results per host, seven source hashes and both pinned artifacts. This is ordinary SDK behavior, not raw transport duplication, scheduling order, other languages/policies or whole-family qualification.
