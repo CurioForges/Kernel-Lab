@@ -2005,3 +2005,7 @@ Retrospective indexing of the original B308 frozen ab9780cb native Windows and D
 ## B352: Ordinary Node-to-Node file-object pair (G08.01)
 
 Frozen ab9780cb native Windows x64 and Debian x64: PASS. Two independent Node SDK domains use only ordinary file-handle APIs; a 1 MiB known synthetic source file arrives as a nested file object and the receiver reads it with original owner/path and matching length and SHA-256. Its separate same-name 18-byte object remains independent. Independently reconciled 14/17 CLI records, four full audit results per host, two actual physical fixture files, receiver record, nine case source hashes, four pinned Node SDK files, and both frozen artifacts. No physical transport-volume measurement, other pairing or whole-family qualification.
+
+## B353: Node SDK registration and ordinary typed dispatch (B01.01, B01.04)
+
+Frozen ab9780cb native Windows x64 and Debian x64: PASS. Two independent Node domains register one and two handlers; exact full public discovery lists each declared message type and schema. Four ordinary legal typed calls have one real handler entry each, exact results and matching SQLite audit. Independent verification reconciled 17/20 CLI records, four audits per host, eight source hashes, four pinned Node SDK files and both frozen artifacts. Does not credit negative routing, other SDKs or a whole family.

@@ -9382,6 +9382,41 @@
           "189e43f68a9796671bb0da7f2ffc99dc5ad9639310233c297fc9c8002157e211"
         ]
       }
+    },
+    {
+      "batch": 353,
+      "module": "registration_node_positive",
+      "tested_commit": "5313656002944e456c057cf679321007e2a23c24",
+      "tested_tree": "35c21b04d560ac30e205370a84e4bab769787f61",
+      "variants": {
+        "B01.01": [
+          {
+            "sdk": "node",
+            "handler_count": "one"
+          },
+          {
+            "sdk": "node",
+            "handler_count": "multiple"
+          }
+        ],
+        "B01.04": [
+          {
+            "sdk": "node",
+            "call": "legal_for_each_type"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Two independent ordinary Node SDK domains register one and two handlers respectively; exact full public catalogs include each declared message type and schema. Four normal type-specific calls each have one real handler entry, exact response and matching persistent audit. Independently reconciled 17/20 CLI records, four full audits, eight case sources and four pinned Node SDK files. No negative routing, other SDK or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "ecf7edb72ec0ec910c43cd18e74e3fa8081cb4d2a5bb4e154b1be593bc6ac2c7",
+          "ce2a83ea5124d0c68a388b8ce6ed589286b6402856b67530a2631f562193987a"
+        ],
+        "linux": [
+          "ec3763fb4012e66ca4e0b966deb1355f53d16202dd345f000e9651357638d4d4",
+          "35eb67fd37694cd75e5e464d39d8a006d0e950a9a2fff01d917c38926dc2e039"
+        ]
+      }
     }
   ]
 }
