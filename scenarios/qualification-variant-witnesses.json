@@ -6652,6 +6652,18 @@
           {
             "stage": "terminal",
             "status": "cancelled"
+          },
+          {
+            "stage": "active",
+            "status": "completed"
+          },
+          {
+            "stage": "active",
+            "status": "failed"
+          },
+          {
+            "stage": "active",
+            "status": "cancelled"
           }
         ],
         "H06.04": [
@@ -6665,7 +6677,7 @@
           }
         ]
       },
-      "limits": "Existing fixture rerun unchanged; independent CLI, callback and read-only SQLite witness limited to selected progress states, overlap of distinct domains, and explicit detach.",
+      "limits": "Existing fixture rerun unchanged; independent CLI, callback and read-only SQLite witness limited to selected progress states, overlap of distinct domains, and explicit detach. B343 retrospective verification of the exact same native evidence (no rerun): before the corresponding completed/failed/cancelled event, all 1/2/4 retained active snapshots equal the original running live record; first subsequent snapshot clears the owner. The active axis is the running stage before that eventual terminal, not a terminal event held active. No new invalid-state execution, no entire-family verdict.",
       "runs": {
         "windows": [
           "6797204fd090fff473a1f55e5175bef377be73afbfad51b9b7cd050b084a7919",
