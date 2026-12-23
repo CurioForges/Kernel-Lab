@@ -9597,6 +9597,30 @@
           "860e908adf61ba508ff0b4d69df4f41943b995447620d1f4e708a0826274f1b8"
         ]
       }
+    },
+    {
+      "batch": 360,
+      "module": "storage_page_single_write_overlap",
+      "tested_commit": "49957b84e35558d5259dafa1874239cd8ff3f5be",
+      "tested_tree": "b4bb5eb99aabdeda268801066ec2b3e35c4fe78d",
+      "variants": {
+        "F10.03": [
+          {
+            "writer": "overlap_single_query"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Ordinary same-domain SDK writer and page reader released by a common gate; measured overlapping client request intervals 6.0647/18.904099 ms, not proof of simultaneous physical SQLite statements. Independent four-record snapshots permit old a,b or new c,a full page; both hosts returned complete new view and before/after controls match. Eight real storage receipts per host are returned inside four authoritative outer audited calls. Initial Windows fixture expected nonexistent individual storage audit records; corrected to genuine outer audit plus independent physical rows, not product failure. Independently verified 14/14 CLI, eight source hashes and frozen artifacts. No SQL concurrency, all schedule permutations or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "c04a8d0c6b7f026b4986af453da7adc9cf0a10bdd373421af76e8797a06f1423",
+          "bd43dbbc1af50ca88f812625c862cc9564bb14f562c15ef81aec8eaac5b6d396"
+        ],
+        "linux": [
+          "1d98594787e3690d22bc0d1be41074c665cc2d3c0166ead48c4b790dc8f1b135",
+          "0ca85a41d06dd81919e361c0cebfa54d79b7b8c3faf8c317cbace93c9f131b7b"
+        ]
+      }
     }
   ]
 }
