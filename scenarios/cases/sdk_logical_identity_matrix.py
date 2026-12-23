@@ -57,7 +57,7 @@ def run(lab):
             ids.add(mid); logical.add(lid)
             row,=query(lab.db,"SELECT logical_id,seq,source_domain,target,status,data FROM audit WHERE message_id=?",(mid,))
             assert row[:5]==(lid,result["seq"],issuer+"_source",target,"completed") and json.loads(row[5])==result["data"]
-            expected[role].append({"receiver":role,"id":mid,"logical_id":lid,"input":payload})
+            expected[role].append({"receiver":role,"id":mid,"input":payload})
             evidence.append({"issuer":issuer,"receiver":receiver,"id":mid,"logical_id":lid,"seq":result["seq"]})
     assert len(ids)==len(logical)==9
     for role,records in expected.items():

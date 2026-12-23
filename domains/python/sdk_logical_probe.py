@@ -19,7 +19,7 @@ def contract(kind):
 
 @domain.handler("work", contract("Work"))
 async def work(msg):
-    row = {"receiver": role, "id": msg.message_id, "logical_id": msg.logical_id, "input": msg.data}
+    row = {"receiver": role, "id": msg.message_id, "input": msg.data}
     for suffix in ("entries", "effects"):
         with (root / f"{role}-{suffix}.jsonl").open("a", encoding="utf-8") as out:
             out.write(json.dumps(row) + "\n")

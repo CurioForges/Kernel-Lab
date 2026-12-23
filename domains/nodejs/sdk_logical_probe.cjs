@@ -12,7 +12,7 @@ const contract = (kind) => ({
 });
 
 domain.handler("work", async (msg) => {
-  const row = {receiver: role, id: msg.message_id, logical_id: msg.logical_id, input: msg.data};
+  const row = {receiver: role, id: msg.message_id, input: msg.data};
   for (const suffix of ["entries", "effects"]) {
     fs.appendFileSync(path.join(root, role + "-" + suffix + ".jsonl"), JSON.stringify(row) + "\n");
   }

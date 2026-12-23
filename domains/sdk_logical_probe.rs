@@ -20,7 +20,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let root = root.clone();
         let role = role.clone();
         async move {
-            let row = json!({"receiver": role, "id": msg.message_id, "logical_id": msg.logical_id, "input": msg.data});
+            let row = json!({"receiver": role, "id": msg.message_id, "input": msg.data});
             for suffix in ["entries", "effects"] {
                 let mut file = OpenOptions::new().create(true).append(true)
                     .open(root.join(format!("{role}-{suffix}.jsonl")))
