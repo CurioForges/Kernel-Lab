@@ -9477,6 +9477,39 @@
           "7c97ee15007340750bd756e4d718a1c8aa00b5542fd480d3579e8b824eaf1b98"
         ]
       }
+    },
+    {
+      "batch": 356,
+      "module": "object_rust_to_all",
+      "tested_commit": "e70e677ec66eb83c9e9454506108472d778a4105",
+      "tested_tree": "33296b140e50e8d9fc89f8d759dc6f1d5c93a116",
+      "variants": {
+        "G08.01": [
+          {
+            "source_sdk": "rust",
+            "target_sdk": "python"
+          },
+          {
+            "source_sdk": "rust",
+            "target_sdk": "node"
+          },
+          {
+            "source_sdk": "rust",
+            "target_sdk": "rust"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Rust creates own ordinary VFS file and uses the documented file_reference API; each of three registered SDK recipients receives original owner/path. Python and Node return 1 MiB digest, Rust explicitly compares all 1 MiB bytes; each receiver retains its distinct same-name control object. Eight full audit outcomes, four physical files and two receiver records per host independently reconciled with 28/29 CLI, twelve test source hashes, four Node and four Rust pinned SDK source/manifest hashes, identical retained lock and actual Rust binaries. No physical transport volume or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "ed2a7257e858c7060d738b4c5bcf86afa798ea96e253d3996d0afa43904e3a43",
+          "99637e30e1abcfa2afc88fc49a45df661e3747a40ab3a4647a1a5ec4355a09b1"
+        ],
+        "linux": [
+          "da1e86229f71e60647eb3e8af259a9473b0fcd83d23edeaee6109e33ff60edf7",
+          "9de23c7136eef67187cd7caa139f6d44cc2f552895edee43eb24c75da2a829a5"
+        ]
+      }
     }
   ]
 }
