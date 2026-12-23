@@ -8586,9 +8586,14 @@
           {
             "copy": "independent_id_control"
           }
+        ],
+        "F09.01": [
+          {
+            "cursor": "valid_control"
+          }
         ]
       },
-      "limits": "Complete SQLite backup of an isolated four-record fixture continues an ordinary Python SDK query on another native process with the exact original cursor; the source and restored second pages match. An independent database with equal business rows rejects that continuation with no partial results and serves its own two-page query. Per native host, six SDK query replies, 14 outer receipts and stored data reconcile independently. No partial backup, concurrent mutation, token manipulation, or whole-family acceptance.",
+      "limits": "Complete SQLite backup of an isolated four-record fixture continues an ordinary Python SDK query on another native process with the exact original cursor; the source and restored second pages match. An independent database with equal business rows rejects that continuation with no partial results and serves its own two-page query. Per native host, six SDK query replies, 14 outer receipts and stored data reconcile independently. No partial backup, concurrent mutation, token manipulation, or whole-family acceptance. B351 retrospective positive-control indexing only: each original source database and independent database completes its own ordinary two-page query using the unmodified publicly returned cursor, same query arguments and exact four stored rows, with four distinct SDK query IDs and matching outer CLI/audit payloads per native host. No new negative token testing or entire-family claim.",
       "runs": {
         "windows": [
           "ed4dfba8f1183dfa6e7639b8ef0426948df0155e8ebf8800f20a30b399100882",
