@@ -9573,6 +9573,30 @@
           "4e1c68e3b9565ca7e18bfbf9958863957eb99547469921e8e98a420def1d5fda"
         ]
       }
+    },
+    {
+      "batch": 359,
+      "module": "sdk_logical_identity_matrix",
+      "tested_commit": "9418e2a5a025553d2e87434d0d0a2ba0a7d7786a",
+      "tested_tree": "7e63b25a71515525dd28bc1fd7514cf6cba8fa2d",
+      "variants": {
+        "L01.03": [
+          {
+            "check": "logical_id"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Nine ordinary successful language pairs now retain full public issuer receipts, including distinct logical IDs and seq. Match each returned logical ID, message ID and target against full independent persistent audit and actual receiver entry/effect via message ID; 18 full audited outcomes and 45/48 CLI records. Ten test sources, four Node and four Rust SDK source/manifest hashes, same lock and actual native Rust fixture binary verified. Initial fixtures assumed receiver-side logical_id property not exposed by Python SDK; corrected to public receipt and audit only, no private frame access. Does not assert receiver-side logical ID exposure, negative paths, other policy or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "565e353ee11dc90008872b6e511e7d5db697690d0a2ef642e720cd34fc564345",
+          "514a4267b2411286a30404232ffedab2c0db9322b9cc1f46e6d1543f08a7ed27"
+        ],
+        "linux": [
+          "1c2b22f80245001c7b57acd26b53c6e08e34b41538b4303f4891a8279cb9b67e",
+          "860e908adf61ba508ff0b4d69df4f41943b995447620d1f4e708a0826274f1b8"
+        ]
+      }
     }
   ]
 }
