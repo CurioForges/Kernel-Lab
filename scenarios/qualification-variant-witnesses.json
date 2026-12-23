@@ -9239,6 +9239,30 @@
           "91078f209bbaab9f8d3f03f81f907bfc47194f86cc284d6105ef6f5449def85a"
         ]
       }
+    },
+    {
+      "batch": 345,
+      "module": "observer_concurrent_counter_samples",
+      "tested_commit": "9c922161a9028eb63acd82f4d68693c81a494c40",
+      "tested_tree": "a2f8374627e28823af0c8c0743c45640d4b24ac8",
+      "variants": {
+        "H12.04": [
+          {
+            "sampling": "concurrent"
+          }
+        ]
+      },
+      "limits": "Two repeated pairs of ordinary concurrent calls, two independent workers, actual execution intervals overlap, and a separate checkpoint after each pair reconciles exactly three new durable executions with both aggregate counters. Seven business receipts and one ordinary observer subscription per platform. Windows original source hashes match working bytes and match git blobs after CRLF normalization; Debian original hashes match LF blobs. No simultaneous atomic snapshot, pressure, loss, throughput, other SDK or whole family claim.",
+      "runs": {
+        "windows": [
+          "96a09e303b1a51046acf60353bb4b3fe04c28b1bf8e1f1b27687f45d6d252f52",
+          "9b0c70850a7bdc2df5d95f68562a39aee8b662a8654acaa4eb822c19d1ed1cbd"
+        ],
+        "linux": [
+          "e1a6520e987f93f48e3bcef7a42e47335e038d3515a07c5c486763d27584f2b4",
+          "2a5d56440d8d16df40f725c15039ff9447d837b913bd96f9fa7c711a74f54a07"
+        ]
+      }
     }
   ]
 }
