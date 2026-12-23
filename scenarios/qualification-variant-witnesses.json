@@ -9263,6 +9263,31 @@
           "2a5d56440d8d16df40f725c15039ff9447d837b913bd96f9fa7c711a74f54a07"
         ]
       }
+    },
+    {
+      "batch": 346,
+      "module": "object_node_to_python",
+      "tested_commit": "73850507280928dfea20d2c159ba8abb590d4ad6",
+      "tested_tree": "43a9c83eb3406a9d1a6052e85df26b53f316a9b8",
+      "variants": {
+        "G08.01": [
+          {
+            "source_sdk": "node",
+            "target_sdk": "python"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64, frozen ab9780cb and pinned Node SDK. Node passes a real VFS handle; Python receives the ordinary nested file object with original owner and path, reads 1 MiB and verifies SHA-256. Independent same-name receiver-owned 20-byte object unchanged. Exact four audit results, two physical fixture objects, ten case sources and four Node SDK files independently reconciled. No physical transport size measurement, other pairs, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "cb0c1ab6df2938499b22839accf6ed8224d321bf7b323a2a8ff1322957ce5d86",
+          "0ef7eeaea7b53d86d3be6bf3702451d9a98513ec806c70daf7610a8162dc7b6a"
+        ],
+        "linux": [
+          "022c3adb730dd82e97438424ca427d38bbdd1460d97d7075624c5eb66784bb41",
+          "269c435a52446f1ccf05bae17e035f8374b6632a9a761858b80a9853bdbc35cf"
+        ]
+      }
     }
   ]
 }
