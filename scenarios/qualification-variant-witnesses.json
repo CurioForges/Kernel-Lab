@@ -9442,6 +9442,41 @@
           "53b0a7f82a3a0c0a29db8cf250c8bd519cb29cc5d8dec79bea35ce35cca7425c"
         ]
       }
+    },
+    {
+      "batch": 355,
+      "module": "registration_rust_positive",
+      "tested_commit": "1da2f572dbf662750173cae76f3e654283841a22",
+      "tested_tree": "d36b5d0d855e376cf960411c95a2b8ff58eb5384",
+      "variants": {
+        "B01.01": [
+          {
+            "sdk": "rust",
+            "handler_count": "one"
+          },
+          {
+            "sdk": "rust",
+            "handler_count": "multiple"
+          }
+        ],
+        "B01.04": [
+          {
+            "sdk": "rust",
+            "call": "legal_for_each_type"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Two Rust SDK domains register one and two ordinary handlers; exact full public discovery lists all declared message types and schemas. Four legal typed calls have one real handler entry each, exact returned data and full persisted audit. Independently verified 14/15 CLI records, four audits per host, seven test source hashes, four pinned Rust SDK source/manifest files, exact matching retained lock hash and actual native fixture binaries. Debian initial command interpolation error occurred before controller launch; corrected command passed. No negative routing, other SDK or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "c1227803807504415b6b5280d73a27f1e98e8da42893cf09307fca4e1f229f2b",
+          "0bc676127187a46019e408a53685004625b76dc31f739e60c30bb81f483b1a99"
+        ],
+        "linux": [
+          "f1414294ce2ae0cdfecc0188ca8219adbec9a736423de5dd3a143fd726d7c0f8",
+          "7c97ee15007340750bd756e4d718a1c8aa00b5542fd480d3579e8b824eaf1b98"
+        ]
+      }
     }
   ]
 }

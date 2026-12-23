@@ -2013,3 +2013,7 @@ Frozen ab9780cb native Windows x64 and Debian x64: PASS. Two independent Node do
 ## B354: Ordinary Node-to-Rust file reference (G08.01)
 
 Frozen ab9780cb native Windows x64 and Debian x64: PASS. Ordinary Node SDK VFS handle reaches the unchanged B342 Rust fixture, which explicitly resolves the received original owner/path and compares every byte of the 1 MiB fixture. Its separate same-name 18-byte object stays independent. Verified 13/14 CLI records, four full audit results per host, two independent physical files, ten source hashes, four pinned Node SDK files and exact retained Rust binary fingerprints. No separate returned digest, physical transport-volume claim, other direction or family qualification.
+
+## B355: Rust SDK registration and ordinary typed dispatch (B01.01, B01.04)
+
+Frozen ab9780cb native Windows x64 and Debian x64: PASS. Two ordinary Rust SDK domains register one and two handlers. Exact full public catalogs include all declared types and schemas; four legal typed calls have distinct real entries, exact returned data, and matching persisted audit. Independent verification reconciled 14/15 CLI records, four audits per host, seven test source hashes, four frozen Rust SDK files, identical retained Cargo.lock fingerprint and actual fixture binary digests. Initial Debian shell interpolation error occurred before the controller started (not a product result). No negative routing, other SDKs or whole-family qualification.
