@@ -9621,6 +9621,31 @@
           "0ca85a41d06dd81919e361c0cebfa54d79b7b8c3faf8c317cbace93c9f131b7b"
         ]
       }
+    },
+    {
+      "batch": 361,
+      "module": "handler_directory_normal_stop",
+      "tested_commit": "ad40e13a992289a2e4f1b736cee87fb8b888d223",
+      "tested_tree": "bc62f74b0c2febef9313d6b5c9de9218e038e121",
+      "variants": {
+        "B09.02": [
+          {
+            "view": "directory",
+            "filters": "inactive"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Ordinary supervisor stop/start for one test worker, six SDK directory queries with include_inactive false/true; both flags expose only the active contract before and after, and no stale row during the stopped state, whose control list shows no PID. Fresh instance ID after start, two true business entries, full audited outer call data and both supervisor outcomes. Verified 40/33 CLI records, 10 business and 2 supervisor audit rows per host, 9 test sources and frozen binary/wheel digests. This is a positive normal lifecycle projection only; no claim of retained inactive contracts, negative admission, rolling candidate or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "406bf8170ab72ba6b4fb84cbe485af86621d473fb5e0f7ac0b861d219920797c",
+          "9923bab9f22524a690b12e5480d05d81c8a91c2667e52b7bed71658e5072b318"
+        ],
+        "linux": [
+          "f206014a834261631d25bab259943d84f2707c019c63ebb1a9e4433804fedb4c",
+          "296ae5b3d078630ae6403994e93d1c9c09e53b4db00f25c546b570d7ec092d97"
+        ]
+      }
     }
   ]
 }
