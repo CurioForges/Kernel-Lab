@@ -9510,6 +9510,36 @@
           "9de23c7136eef67187cd7caa139f6d44cc2f552895edee43eb24c75da2a829a5"
         ]
       }
+    },
+    {
+      "batch": 357,
+      "module": "schema_valid_history_boot",
+      "tested_commit": "a3aebba0201685c44dff1827ec1c70c22a22abc9",
+      "tested_tree": "4ca2cec844d0db13ee517898005ea0d6e25a8058",
+      "variants": {
+        "A08.01": [
+          {
+            "schema": "valid_control"
+          }
+        ],
+        "A08.03": [
+          {
+            "row": "valid_control",
+            "entry": "normal_boot"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Two genuine initial terminal audit results and one stored record are retained after worker detach and ordinary control-plane startup of a new isolated kernel process. Exact 25-entry schema and tracked valid history snapshot identical before and immediately after startup; ping and empty domain list, fresh attached worker reads original data and writes new record. Five full audited returns, two unique real entries, 20/19 CLI, six source hashes and both pinned artifacts independently reconciled. Does not establish full historical scan, clean physical file bytes, config-entry startup or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "e0293e6a8cef0dfaa1b6c2d94d78bdab34ec9b66fd8b7be336f66c6c3e18e299",
+          "41467f471a2a81f03b13abbe695c39f9bb8511692c0eaa4ed7289ec90b53ddc4"
+        ],
+        "linux": [
+          "142b1ed1b410ce9ac666a78683ccf4db9363732124269c95b4c330ba027a1ee6",
+          "5d92fd9c143367354a9205333472014d0d5e0ad609eab1c582d3816f1640d2bb"
+        ]
+      }
     }
   ]
 }
