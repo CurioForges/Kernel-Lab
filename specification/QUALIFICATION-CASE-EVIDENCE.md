@@ -1961,3 +1961,7 @@ one successful business Send write through completion; it neither changed
 nor retained frame contents. Independently reconciled 19/11 CLI records,
 two persistent receipts per host, ten source blobs and both frozen artifacts.
 No reconnect, other SDK, or whole-family result is claimed.
+
+## B342: Ordinary Python-to-Rust explicit file resolution (G08.04)
+
+Frozen ab9780cb, native Windows x64 and Debian x64: both PASS. The normal Python SDK sends its 1 MiB VFS file handle to a Rust domain, which invokes the frozen SDK's open_file_reference on the incoming value and compares all bytes against the fixture. A separate receiver-owned 18-byte object with the same name remains unchanged. Read-only SQLite independently identifies both physical fixture objects, two preparation results, the child completion, and the outer completion. Reconciled 16/17 original CLI records, eight case source blobs, four pinned Rust SDK sources, and both frozen artifacts per platform. The test does not use direct file paths as the receiving API, and does not establish the reverse direction, transport byte count, other languages or entire-family qualification.

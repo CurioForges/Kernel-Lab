@@ -9197,6 +9197,30 @@
           "a39e34fc9b05c11ebc22db86b29ba5fff07befb8de5cb956fab6590819378a79"
         ]
       }
+    },
+    {
+      "batch": 342,
+      "module": "object_python_to_rust",
+      "tested_commit": "9e18b140810598062ec099a14c0839f739f4187a",
+      "tested_tree": "e459f674da685297309e3ec6a16568586ce40e1a",
+      "variants": {
+        "G08.04": [
+          {
+            "resolution": "rust_explicit"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64, frozen ab9780cb and pinned Rust SDK. Ordinary Python VFS handle sends a 1 MiB synthetic object to a Rust receiver that invokes open_file_reference on the incoming marker and compares every byte. The receiver's own 18-byte same-name object stays distinct. Independently verified the two physical fixture files, matching four audit receipts, original SDK source and native build evidence. Python to Rust only; no reverse direction, other SDK, transport size, or whole-family acceptance.",
+      "runs": {
+        "windows": [
+          "b9cf0740c5930971ac1734cd190199240c7ed7a6e83ffd5b323f6d303087d41d",
+          "611accffd65a9923614b8624e601d4cdd65b8e2eacf2b97f3f89ad9f2aa68b81"
+        ],
+        "linux": [
+          "b2a9575de133dc54d9f8719a481fe70326977eba4a2eda724fbe8dcfa3fc8c57",
+          "91078f209bbaab9f8d3f03f81f907bfc47194f86cc284d6105ef6f5449def85a"
+        ]
+      }
     }
   ]
 }
