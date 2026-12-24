@@ -9825,6 +9825,31 @@
           "0e64f9f91e262bdc047f8bfb5c57209e42895c49b556cf58547d79c62da24156"
         ]
       }
+    },
+    {
+      "batch": 370,
+      "module": "registration_rejected_override",
+      "tested_commit": "df1f0107f689d3197ca261d2b82dc77de4a9cc79",
+      "tested_tree": "9bd2301cb600c881231d09a5e95629aa8d3f87e1",
+      "variants": {
+        "B02.03": [
+          {
+            "active_old": "yes",
+            "attempted_override": "yes"
+          }
+        ]
+      },
+      "limits": "Ordinary same-domain registration batch proposes replacing a live existing version-1 Old contract with version-2 New, one valid novel route and an empty-purpose invalid route; rejected whole batch; full catalog and generation unchanged. Old before/after calls, new type and candidate absent, 7 outer receipts. Not a cross-owner attempt, inactive-old variant or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "37c7b215e351ebed9451d9b6783253ad0b59388bbf470464e7c791e716819da4",
+          "42781653cbecff43146bdea7521458c4b039bb84a32a061becc78c738fabdb2f"
+        ],
+        "linux": [
+          "53909fd3e960678d9504dc525c744940e8303e54d3b4c44da193eb2347dd5927",
+          "6c7d42863e096900f4b8818f055e51a75c75039d0c839bcb7757b82051392c89"
+        ]
+      }
     }
   ]
 }
