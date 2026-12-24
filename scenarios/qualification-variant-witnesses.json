@@ -7587,9 +7587,14 @@
             "policy": "ephemeral",
             "read": "after_terminal"
           }
+        ],
+        "A04.04": [
+          {
+            "source_class": "authorized_receipt"
+          }
         ]
       },
-      "limits": "Python SDK send/wait only. Native traces cover nine logical submissions and six actual target entries per host; rejected target has only its applicable terminal. Read-only SQLite independently confirms post-terminal persistence and empty live/outbox; test checks inflight inline but no externally retained inflight snapshot is credited. No request API, other SDK or full family verdict.",
+      "limits": "Python SDK send/wait only. Native traces cover nine logical submissions and six actual target entries per host; rejected target has only its applicable terminal. Read-only SQLite independently confirms post-terminal persistence and empty live/outbox; test checks inflight inline but no externally retained inflight snapshot is credited. No request API, other SDK or full family verdict. Retrospective B366 independently rechecked original retained evidence and frozen artifact/source fingerprints, matching source-to-target accepted message IDs, actual receiver entry/effect, legitimate SDK lifecycle callback progression and authoritative Durable terminal audit; 27 receipt stages, six target executions, three successful completions and 12 Durable audit rows per host. Credits the positive authorized receipt only; no forged traffic, ownership rejection, or new execution.",
       "runs": {
         "windows": [
           "ce3c8f4310919f556e1d42412d302e2a05681cabf1d713a1055e7f66da6c167c",
