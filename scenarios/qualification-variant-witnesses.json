@@ -2,6 +2,44 @@
   "candidate": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
   "batches": [
     {
+      "batch": 11,
+      "module": "schema_registration_limits",
+      "tested_commit": "432f7154ed38c450a161db95a304e0a82510948d",
+      "tested_tree": "ca052e6f2b5f97cb6e7e44c902de47f82ffa1ae8",
+      "variants": {
+        "B04.01": [
+          {
+            "dimension": "16384_bytes",
+            "input": "below"
+          },
+          {
+            "dimension": "16384_bytes",
+            "input": "at"
+          },
+          {
+            "dimension": "16384_bytes",
+            "input": "above"
+          }
+        ],
+        "B04.03": [
+          {
+            "ref": "nested_id"
+          }
+        ]
+      },
+      "limits": "Retrospective independent review B371 of retained original B11, not a new run. Frozen Windows and native Debian x64, same test tree and six exact source hashes. Three compact JSON descriptions independently measured 16383, 16384 and 16385 serialized bytes; below and at accepted/published, above explicitly unsupported_handler_schema and absent. Ordinary nested $id rejected independently, legal local reference control accepted. Each platform retained exact outer SDK result in CLI, complete directory, one matching durable outer audit; no claim of independent inner durable registration audit. Canonical manifest/result fingerprints match existing baseline crosswalk; original Linux wheel separately verified. Does not grade depth or expansion counts, other reference forms, external lookup, resource budgets or full-family qualification.",
+      "runs": {
+        "windows": [
+          "7969cb3f71882619e4e7657201f1b3e1bef7614d6b4854b2d4ed042ca0adfaf9",
+          "a8210ed587706b87dda676bb28c5ec6e7d33b66e216c2d00346d408320e86aee"
+        ],
+        "linux": [
+          "a2b508eadec2bd5a0fdd192820fb4ffd5181f51696bfe501414517cf74b26817",
+          "f5534ebacbea5130c3cf1a091bae973c9a0b75cfe246b758675d6af7eb5765fe"
+        ]
+      }
+    },
+    {
       "batch": 43,
       "module": "storage_concurrent_consistency",
       "tested_commit": "7da59263be62ad69684e182a4be468504e0877c7",
