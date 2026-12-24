@@ -19,7 +19,7 @@ async def check(msg):
     entry=message("Probe")
     entry["data_schema"]={"type":"string"}
     entry["example"]["data"]=""
-    batch=[driver(),handler(label,[entry])]
+    batch=[driver(),handler("boundary",[entry])]
     def encode(value):
         return json.dumps(value,separators=(",",":"),ensure_ascii=False,sort_keys=True).encode("utf-8")
     remaining=n-len(encode(batch))
@@ -38,3 +38,4 @@ async def check(msg):
             "sha256":hashlib.sha256(raw).hexdigest(),"receipt":reply}
 
 asyncio.run(domain.run_async())
+

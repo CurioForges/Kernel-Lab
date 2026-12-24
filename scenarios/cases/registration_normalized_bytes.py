@@ -42,8 +42,8 @@ def run(lab):
             receipt=record["receipt"]
             current=catalog()
             if variant=="at":
-                assert receipt["status"]=="completed" and set(receipt["data"]["registered_routes"])=={role+".check",role+"."+label}
-                assert current["routes"]==sorted([role+".check",role+"."+label])
+                assert receipt["status"]=="completed" and set(receipt["data"]["registered_routes"])=={role+".check",role+".boundary"}
+                assert current["routes"]==sorted([role+".check",role+".boundary"])
             else:
                 assert receipt["status"]=="contract_invalid" and receipt["data"]["error"]=="handler_contract_limit" and receipt["data"]["field"]=="handlers"
                 assert current==previous
@@ -53,3 +53,4 @@ def run(lab):
             previous=current
     lab.save(lab.root/"normalized-byte-evidence.json",evidence)
     return {"normalized_utf8_bytes":[1048576,1048577],"cases":4,"accepted":2,"rejected":2}
+
