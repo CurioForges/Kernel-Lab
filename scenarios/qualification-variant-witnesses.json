@@ -10060,9 +10060,15 @@
             "after_close": "request",
             "sdk": "node"
           }
+        ],
+        "L02.03": [
+          {
+            "sdk": "node",
+            "state": "not_submitted"
+          }
         ]
       },
-      "limits": "Ordinary public Node shutdown, gate then onClose. Both new operations reject locally with submitted=false and sdk closed; each platform has exactly two real positive controls, matching durable audit, no extra pending/result slots or dropped frames and subject route removed. Not transport failure, pending waiter shutdown, Rust, or full family qualification. Independent native review validated 8 test sources, 4 Node SDK sources and frozen artifacts.",
+      "limits": "Ordinary public Node shutdown, gate then onClose. Both new operations reject locally with submitted=false and sdk closed; each platform has exactly two real positive controls, matching durable audit, no extra pending/result slots or dropped frames and subject route removed. Not transport failure, pending waiter shutdown, Rust, or full family qualification. Independent native review validated 8 test sources, 4 Node SDK sources and frozen artifacts. B382 retrospective: retained native Windows and Debian evidence independently reverified against frozen SDK implementation, original source and artifact digests, and original manifest/results fingerprints. Public send and request after normal shutdown each explicitly report submitted=false, no added result or pending slot; exactly two real positive controls match the only two durable audit entries on each host. This is a definite non-submission classification, not possibly_submitted, known_id, an in-flight waiter or wire capture.",
       "runs": {
         "windows": [
           "f59df8b1283effcb36c2de9894269b0c0fea090aac5a45efd09ba8f65964d032",
@@ -10089,9 +10095,15 @@
             "after_close": "request",
             "sdk": "rust"
           }
+        ],
+        "L02.03": [
+          {
+            "sdk": "rust",
+            "state": "not_submitted"
+          }
         ]
       },
-      "limits": "Ordinary Rust public shutdown and run_with on_close: two fresh send/request rejected locally, submitted=false, message_id=null; the frozen Rust SDK counts rejected writes in dropped_frames and local_backpressure (+2 each), no transport fault or extra pending/result slots. Exactly two ordinary real control executions and durable audits on both platforms; subject route removed. Does not establish prior outstanding waiter outcome or transport-fault semantics. Independent 7 test sources, 4 frozen crate sources, same offline lock, respective compiled probes and frozen binary/wheel verified.",
+      "limits": "Ordinary Rust public shutdown and run_with on_close: two fresh send/request rejected locally, submitted=false, message_id=null; the frozen Rust SDK counts rejected writes in dropped_frames and local_backpressure (+2 each), no transport fault or extra pending/result slots. Exactly two ordinary real control executions and durable audits on both platforms; subject route removed. Does not establish prior outstanding waiter outcome or transport-fault semantics. Independent 7 test sources, 4 frozen crate sources, same offline lock, respective compiled probes and frozen binary/wheel verified. B382 retrospective: retained native Windows and Debian evidence independently reverified against frozen SDK implementation, original source and artifact digests, and original manifest/results fingerprints. Public send and request after normal shutdown each explicitly report submitted=false, no added result or pending slot; exactly two real positive controls match the only two durable audit entries on each host. This is a definite non-submission classification, not possibly_submitted, known_id, an in-flight waiter or wire capture.",
       "runs": {
         "windows": [
           "49365b5e9cc4d93660dd2e6e668b57c9ec5657ef4a49caf536e5b3eeea0d4e3c",
