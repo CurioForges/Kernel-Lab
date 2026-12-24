@@ -10073,6 +10073,35 @@
           "b3cbe5286d1f109d0bd3fb7d0fe1043b036873f35d4e84213ba2f8a30cd890b0"
         ]
       }
+    },
+    {
+      "batch": 381,
+      "module": "rust_sdk_normal_shutdown",
+      "tested_commit": "dd8f9381b19f271090da3d7767a77d2079723e30",
+      "tested_tree": "31d890e37de8163546480c3cbe08a96d37eea43e",
+      "variants": {
+        "L05.02": [
+          {
+            "after_close": "send",
+            "sdk": "rust"
+          },
+          {
+            "after_close": "request",
+            "sdk": "rust"
+          }
+        ]
+      },
+      "limits": "Ordinary Rust public shutdown and run_with on_close: two fresh send/request rejected locally, submitted=false, message_id=null; the frozen Rust SDK counts rejected writes in dropped_frames and local_backpressure (+2 each), no transport fault or extra pending/result slots. Exactly two ordinary real control executions and durable audits on both platforms; subject route removed. Does not establish prior outstanding waiter outcome or transport-fault semantics. Independent 7 test sources, 4 frozen crate sources, same offline lock, respective compiled probes and frozen binary/wheel verified.",
+      "runs": {
+        "windows": [
+          "49365b5e9cc4d93660dd2e6e668b57c9ec5657ef4a49caf536e5b3eeea0d4e3c",
+          "e8de8c98aedfac12a31a6d7019202f545a024f6551d70647760892f6f7f1a427"
+        ],
+        "linux": [
+          "6ddfe1cbdb60e742f17d5521e6b9fcbf4bfdd31de5c70d5dc4fc2280195c4b14",
+          "ab37ef5c23674cb02d48b20d0fda81a7f8f96d4f5e66806dcfc5cd5c13b2894a"
+        ]
+      }
     }
   ]
 }
