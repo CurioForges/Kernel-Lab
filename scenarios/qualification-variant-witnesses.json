@@ -10331,6 +10331,31 @@
           "1cfe552b51d25a0e57a8d3feee6eb7aa9729638ec4f435ec4cc2170dfe53d1b4"
         ]
       }
+    },
+    {
+      "batch": 394,
+      "module": "reattached_source_old_terminal",
+      "tested_commit": "e222d569f7f930fb1321f5cce466533d9ec06977",
+      "tested_tree": "bc594dd2aa27fe6d6908dadf768055205d0605af",
+      "variants": {
+        "C09.02": [
+          {
+            "source": "reconnect_as_new_generation",
+            "old_terminal": "completed_after_disconnect"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian PASS on frozen ab9780cb. Real SDK old source delivers one durable request, target physically enters and stays gated with Started and one outbox row. Ordinary detach retires old PID, reattach same name obtains different PID and instance 3 to 4 while original request remains Started. Only then release old target; matching completed audit and one physical effect despite old source CLI execution_failed. The new source's public SDK stats and old-id lookup before release, after old completion and after real fresh positive request are identical: unknown_message, zero unmatched receipts, pending/results/orphans and drop/error counters, transport open. Fresh request gets its own identity and exact business result from same target. Two actual entry/effect records, seven independent SQLite audits, 29/23 CLI records, nine source hashes, frozen artifacts and old process cleanup diagnostic corroborated. Evidence at observable SDK boundary during sampled interval, not independent raw transport capture, all-delivery guarantee or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "b0f8a20c32d56c88fa13ea4800db136a52c7e4a6629d7649c710521f902c5d5e",
+          "a93d83535ee3deb40fa90c48c693728ebb5ad526b6503f420042b7ef981f772c"
+        ],
+        "linux": [
+          "a1f3105c150963c7158272df33f1928efedce235367a3adc46edd2dd43953d3d",
+          "06353de08d73988a2859569e2e3bd647e8a74bc5f41d4360f350a5217dd978ce"
+        ]
+      }
     }
   ]
 }
