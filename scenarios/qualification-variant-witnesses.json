@@ -9968,6 +9968,30 @@
           "6c5aa2935e8147aa4868dc0c28104ec7d4048ee3aa3c49f65affd74e6023a745"
         ]
       }
+    },
+    {
+      "batch": 376,
+      "module": "observer_initial_empty_set",
+      "tested_commit": "ed46ddc7ba64d2b77936c9eb98f1f19674f9e600",
+      "tested_tree": "084e5eb603613640d6e2e892876b0069694e3779",
+      "variants": {
+        "H10.01": [
+          {
+            "subscription": "initial_empty"
+          }
+        ]
+      },
+      "limits": "Frozen native Windows and Debian x64. Before attaching any domain the independent control snapshot shows zero managed domains/routes. Attach only the ordinary subscriber; its first subscribed snapshot exactly equals the independent public runtime view: subscriber active plus built-in invoke service spawning. No worker exists at that boundary; subsequent normal worker attachment and one real durable call succeed. Each initial snapshot, generation/state, subscriber route and PID agree with CLI. Independently reconciled 21/16 CLI entries, three terminal audit rows per host (two outer business calls and the subscriber's own observer subscription), seven source hashes and frozen artifacts. Initial-empty means no pre-existing managed business domains, not an impossible literal empty snapshot after the subscriber attaches. Does not claim later event ordering or full-family qualification.",
+      "runs": {
+        "windows": [
+          "af9e2df47d57eb92745af6dfa777c0768f8ed01493bb51dc752a658d38fda059",
+          "fbe4f88cd779d1158b891665d4bf765d88cbad6c0ed1edbe6031101570c4e2ef"
+        ],
+        "linux": [
+          "06e52efc2b181e2cd4b02c4d19ed2d4fe6338662ffb143c1c7baff8030fead74",
+          "d8d798675ab4f3dad70b39ce5933712c1d46dcfab5191729e611fdb71f30584c"
+        ]
+      }
     }
   ]
 }
