@@ -9683,6 +9683,31 @@
           "3b3b6bb933e0ab5f2e4ae1f522d438e94ab6ee80d10ce7b94aa134dcc26120f4"
         ]
       }
+    },
+    {
+      "batch": 364,
+      "module": "database_directory_alias_owner",
+      "tested_commit": "a1bc9ce7cdd6b1a44be262914722a23a9b46c0de",
+      "tested_tree": "695e9440c0912ff2bda3f8e6b0c099fda4ed3e52",
+      "variants": {
+        "A09.01": [
+          {
+            "path": "symlink_or_supported_alias",
+            "contender": "active_instance"
+          }
+        ]
+      },
+      "limits": "Native Windows junction and Debian directory symlink, on the same frozen ab9780cb. Ordinary alias points to same physical database identity (device and inode independently checked); second normal startup refuses with exclusive owner error. The original gated Started request and its outbox are unchanged, no terminal yet; release completes once and original owner responds to ping. Full two outer/inner terminal audit rows per host, 20/13 CLI records, nine source hashes, original binary/wheel fingerprints. Alias itself removed, database preserved. No claim for hard links, unrelated path types, failover after owner exit or full-family qualification.",
+      "runs": {
+        "windows": [
+          "d8e2f186caa87ea96b1b8625194dab5615fe9186657ab4974643091cd7c05840",
+          "45215c3a1e477b8cf2a265c59f08d7ff519ba1cc039da787a2223860a2350574"
+        ],
+        "linux": [
+          "cd92d1ae114bd450bc265572fb0a0511469be9820b78a4099e30b7278dd8e33c",
+          "bf7a4c9d400a6db374e98760f25cb91b65ecfc4f454161c2c24e3054311f26b1"
+        ]
+      }
     }
   ]
 }
