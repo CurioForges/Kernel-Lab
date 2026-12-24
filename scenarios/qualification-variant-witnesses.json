@@ -10139,6 +10139,30 @@
           "2569ebca221fa7768dfd273d4c8b0068039ef1c413731fddcf332f31ef235396"
         ]
       }
+    },
+    {
+      "batch": 384,
+      "module": "schema_external_reference",
+      "tested_commit": "63632db331ef1dac5f3c278fcb1b4fb9cebb430a",
+      "tested_tree": "93004b5f43b7753eb70ef6503d400911fecb1531",
+      "variants": {
+        "B04.03": [
+          {
+            "ref": "external"
+          }
+        ]
+      },
+      "limits": "Ordinary external non-network URN reference in a public RegisterHandlers declaration rejected with contract_invalid/unsupported_handler_schema, field=data_schema. The candidate route is absent, original local-reference contract and generation unchanged, two genuine local-reference calls complete. Four outer durable audits match actual receipts; rejected registry request uses its original inner receipt. No network lookup measurement or broader reference/family qualification. Independent seven source files and frozen binary/wheel per host verified.",
+      "runs": {
+        "windows": [
+          "65ad941b8b89a5d181a71ea282f4eb6812b3300ed24642c9105109135ebf3ed8",
+          "468b5376ad283407a928a486f76c77dbf7b361d02089b442b416f3d3968d24c7"
+        ],
+        "linux": [
+          "566821bdd762a506eccf6181a239bd97ec102bb93f2b6dd4ebccdfde28068963",
+          "797c7411cc1ae8bcdaa1b55152ce2ddd3e7a99c4bf635d240416535c16c57a8c"
+        ]
+      }
     }
   ]
 }
