@@ -10019,6 +10019,31 @@
           "c67fe2d084df9fe9c4fa77aecbbfef85e532c9f527257c3547bff104aa9612e4"
         ]
       }
+    },
+    {
+      "batch": 379,
+      "module": "python_log_start_hook",
+      "tested_commit": "f6ce85cfba6ae0fa6859b8693cdcb00c5d9e0266",
+      "tested_tree": "2b76466a2af1cc4f764c008a3484cef96351c733",
+      "variants": {
+        "L07.02": [
+          {
+            "stream": "logs",
+            "hook": "start"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64, frozen ab9780cb. A normal Python SDK on_start hook invokes subscribe_logs and persists the actual returned {status: subscribed, target: kernel.logger}, identical to the same real volatile four-stage SubscribeLogs receipt. Before two ordinary producer calls, the startup hook returned; both independently observed live records equal the two persisted hub_logs rows and exact producer executions, completed durable calls and SQLite audits. Verified 17/13 CLI entries, two actual durable business audits per host, six test sources and frozen kernel/SDK artifacts. The subscription itself is volatile, not a durable audit. Only log start hook; no stop hook, shutdown, other streams or complete-family qualification.",
+      "runs": {
+        "windows": [
+          "6e44f3a3ce00feaf8b52207fb6efa7f49c1759b19684c96d151f7a05a32e3021",
+          "2b12aa37812f75a07f6c4976a279050bcbefc70fc4decf38742f8da4d91f4ad7"
+        ],
+        "linux": [
+          "0201841b48d010a3eac444fdadda8511cb2e72669be13f79628dfe179b678265",
+          "8813a61f089683b7c67afab4ade1b88a1977300e655b0c1a75a5ebba2ee0fcb4"
+        ]
+      }
     }
   ]
 }
