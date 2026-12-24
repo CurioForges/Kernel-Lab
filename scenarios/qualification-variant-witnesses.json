@@ -10084,9 +10084,14 @@
             "sdk": "node",
             "state": "not_submitted"
           }
+        ],
+        "L05.04": [
+          {
+            "after": "terminal_observed"
+          }
         ]
       },
-      "limits": "Ordinary public Node shutdown, gate then onClose. Both new operations reject locally with submitted=false and sdk closed; each platform has exactly two real positive controls, matching durable audit, no extra pending/result slots or dropped frames and subject route removed. Not transport failure, pending waiter shutdown, Rust, or full family qualification. Independent native review validated 8 test sources, 4 Node SDK sources and frozen artifacts. B382 retrospective: retained native Windows and Debian evidence independently reverified against frozen SDK implementation, original source and artifact digests, and original manifest/results fingerprints. Public send and request after normal shutdown each explicitly report submitted=false, no added result or pending slot; exactly two real positive controls match the only two durable audit entries on each host. This is a definite non-submission classification, not possibly_submitted, known_id, an in-flight waiter or wire capture.",
+      "limits": "Ordinary public Node shutdown, gate then onClose. Both new operations reject locally with submitted=false and sdk closed; each platform has exactly two real positive controls, matching durable audit, no extra pending/result slots or dropped frames and subject route removed. Not transport failure, pending waiter shutdown, Rust, or full family qualification. Independent native review validated 8 test sources, 4 Node SDK sources and frozen artifacts. B382 retrospective: retained native Windows and Debian evidence independently reverified against frozen SDK implementation, original source and artifact digests, and original manifest/results fingerprints. Public send and request after normal shutdown each explicitly report submitted=false, no added result or pending slot; exactly two real positive controls match the only two durable audit entries on each host. This is a definite non-submission classification, not possibly_submitted, known_id, an in-flight waiter or wire capture. Retrospective B388 verifies the terminal_observed variant from the original retained run: the actual public Node request returns Completed with its original message ID and result before the normal shutdown gate; the onClose callback reports only new locally rejected operations, not new kernel results. The prior result matches the unchanged authoritative durable audit after route removal, and the separate later CLI control has its own ID and execution. Verified original probe/target execution logs, timestamps, CLI, read-only ledger, eight test and four frozen Node SDK sources, artifacts and manifest/results fingerprints on both native hosts. Not an abrupt transport fault, unknown outcome, possibly submitted request, post-close wait, or retained in-memory slot. No new execution or duplicate evidence fingerprints.",
       "runs": {
         "windows": [
           "f59df8b1283effcb36c2de9894269b0c0fea090aac5a45efd09ba8f65964d032",
