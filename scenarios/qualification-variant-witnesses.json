@@ -19,6 +19,30 @@
           {
             "dimension": "16384_bytes",
             "input": "above"
+          },
+          {
+            "dimension": "32_levels",
+            "input": "below"
+          },
+          {
+            "dimension": "32_levels",
+            "input": "at"
+          },
+          {
+            "dimension": "32_levels",
+            "input": "above"
+          },
+          {
+            "dimension": "512_expanded_nodes",
+            "input": "below"
+          },
+          {
+            "dimension": "512_expanded_nodes",
+            "input": "at"
+          },
+          {
+            "dimension": "512_expanded_nodes",
+            "input": "above"
           }
         ],
         "B04.03": [
@@ -27,7 +51,7 @@
           }
         ]
       },
-      "limits": "Retrospective independent review B371 of retained original B11, not a new run. Frozen Windows and native Debian x64, same test tree and six exact source hashes. Three compact JSON descriptions independently measured 16383, 16384 and 16385 serialized bytes; below and at accepted/published, above explicitly unsupported_handler_schema and absent. Ordinary nested $id rejected independently, legal local reference control accepted. Each platform retained exact outer SDK result in CLI, complete directory, one matching durable outer audit; no claim of independent inner durable registration audit. Canonical manifest/result fingerprints match existing baseline crosswalk; original Linux wheel separately verified. Does not grade depth or expansion counts, other reference forms, external lookup, resource budgets or full-family qualification.",
+      "limits": "Retrospective independent review B371 of retained original B11, not a new run. Frozen Windows and native Debian x64, same test tree and six exact source hashes. Three compact JSON descriptions independently measured 16383, 16384 and 16385 serialized bytes; below and at accepted/published, above explicitly unsupported_handler_schema and absent. Ordinary nested $id rejected independently, legal local reference control accepted. Each platform retained exact outer SDK result in CLI, complete directory, one matching durable outer audit; no claim of independent inner durable registration audit. Canonical manifest/result fingerprints match existing baseline crosswalk; original Linux wheel separately verified. B374 reassesses the same retained B11 once, without another product run or duplicated run fingerprints. Frozen handler_contracts.rs uses root depth zero and counts each schema position and locally resolved reference expansion; independently reconstructed 31/32/33 nested allOf levels (32/33/34 visits, 389/401/413 bytes) and 511/512/513 expanded schema positions (depth 2, 6145/6148/6151 bytes). Both native artifacts and identical original source trees, CLI and SQLite audit corroborate below/at admission and explicit unsupported_handler_schema above, with correct route presence/absence. No other reference forms, external lookup, resource budgets or full-family qualification.",
       "runs": {
         "windows": [
           "7969cb3f71882619e4e7657201f1b3e1bef7614d6b4854b2d4ed042ca0adfaf9",
