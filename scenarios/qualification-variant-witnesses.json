@@ -10246,6 +10246,35 @@
           "4706016b0a28119eb68580b3554954e2d3c14a21d837359e819d7037248cbc38"
         ]
       }
+    },
+    {
+      "batch": 390,
+      "module": "transient_inflight_persistence",
+      "tested_commit": "150e63e53607b79b775d2b7fcf860414c9da5aa3",
+      "tested_tree": "0a83abff460e14fc8e99f7e4644d65bdab15f14e",
+      "variants": {
+        "C12.01": [
+          {
+            "policy": "volatile",
+            "phase": "inflight"
+          },
+          {
+            "policy": "ephemeral",
+            "phase": "inflight"
+          }
+        ]
+      },
+      "limits": "Native Windows/Debian first run PASS. Ordinary Python SDK send/wait, one real receiver entry per policy, source observes Started, caller active and legitimate target gate still held. Actual single read-only SQLite transaction preserves per-ID live/outbox/audit snapshot before gate release. Both non-durable policies have counts 0/0/0; Durable control has 1 Started live, one matching recorded delivery, zero terminal audit. Saved snapshot, actual source callbacks, receiver entry and effect, gate time, and returned terminal match; all three real work calls complete once. Final read-only ledger 4 durable audit rows (3 source wrapper calls and 1 Durable inner), no live/outbox. Independently rechecked six test sources, frozen artifacts, 19/14 CLI records, three actual entries and 12 callbacks on each platform. Temporary transport/spill storage not measured or claimed absent, only persistent ledger. No repeated post-terminal witness, failure variant, pressure or full-family verdict.",
+      "runs": {
+        "windows": [
+          "7727d220dfb0a90e4bd5577df5d500af9000ed07b4c0b45bb950df6e2f1e3809",
+          "34489e011990aad5fe57e685d6a8129873dce5f63ecb70eeaf2ae5b17e51a07b"
+        ],
+        "linux": [
+          "455feff92acea980849102086c6a0ebacc230a8f9faab308d1a2a15db1562b28",
+          "185f546f1c3c5623c8fd01da12014b16d638587555c0adffaee59052aa0c7635"
+        ]
+      }
     }
   ]
 }
