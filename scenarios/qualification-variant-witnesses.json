@@ -9888,6 +9888,32 @@
           "6c7d42863e096900f4b8818f055e51a75c75039d0c839bcb7757b82051392c89"
         ]
       }
+    },
+    {
+      "batch": 372,
+      "module": "removed_route_new_contract",
+      "tested_commit": "51008251d82be0e1c838bf9c951c90b1a68f498e",
+      "tested_tree": "6cfcc835f74fab29524b9417751a4184a4a13582",
+      "variants": {
+        "J03.03": [
+          {
+            "after": "committed_cutover",
+            "route": "removed",
+            "contract": "new"
+          }
+        ]
+      },
+      "limits": "Native frozen Windows and Debian x64; fresh ordinary public current-generation payload refused at a removed route with target_invalid, while the same payload executed the retained new-generation route once. Old route executed before normal committed update; complete authoritative directory entries and instance transition independently matched, two real handler effects and all three outer durable audit rows with no pending or outbox. Independent verifier matched 20/17 CLI receipts, eight exact source hashes and frozen artifacts. Only current payload at removed route, not old payload, additional cutover variants, concurrency, or full-family qualification. Linux two shell setup errors preceded actual test; no product run occurred on those attempts; single native run passed.",
+      "runs": {
+        "windows": [
+          "69cea481ce6d656670cc41bb1f20432892016c4842d23549364760e997ec78a5",
+          "41f805d9d166a5efb8a9d788b7f2c52c07f067d2c8f9912542b9836a11a3a203"
+        ],
+        "linux": [
+          "4ed979ca9f1758d3a9af7689a454e31d4ab3600b7845ae9d6cd05bd6c26a94a7",
+          "f897c6860c937f3bd4925e9de847430c6a025101c38fd11e952d5cf7ab85f209"
+        ]
+      }
     }
   ]
 }
