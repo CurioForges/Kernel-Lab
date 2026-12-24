@@ -749,9 +749,15 @@
             "operation": "unsubscribe",
             "callback": "registered_late"
           }
+        ],
+        "L07.02": [
+          {
+            "stream": "observer",
+            "hook": "start"
+          }
         ]
       },
-      "limits": "Python SDK. All four stream kinds, two initial callback registration orders, separate unsubscribe and resubscribe with other streams and peer delivery as controls; bounded sample, not isolated system-only traffic or disconnect.",
+      "limits": "Python SDK. All four stream kinds, two initial callback registration orders, separate unsubscribe and resubscribe with other streams and peer delivery as controls; bounded sample, not isolated system-only traffic or disconnect. Retrospective independent review B378 of original retained B68 (same raw manifest/result fingerprints, no rerun): native Windows and Debian x64, exact six original source hashes and frozen executable/wheel plus retained SDK source checked. Both ordinary on_start subscriptions (early and late callback registration) preceded the first publisher call, each matched one completed SubscribeObserver receipt with all four stages and matching durable SQLite authoritative subscribed result, then each callback received the same four actual initial worker completion events. Four initial worker executions matched durable audit records; 62 CLI rows on each host. Only observer/start is added; no claim for logs (ephemeral receipt lacks retained authoritative data), close hook, lifecycle races, other SDKs, or full family.",
       "runs": {
         "linux": [
           "0b0db16c85f4cf507cc2245c5d8615df6534872be8bead7766b06e3c4a0746cf",
