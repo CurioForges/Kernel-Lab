@@ -9992,6 +9992,27 @@
           "d8d798675ab4f3dad70b39ce5933712c1d46dcfab5191729e611fdb71f30584c"
         ]
       }
+    },
+    {
+      "batch": 377,
+      "module": "windows_orderly_shutdown_endpoint_release",
+      "tested_commit": "0a5a2cb6e3b2d7dbdffd74758483333f62280bed",
+      "tested_tree": "07bcbb13087511a6dee4c6cc09080efad6beae3c",
+      "variants": {
+        "J11.04": [
+          {
+            "platform": "windows_x64",
+            "resource": "endpoint"
+          }
+        ]
+      },
+      "limits": "Native Windows x64 frozen ab9780cb only, documented normal Windows host shutdown event sent to the isolated test kernel's own PID, normal exit code zero. Two dynamically chosen loopback managed TCP endpoints actually served the original generation and exact payloads, matching the authoritative topology and configured service addresses. No detach before host exit. After exit independent exclusive socket listeners reclaimed both identical public endpoints with actual bidirectional byte exchanges. Independently verified 18 CLI entries, one durable topology audit, original worker cleanup event, eight exact test sources and frozen artifacts. Only Windows endpoint reclamation, not Linux, generic handles, running traffic interruption, or full-family qualification.",
+      "runs": {
+        "windows": [
+          "a48a9b9458273373177546e95743d2cc245ee5447287e027883af078356517b4",
+          "c67fe2d084df9fe9c4fa77aecbbfef85e532c9f527257c3547bff104aa9612e4"
+        ]
+      }
     }
   ]
 }
