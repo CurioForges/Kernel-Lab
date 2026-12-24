@@ -2587,9 +2587,19 @@
             "issuer": "self_domain",
             "action": "restart"
           }
+        ],
+        "J07.03": [
+          {
+            "origin": "self",
+            "operation": "stop"
+          },
+          {
+            "origin": "self",
+            "operation": "restart"
+          }
         ]
       },
-      "limits": "Only normal public SDK StopDomain and RestartDomain on the caller itself. Independent observation confirms command completion; the interrupted outer business request fails, not a management receipt delivered to the old process. No self-detach or reciprocal commands, and no latency SLA.",
+      "limits": "Only normal public SDK StopDomain and RestartDomain on the caller itself. Independent observation confirms command completion; the interrupted outer business request fails, not a management receipt delivered to the old process. No self-detach or reciprocal commands, and no latency SLA. B395 additional independent retrospective verification: original B120 on frozen ab9780cb native Windows/Debian, native child_exit_after_cleanup diagnostics match actual initial health PIDs for each self-operation; independent observer terminal matches exact authoritative durable supervisor audit payload, two interrupted outer calls explicitly execution_failed. Stop route subsequently target_invalid; restart new PID matches supervisor result and fresh successful health call. Three unrelated real echo executions preserved; 35/34 raw CLI records, 13 durable audits each, all nine original Git blob hashes, original manifest/result fingerprints and native artifacts including Linux wheel 08d44bb63 independently rechecked. Linux original commit 632f8fb shares exact tested tree. These are self-stop and self-restart lifecycle observations, not response to old process, reciprocal operations, self-detach, latency SLA or whole family. No repeat run.",
       "runs": {
         "windows": [
           "fb963bfa9079f77fe00caa781398514fd3c811decdc9ee6b079587fba1c2e6ee",
