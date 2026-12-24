@@ -9763,6 +9763,43 @@
           "671d4e47f83e8d64969b55e52687d25ddb875ae49fec030e4e3426078a4e6fb2"
         ]
       }
+    },
+    {
+      "batch": 368,
+      "module": "registration_mixed_invalid_positions",
+      "tested_commit": "4ab79cadc179c940eb4f61bd08af24db09215f98",
+      "tested_tree": "17d34a57197f29c3ba7e13e2cf9eb05b09f3d597",
+      "variants": {
+        "B02.02": [
+          {
+            "invalid_position": "first",
+            "view": "before"
+          },
+          {
+            "invalid_position": "first",
+            "view": "after"
+          },
+          {
+            "invalid_position": "middle",
+            "view": "before"
+          },
+          {
+            "invalid_position": "middle",
+            "view": "after"
+          }
+        ]
+      },
+      "limits": "Two ordinary public Python SDK mixed batches with an empty purpose in the first or middle position; two distinct valid candidates per batch, all absent before and after, existing generation and routes unchanged with two real successful calls. Nested registration refusal observed in outer authoritative receipt, not claimed as separate durable audit. No concurrency, alternate SDK, or whole-family conclusion.",
+      "runs": {
+        "windows": [
+          "d44384b6210281001728e962f3f4419cbdcb653fb170bc2bd62c23c02bff5026",
+          "3bc4af1a33f35b80ca8c68ea1810ccb86502ed394c77bb4b8f279a74fe4e9fba"
+        ],
+        "linux": [
+          "3c12a522e66f2751a60e5cfab30fc0c4cab650a8d82a829e17ab4c7b5d9cd48a",
+          "995ca3413219f164418e96b3bdf37dbdff7b02285f0c3f6f70fd1ccd8a59d052"
+        ]
+      }
     }
   ]
 }
