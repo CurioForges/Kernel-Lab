@@ -10215,6 +10215,37 @@
           "61cbb7328f76bbcd54323f649d94547d7978e2be77945320ee893d4daeec1e76"
         ]
       }
+    },
+    {
+      "batch": 389,
+      "module": "rust_crate_documented_example",
+      "tested_commit": "da045800bcf5e6a195ef65769223f19531276cc5",
+      "tested_tree": "11fbd260dce46057a6c377c64ffb651fdd24685a",
+      "variants": {
+        "L08.01": [
+          {
+            "package": "crate",
+            "install": "clean_local_environment"
+          }
+        ],
+        "L08.02": [
+          {
+            "sdk": "rust",
+            "input": "documented_sample"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian PASS. Actual GitHub v0.0.9 release crate SHA-256 4d52e0f9a750c88e2163e8c1378b6782eca054200367ea72f81e6a9c9fd27c21 matched its sidecar and release digest. Archive VCS 0f357765d213713e6da66acf23fd370177b9fbad differs from frozen candidate ab9780cb; six original manifest/example/runtime/test source files independently compare equal, packaged README differs. Fresh consumer per platform with only extracted crate path dependency, exact frozen Rust guide example, offline Cargo build and existing dependency cache; compiler actual SDK manifest path, version 0.0.9, same consumer lock hash, sample hash, native executable hash, actual echo CLI result and matching durable SQLite audit verified. Seven test sources, both frozen kernel/wheel digests, all original archive files, six actual CLI records and one audit per host independently rechecked. Not an empty global Cargo cache, official kernel release binary validation, all packaged examples or rolling/older-incompatible SDK coverage.",
+      "runs": {
+        "windows": [
+          "0a1dade49066aaf16f84165c9f3f06cccf583157f5fd8e3070dac46796cb5a5e",
+          "48fca84e82d2af571953e9592fbdf93a92ad69dc763f618604e5e29f145bc00e"
+        ],
+        "linux": [
+          "e969fc5774389d90cc31f9ada77f26c2af1925e0a22a31e369d3e0c6a82d9a98",
+          "4706016b0a28119eb68580b3554954e2d3c14a21d837359e819d7037248cbc38"
+        ]
+      }
     }
   ]
 }
