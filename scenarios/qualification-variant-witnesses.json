@@ -10114,6 +10114,31 @@
           "ab37ef5c23674cb02d48b20d0fda81a7f8f96d4f5e66806dcfc5cd5c13b2894a"
         ]
       }
+    },
+    {
+      "batch": 383,
+      "module": "registration_single_type_single_handler",
+      "tested_commit": "5f6c28aee5443f751e8dc17b0872062a6da0ed6a",
+      "tested_tree": "77664289ead920b14810cf083f9a614fb17c1f35",
+      "variants": {
+        "B01.02": [
+          {
+            "message_types": "one",
+            "handler": "shared"
+          }
+        ]
+      },
+      "limits": "One ordinary Python SDK handler with exactly one documented message type. Same target and body: declared First completes once, undeclared Second gives contract_invalid/unsupported_handler_message_type, no extra execution; full registered contract and generation unchanged. Two durable audit rows match raw receipts on both native hosts. Seven source files and both frozen artifacts independently verified. No other SDK, concurrent operation, or full-family claim.",
+      "runs": {
+        "windows": [
+          "9693d1c52672c3d9eebb7d7da9df4573377fe04626af40647375f8050e509f80",
+          "05cad2f7f6090da7b25d16a967b060d7b3f5cbbde7f1acb1fe6c849f40f3b020"
+        ],
+        "linux": [
+          "ed79835309a980ec58392fd186abaf2ee6af69f3c659938d57c1d43b0570adfa",
+          "2569ebca221fa7768dfd273d4c8b0068039ef1c413731fddcf332f31ef235396"
+        ]
+      }
     }
   ]
 }
