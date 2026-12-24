@@ -7674,9 +7674,19 @@
           {
             "source_class": "authorized_receipt"
           }
+        ],
+        "C12.01": [
+          {
+            "policy": "volatile",
+            "phase": "after_terminal"
+          },
+          {
+            "policy": "ephemeral",
+            "phase": "after_terminal"
+          }
         ]
       },
-      "limits": "Python SDK send/wait only. Native traces cover nine logical submissions and six actual target entries per host; rejected target has only its applicable terminal. Read-only SQLite independently confirms post-terminal persistence and empty live/outbox; test checks inflight inline but no externally retained inflight snapshot is credited. No request API, other SDK or full family verdict. Retrospective B366 independently rechecked original retained evidence and frozen artifact/source fingerprints, matching source-to-target accepted message IDs, actual receiver entry/effect, legitimate SDK lifecycle callback progression and authoritative Durable terminal audit; 27 receipt stages, six target executions, three successful completions and 12 Durable audit rows per host. Credits the positive authorized receipt only; no forged traffic, ownership rejection, or new execution.",
+      "limits": "Python SDK send/wait only. Native traces cover nine logical submissions and six actual target entries per host; rejected target has only its applicable terminal. Read-only SQLite independently confirms post-terminal persistence and empty live/outbox; test checks inflight inline but no externally retained inflight snapshot is credited. No request API, other SDK or full family verdict. Retrospective B366 independently rechecked original retained evidence and frozen artifact/source fingerprints, matching source-to-target accepted message IDs, actual receiver entry/effect, legitimate SDK lifecycle callback progression and authoritative Durable terminal audit; 27 receipt stages, six target executions, three successful completions and 12 Durable audit rows per host. Credits the positive authorized receipt only; no forged traffic, ownership rejection, or new execution. Retrospective B387 additionally verifies C12.01 after_terminal for Volatile and Ephemeral, based on the same retained original run, not a new execution. Each native host has four distinct actually executed requests (one completed and one execution_failed per policy), four matching SDK terminal results, zero persistent live/audit rows per ID and zero persistent outbox rows globally after drain, with three Durable terminal controls. Independent read-only ledger and original per-message result/entry/effect/lifecycle records agree. Temporary transport storage and externally retained inflight snapshots are not measured or credited. Original source and artifact hashes and manifest/result fingerprints rechecked; no duplicate run fingerprints.",
       "runs": {
         "windows": [
           "ce3c8f4310919f556e1d42412d302e2a05681cabf1d713a1055e7f66da6c167c",
