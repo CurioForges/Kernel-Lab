@@ -78,8 +78,12 @@ def run(lab):
             with socket.create_connection((host,ports[key]),timeout=3) as client:
                 peer,_=listener.accept()
                 with peer:
-                    client.sendall(sent);received=peer.recv(len(sent));assert received==sent
-                    peer.sendall(ack);returned=client.recv(len(ack));assert returned==ack
+                    client.sendall(sent)
+                    with peer.makefile('rb') as inp: received=inp.read(len(sent))
+                    assert received==sent
+                    peer.sendall(ack)
+                    with client.makefile('rb') as inp: returned=inp.read(len(ack))
+                    assert returned==ack
                     after.append({"key":key,"endpoint":list(listener.getsockname()),"sent":sent.hex(),"received":received.hex(),"ack":ack.hex(),"returned":returned.hex()})
     assert query(lab.db,"SELECT target,status FROM audit WHERE message_id=?",(topology["message_id"],))==[("inspector.topology","completed")]
     lab.save(lab.root/"orderly-endpoint-proof.json",{"method":method,"exit":owner.returncode,"kernel_pid":owner.pid,"topology":topology,"before":before,"after":after})
