@@ -10171,6 +10171,35 @@
           "797c7411cc1ae8bcdaa1b55152ce2ddd3e7a99c4bf635d240416535c16c57a8c"
         ]
       }
+    },
+    {
+      "batch": 386,
+      "module": "registration_normalized_bytes",
+      "tested_commit": "4815fc15355312c6787d55912d782c358f9f70c3",
+      "tested_tree": "cf1a058366740e025fc306a4cb526d7f7a671177",
+      "variants": {
+        "B03.03": [
+          {
+            "payload": "ascii",
+            "normalization": "kernel_expected_serialization"
+          },
+          {
+            "payload": "multibyte",
+            "normalization": "kernel_expected_serialization"
+          }
+        ]
+      },
+      "limits": "Ordinary public RegisterHandlers same candidate name, compact UTF-8 JSON exactly 1048576 and 1048577 bytes, both ASCII and multibyte. Independent raw batch bytes/hash, characters and normalized serialization match controller records and both original host bytes; both at accepted, both above refused handler_contract_limit, directory unchanged on refusal. Four outer durable calls and audits each. No wire-size or stress claim. First run had a retained distinct candidate causing correct cumulative-size rejection; revised same-name comparisons passed both platforms. Tested sources at cited commit, subsequent edit removes only EOF blank line (AST identical).",
+      "runs": {
+        "windows": [
+          "ca6b4545bf7aa806593595614c403268c68c97be92e1d7b258acc7a20c372b73",
+          "e8e6c2e8b700a03ac33a785203997f5156074fcac394fd8a792e661d838c8485"
+        ],
+        "linux": [
+          "75e9464cd334343e9978fb93db2c01d580b5b1c5721658064974e253fa4485ed",
+          "61cbb7328f76bbcd54323f649d94547d7978e2be77945320ee893d4daeec1e76"
+        ]
+      }
     }
   ]
 }
