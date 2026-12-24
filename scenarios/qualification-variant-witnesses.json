@@ -9738,6 +9738,31 @@
           "d6a62a1e1e0b234ed99c3b8f443f0ae2b88bed35bc18a2b03a48668688d6340f"
         ]
       }
+    },
+    {
+      "batch": 367,
+      "module": "schema_ordinary_pattern",
+      "tested_commit": "c8dbf28790543f7ed4ed31e8f386f79e733590fe",
+      "tested_tree": "cc036852ab892b86bdbefb62b4ad597d98728897",
+      "variants": {
+        "B04.04": [
+          {
+            "regex": "ordinary",
+            "bound": "version_documented"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb, native Windows and Debian. Published SDK_CONTRACT documents bounded pattern compilation and backtracking; this ordinary anchored inventory-label pattern is accepted and exposed unchanged alongside a plain string control. Two valid patterned labels and one plain control actually execute once; ordinary nonmatching value rejected as data contract_invalid without handler entry. Four independent terminal audits, three exact entries, 16/15 CLI, seven source hashes and both frozen artifacts verified. Does not exercise or measure complexity limit, pathological regex, runtime budget or full-family qualification.",
+      "runs": {
+        "windows": [
+          "9f85a1ddcf7c2a36c7ea9df138819bc4eeb9a167dc7459ec72f90343b879ebba",
+          "cb3d2ff199ea9d68725ef00cff1fa0c3a2ac1de79c833342fa89b39d4d3162db"
+        ],
+        "linux": [
+          "6d549fe316daf74f256d4dde2faf29a73f00d770663035ff57baf5f57196afe5",
+          "671d4e47f83e8d64969b55e52687d25ddb875ae49fec030e4e3426078a4e6fb2"
+        ]
+      }
     }
   ]
 }
