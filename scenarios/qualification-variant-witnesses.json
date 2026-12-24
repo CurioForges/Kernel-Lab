@@ -5624,9 +5624,15 @@
           {
             "transition": "auto_restart"
           }
+        ],
+        "H10.04": [
+          {
+            "event": "active_generation",
+            "channel": "same_stream"
+          }
         ]
       },
-      "limits": "One controlled child exit and allowed auto-restart per native OS; same observer stream, independently corroborated fault and replacement active states, route loss/recovery and native PIDs. Configured 4.5 s retry spacing provides a measurement window, not a performance claim. No pressure, overlapping transitions or whole-family claim.",
+      "limits": "One controlled child exit and allowed auto-restart per native OS; same observer stream, independently corroborated fault and replacement active states, route loss/recovery and native PIDs. Configured 4.5 s retry spacing provides a measurement window, not a performance claim. No pressure, overlapping transitions or whole-family claim. B393 additional independent verification: Retrospective independent verification of original B207 native Windows/Debian PASS on frozen ab9780cb, NOT a repeat run. Authoritative subscribed DomainStateSnapshot stream has strictly increasing revisions; old generation 4 Active then Faulted; generation 5 Active, then Stopped and removed with no reversion to generation 4 in that same stream. Each state corroborated by independent public QueryRuntime, actual old/new health call PIDs, original child-exit code 71 and original distinct health receipts. Rechecked 10/9 snapshots of original stream, post-replacement revisions 10/11/13, 39/34 raw CLI records, seven durable call audits per host, SQLite integrity, all nine original source blob hashes, original supplemental fingerprints, manifest/result and candidate artifacts including original Linux wheel f8b18863. Linux test commit 22867c8 differs but exact same tested tree. Only active_generation/same_stream; no injected delayed retired-generation event, no complete delivery guarantee or whole-family verdict.",
       "runs": {
         "windows": [
           "b70643f0fcfe070dad7feed497c304173e45bbebf4f0a3ffb64a09b8f2cbd847",
