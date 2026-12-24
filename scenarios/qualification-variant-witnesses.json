@@ -9708,6 +9708,31 @@
           "bf7a4c9d400a6db374e98760f25cb91b65ecfc4f454161c2c24e3054311f26b1"
         ]
       }
+    },
+    {
+      "batch": 365,
+      "module": "node_sync_callback_exception",
+      "tested_commit": "9921972335af984363aa19bcaa58b8c3d82aab12",
+      "tested_tree": "e1aec2b5098597b104e6aaae8f8272d608bfdaba",
+      "variants": {
+        "L07.01": [
+          {
+            "callback": "exception",
+            "sdk": "node"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian frozen ab9780cb, ordinary Node onLog synchronous callback exceptions. Two intentional exceptions from subject first callback, subsequent second callback and independent peer receive the same five active events; two canceled-window events appear only at peer, resubscription works. Seven actual log history records, 24 completed CLI/audit business calls per host, 38/41 total CLI records, eight source hashes, four Node SDK source hashes and both frozen artifacts independently verified. No claim for slow callbacks, resource cleanup, guaranteed callback retry or family qualification.",
+      "runs": {
+        "windows": [
+          "c9f5d8fad49a52aedc480e6a5665c84184bcd3e8820084e822db3c339b91f766",
+          "5b71fedf07dd595ede51b6209b1de22d38b65738b13fc6d4508775722c3a6b3c"
+        ],
+        "linux": [
+          "f2097da8bf701d4184801e871c9df64874076e61634d65ca09fc90b5a6eda23c",
+          "d6a62a1e1e0b234ed99c3b8f443f0ae2b88bed35bc18a2b03a48668688d6340f"
+        ]
+      }
     }
   ]
 }
