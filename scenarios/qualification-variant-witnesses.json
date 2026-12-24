@@ -9914,6 +9914,30 @@
           "f897c6860c937f3bd4925e9de847430c6a025101c38fd11e952d5cf7ab85f209"
         ]
       }
+    },
+    {
+      "batch": 373,
+      "module": "storage_cursor_domain_binding",
+      "tested_commit": "a158d31bd690d1efabc00e7fac12327a2330f06e",
+      "tested_tree": "ba5ba0fcee60972ff07c348de30f4aff971addb1",
+      "variants": {
+        "F09.02": [
+          {
+            "change": "domain"
+          }
+        ]
+      },
+      "limits": "Frozen native Windows and Debian x64. Two ordinary legitimately queried storage domains with the same row identifiers and distinct source values; an unchanged cursor for one domain is rejected on the other with contract_invalid / invalid_storage_query and no partial page. Both original explicit-domain queries continue their legitimate cursors, yielding correct distinct rows without changing the four physical records. Independently matched 23/20 total CLI entries, nine outer completed durable calls per platform, nine corresponding SDK receipts and four retained rows, seven source hashes and both frozen artifacts. Only change=domain, not altered cursor bytes, different database, or full family qualification.",
+      "runs": {
+        "windows": [
+          "81fb2461b5722026068e9d8ad0ffbcd00f38bd4b02d5fa93e7d5ab5328b41f15",
+          "a876ad6f30aa59de37bc7fbb9c02221e86474107398c3e13eca84ae2d4965c4d"
+        ],
+        "linux": [
+          "425fe5a72cad609b1cab65294fe0f24d81c4f95902021ec0d58344dbbac53b30",
+          "6c5aa2935e8147aa4868dc0c28104ec7d4048ee3aa3c49f65affd74e6023a745"
+        ]
+      }
     }
   ]
 }
