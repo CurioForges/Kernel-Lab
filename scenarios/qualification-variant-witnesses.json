@@ -10300,6 +10300,31 @@
           "cbc34b3c43974033a59a06aef8585a53c2dd67391a9d1928e6d7b11becf1d956"
         ]
       }
+    },
+    {
+      "batch": 392,
+      "module": "python_matching_package_static",
+      "tested_commit": "7ef7f76ef1c30a0f1589c89ad57d2f003a652d1b",
+      "tested_tree": "ff06c64f99e973d1f4271c2a006724eeb2285314",
+      "variants": {
+        "L08.03": [
+          {
+            "package": "matching",
+            "entry": "static_start"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian PASS, frozen candidate ab9780cb, with each platform's matching pinned wheel installed offline in a fresh isolated target. Actual static-config preloaded process imported SDK 0.0.9 under -I -S, package Python source hashes independently match its wheel and installed files. SDK startup PID matches the real process's public runtime route, CLI call and exactly one physical execution row plus durable audit. Static boot log and same-generation EOF after fixture release corroborate actual start and child departure; kernel itself is subsequently killed for fixture cleanup, not a graceful shutdown claim. Seven test sources, both frozen artifacts, successful CLI and SQLite integrity independently verified. No incompatible package, multi-domain static start, control ping, or whole-family verdict.",
+      "runs": {
+        "windows": [
+          "d099329ffb0ceb1388907fba0e9e8f1b0eb3a6c38150ace44046ca2469b67436",
+          "55065241cc155fbef03b22ccc9b86c6db34f5e028987d6a195849dd13825b4fb"
+        ],
+        "linux": [
+          "9c9f7e8281b8b4c660719b54ad79c7820eadaf0f02cb64f1118f4750888dafff",
+          "1cfe552b51d25a0e57a8d3feee6eb7aa9729638ec4f435ec4cc2170dfe53d1b4"
+        ]
+      }
     }
   ]
 }
