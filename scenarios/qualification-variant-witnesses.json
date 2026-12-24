@@ -9800,6 +9800,31 @@
           "995ca3413219f164418e96b3bdf37dbdff7b02285f0c3f6f70fd1ccd8a59d052"
         ]
       }
+    },
+    {
+      "batch": 369,
+      "module": "node_sync_callback_slow",
+      "tested_commit": "e04fe5b210de350241330c68758e0ea9b5938e21",
+      "tested_tree": "8bfa0064293d6de03427ba04bcc412da0e5602a1",
+      "variants": {
+        "L07.01": [
+          {
+            "callback": "slow",
+            "sdk": "node"
+          }
+        ]
+      },
+      "limits": "Bounded ordinary synchronous Node log callback waiting on a fixture gate. Independent peer observes slow and while-blocked events before gate release, subject finishes then sees following events; cancellation window and resubscription checked. Five durable logs and real business receipts; no stress, large-count, scheduling guarantees, or whole-family conclusion.",
+      "runs": {
+        "windows": [
+          "957644b122abdd279c28d688f985c7025735805eef6f97e463b9e88864be4943",
+          "ec6dfd4be6eb6aca3f63823964dbde99033096005196bd03e7dc0bf7d837a629"
+        ],
+        "linux": [
+          "46276ff8574b6f14ab805331d02a7862a4aedeb49248b07e1a615bd5ca1d8efe",
+          "0e64f9f91e262bdc047f8bfb5c57209e42895c49b556cf58547d79c62da24156"
+        ]
+      }
     }
   ]
 }
