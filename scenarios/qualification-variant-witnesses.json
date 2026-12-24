@@ -9652,6 +9652,37 @@
           "296ae5b3d078630ae6403994e93d1c9c09e53b4db00f25c546b570d7ec092d97"
         ]
       }
+    },
+    {
+      "batch": 363,
+      "module": "instance_managed_port_isolation",
+      "tested_commit": "5da33ad7bd94b55e972e97e6556dcf5f9a28216a",
+      "tested_tree": "691b6380dd911028db2926e097ebd511162ec1c3",
+      "variants": {
+        "A10.01": [
+          {
+            "instance": "first",
+            "domain_name": "same",
+            "resources": "port"
+          },
+          {
+            "instance": "second",
+            "domain_name": "same",
+            "resources": "port"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb. Two concurrent isolated kernels with the same domain and binding names, four distinct loopback service and internal bindings, six real application socket request/response pairs with exact payload and correct generation/endpoint. First service retained its topology and responded after the second closed. Independently matched 49/35 CLI records, six complete durable outer audit rows per host, seven source files and frozen binary/wheel fingerprints. Positive ordinary port isolation only; no claim of conflicting public port assignment, simultaneous shutdown, host-wide networking, or family qualification.",
+      "runs": {
+        "windows": [
+          "33cdef3943116a78a344e6575a44d4ffca03b923e3ace12f5b0a38116941836d",
+          "66272694042a02b0b8a325567f6534487e0f0c700ed525d8371e8b801474b5b3"
+        ],
+        "linux": [
+          "3d0062f32406ef399598ab9cdb8daf8e5170712804f136d2fc16f7f7ed3aeaa7",
+          "3b3b6bb933e0ab5f2e4ae1f522d438e94ab6ee80d10ce7b94aa134dcc26120f4"
+        ]
+      }
     }
   ]
 }
