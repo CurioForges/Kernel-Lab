@@ -5035,6 +5035,14 @@
           {
             "stage": "after_known_work",
             "counters": "terminal"
+          },
+          {
+            "stage": "baseline",
+            "counters": "rate"
+          },
+          {
+            "stage": "after_known_work",
+            "counters": "rate"
           }
         ],
         "H12.02": [
@@ -5048,7 +5056,7 @@
           }
         ]
       },
-      "limits": "Existing Python observer case. Six adjacent same-instance snapshots pairs show sent and terminal +1 for one separately witnessed completion; two instances have distinct identities and separate baselines. All eight distinct IDs have one matching durable receipt after restart. No throughput, delivery loss, concurrent sampling, other SDK, or whole-family claim.",
+      "limits": "Existing Python observer case. Six adjacent same-instance snapshots pairs show sent and terminal +1 for one separately witnessed completion; two instances have distinct identities and separate baselines. All eight distinct IDs have one matching durable receipt after restart. No throughput, delivery loss, concurrent sampling, other SDK, or whole-family claim. B385 retrospective: independently recomputed six positive received-monotonic-nanosecond sample intervals per native host from the original observation rows. In each same-instance baseline/next sample pair, sent and terminal deltas equal one independently witnessed durable completion, and sent_delta/(elapsed_ns/1e9) matches the original reported sample rate. Eight CLI receipts, physical execution entries, and eight durable audit rows agree; original seven source hashes, same original trees, kernel/wheel hashes, and manifest/results fingerprints reverified. No extrapolation to throughput, emitted event-count measurement, or actual receive-time latency; no cross-instance difference.",
       "runs": {
         "windows": [
           "bc5b1511ae05ecfc131a9c5b841c49b7e99de811d5468226b42731725abdac2d",
