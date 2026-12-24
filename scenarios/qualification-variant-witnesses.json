@@ -10044,6 +10044,35 @@
           "8813a61f089683b7c67afab4ade1b88a1977300e655b0c1a75a5ebba2ee0fcb4"
         ]
       }
+    },
+    {
+      "batch": 380,
+      "module": "node_sdk_normal_shutdown",
+      "tested_commit": "c748945e3ab2f4c360f19e3a7d83cbbf8290f476",
+      "tested_tree": "e3f2191daa0107b910b8bdc53c2f61961f5d5fb4",
+      "variants": {
+        "L05.02": [
+          {
+            "after_close": "send",
+            "sdk": "node"
+          },
+          {
+            "after_close": "request",
+            "sdk": "node"
+          }
+        ]
+      },
+      "limits": "Ordinary public Node shutdown, gate then onClose. Both new operations reject locally with submitted=false and sdk closed; each platform has exactly two real positive controls, matching durable audit, no extra pending/result slots or dropped frames and subject route removed. Not transport failure, pending waiter shutdown, Rust, or full family qualification. Independent native review validated 8 test sources, 4 Node SDK sources and frozen artifacts.",
+      "runs": {
+        "windows": [
+          "f59df8b1283effcb36c2de9894269b0c0fea090aac5a45efd09ba8f65964d032",
+          "bea44b8b4c3465d0bf142887c6835e947f77f7577a15ceec0d65fbcb61eaa4c3"
+        ],
+        "linux": [
+          "5b599e6c2d7bcd3bcd31f8a670a70442c45bc8496c452fdb79ad1f61350fbaf6",
+          "b3cbe5286d1f109d0bd3fb7d0fe1043b036873f35d4e84213ba2f8a30cd890b0"
+        ]
+      }
     }
   ]
 }
