@@ -53,4 +53,3 @@ def run(lab):
             previous=current
     lab.save(lab.root/"normalized-byte-evidence.json",evidence)
     return {"normalized_utf8_bytes":[1048576,1048577],"cases":4,"accepted":2,"rejected":2}
-

@@ -38,4 +38,3 @@ async def check(msg):
             "sha256":hashlib.sha256(raw).hexdigest(),"receipt":reply}
 
 asyncio.run(domain.run_async())
-
