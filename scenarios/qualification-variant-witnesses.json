@@ -10275,6 +10275,31 @@
           "185f546f1c3c5623c8fd01da12014b16d638587555c0adffaee59052aa0c7635"
         ]
       }
+    },
+    {
+      "batch": 391,
+      "module": "rust_matching_package_rolling",
+      "tested_commit": "fb61629448cfc259abf497a147c774c7299dd421",
+      "tested_tree": "3eeea95ba0f1659265c17e83bc91a9ddeab61207",
+      "variants": {
+        "L08.03": [
+          {
+            "package": "matching",
+            "entry": "rolling_candidate"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian PASS, frozen kernel ab9780cb. Reuse the actual B389 independently verified compiled consumer of the matching v0.0.9 release Rust crate, not a new compilation: each platform two separate byte-identical executable copies and working directories. Ordinary attach then committed rolling update; real old/new PIDs and instance IDs differ, full public route contract unchanged apart from instance ID, update receipt and control list agree, old process actual retirement and diagnostic verified. Two successful distinct CLI echo messages before/after and two independent durable ledger rows. Nine test sources, actual copied binary hash, original B389 manifest/result fingerprints, both frozen artifacts, 12 CLI records per host and OS cleanup diagnostic rechecked. No claim about live in-flight overlap, graceful shutdown, static config boot, older incompatible package or entire family.",
+      "runs": {
+        "windows": [
+          "6203dec0de65972afb82102365e9a5703084d6f5b8a654f38aca2c874be12a86",
+          "0c5560942eec5a9df781481e4b20eb5d48a785d2d446462d316babc99e24021a"
+        ],
+        "linux": [
+          "250edce932c29ad8cadc7278e8c9526eae0679c546a3772b01595fa1458199b5",
+          "cbc34b3c43974033a59a06aef8585a53c2dd67391a9d1928e6d7b11becf1d956"
+        ]
+      }
     }
   ]
 }
