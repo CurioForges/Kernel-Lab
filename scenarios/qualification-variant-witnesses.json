@@ -10765,6 +10765,31 @@
           "1c8c7bddc525dcd9ff394a5e63dde4bc3fc954be38519650a41368b8b40122e2"
         ]
       }
+    },
+    {
+      "batch": 418,
+      "module": "fresh_registration_limit",
+      "tested_commit": "b2cc4c00a1eb63e57ff97e876f31a575a3bc2e07",
+      "tested_tree": "07d34f140e577707edc6bfef4c4d70e1186d3119",
+      "variants": {
+        "B03.02": [
+          {
+            "input": "above",
+            "active_old": "no"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first-run PASS on frozen ab9780cb. One fresh Python SDK domain declares 129 ordinary, individually valid distinct handler contracts, one above the published maximum of 128, with no previous route for that domain. SDK registration returns contract_invalid / handler_contract_limit, field handlers; no Ready hook or slot execution. Three complete directory samples for the fresh domain remain empty before and after the refusal; three peer directory samples are identical, and two ordinary peer calls before and after actually complete. Independently reconciled the batch, original SDK receipt, six catalog observations, two actual entries and durable audits, 18/16 CLI records, eight exact source blobs, frozen kernel/wheel and original raw fingerprints. Does not claim continuous observation of an internal transient, other limit axes, other SDKs, resource budgets or full-family qualification.",
+      "runs": {
+        "windows": [
+          "05c37645157578c6af8c66bdb6c6f7b64ec40cf71e3982092a0b61682d25bb77",
+          "dbd4296d07f10c301112e0b0e5ddfcd547c2d3cc421dd90cf9af53e976ed40db"
+        ],
+        "linux": [
+          "4d49bd84e76c087f9c21dd06d14ea247579416b45c267b1b9b7621869907a183",
+          "0b5e483958b19ef8131a83435e54182d68e791d7579c25c5b3db9231f5716f28"
+        ]
+      }
     }
   ]
 }
