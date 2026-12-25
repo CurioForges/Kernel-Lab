@@ -10711,6 +10711,31 @@
           "a2e9774a387e894e7df9e0305b5f7ee608831685847ca2393c0f28f971fb1a66"
         ]
       }
+    },
+    {
+      "batch": 416,
+      "module": "object_python_path_input",
+      "tested_commit": "f1c91e4295119272df8a5f83125b796b3160f327",
+      "tested_tree": "aff3eff08562c06b5ae40bdd88284c9591cabe0e",
+      "variants": {
+        "G04.02": [
+          {
+            "path_class": "contract_invalid",
+            "control": "ordinary_allowed_path"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first-run PASS on frozen ab9780cb: ordinary public Python SDK StorageObjectGet with JSON null instead of the required string path returns contract_invalid / missing_virtual_path, with no object payload. Before and after the invalid lookup, normal string lookup returns the same metadata and bytes; the complete ten-column index row and single physical file are unchanged. Independent verification reconciles three distinct public lookup IDs, four outer business CLI completions and durable audit rows, 17/14 CLI entries, seven sources, frozen kernel/wheel and original raw fingerprints. Only the null (wrong-type) path class; no invalid string syntax, path traversal, cross-owner, write/delete, other SDK, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "f3405a6f27dbf82ecba57a27020da81294533d4759d76469a997e38ffcf729fd",
+          "afc2412a2b0d71102fa11b7f64621a9cd1f0bc521d6affa6d87f7be354d96d43"
+        ],
+        "linux": [
+          "a916bf799c63cdd5a41a30e9be409dadd7d5443972d8a58f91da335f6d02c4e4",
+          "1c8c7bddc525dcd9ff394a5e63dde4bc3fc954be38519650a41368b8b40122e2"
+        ]
+      }
     }
   ]
 }
