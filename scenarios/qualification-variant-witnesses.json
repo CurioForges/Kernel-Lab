@@ -10507,6 +10507,31 @@
           "b33c3616f25854ce59ba571ebde9abf6b5ee9672b25e53970773c538273688ff"
         ]
       }
+    },
+    {
+      "batch": 406,
+      "module": "python_observer_stop_hook",
+      "tested_commit": "78289a062bde14c928c567e75ba25e1cce109815",
+      "tested_tree": "d0b33373a7948555de756423b0c7b0d8a27fe40d",
+      "variants": {
+        "L07.02": [
+          {
+            "stream": "observer",
+            "hook": "stop"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first-run PASS on frozen ab9780cb. Real Python on_start SubscribeObserver and explicit gated UnsubscribeObserver each receive four-stage DURABLE receipts, independently matched to committed audit. One normal producer terminal observation reaches both subject and peer; following explicit unsubscribe a second distinct producer execution reaches only peer while subject is still callable. Normal shutdown executes on_close; attempted unsubscribe there is locally rejected with submitted=false, no new receipt/slot. Real handler directory removes subject; final distinct producer execution reaches peer. Independent read-only verifier matches actual observation message_id, logical_id, seq, target, status, data to each CLI and seven durable audit rows (including three subscription actions and ready control), zero messages/outbox, 33/26 CLI records, seven source hashes, both frozen artifacts and original manifest/results fingerprints. This does not claim on_close successfully unsubscribes, transport faults, subscriber internals, all observation events, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "c7804d7cd556633e57ab6d452431536a10adab67fab4117d4ee87c2c62a84937",
+          "debe1c3941bda2b5ab8a65cf9b31c1ffb216c4413050981d4b5ffcd0103681ff"
+        ],
+        "linux": [
+          "ddf6b3f231449cc2d1c52262c0b4c674e383a7f7b84b821573dd5b505e855f4c",
+          "0b199438938ff3c97ac4a81e08196628b8bff6d2c85f77ac5c8584a3bcaf4abf"
+        ]
+      }
     }
   ]
 }
