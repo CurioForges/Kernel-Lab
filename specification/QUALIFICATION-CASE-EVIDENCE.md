@@ -2059,3 +2059,7 @@ Retrospective review of original B82 native Windows and Debian frozen ab9780cb. 
 ### B400 — Python known-ID classification (retrospective B398)
 
 The same native Windows/Debian B398 evidence additionally establishes L02.03 `sdk=python, state=known_id`: a successful public `send` returns the concrete ID before a separate local wait timeout, and that exact ID appears in independent pre-release Started/outbox, target entry and terminal audit. Independent recheck matched the two original manifest/results fingerprints, ten test-source hashes and both frozen artifacts. No new execution; this does not establish possibly-submitted initial-send timeout, Node/Rust, or whole-family acceptance.
+
+## B401: Normal observation discard counter (H08.02)
+
+Retrospective original B305 frozen Windows/Debian evidence: the actual reported discard counter is zero at each of eleven ordinary worker0.echo completion sample boundaries, and all eleven observed Completed callback IDs reconcile exactly with independent CLI results, domain executions and durable audit rows. Sent/terminal counters each advance one per business request on the same instance, emitted increases, and timestamps are monotonic. Eight original source hashes, both artifacts, 23/19 CLI rows and original paired manifest/results fingerprints were independently rechecked. Adds only normal/discarded to B305; no rerun, no saturated or resumed reader, raw all-stream capture or whole-family qualification.

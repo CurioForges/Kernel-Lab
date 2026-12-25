@@ -8641,9 +8641,15 @@
           {
             "sampling": "staggered"
           }
+        ],
+        "H08.02": [
+          {
+            "observation": "normal",
+            "counter": "discarded"
+          }
         ]
       },
-      "limits": "Staggered samples across four sequential workload intervals (1, 3, 2, 4). Each platform independently reconciles all 11 ordinary CLI completions, domain executions, observer callbacks, and durable receipts from a read-only ledger. No concurrent sampling, induced drop, throughput or atomic multi-metric guarantee.",
+      "limits": "Staggered samples across four sequential workload intervals (1, 3, 2, 4). Each platform independently reconciles all 11 ordinary CLI completions, domain executions, observer callbacks, and durable receipts from a read-only ledger. No concurrent sampling, induced drop, throughput or atomic multi-metric guarantee. B401 retrospective: each original native B305 run reports dropped_total=0 at all eleven real worker0.echo Completed observation boundaries while all eleven sampled target completion callbacks, distinct CLI receipts, independent target entries and committed audit rows agree, including logical IDs, sequence and data. Sent/terminal counters advance once per business request on one kernel instance, emitted increases, and timestamps are monotonic. Original eight source hashes, both frozen artifacts and original manifest/results fingerprints were independently rechecked (23/19 CLI rows). This covers the ordinary no-discard sample only; not a saturated/resumed reader, all-stream raw capture, or proof of no future loss. No rerun.",
       "runs": {
         "windows": [
           "bec11ed8f2430abe77f855c3f559a8a442cba481d824208927c6b5708023f9c8",
