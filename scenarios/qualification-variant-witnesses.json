@@ -5064,6 +5064,14 @@
           {
             "stage": "after_known_work",
             "counters": "rate"
+          },
+          {
+            "stage": "baseline",
+            "counters": "emitted"
+          },
+          {
+            "stage": "after_known_work",
+            "counters": "emitted"
           }
         ],
         "H12.02": [
@@ -5077,7 +5085,7 @@
           }
         ]
       },
-      "limits": "Existing Python observer case. Six adjacent same-instance snapshots pairs show sent and terminal +1 for one separately witnessed completion; two instances have distinct identities and separate baselines. All eight distinct IDs have one matching durable receipt after restart. No throughput, delivery loss, concurrent sampling, other SDK, or whole-family claim. B385 retrospective: independently recomputed six positive received-monotonic-nanosecond sample intervals per native host from the original observation rows. In each same-instance baseline/next sample pair, sent and terminal deltas equal one independently witnessed durable completion, and sent_delta/(elapsed_ns/1e9) matches the original reported sample rate. Eight CLI receipts, physical execution entries, and eight durable audit rows agree; original seven source hashes, same original trees, kernel/wheel hashes, and manifest/results fingerprints reverified. No extrapolation to throughput, emitted event-count measurement, or actual receive-time latency; no cross-instance difference.",
+      "limits": "Existing Python observer case. Six adjacent same-instance snapshots pairs show sent and terminal +1 for one separately witnessed completion; two instances have distinct identities and separate baselines. All eight distinct IDs have one matching durable receipt after restart. No throughput, delivery loss, concurrent sampling, other SDK, or whole-family claim. B385 retrospective: independently recomputed six positive received-monotonic-nanosecond sample intervals per native host from the original observation rows. In each same-instance baseline/next sample pair, sent and terminal deltas equal one independently witnessed durable completion, and sent_delta/(elapsed_ns/1e9) matches the original reported sample rate. Eight CLI receipts, physical execution entries, and eight durable audit rows agree; original seven source hashes, same original trees, kernel/wheel hashes, and manifest/results fingerprints reverified. No extrapolation to throughput, emitted event-count measurement, or actual receive-time latency; no cross-instance difference. B402 retrospective: the original public observation stats show emitted_total baseline 21 at the first witnessed completion in each kernel instance, then six same-instance adjacent deltas of exactly 4 per native platform, each paired with one separate successful durable business execution (sent and terminal delta 1). Independently rechecked all eight real CLI calls, execution identities and durable audit rows, 26/24 CLI records, seven source hashes, frozen artifacts and original manifest/results fingerprints. This measures the reported emitted counter at sampled completion boundaries, not the number of physically delivered observation frames, loss under pressure, or an initial zero-work baseline; no comparison across instances.",
       "runs": {
         "windows": [
           "bc5b1511ae05ecfc131a9c5b841c49b7e99de811d5468226b42731725abdac2d",
