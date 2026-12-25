@@ -11057,6 +11057,30 @@
           "6684b9957efdab29fbe89f06000a4cab254c865b75a29489660b9edd6af97757"
         ]
       }
+    },
+    {
+      "batch": 431,
+      "module": "registry_protocol_request_projection",
+      "tested_commit": "bd711ac85cdd9145687250629b0b8c97ea465054",
+      "tested_tree": "54053025a46bd2ef782c770bfe445afd249b87ef",
+      "variants": {
+        "B09.01": [
+          {
+            "entry": "protocol"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. Explicit documented kernel.registry/QueryHandlers generic public SDK request (not the query_handlers convenience method) returns original Ephemeral Completed receipt for default full business, explicit business directory and built-in storage directory. Each body exactly matches both convenience SDK and local control projection, independent field/contract shapes and typed examples verified. Discovery produces no business execution; separately invoked real Primitive request executes once. Independent recheck three direct protocol receipts, four outer CLI/durable audits, 24/19 total CLI, nine source blobs, pinned artifacts, raw application witness fingerprints, integrity and zero live/outbox. Counts the explicit native protocol message through supported SDK transport only; no hand-built frames, raw transport/framing, authentication tests, all built-ins or whole-family claim.",
+      "runs": {
+        "windows": [
+          "66ef074f2e01358d83e98c273803a6fc374ded34414025b342141ed6b6f02d5d",
+          "dab452d0222f2656a7a2d87b23baf74060873c5edca5cbbb003f7d382bdfde68"
+        ],
+        "linux": [
+          "549b0809fce54b766765643b20e5c5cde76fc44e3ec06d302eb5a71a554f38eb",
+          "95340967fd2292e816110befa532edd5f61ea0f6ed8599315ae0e268a310eca3"
+        ]
+      }
     }
   ]
 }
