@@ -7072,9 +7072,19 @@
             "row": "valid_control",
             "entry": "check"
           }
+        ],
+        "D11.03": [
+          {
+            "input": "bad_history",
+            "entry": "check"
+          },
+          {
+            "input": "bad_history",
+            "entry": "normal_boot_control"
+          }
         ]
       },
-      "limits": "Native read-only SQLite and raw CLI corroboration on isolated DB copies. One added audit column and one added domain-table column; one invalid historical JSON row reported by check but not scanned or modified by zero-domain boot. No missing-column, other schema drift, repair, or full history scan claim.",
+      "limits": "Native read-only SQLite and raw CLI corroboration on isolated DB copies. One added audit column and one added domain-table column; one invalid historical JSON row reported by check but not scanned or modified by zero-domain boot. No missing-column, other schema drift, repair, or full history scan claim. B396 independently reconciled the original B257 raw evidence for D11.03: exact historical record ID in explicit checker error, distinct successful ordinary boot ping, one original real execution and full copied schema/audit/business row comparison. No on-demand query, unrelated malformed row class or full scan claimed.",
       "runs": {
         "windows": [
           "7646412ab8631b7b62b61cbcf1edfa049a5b34cf796a8cc39ccd59336246b9bf",
