@@ -10930,6 +10930,31 @@
           "3c0dff3b6738048151a37d23e7777d3d244360af38e93ff2454606b8521abc32"
         ]
       }
+    },
+    {
+      "batch": 426,
+      "module": "rolling_control_state_lookup",
+      "tested_commit": "72a9c6ebdd36dc57c2a6c16c7906cf42d9c51475",
+      "tested_tree": "24eeb1a8f6669d7530820adc8ef8737b4de59145",
+      "variants": {
+        "K10.02": [
+          {
+            "overlap": "update_and_lookup",
+            "query": "control_state"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 PASS. During an actual SDK supervisor rolling update, candidate on_start holds a bounded Ready gate. Two independent public control list commands complete while gate is closed and original update is pending, each returning the original Active PID; full public handler view remains original instance/schema. Ordinary old-generation business completes before gate release. Released candidate becomes active with a different PID/instance and disjoint new schema; SDK UpdateDomain result agrees with control list and public route. Independent recheck reconciles four raw control list samples, three full route samples, three genuine business entries/effects and five full durable audit payloads (three business, inner UpdateDomain and outer manager), 36/29 CLI records, nine source blobs, fixed artifacts, raw fingerprints, zero live/outbox. Initial attempts were fixture errors, not kernel failures: CLI list excludes routes; reserved held value invoked an unrelated target gate. Both corrected without product changes, raw attempts retained. Only sampled state during this SDK-initiated gate and after transition; no universal simultaneous snapshot, concurrent mutations, other interfaces or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "85a17b324191498c1a257949a7000898f34700f933f4d10d7a5437a7fbf8e63b",
+          "48178f65074111c0b62d9089118d72a058782ca19bb1c6128d7b2f4551a48ba3"
+        ],
+        "linux": [
+          "b6121991f0bd482f6148d1ecc5d62fc7aa405bacd09d317779da841460b0ca73",
+          "3c19eba38e189c245046578f8766d310977ef9b74189108c8e0092ff2b0c3b1a"
+        ]
+      }
     }
   ]
 }
