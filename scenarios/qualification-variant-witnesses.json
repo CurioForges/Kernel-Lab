@@ -10432,6 +10432,31 @@
           "2c7fc6be1b6692330312ff51c07a06b4bd0d66b4c1bbc188396183ae2622d6ba"
         ]
       }
+    },
+    {
+      "batch": 403,
+      "module": "node_wait_retry_known_result",
+      "tested_commit": "30e824dc6ecfc6506bd8ecb900519dea5aeaf50c",
+      "tested_tree": "eebea4fa01746fe4fbc968e1361da0a957914459",
+      "variants": {
+        "L02.03": [
+          {
+            "sdk": "node",
+            "state": "known_id"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian PASS on frozen ab9780cb. Public Node SDK send returned a known ID, then a separate 250 ms waitResult rejected with DomainRequestError status timeout while the Python target's actual Started entry remained gated, with one outbox row. Same ID matched real Sent/Received/Started callbacks, terminal callback and independently committed audit before the retry gate opened. Retrying only the local waitResult of that known ID returned the complete terminal receipt, with exactly one actual entry/effect and result slots 0,1,1,0. Independent verification of 13/10 CLI records, two durable audit rows each, 11 source hashes, both frozen binaries/wheels and four pinned Node SDK files. This is not an initial send timeout, possibly-submitted classification, wire capture, resend, disconnect, Rust SDK or whole-family result. The pre-run fixture import typo was corrected before either native execution; no product change.",
+      "runs": {
+        "windows": [
+          "5a6509256d82d93e94c408d7a1fc313f507d9d59962420d42abe79f114eebf56",
+          "2f0668031120fdb7fa1bcd17e571104c3260cae147d1cb37eae27ededdd6de9c"
+        ],
+        "linux": [
+          "bf6a4332fa0e1b1d3059050719bf00329f288587523d565d9249c491954e7d28",
+          "4d01a15e26be7928b7c4ab86f4a5594e65dd932a627a9d5d2f51de5965f892d5"
+        ]
+      }
     }
   ]
 }
