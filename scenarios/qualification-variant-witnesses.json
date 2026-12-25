@@ -10615,6 +10615,33 @@
           "9e7c59809648cf32a28798fab5ec3c487ab202bbccf941399ae71a2fda60f507"
         ]
       }
+    },
+    {
+      "batch": 412,
+      "module": "historical_check_preserves_neighbors",
+      "tested_commit": "db51bd2efe900c8f335181c5e5ec575d2c5005ed",
+      "tested_tree": "3977ce676c000eb8eb8ffcc37012104f15717600",
+      "variants": {
+        "D11.04": [
+          {
+            "fixture": "healthy_history"
+          },
+          {
+            "fixture": "bad_row"
+          }
+        ]
+      },
+      "limits": "Native Windows x64 and Debian x64 first-run PASS on frozen ab9780cb. Three ordinary durable store calls produce three real executions and audit rows. Two disposable SQLite backups of the same actual history, one clean and one with only the middle audit data cell malformed. The explicit checker accepts the clean copy and rejects the malformed copy with the exact middle message ID and invalid status or JSON payload diagnostic. Both independent full logical dumps (35 lines each) remain identical before and after; both healthy adjacent history rows and the malformed row retain all original fields, except the deliberately malformed cell relative to the clean control. The original ledger remains intact. Independent verification matches three business receipts, three execution records, all eleven audit columns and all three stored record IDs, exact one-cell difference, final SQLite copies, 12/11 total CLI records, five source hashes, frozen kernel/wheel and raw manifest/results fingerprints. Explicit checker only; no normal boot, public history query, physical file-byte equality, other corrupt fields, in-flight recovery, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "13c1bb0e6af46cb63c26ba3c86fe6d956a1cb4872c63d127799165d2b49e0be5",
+          "091ca55d3790c8bc16ce036a1230e243fdf33bf0110593feece526d5c2cc8268"
+        ],
+        "linux": [
+          "b3326561a21e9f7c2b0093f7fa5acd47e0fe0d9fd60fd9ea7be1940c371ff2c4",
+          "ac0432cb1937adddbf3789e7846c7a524cbaa22c762a878d9b0a6b11b24611ad"
+        ]
+      }
     }
   ]
 }
