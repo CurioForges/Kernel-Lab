@@ -10642,6 +10642,41 @@
           "ac0432cb1937adddbf3789e7846c7a524cbaa22c762a878d9b0a6b11b24611ad"
         ]
       }
+    },
+    {
+      "batch": 413,
+      "module": "recovery_outbox_delete_abort",
+      "tested_commit": "b04cff9aba414afcb1378b512cb3906e4ab77a3d",
+      "tested_tree": "69c7fe59b875deca698a3b952ba82c8be67e40dc",
+      "variants": {
+        "D09.01": [
+          {
+            "point": "clean_outbox",
+            "fault": "statement_abort"
+          }
+        ],
+        "D09.03": [
+          {
+            "dependency": "restored",
+            "restart": "first"
+          },
+          {
+            "dependency": "restored",
+            "restart": "second"
+          }
+        ]
+      },
+      "limits": "Existing recovery_outbox_delete_abort case requalified against exact frozen ab9780cb (earlier crosswalk retained only source-different PASS). Native Windows and Debian x64 PASS. A real isolated Started delivery and its outbox exist before owned test-host termination. The startup recovery outbox DELETE is explicitly aborted by a disposable SQLite fixture, confirmed by ConstraintViolation extended 1811 and named trigger; exact live and outbox values and absent audit are unchanged after refused startup. After removing the fixture, two successive startup recoveries preserve the same single old execution_failed/unknown audit with zero old live/outbox and no old execution replay, each permitting one independent fresh durable business completion. Independent verification matches three execution entries, two fresh CLI receipts and three final SQLite audits, both recovery snapshots and exact rejection, three distinct domain attachments, 24/18 CLI records, ten source hashes, frozen artifacts and raw manifest/results fingerprints. On Windows only the final owned TerminateProcess marker is retained in its fixed file; Debian retains both SIGKILL records. Statement abort, not crash during a recovery transaction, COMMIT failure, storage-media failure, multi-owner race or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "7dbaa3e86e931e385fc1ea40bb31d722adb47b510c513fa6c1347400f9c5b35a",
+          "6c75a3402a331616cd29f9ee99428150a098c72f234cc6ce8791ff103645ca08"
+        ],
+        "linux": [
+          "5d06eb5a8f3e22aec7d9c2abdb36824d275c56372ac8fedd884496727d530f7c",
+          "8ec937260a02350617f6129f63d520384bccf5c971ffe3a0cab8287f1ebba430"
+        ]
+      }
     }
   ]
 }
