@@ -11156,6 +11156,31 @@
           "89d8f983bb793a4c95cbf745f721927af87a82b4ce7be65f1be4ada33d8b7ff5"
         ]
       }
+    },
+    {
+      "batch": 435,
+      "module": "object_staging_reconnect_readback",
+      "tested_commit": "8d94173772888172eb4dad5d3c14e35c8fc4cf5e",
+      "tested_tree": "3b95b2d2fb713aeed608dc118c1f03581d404ee0",
+      "variants": {
+        "G09.02": [
+          {
+            "caller_staging": "retained",
+            "readback": "after_reconnect"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 PASS. Isolated known C4 overwrite rename failure (OS 5/21) retains flushed staging and two original object rows. Restore fixture destination; detach old SDK process, observe its exit and empty routes, then reattach a new generation/PID. Cold public get/read returns original committed bytes while exact replacement staging remains intact; neighbor unchanged, no retry submitted. Independent verifier checks six terminal audit rows, both indexed physical files and retained staging, both attachment PIDs, raw witnesses, 34/26 CLI, seven source blobs, pinned artifacts, integrity/live/outbox zero. Windows initial infrastructure-only missing psutil failure (manifest/result SHA-256 9fbdbda1e98718cb9c1405e1d66c2445fc8e41811b8789a951b50902d66f165a / 7116bfed0e7d144d0402f18e9338a9d011350c2a74dcdfc555e4b552b55919d6); same test commit rerun with cached psutil 7.2.2, no product/test-source change. G09.02 retained staging/readback after reconnect only; known failure, not uncertain put outcome, no automatic retry or full-family claim.",
+      "runs": {
+        "windows": [
+          "8ca82c4995e9ca13faa0b8d3fefb7bda131b602b4e7661f6c47cfac6cc68020a",
+          "0abbb1d7521474f9c3bd3c0d32c5f2f674045fb9071b3b0bbe092841e2fa895e"
+        ],
+        "linux": [
+          "c7859ee764cdb663e3303fb2028c5bb85d089bc1a38e17f8ecc450f4b5d734b3",
+          "52fa5759535fd595c65f2db34b89a6fe46940206801a0673649d7c118a24eb01"
+        ]
+      }
     }
   ]
 }
