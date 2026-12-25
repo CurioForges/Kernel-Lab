@@ -10826,6 +10826,31 @@
           "8ce9dc20da2e990fcece9a8de031d94d5945bf55f22963b8357f172381bcde33"
         ]
       }
+    },
+    {
+      "batch": 422,
+      "module": "rust_sync_callback_slow",
+      "tested_commit": "a0d4dad49d165e0f8ab4fbd6ef9984d351522e6a",
+      "tested_tree": "1a1dd818d537bc14426b637aba25e465cfd28d64",
+      "variants": {
+        "L07.01": [
+          {
+            "callback": "slow",
+            "sdk": "rust"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS from verified released Rust SDK 0.0.9 crate. Ordinary synchronous subject on_log callback holds a bounded test-owned gate while producer completes a second log emission and the independent peer receives both events before release; marker timestamps independently show 95 ms Windows / 392 ms Debian actual gated intervals (20 s deadline not elapsed). Subject catches up once after release, one canceled event appears only at peer and resubscription receives a new event. Both hosts reconcile full payloads, five durable producer logs, 17 CLI business/audit pairs, 28/30 total CLI records, eight sources, six frozen SDK files, actual Cargo executable, pinned crate/wheel/kernel and matching lock fingerprints. No throughput, long stall, large-count, guaranteed replay, resource reclaim or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "ead7eadb36d5ec2c74b7325334a2b2428615a009584b09e16c284613c4c65248",
+          "90df6df556da9d05f3d3946a2a6b46df173f8e4aa2779a9354f7738e786eae86"
+        ],
+        "linux": [
+          "714c4feedb1a1144e334a261f70654abf10255b35b065170938ff636ba2b2211",
+          "ae145f6a786604ccf076b54da4c2d97b425bafafacb87feb585331746b4fadfe"
+        ]
+      }
     }
   ]
 }
