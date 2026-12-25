@@ -4535,9 +4535,19 @@
             "contender": "after_release",
             "platform": "linux_x64"
           }
+        ],
+        "D14.01": [
+          {
+            "contender": "same_path",
+            "phase": "first_owner_active"
+          },
+          {
+            "contender": "canonical_alias",
+            "phase": "first_owner_active"
+          }
         ]
       },
-      "limits": "The distinct spelling uses an existing directory and a parent component; OS samefile proved equality. Forced owner exit occurred after the gated request finished, not during recovery. No links, graceful exit or whole-family acceptance.",
+      "limits": "The distinct spelling uses an existing directory and a parent component; OS samefile proved equality. Forced owner exit occurred after the gated request finished, not during recovery. No links, graceful exit or whole-family acceptance. B411 recheck, no rerun: D14.01 same_path and canonical_alias while the first owner remains active. The real second process exits with the exclusive-owner diagnostic for each ordinary spelling while the original remains alive and serves control pings; the already Started durable message, exact outbox row and absent terminal/effect are unchanged after each attempt. The frozen KernelLedger::open_with_db obtains the exclusive database-owner guard before opening SQLite or beginning startup recovery; the diagnostic is from failure to acquire that guard. The original request completes once after release; later a different owner serves one fresh call and preserves the original completed record. Independently matched both rejections, four ping replies, real user and peer receipts, three committed audit rows and zero remaining live/outbox, 20/18 CLI records, 11 exact original source hashes, frozen binary/wheel and both original raw manifest/results fingerprints. No same-time recovery race, link alias, unknown process ownership, proof of all disk writes or whole-family qualification.",
       "runs": {
         "windows": [
           "d87500c33312793b059201ffdb292886132280f281306ccd34c2118797747813",
