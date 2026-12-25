@@ -11105,6 +11105,32 @@
           "cdaabbdc733893ea2c02f0e11b7e1c4ac621a436d2b4c0e770f6076a017d7689"
         ]
       }
+    },
+    {
+      "batch": 433,
+      "module": "small_reference_receiver_digest",
+      "tested_commit": "2a42b9f563f398cf37cd1a9fc8a338c0bedf9a7a",
+      "tested_tree": "7751c93a31cf6bdd131d67be23a9f82765624982",
+      "variants": {
+        "G08.02": [
+          {
+            "payload": "small",
+            "observation": "receiver_digest",
+            "payload_bytes": "small"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. Ordinary Python SDK source sends a 1024-byte VFS object reference; receiving domain actually reads the source bytes in 73-byte blocks and independently reads its different 23-byte object at the same virtual path. Receiver SHA-256 and owner/path/size match known bytes, authoritative return and independent physical bytes/object index. While receiver is gated, the persisted delivery contains only the C4 reference, one Started state and one pending outbox; after release the same ID completes. Independently rechecked four terminal audit rows, both physical objects, source/receiver and outer raw replies, 21/17 CLI, eight source blobs, pinned artifacts, integrity and live/outbox zero. G08.02 small receiver_digest only; persisted reference is not actual wire-size measurement, no large payload, throughput or full-family claim.",
+      "runs": {
+        "windows": [
+          "e4439a289d993448fbaac31f85a6496982ecb7e9d789face3ba283861111fbc4",
+          "803c095e1d87335d4cf0b25759354b13a8c2f2161ef17f0bd578d3bca910cc28"
+        ],
+        "linux": [
+          "959ba10507cfb88aa01e351a03f33abbc07835bd9e819533f43efe8be95f1627",
+          "f7d05b29888485c5dbf358cf6ed45c90a38bd38e39eb4b620f8521e6eb4b934d"
+        ]
+      }
     }
   ]
 }
