@@ -10801,6 +10801,31 @@
           "0b5e483958b19ef8131a83435e54182d68e791d7579c25c5b3db9231f5716f28"
         ]
       }
+    },
+    {
+      "batch": 421,
+      "module": "rust_sync_callback_exception",
+      "tested_commit": "fc1a32af40771e4865ae7b0c2d31dc76c8933f99",
+      "tested_tree": "192afb422044da8bf1183059ed26c6fe44eaa8ca",
+      "variants": {
+        "L07.01": [
+          {
+            "callback": "exception",
+            "sdk": "rust"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first-run PASS, frozen ab9780cb, ordinary Rust on_log callback panic under the verified released 0.0.9 crate. Two deliberate synchronous panics in the subject's first callback are reported in actual diagnostics, but its second callback and the independent peer see the same five active events. Two events in a canceled subscription window appear only at peer, and resubscription delivers new events. Verified seven actual durable log records, two persisted panic diagnostics, 24 completed CLI business receipts with full independent audit payloads per host, 35/37 total CLI records, eight test sources, six frozen Rust SDK files, pinned crate/wheel/kernel, actual Cargo executable and lock fingerprints and raw evidence. No asynchronous, slow callback, large-count, guaranteed replay, resource cleanup or whole-family claim.",
+      "runs": {
+        "windows": [
+          "6809e8cb6d54300ebe575c0a83bbd5c93fda0cd2f540129ec2f202e01fdf834a",
+          "3a8e9a907c86b53e95428d373b238ddb078ba5e2f8a1d9c495f45f815f8dd1e9"
+        ],
+        "linux": [
+          "75cf03db357b43ae31a3758579f232f881d9a4000e0000c2d150f60c813904ef",
+          "8ce9dc20da2e990fcece9a8de031d94d5945bf55f22963b8357f172381bcde33"
+        ]
+      }
     }
   ]
 }
