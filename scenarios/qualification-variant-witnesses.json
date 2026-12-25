@@ -10381,6 +10381,31 @@
           "06353de08d73988a2859569e2e3bd647e8a74bc5f41d4360f350a5217dd978ce"
         ]
       }
+    },
+    {
+      "batch": 398,
+      "module": "sdk_wait_retry_known_result",
+      "tested_commit": "bdef98eca385705ea64bc8f5b1914c8c0a9425f4",
+      "tested_tree": "5c591217f2a91c3d40749e2b95f3794f13a7f8f8",
+      "variants": {
+        "E06.02": [
+          {
+            "result": "known_not_forgotten",
+            "phase": "after_allowed_retry"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian PASS on frozen ab9780cb. One ordinary Python SDK send, a local 250 ms wait_result timeout while independently held Started with one outbox row and no terminal, then release target. Actual terminal callback and committed SQLite audit appear before retry gate, with one retained local result slot. The same owner retries only wait_result on the known ID and receives the complete matching normal receipt; the slot returns to its original baseline (0,1,1,0). One actual target entry and effect, two matching durable audit rows, no child live/outbox residue. Independent verifier matched 15/11 CLI records, ten exact test source hashes and both frozen artifacts. No resend, transport capture, disconnect, retry of business submission, other SDK, eviction, duration SLA or whole-family claim.",
+      "runs": {
+        "windows": [
+          "0eac6754d54f240d7e2ddd077464ed60699c940709487166eb991b6688d4b966",
+          "ab05e647e184a7251ad011cf41831f38322ad3c61d7180716ea005ac5f8af035"
+        ],
+        "linux": [
+          "5c5b648584cb303e0e0b893565e823ac2bdef04437e2dd96b91c627c42b978c6",
+          "2c7fc6be1b6692330312ff51c07a06b4bd0d66b4c1bbc188396183ae2622d6ba"
+        ]
+      }
     }
   ]
 }
