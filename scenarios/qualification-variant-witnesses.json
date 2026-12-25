@@ -1300,9 +1300,15 @@
             "sdk": "python",
             "state": "not_submitted"
           }
+        ],
+        "L05.01": [
+          {
+            "fault": "normal_shutdown",
+            "phase": "before"
+          }
         ]
       },
-      "limits": "Normal public Python SDK shutdown with both calls from on_close. SDK reported submitted=false, no added local result slots, and independent target and terminal audit showed only the two successful controls. No IPC wire capture, in-flight waiter, abrupt EOF, read/write error or other SDK. B362 retrospective: exact original B82 frozen native Windows/Debian evidence independently rechecked; each of the two public SDK send/request attempts during normal close reports submitted=false, pending/results remain zero, only the before/after control entries and two corresponding durable audit rows exist. Original 17/16 CLI records, seven source hashes, binaries and exact wheel digests, original manifest/results fingerprints unchanged. No wire capture, possibly_submitted or other language state claim.",
+      "limits": "Normal public Python SDK shutdown with both calls from on_close. SDK reported submitted=false, no added local result slots, and independent target and terminal audit showed only the two successful controls. No IPC wire capture, in-flight waiter, abrupt EOF, read/write error or other SDK. B362 retrospective: exact original B82 frozen native Windows/Debian evidence independently rechecked; each of the two public SDK send/request attempts during normal close reports submitted=false, pending/results remain zero, only the before/after control entries and two corresponding durable audit rows exist. Original 17/16 CLI records, seven source hashes, binaries and exact wheel digests, original manifest/results fingerprints unchanged. No wire capture, possibly_submitted or other language state claim. B399 retrospective: specifically normal shutdown preceding two new attempted submissions. Source gate explicitly invoked public shutdown, the close hook was entered after the normal completion future resolved, both attempts reported submitted=false while transport_closed stayed false and local slots remained zero. Actual subject route was removed and later cleanup reported was_running=false before/after independent successful target requests and exactly two durable audits. Seven original test-source hashes, both original artifacts and both retained manifest/results pairs rechecked; same original witness, no rerun. No transport failure or pending waiter claim.",
       "runs": {
         "linux": [
           "dcaa87272965bddbb84e70dd9ede0a74fa1e2950897fca3ebdd32f629757d07c",
