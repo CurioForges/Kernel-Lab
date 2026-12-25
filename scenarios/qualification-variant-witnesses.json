@@ -4825,9 +4825,14 @@
           {
             "bad": "unknown_field"
           }
+        ],
+        "K08.04": [
+          {
+            "traffic": "normal_call_before_and_after_invalid_control"
+          }
         ]
       },
-      "limits": "Public control attach only. Wrong type also rejected without starting a process but did not name auto_restart, so that variant does not meet the exact-field criterion. No boot-config, independent OS endpoint snapshot, or whole-family conclusion.",
+      "limits": "Public control attach only. Wrong type also rejected without starting a process but did not name auto_restart, so that variant does not meet the exact-field criterion. B420 retrospectively qualifies K08.04 only: two ordinary malformed attach specifications (unknown field and wrong boolean type) return invalid_spec. Four actual durable calls immediately bracket those two refusals; four nonempty worker0 directory samples are identical, old PID remains active, new route remains absent until a valid attach. A final valid candidate actually executes. All five exact CLI outcomes, execution entries and stored audit payloads, 33 CLI records per host, eight original source blobs, both frozen artifacts and original fingerprints independently rechecked. Correct-field name for wrong type is still not credited under A02.02. No boot-config, stream disposition, other error classes, independent OS endpoint snapshot, or whole-family conclusion.",
       "runs": {
         "windows": [
           "e7dfe99eb22a45fe69cdf7340f1846365c9b75a04ee5961193c49dcd78698b39",
