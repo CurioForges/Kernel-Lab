@@ -10984,6 +10984,30 @@
           "0592e89d8fa79998d426fc9ac72aa146112baadce5af3ed3f5a4906ed0e3feb7"
         ]
       }
+    },
+    {
+      "batch": 428,
+      "module": "storage_deferred_commit_failure",
+      "tested_commit": "fce2c199a43f4ada69ca284cfd35920373827bbc",
+      "tested_tree": "1322afb2aee33b0230d284a1e2744628d41a2148",
+      "variants": {
+        "F06.02": [
+          {
+            "commit": "failed"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. Test-owned deferred foreign-key constraint calibrated with a successful INSERT and explicit SQLITE_CONSTRAINT_FOREIGNKEY at COMMIT. A scoped AFTER INSERT trigger on the actual storage field registry checks that the updated subject row already contains the new field, then inserts the deferred child. Real public SDK StorageInsert upsert returns execution_failed/storage_execution_failed with FOREIGN KEY constraint failed; complete two record rows and all four registry entries unchanged, deferred child absent and public subject read returns old value. Remove just the fixture constraint/trigger; explicit new request succeeds in same host, existing neighbor unchanged, subject new value and exactly one added field registered, public read agrees. Independently matched seven SDK receipts with seven outer CLI replies and full durable audit payloads, 15/13 CLI records, six source blobs, pinned artifacts, raw fingerprints, final DB and zero live/outbox. Only F06.02 failed storage COMMIT, not statement abort, process interruption or complete-family qualification.",
+      "runs": {
+        "windows": [
+          "d1fce412fbdf98f1b2aa448045167c88e6cc8cab3fc19c8e2834ef3a94bf321d",
+          "059668e7291894883672dd439c02ee9f50ce3f87877c9cbaaed5bef5b4a58f60"
+        ],
+        "linux": [
+          "51a9a8d5f04c0132bb0f7d73e08d1d757d8814893e32265b8ed9cea4ab870226",
+          "375ba7e8174d8a737f20d585dc74700cb3c756138e2682d38fa0c9d9aab92d49"
+        ]
+      }
     }
   ]
 }
