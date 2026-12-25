@@ -10955,6 +10955,35 @@
           "3c19eba38e189c245046578f8766d310977ef9b74189108c8e0092ff2b0c3b1a"
         ]
       }
+    },
+    {
+      "batch": 427,
+      "module": "main_writer_lock_drain_progress",
+      "tested_commit": "f1613023241601d1325693538e50df9b5c2ff6ce",
+      "tested_tree": "e7ba3315bc0c593a17a02ae8dbc9a9a039a89c2b",
+      "variants": {
+        "E08.02": [
+          {
+            "observer": "unrelated_route",
+            "phase": "drained"
+          },
+          {
+            "observer": "control",
+            "phase": "drained"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. Isolated main SQLite BEGIN IMMEDIATE independently evidenced SQLITE_BUSY both before and after the held probe (90/95 ms). One real ordinary log committed to independent spool; no corresponding main record before release. Full public handler discovery and unrelated ordinary Ephemeral SDK request complete while lock and pending log remain active. Release writer, actual import cursor advances, pending entry clears and exact main history appears; repeat full control lookup and distinct Ephemeral request after drain, same route and two exact target effects. Independent recheck matches three full route samples, two SDK receipts/entries, two bracket Durable CLI receipts with full audit payloads, 32/23 total CLI, ten source blobs, fixed artifacts, raw fingerprints, both DB integrity checks and zero live/outbox. Only new E08.02 drained control and unrelated route variants; held observations are controls, no claim of Durable progress under lock, mixed/long lock pressure, WAL starvation repair or whole-family coverage.",
+      "runs": {
+        "windows": [
+          "8a8ec8962c202a2c71e6cb1e107c6039ca3e01bd458f42e2a56dd88d0aefee62",
+          "d60cca939cfc338e81adc317c8cd3c42ec5e4c115c4bef699601626a17563071"
+        ],
+        "linux": [
+          "f22909328cac33340839b3725a688401cd1550e90d46a05bd0a84d3aca12ce8c",
+          "0592e89d8fa79998d426fc9ac72aa146112baadce5af3ed3f5a4906ed0e3feb7"
+        ]
+      }
     }
   ]
 }
