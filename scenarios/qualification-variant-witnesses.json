@@ -70,6 +70,35 @@
       }
     },
     {
+      "batch": 42,
+      "module": "subprocess_stdio_is_not_ipc",
+      "tested_commit": "13748da34cec3373be955e26c4863a81a88c7b2c",
+      "tested_tree": "958282454aa86a52fcab9cec7640d7d98642b1cf",
+      "variants": {
+        "A06.02": [
+          {
+            "stream": "stdout",
+            "line": "invalid_utf8_if_documented"
+          },
+          {
+            "stream": "stderr",
+            "line": "invalid_utf8_if_documented"
+          }
+        ]
+      },
+      "limits": "Retrospective B417 review of original B42, frozen ab9780cb native Windows and Debian x64. The frozen supervisor diagnostic decoder explicitly uses UTF-8 replacement. Independently matched exactly two retained diagnostic records (stdout INFO and stderr WARNING, each attributed to noisy) in the original text log and final read-only SQLite hub_logs, with one replacement character each. Two ordinary worker calls before/after are corroborated by their CLI receipts, execution entries and durable audits. Both native artifacts, seven original source blobs, 14 CLI records per host and original canonical manifest/result fingerprints independently verified. No new run, no credit for any other input, protocol/frame behavior, EOF, pressure, throughput or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "e06339a109a5ffd1b234575336e826c63ef4e139e50d833164b4b3a262950109",
+          "b21e3145968841586126b4345cb8b5501c2ce0c3491ac0ee38dc2f093fe456a3"
+        ],
+        "linux": [
+          "076c90deabb3787aa4590c86721c7cfbe4764b13eed6c31851d71a293aa8149f",
+          "8bc31875ecf55fdb1b67dac9fbaf146a9fe47d0243882a6962fc2534823e032b"
+        ]
+      }
+    },
+    {
       "batch": 43,
       "module": "storage_concurrent_consistency",
       "tested_commit": "7da59263be62ad69684e182a4be468504e0877c7",
