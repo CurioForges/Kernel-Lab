@@ -10457,6 +10457,31 @@
           "4d01a15e26be7928b7c4ab86f4a5594e65dd932a627a9d5d2f51de5965f892d5"
         ]
       }
+    },
+    {
+      "batch": 404,
+      "module": "python_log_stop_hook",
+      "tested_commit": "9cfaba35771a98031249d6fd9405cca9390915c0",
+      "tested_tree": "c8a75f79a381854c3172ff2106d01ab883029bec",
+      "variants": {
+        "L07.02": [
+          {
+            "stream": "logs",
+            "hook": "stop"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first-run PASS on frozen ab9780cb. Public Python on_start receives the real volatile SubscribeLogs result, then a separate explicitly gated UnsubscribeLogs request returns the actual four-stage volatile receipt before normal shutdown. One ordinary producer log reached subject and peer before unsubscribe; following unsubscribe a second independent producer call reaches peer while the subject is still callable through a separate real ready control. Normal SDK shutdown invokes the actual on_close hook; a new unsubscribe attempted there is explicitly locally rejected with submitted=false, no additional receipt or local slot. Real handler directory removes the subject, and final independent producer call reaches peer; exactly three durable producer executions and matching log rows, one additional durable ready control, and no uncommitted messages. Independent read-only verifier matched 34 Windows/25 Debian CLI records, 4 durable audit rows each, both frozen artifact digests, seven source hashes and original manifest/results fingerprints. No claim that unsubscribe itself succeeds inside on_close, no internal subscriber counter inspection, forced EOF, transport failure, other streams/SDKs or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "3231f318eab3a2de66e314c51fb98a7b5b2ceae8d40a71b192b0343d122b14de",
+          "dea6d37a3850f8d33ab94f72c4881286baabd112589d9a629937647af2448d24"
+        ],
+        "linux": [
+          "e0210ec117a08e6cbf7bcaf3a0542826ed574c30ff9c76a0083a192aed166475",
+          "c3aa52ce44f02d9bb8638481bbea3f8d549335b0271e5f3f75c3be1fe1184661"
+        ]
+      }
     }
   ]
 }
