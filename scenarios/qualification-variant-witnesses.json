@@ -10532,6 +10532,31 @@
           "0b199438938ff3c97ac4a81e08196628b8bff6d2c85f77ac5c8584a3bcaf4abf"
         ]
       }
+    },
+    {
+      "batch": 407,
+      "module": "managed_listener_idle_baseline",
+      "tested_commit": "81ec409615053e046f6feada4347e46c8e42300a",
+      "tested_tree": "40b964aa6412f9c45befc6dc2a816c5a301b2efb",
+      "variants": {
+        "J14.02": [
+          {
+            "observation": "idle_after_rounds",
+            "resource": "listeners"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian PASS on frozen ab9780cb after correcting a fixture readiness assumption: Active alone can precede publication of both managed-port mappings; wait for the actual public mappings, not a timed guess. Four ordinary isolated attach/update/detach cycles, same two dynamically chosen loopback public ports with independent bidirectional TCP baseline. Each cycle genuinely reaches both old and replacement backends, with socket replies identifying the generation, matching reported internal port and exact payload. After normal detach all six measured endpoints (two public and four internal from both generations) were independently bound simultaneously and exercised bidirectionally; 24 reclaims and 16 active socket roundtrips each platform, no handler route left. Independently matched four attach/update/detach receipts, 54/40 CLI records, 28/17 durable audit rows, seven exact sources, both frozen artifacts and raw manifest/results fingerprints. Original failing first runs retained (mapping-readiness fixture error, not failed release). Only these loopback listener endpoints and four ordinary cycles; no global socket census, 1000-round mixed load, failure cycles, all process resources or entire-family qualification.",
+      "runs": {
+        "windows": [
+          "c1ec2d7870b5241c4a9b35c0f3a27dcc61e4312e8ad1db2c0e3242102bc03d49",
+          "71174c7e07a1d91873429f6e2bfe6159f887b8f1515216693da1c74ab402beea"
+        ],
+        "linux": [
+          "7337736c5a27472a91c06f2e12166c11d11c7514b98c14089f634344cc4e3e81",
+          "d74bb652d6ed01c22711dcf07fd1f45b75a5f4717ee6af3e46cbb2ffb2248a2d"
+        ]
+      }
     }
   ]
 }
