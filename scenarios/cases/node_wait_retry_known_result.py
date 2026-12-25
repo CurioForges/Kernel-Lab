@@ -7,10 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from oracles.ledger import hashlib
-import os
-import shutil
-import jsonl, query
+from oracles.ledger import jsonl, query
 from scenarios.cases.source_disconnect import attach, eventually, route_count
 from scenarios.common import require
 from scenarios.cases.sdk_pair_routing import FROZEN_NODE_SHA
