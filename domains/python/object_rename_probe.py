@@ -24,7 +24,7 @@ async def exercise(msg):
         return {"written":len(payload)}
     if op=="retry":
         result=await domain.put_object(name)
-        return {k:result[k] for k in ("object_id","owner","virtual_path","size")}
+        return {k:result[k] for k in ("physical_path","owner","virtual_path","size")}
     assert op in ("read","read-neighbor")
     destination="neighbor.bin" if op=="read-neighbor" else name
     meta=await domain.get_object(destination)

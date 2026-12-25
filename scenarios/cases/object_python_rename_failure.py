@@ -48,7 +48,7 @@ def run(lab):
         d=failure["data"]
         assert d["status"]=="execution_failed" and d["data"]["error"]=="object_put_failed",failure
         assert d["data"]["reason"].startswith("object_rename_failed: "),d
-        assert d["message_id"] and index()==baseline
+        assert d["message_id"] is None and index()==baseline
         assert path.is_dir() and marker.read_bytes()==b"isolated nonempty destination directory"
         assert held.read_bytes()==b"original bytes" and neighbor_path.read_bytes()==b"neighbor untouched"
         staged,=list(staging.iterdir())
@@ -68,7 +68,7 @@ def run(lab):
     assert original["data"]=={"owner":owner,"path":"shared.bin","content":"original bytes"}
     # A deliberate explicit retry uses the already flushed SDK staging file.
     retry=invoke("retry")
-    assert retry["data"]=={"object_id":target[0],"owner":owner,"virtual_path":"shared.bin","size":16},retry
+    assert retry["data"]=={"physical_path":str(path),"owner":owner,"virtual_path":"shared.bin","size":16},retry
     assert not staged.exists() and path.read_bytes()==b"replacement data"
     changed=invoke("read");peer=invoke("read-neighbor")
     assert changed["data"]=={"owner":owner,"path":"shared.bin","content":"replacement data"}
