@@ -2137,9 +2137,14 @@
             "invalid": "result",
             "entry": "each_enabled_adapter"
           }
+        ],
+        "K09.01": [
+          {
+            "entry": "native_message_control"
+          }
         ]
       },
-      "limits": "CLI is the only external adapter exercised/enabled in this isolated lab profile; Python SDK is the native comparator. No HTTP or other entry adapter, authentication behavior, or handler side effect before invalid result.",
+      "limits": "CLI is the only external adapter exercised/enabled in this isolated lab profile; Python SDK is the native comparator. No HTTP or other entry adapter, authentication behavior, or handler side effect before invalid result. B397 rechecked original positive native Python SDK request against the direct CLI call: same declared target/type/input and complete echo, two distinct IDs, actual handler entries and matching durable audits including the SDK source. No HTTP, raw transport, authentication boundary or entire-family assertion.",
       "runs": {
         "linux": [
           "a28b6416963339f5845d857d46873f6d9a7436d5e1b479cf319a19bc45aa35ac",
