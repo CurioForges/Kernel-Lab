@@ -36,7 +36,7 @@ def run(lab):
         rc,r=lab.cli("control","list","--pipe",lab.pipe,timeout=4)
         assert rc==0 and r["ok"],r
         worker,=[d for d in r["data"]["domains"] if d["domain_id"]=="worker"]
-        assert worker["status"]=="active" and worker["routes"]==["worker.work"] and "worker.work" in r["data"]["routes"],r
+        assert worker["status"]=="active" and isinstance(worker["pid"],int),r
         return worker
     old=state();old_route=route()
     assert has_running_pid(old["pid"])
@@ -56,11 +56,12 @@ def run(lab):
         assert proc.poll() is None and not gate.exists()
         start=time.monotonic_ns()
         samples=[state(),state()]
+        held_route=route()
         finish=time.monotonic_ns()
-        assert samples==[old,old] and has_running_pid(old["pid"]),samples
+        assert samples==[old,old] and held_route==old_route and has_running_pid(old["pid"]),samples
         assert proc.poll() is None and not gate.exists()
         lab.save(lab.root/"during-control-witness.json",{"before":old,"samples":samples,"started_ns":start,
-                 "finished_ns":finish,"candidate_entered":True,"ready_gate":False,"update_pending":True})
+                 "finished_ns":finish,"candidate_entered":True,"ready_gate":False,"update_pending":True,"route":held_route})
         mid=call("old","held")
         assert not gate.exists() and proc.poll() is None
         gate.touch(exist_ok=False)
