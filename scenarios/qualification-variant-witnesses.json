@@ -10880,6 +10880,31 @@
           "83ac37fa1fb760f0e8d3ed6e40abbde3bd2f841e16a1df3360f80e7616caae1e"
         ]
       }
+    },
+    {
+      "batch": 424,
+      "module": "rust_wait_retry_known_result",
+      "tested_commit": "9e51f84232ea667b48afc7065e06ecc063eb210e",
+      "tested_tree": "b7607bf4f70ffa7a65360acf5ea0e16ae0f4fd11",
+      "variants": {
+        "L02.03": [
+          {
+            "sdk": "rust",
+            "state": "known_id"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS using verified released Rust SDK 0.0.9 crate compiled offline. Public send returned a concrete message ID; real Sent/Received/Started receipts and one independent target entry precede 250 ms wait_result local_timeout with submitted=true (the error itself has no message_id, the caller already owns the ID). The independent pre-release Started and outbox rows contain the same ID; no effect or audit yet. Release gate, terminal receipt and full durable audit become Completed once, same ID, no live/outbox; a second wait_result on the known retained ID retrieves that result, not a new submission, result slots 0/1/1/0. Independently verified both full durable audits (inner and outer), 12/10 CLI records, 11 sources, six frozen Rust SDK files, exact crate/kernel/wheel, compiled executable, identical lock and raw fingerprints. No possibly-submitted initial-send timeout, no close, no repeat submission, no other SDK, no whole-family qualification.",
+      "runs": {
+        "windows": [
+          "7ededb972b194b9692dfa491e4467253eb3ed395470eaa536e18ccbf3245e0c4",
+          "9e0310dbec73ba54855e02465983425dc864c12fd3df37e5f945003e5da52cee"
+        ],
+        "linux": [
+          "d101070dfeebdb0d20c83cc860b2794be3fda910c4f6902e93bd5a79cae4ae1b",
+          "9409896d67353760e392781db19d5950222289be732d23e068466e5257414e22"
+        ]
+      }
     }
   ]
 }
