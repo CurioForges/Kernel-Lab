@@ -11131,6 +11131,31 @@
           "f7d05b29888485c5dbf358cf6ed45c90a38bd38e39eb4b620f8521e6eb4b934d"
         ]
       }
+    },
+    {
+      "batch": 434,
+      "module": "observer_steady_business_control",
+      "tested_commit": "96be3885533d85dc1f1f6a02148eceb33a90fc9f",
+      "tested_tree": "42deae7f98ae05b7bbe799b352559f6e9cd2a5ea",
+      "variants": {
+        "E03.03": [
+          {
+            "observation_queue": "not_saturated",
+            "side_business": "steady"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 ordinary unsaturated control PASS after fixture correction. Actual SDK observation subscriber active; six paced Durable CLI calls alternate two independent workers, at least 200 ms apart, next only after previous four live observations consumed. All 24 distinct events match source receipts, all six physical business entries and exact terminal payloads, zero dropped_total, seven durable audits including the actual subscription control, integrity and zero live/outbox. Independently rechecked 23/19 CLI, eight source blobs, pinned artifacts and raw fingerprints. Initial 9e4a97d test FAIL on both hosts due to omitted subscription audit; independently verified first failed runs had all 24 events, six valid calls and exactly one legitimate preceding subscription audit. First manifest/result SHA-256: Windows 14b26ffedf2c58a916efdffe18651362a4e2dcbc3cd867423b26379bb0153dc7/2b7160a6efeb65849614a6b8332ac9ed3a963676ca4585627e318cd5cd8df040; Debian 1be61315648ad9f8e74107e23ee29afe504a0b7f3635effef4652045d96853f3/24df5762dac63d7fadd3e11a1e2473fbe357a5f874a053277ce48f139ae9b78a. Corrected fixture asserts the baseline instead of ignoring extra audits. E03.03 not_saturated/steady control, not actual queue capacity measurement, pressure, throughput, saturation, causal loss or whole-family claim.",
+      "runs": {
+        "windows": [
+          "05fba28c6399ac4dada99f982352e6ea43cc97e7cb978b37e140089eb4157f47",
+          "653b4ca2d5c52ed5d974c8a47e4ab38eb82e9a09d12f211363d20a7cb370c678"
+        ],
+        "linux": [
+          "27bc97653751b85446f98a5c4927984ef6aaf996ff1ccfd802ae20c8bc48c68d",
+          "89d8f983bb793a4c95cbf745f721927af87a82b4ce7be65f1be4ada33d8b7ff5"
+        ]
+      }
     }
   ]
 }
