@@ -85,7 +85,8 @@ def run(lab):
             return None
         assert row["domain_id"]==role
         mapping={p["name"]:p for p in row["process"]["active_managed_ports"]}
-        assert set(mapping)==set(names)
+        if set(mapping)!=set(names):
+            return None
         assert all(mapping[n]["service_listen"]==f"{host}:{public[n]}" for n in names)
         internal={n:int(mapping[n]["internal_bind"].split(":")[1]) for n in names}
         assert len(set(internal.values())|set(public.values()))==4
@@ -115,7 +116,7 @@ def run(lab):
         first=wait_for(topology,"first active mapping")
         p1=probe(old,first)
         assert lab.ctl("update",role,"--spec",spec(role,new,ports))[0]==0
-        second=wait_for(topology,"replacement active mapping")
+        second=wait_for(lambda: (candidate if (candidate:=topology()) and candidate["reply"]["data"]["instance_id"]!=first["reply"]["data"]["instance_id"] else None),"replacement active mapping")
         assert first["reply"]["data"]["instance_id"]!=second["reply"]["data"]["instance_id"]
         p2=probe(new,second)
         health=checked(role+".health","Health",{})
