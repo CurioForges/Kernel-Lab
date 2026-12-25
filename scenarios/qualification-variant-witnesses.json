@@ -10482,6 +10482,31 @@
           "c3aa52ce44f02d9bb8638481bbea3f8d549335b0271e5f3f75c3be1fe1184661"
         ]
       }
+    },
+    {
+      "batch": 405,
+      "module": "domain_terminal_transport_drain",
+      "tested_commit": "d749a1e6fe011092e660108736707a60d9c43f57",
+      "tested_tree": "b88d3baa4fe244df7c3d8a0248cc5b705ba21fae",
+      "variants": {
+        "J09.03": [
+          {
+            "work": "remaining_started",
+            "resource": "pid"
+          }
+        ]
+      },
+      "limits": "Reused original B38 native Windows and Debian x64 PASS evidence on frozen ab9780cb (Debian test commit 68854bed7abdc4aa56f556503e649992fb006c07 has the identical tree). Ordinary held handler entered and was observed durable Started before a separate successful tail call. The original fixture logged the actual closed-output PID; the held delivery received execution_failed / target_domain_faulted / execution_outcome unknown, matching its durable audit; the separate tail completed and retained its success. Kernel diagnostic rx_read EOF and child_exit_after_cleanup match the original attached PID; the original source independently waited for OS PID exit before target_invalid, followed by a distinct survivor call and detach was_running=false. Independent verifier checked 22 Windows/24 Debian CLI records, matching held and tail audit, 7 total audit rows per platform, 2 survivor executions each, no live or outbox residue, 9 original source hashes, frozen executable and original wheel digests, and baseline canonical JSON fingerprints. The indexed pairs here are raw-byte SHA256 of the original manifest/results; the baseline canonical JSON pairs remain unchanged. This does not prove the raw endpoint disposed or previously queued undelivered work, nor any other exit cause or whole family. No repeat run.",
+      "runs": {
+        "windows": [
+          "02e27a8986f29b6d733b0a02b2e4713a0e5cba8391725c8a898d6a67fd5cc727",
+          "7210f6a38cc30d0aae9215e3c61a7707f80c0f6dad632d78ca660bd1737a035a"
+        ],
+        "linux": [
+          "4013871bc74b794beee9d7f2bc1bc8dfefc51681873255531db710793568744f",
+          "b33c3616f25854ce59ba571ebde9abf6b5ee9672b25e53970773c538273688ff"
+        ]
+      }
     }
   ]
 }
