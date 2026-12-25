@@ -11008,6 +11008,30 @@
           "375ba7e8174d8a737f20d585dc74700cb3c756138e2682d38fa0c9d9aab92d49"
         ]
       }
+    },
+    {
+      "batch": 429,
+      "module": "http_cli_business_equivalence",
+      "tested_commit": "abecd04417a835057341592e7da7c6a33b1ed00b",
+      "tested_tree": "b167e276b8fe1946253185181090b3dbb5a97d9c",
+      "variants": {
+        "K09.01": [
+          {
+            "entry": "http_if_enabled"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. Test-owned runtime explicitly enables documented HTTP invocation on OS-assigned loopback-only 127.0.0.1 port, verified from actual startup output; no environment proxy, no production listener. Public CLI envelope, actual HTTP POST envelope and another CLI call carry identical ordinary business request; HTTP 200 application/json body is original Completed receipt with same target/type/policy/result as CLI, three distinct logical/message IDs, real handler executed three times. Independent recheck matches complete raw request and response, three actual entries and full durable audits from same invocation source identity, 11/9 CLI records, seven source blobs, pinned kernel/wheel and raw fingerprints, DB integrity and zero live/outbox. Only K09.01 valid HTTP adapter sample, not authorization/schema/bounds/error behavior or other HTTP interfaces or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "2088c90c7e997dada6514cbcbe76cff58b69ade4333666d80a2d40e5ddbd92a2",
+          "695bdd1d51e0750cc50fc3d70bb7bc3db0909384e6c85801252c31d8d8606a31"
+        ],
+        "linux": [
+          "3365ff81baf4b40fc132fc3f9f13ff505a506570915c071ce5ebfb7538cbcf7b",
+          "0f26f89f4505323b910f35bfcc3a5d30c8896d9f5b664aa9c9b7d6a01536e5d1"
+        ]
+      }
     }
   ]
 }
