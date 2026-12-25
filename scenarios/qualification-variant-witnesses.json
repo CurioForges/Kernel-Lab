@@ -10905,6 +10905,31 @@
           "9409896d67353760e392781db19d5950222289be732d23e068466e5257414e22"
         ]
       }
+    },
+    {
+      "batch": 425,
+      "module": "object_python_rename_failure",
+      "tested_commit": "94260ed2342aab04f749d4dd79d35fe62a792715",
+      "tested_tree": "be16f248145a6d6bc42925e52f9c24f93346db71",
+      "variants": {
+        "G06.01": [
+          {
+            "operation": "rename",
+            "fault": "isolated_fs_failure"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 PASS after correcting fixture assumptions (first run already returned actual rename error; frozen sync request errors omit message_id, public file metadata omits internal object_id). Owner-local disposable test object: move original bytes aside, create nonempty directory at its known physical destination. Ordinary Python VFS overwrite closes a real flushed staging file; kernel rename actually fails (Windows OS error 5, Debian OS error 21), public execution_failed/object_put_failed with object_rename_failed reason. Complete two-row index is unchanged, original and neighbor bytes preserved and pending stage retained. Restore original file, read normally, explicitly retry put_object using retained stage; same indexed identity/physical path now contains replacement bytes and unchanged neighbor; staging consumed. Independent recheck matches seven outer CLI receipts and full durable audits, 20/17 total CLI, seven original source blobs, frozen artifacts, final physical bytes/index and original raw fingerprints. Only overwrite rename failure, not a new-object create failure, crash, permissions repair or entire family. No production changes.",
+      "runs": {
+        "windows": [
+          "d72a4b5637ece6cf4fd1e3debe077310d70f3fcd844ac1926c1923c8211d3c94",
+          "e609f6aaf3568a86916004cc92d738ea4b7ba0b429bb2cd1e1a1b0b43153979f"
+        ],
+        "linux": [
+          "e19efaa20804ba1f74b8465fe0fff600dbd19fe11d9d80a90f5c346412b57a50",
+          "3c0dff3b6738048151a37d23e7777d3d244360af38e93ff2454606b8521abc32"
+        ]
+      }
     }
   ]
 }
