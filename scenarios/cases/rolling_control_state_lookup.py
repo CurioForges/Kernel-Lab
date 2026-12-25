@@ -62,7 +62,7 @@ def run(lab):
         assert proc.poll() is None and not gate.exists()
         lab.save(lab.root/"during-control-witness.json",{"before":old,"samples":samples,"started_ns":start,
                  "finished_ns":finish,"candidate_entered":True,"ready_gate":False,"update_pending":True,"route":held_route})
-        mid=call("old","held")
+        mid=call("old","during-control")
         assert not gate.exists() and proc.poll() is None
         gate.touch(exist_ok=False)
         out,err=proc.communicate(timeout=10)
@@ -74,7 +74,7 @@ def run(lab):
         assert result["data"]["result"]["instance_id"]==new_route["instance_id"]
         after=call("new","after")
         assert jsonl(lab.root/"old-entered.jsonl")==jsonl(lab.root/"old-effect.jsonl")==[
-            {"id":before["message_id"],"generation":"old","input":"before"},{"id":mid["message_id"],"generation":"old","input":"held"}]
+            {"id":before["message_id"],"generation":"old","input":"before"},{"id":mid["message_id"],"generation":"old","input":"during-control"}]
         assert jsonl(lab.root/"new-entered.jsonl")==jsonl(lab.root/"new-effect.jsonl")==[{"id":after["message_id"],"generation":"new","input":"after"}]
         lab.save(lab.root/"control-state-witness.json",{"old":old,"new":new,"old_route":old_route,"new_route":new_route,
                  "before":before,"held":mid,"after":after,"update":result})
