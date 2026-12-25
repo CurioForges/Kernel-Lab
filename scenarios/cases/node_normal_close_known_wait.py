@@ -49,16 +49,18 @@ def run(lab):
     t=time.monotonic()
     (lab.root/"go-close").touch(exist_ok=False)
     request=read("close-request.json")
-    ended=read("wait-ended.json")
-    close=read("normal-close-ended.json")
     assert request["id"]==mid and [x["status"] for x in request["receipts"]]==["sent","received","started"]
     assert all(x["id"]==mid for x in request["receipts"])
-    assert ended["receipts"]==request["receipts"] and close=={"ended":True}
-    assert ended["result"]["status"]=="transport_closed" and ended["result"]["data"]["submitted"] is True
-    assert 0<=int(ended["ns"])-int(request["ns"])<=5_000_000_000
-    eventually(lambda:not has_running_pid(source_pid) and route_count(lab,"source.submit")==0,"normal exit",limit=5)
+    eventually(lambda:not has_running_pid(source_pid) and route_count(lab,"source.submit")==0,"source exit following close",limit=5)
     elapsed=time.monotonic()-t
-    assert elapsed<=5
+    def optional(n):
+        p=lab.root/n
+        return json.loads(p.read_bytes()) if p.is_file() else None
+    callback=optional("on-close-entered.json")
+    ended=optional("wait-ended.json")
+    close=optional("normal-close-ended.json")
+    lab.save(lab.root/"close-observation.json",{"callback":callback,"wait_ended":ended,"normal_close_ended":close,
+                  "source_exited":True,"elapsed_s":elapsed,"declared_deadline_s":5})
     lab.names.discard("source")
     still=state(lab.db,mid)
     assert [x[0] for x in still["live"]]==["started"] and not still["audit"]
@@ -75,5 +77,10 @@ def run(lab):
     assert jsonl(lab.root/"target-stable-effect.jsonl")==[{"message_id":mid},{"message_id":tail["message_id"]}]
     assert query(lab.db,"SELECT status FROM audit WHERE message_id=?",(tail["message_id"],))==[("completed",)]
     lab.save(lab.root/"peer-authority.json",{"child":mid,"state":after,"control":tail})
+    assert elapsed<=5 and callback is not None and ended is not None and close=={"ended":True}, "known-ID waiter did not report an outcome before source exit after SDK shutdown request"
+    assert ended["receipts"]==request["receipts"]
+    assert ended["result"]["status"]=="transport_closed" and ended["result"]["data"]["submitted"] is True
+    assert 0<=int(ended["ns"])-int(request["ns"])<=5_000_000_000
     return {"wait":"transport_closed","known_id":mid,"close_s":elapsed,"peer_terminal":"completed","control":tail["message_id"]}
+
 

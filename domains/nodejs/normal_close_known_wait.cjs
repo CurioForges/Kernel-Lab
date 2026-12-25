@@ -27,7 +27,9 @@ domain.handler("submit",async()=>{
 }]});
 domain.runAsync({onClose:async()=>{
   if(!waiting) throw Error("missing waiter");
+  save("on-close-entered.json",{ns:process.hrtime.bigint().toString(),stats:domain.stats()});
   const result=await waiting;
   save("wait-ended.json",{result,receipts:[...receipts],ns:process.hrtime.bigint().toString(),stats:domain.stats()});
 }}).then(()=>save("normal-close-ended.json",{ended:true})).catch(e=>{clearInterval(timer);console.error(e);process.exitCode=1;});
+
 
