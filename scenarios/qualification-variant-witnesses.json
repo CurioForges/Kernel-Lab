@@ -10557,6 +10557,30 @@
           "d74bb652d6ed01c22711dcf07fd1f45b75a5f4717ee6af3e46cbb2ffb2248a2d"
         ]
       }
+    },
+    {
+      "batch": 409,
+      "module": "handler_runtime_measurement",
+      "tested_commit": "70995c3ea2a0d5d2b9c73e7769a271b9292506c5",
+      "tested_tree": "f96efbb324ef601adeaf9f144954ffbfaf4347ab",
+      "variants": {
+        "E07.03": [
+          {
+            "measurement": "handler_runtime"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first-run PASS. Actual handler monotonic entry-to-pre-return markers and independently measured CLI elapsed are separate. Baseline handler/CLI 5.580/38.242 ms Windows and 8.857/57.636 ms Debian; gated handler/CLI 525.114/547.989 and 533.360/572.457 ms respectively. A normal independent peer executes and completes during the actual Started gate before release, separate caller time 27.815/50.140 ms; declared controller hold at least 500 ms. Actual three durable terminal receipts, one peer execution, two handler entry/return pairs, three independent audit rows, 22/17 CLI records, nine source hashes and frozen binary/wheel plus raw manifest/results fingerprints verified. Handler span includes fixture instrumentation and waiting; CLI elapsed includes process startup and transport. No pure dispatch latency, pressure, performance SLA, full handler mix or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "4d1a187c267880093edb3de00bd3371f2979d8e95baf21e647c27ce9a1a32362",
+          "5afde2b0999f750d2b48a90b286dd65983382480d5f04bccaf760b1c11ba984a"
+        ],
+        "linux": [
+          "a640129470b94172654cbc2743978df415ba81bfd78ead1c412460aa3631fdc2",
+          "92c871dbdf22d37fbda303b382e8e4ef6f8ca95d342031cacf42740a562878a2"
+        ]
+      }
     }
   ]
 }
