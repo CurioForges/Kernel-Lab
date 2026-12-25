@@ -1955,9 +1955,15 @@
           {
             "phase": "after_recovery"
           }
+        ],
+        "G06.01": [
+          {
+            "operation": "stat",
+            "fault": "isolated_fs_failure"
+          }
         ]
       },
-      "limits": "Single isolated physical-file absence and manual restoration of the original bytes. No automatic recovery, process restart, full volume, permissions, or other filesystem failure injection.",
+      "limits": "Single isolated physical-file absence and manual restoration of the original bytes. No automatic recovery, process restart, full volume, permissions, or other filesystem failure injection. B419 retrospectively qualifies only the actual stat operation of the retained original B101 evidence. In frozen objects.rs, the ordinary StorageObjectGet path calls std::fs::metadata on the authoritative physical object and returns GetOutcome::FileMissing when metadata fails; router.rs maps it to execution_failed / object_file_missing. Original fixture physically moves the named owner-local file, asserts absence and unchanged index and neighbors, invokes ordinary Python SDK get_object (before opening any stream), then restores the original bytes. Independently rechecked both native source sets and artifacts, 16 CLI records and six durable outer business audits per host, exact absent-file reply and two neighboring controls, three restored indexed file identities, physical content and original raw manifest/result fingerprints. Intermediate index equality is the original executed test assertion, not a separately retained index snapshot. No new product run or duplicate run fingerprints; no credit for rename failure, other stat errors, permission, staging, physical medium, other SDK, or whole-family qualification.",
       "runs": {
         "linux": [
           "b1b831a91ae123faa55f5e76526bb7447255218f7e37c1e1ca454b3edf8ec0db",
