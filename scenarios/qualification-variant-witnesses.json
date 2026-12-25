@@ -11081,6 +11081,30 @@
           "95340967fd2292e816110befa532edd5f61ea0f6ed8599315ae0e268a310eca3"
         ]
       }
+    },
+    {
+      "batch": 432,
+      "module": "dispatch_latency_markers",
+      "tested_commit": "5f4075b215efb5c342a21b7cc982d9df3cbf1762",
+      "tested_tree": "c9446be59aaa8232b509f7040341ddb5f4b6fa05",
+      "variants": {
+        "E07.03": [
+          {
+            "measurement": "dispatch_latency"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. Two ordinary Durable requests from an already running SDK sender to one real timed handler, baseline and bounded 200ms gate after Started. Four actual receipt stages per request, immutable message identity and independent same-host monotonic source-before-request, actual target entry/pre-return and source-result markers. Sent-to-Started receipt timestamp delta Windows 10/8 ms, Debian 27/26 ms; submit-to-entry 11.371/9.982 and 27.827/27.137 ms; actual handler service 4.229/240.846 and 8.977/244.659 ms, separately measured full source call 23.833/260.007 and 70.204/290.290 ms. Independent recheck four terminal audit payloads, eight true receipt markers, four target entry/return markers, 20/15 CLI, nine source blobs, pinned artifacts, raw fingerprints, integrity/live/outbox. E07.03 dispatch timing via Sent-to-Started and application submission-to-entry; neither is pure internal router execution time; no SLA, pressure, throughput, long-term or whole-family claim.",
+      "runs": {
+        "windows": [
+          "4b7c22e9cf70fc6d8368ceb21791ba76181cf803e4e675c9ffd4de6d4df80c28",
+          "2f03d146de0297e03a885474b33c92f8f242e00e34098ac6a6683ff6f27bb811"
+        ],
+        "linux": [
+          "1c8d313e0ddb720575bd281164e36499910ef8eb83b418e92b6b22fa969e0023",
+          "cdaabbdc733893ea2c02f0e11b7e1c4ac621a436d2b4c0e770f6076a017d7689"
+        ]
+      }
     }
   ]
 }
