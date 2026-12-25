@@ -10399,9 +10399,15 @@
             "result": "known_not_forgotten",
             "phase": "after_allowed_retry"
           }
+        ],
+        "L02.03": [
+          {
+            "sdk": "python",
+            "state": "known_id"
+          }
         ]
       },
-      "limits": "Native Windows and Debian PASS on frozen ab9780cb. One ordinary Python SDK send, a local 250 ms wait_result timeout while independently held Started with one outbox row and no terminal, then release target. Actual terminal callback and committed SQLite audit appear before retry gate, with one retained local result slot. The same owner retries only wait_result on the known ID and receives the complete matching normal receipt; the slot returns to its original baseline (0,1,1,0). One actual target entry and effect, two matching durable audit rows, no child live/outbox residue. Independent verifier matched 15/11 CLI records, ten exact test source hashes and both frozen artifacts. No resend, transport capture, disconnect, retry of business submission, other SDK, eviction, duration SLA or whole-family claim.",
+      "limits": "Native Windows and Debian PASS on frozen ab9780cb. One ordinary Python SDK send, a local 250 ms wait_result timeout while independently held Started with one outbox row and no terminal, then release target. Actual terminal callback and committed SQLite audit appear before retry gate, with one retained local result slot. The same owner retries only wait_result on the known ID and receives the complete matching normal receipt; the slot returns to its original baseline (0,1,1,0). One actual target entry and effect, two matching durable audit rows, no child live/outbox residue. Independent verifier matched 15/11 CLI records, ten exact test source hashes and both frozen artifacts. No resend, transport capture, disconnect, retry of business submission, other SDK, eviction, duration SLA or whole-family claim. B400 retrospective: the original public Python SDK send returns a concrete nonempty ID before the separate local wait_result timeout. The exact same ID is present in the Sent/Received/Started SDK callbacks and independently retained Started/outbox snapshot before release, and in the single physical target entry, effect and terminal audit. Both original native runs, ten source hashes and the two frozen artifact digests and manifest/results fingerprint pairs were rechecked. This is the positive known-ID classification after successful send, not an initial send timeout, a possibly-submitted exception, another SDK or wire capture. No rerun.",
       "runs": {
         "windows": [
           "0eac6754d54f240d7e2ddd077464ed60699c940709487166eb991b6688d4b966",
