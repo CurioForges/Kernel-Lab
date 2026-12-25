@@ -10851,6 +10851,35 @@
           "ae145f6a786604ccf076b54da4c2d97b425bafafacb87feb585331746b4fadfe"
         ]
       }
+    },
+    {
+      "batch": 423,
+      "module": "main_writer_lock_log_query",
+      "tested_commit": "c8a11212859e3276b534dbfd5a86935e3a094b46",
+      "tested_tree": "e48c5ca531a5416d3920726bd0127a5693a1d033",
+      "variants": {
+        "E08.02": [
+          {
+            "observer": "query",
+            "phase": "lock_held"
+          },
+          {
+            "observer": "query",
+            "phase": "drained"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. An ordinary seed log is committed before a bounded isolated main SQLite writer lock; independent contender reports SQLITE_BUSY before and after the public Python SDK QueryLogs call. One new ordinary log is independently observed as committed in the separate spool but absent from main history. The Ephemeral QueryLogs returns the exact existing history during the actual lock (86/89 ms held), with the pending spool row unchanged. After rollback releases the test writer, import cursor advances, the pending record drains and the third distinct QueryLogs receipt returns both logs in order with exact payloads. Two ordinary durable peer controls complete before and after, independently matched to handler entries and audit payloads. Verified 3 SDK queries, 20/14 CLI records, 2 durable audits per platform, nine exact source blobs, spool/main integrity, zero live/outbox, original raw fingerprints and frozen artifacts. Only query while lock_held and after drain; no long lock/load, full combined stress, throughput, guarantees about every query or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "906cd521988efc0b862c2bfcf3c08804eef013e4ae814f7bf0abd55cf8cf8dae",
+          "0729a2908007bf6139a932199d5ae1fa15131929ede636428681277498c6e890"
+        ],
+        "linux": [
+          "e3c2e266f89d175a4282533511a6d35dea408eb597ce6be446776ef4e2fa7814",
+          "83ac37fa1fb760f0e8d3ed6e40abbde3bd2f841e16a1df3360f80e7616caae1e"
+        ]
+      }
     }
   ]
 }
