@@ -10581,6 +10581,30 @@
           "92c871dbdf22d37fbda303b382e8e4ef6f8ca95d342031cacf42740a562878a2"
         ]
       }
+    },
+    {
+      "batch": 410,
+      "module": "storage_cursor_invalid_input",
+      "tested_commit": "9a3c5d32a47cfdedb1c0a1c0fbe81c22a8a28900",
+      "tested_tree": "7560aac7fde47e6904be7e5b6224794c0ae73c17",
+      "variants": {
+        "F09.01": [
+          {
+            "cursor": "malformed"
+          }
+        ]
+      },
+      "limits": "Native Windows x64 and Debian x64 first-run PASS on frozen ab9780cb. An ordinary caller submits a fixed literal label instead of a pagination continuation. The actual public StorageQuery returns contract_invalid / invalid_storage_query with an explicit invalid-cursor-or-query-binding reason, no partial page or continuation. The original genuine page token is then passed unchanged under identical query parameters; all three actual ordered records appear once, and the final page has no continuation. Independent verifier matches seven real SDK receipts to seven corresponding outer CLI calls and durable audits per host, all eight stored columns for the three records before and after, read-only final SQLite, 15/13 total CLI records, seven source hashes, frozen artifacts and raw manifest/results fingerprints. No token decoding, alteration, signature manipulation, cross-owner queries, transport tests, or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "639c6415836991c27266c4e115480b7201e09712990bb9cbded4f9a8057f0d7b",
+          "e804f83dd413279ebaa1a8f1622857df8067d02f79b5958efcb4ca1e74025624"
+        ],
+        "linux": [
+          "3713fedb873f96372429eb5502b310968a5ed46fc24f36d798e5544a0cf289ed",
+          "9e7c59809648cf32a28798fab5ec3c487ab202bbccf941399ae71a2fda60f507"
+        ]
+      }
     }
   ]
 }
