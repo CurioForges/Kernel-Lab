@@ -10677,6 +10677,35 @@
           "8ec937260a02350617f6129f63d520384bccf5c971ffe3a0cab8287f1ebba430"
         ]
       }
+    },
+    {
+      "batch": 414,
+      "module": "subprocess_final_line_eof",
+      "tested_commit": "5b676cca90ea68c93c758725d9815ee98b3d1f27",
+      "tested_tree": "d171c1f552b417550692e22dea9d08d5ec08a071",
+      "variants": {
+        "A06.02": [
+          {
+            "stream": "stdout",
+            "line": "truncated_at_eof"
+          },
+          {
+            "stream": "stderr",
+            "line": "truncated_at_eof"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first-run PASS on frozen ab9780cb. A normal SDK handler writes 43 ordinary application-diagnostic bytes to each of its own stdout/stderr streams (one newline-terminated line and one final fragment with no newline), then explicitly closes both local diagnostic file descriptors while returning a normal business result over SDK. The frozen supervisor pump_lines_impl has explicit EOF handling for buffered bytes and the diagnostic path uses pump_lines_lossy. Four actual persisted SUBPROCESS log rows retain exact text, source eoflogger, stdout INFO and stderr WARNING; each appears exactly once. A separate ordinary worker completes before and after the stream closures. Independent verification matches actual emission/close markers, four observed records against read-only final SQLite, three durable CLI completions and audit rows, two worker execution entries, 21/15 CLI records, eight source hashes, frozen artifacts and raw manifest/results fingerprints. Only the final fragment at EOF and ordinary terminated lines: no invalid UTF-8, frame/protocol tests, abrupt host exit, pressure, physical byte tracing, general transport closure or whole-family qualification.",
+      "runs": {
+        "windows": [
+          "69b84f50dbf7578d9b6f57e0a40885931f8ef9c255fe262172bdbddbf595c3a2",
+          "9787fd4c92e7cbd23d2af442b0f50d4348c755215399893e5e79bccc44cb2b5b"
+        ],
+        "linux": [
+          "8fc27cebc7b22adebff2d96952a8b478b427064a57f75c1d6deec427963e8c31",
+          "a2e9774a387e894e7df9e0305b5f7ee608831685847ca2393c0f28f971fb1a66"
+        ]
+      }
     }
   ]
 }
