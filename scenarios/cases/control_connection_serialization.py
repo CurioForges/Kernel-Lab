@@ -30,6 +30,8 @@ def run(lab):
     rc, attached = lab.ctl("attach", "--spec", spec(lab, "old"))
     assert rc == 0 and attached["ok"], attached
     lab.names.add("worker")
+    wait_for(lambda: lab.ctl("handlers", "--target", "worker.work", "--json")[1].get("data", {}).get("count") == 1,
+             "old worker route ready")
     old = listing()
     before = require(lab.call("worker.work", "Work", {"legacy": "pre"}), "completed")
     assert before["data"] == {"old_result": "pre"} and has_running_pid(old["pid"])
@@ -73,6 +75,8 @@ def run(lab):
     assert first_rc == 0
     update = json.loads((lab.root / "first-control.json").read_bytes())
     assert update["ok"] and update["data"]["old_pid"] == old["pid"]
+    wait_for(lambda: lab.ctl("handlers", "--target", "worker.work", "--json")[1].get("data", {}).get("count") == 1,
+             "new worker route ready")
     new = listing()
     assert new["pid"] != old["pid"] and new["pid"] == update["data"]["new_pid"]
     assert wait_for(lambda: not has_running_pid(old["pid"]), "old process exited")
