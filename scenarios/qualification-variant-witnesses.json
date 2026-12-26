@@ -12061,6 +12061,36 @@
           "0e668e6160809a4f410799ba5451ed7e732f0396115043685d248b502b12bd5a"
         ]
       }
+    },
+    {
+      "batch": 477,
+      "module": "control_connection_serialization",
+      "tested_commit": "df48167b67bbb80da7ceba359678c5cb91a4eb1d",
+      "tested_tree": "bc8e3eaf9e5d9dfbd75d7add812a1e3966191109",
+      "variants": {
+        "K07.02": [
+          {
+            "connection": "first_active"
+          },
+          {
+            "connection": "second_competing"
+          },
+          {
+            "connection": "reconnect_after_release"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 exact-source PASS for ordinary authorized control connection serialization. One ordinary CLI update enters the real candidate startup gate and stays pending while another independent, read-only CLI list is launched. Both actual second clients remain pending with zero stdout across the declared observation window (Windows 2.005378 s, Debian 2.000643 s); old PID alive, gate still closed. After explicit release the first update succeeds, the second exits 1 with no successful reply (Windows NotFound/os error 2, Debian ConnectionReset/104; not an assertion of the documented Windows ERROR_PIPE_BUSY code or an immediate refusal). A fresh authorized query successfully lists the new PID, same route, and a new ordinary business control completes. Old/new distinct actual entries, effects, IDs, receipts and exactly two durable audit rows agree. Eight exact Git sources, pinned artifacts, 18/15 raw CLI, forensic-copy integrity OK, zero live/outbox, originals unchanged. Initial dual run failed before the actual contention oracle due to fixture calling before registration; exact corrected source waits for documented ready route. Only K07.02 first_active, second_competing and reconnect_after_release for this single control channel; not concurrent business probing, multi-channel or raw socket behavior, guarantee of immediate rejection/specific code, J07.02, pressure, whole-family or current-mainline qualification.",
+      "runs": {
+        "windows": [
+          "028ed11e86b6e9d9ced3604d98c94fc08c4829b6846c6e314596520428918bc9",
+          "fe42271160a2011de4f54ff381a3f51676764aa8440934633f52b35572fbece0"
+        ],
+        "linux": [
+          "a1644fa60236c5505815c0e3d46d4e86be278e38e1559b00a295b507f331cbba",
+          "ad654d22afc98a03bdde08bc2fa5262093328b5df3eb1b7cdfdb75ef5b41515e"
+        ]
+      }
     }
   ]
 }
