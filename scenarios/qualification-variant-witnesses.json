@@ -12032,6 +12032,30 @@
           "eeb1f73a4d04e3e3fafc130a2956fc81759ca9c1c4b2dccc191a53c42b93a437"
         ]
       }
+    },
+    {
+      "batch": 475,
+      "module": "same_source_paged_queries",
+      "tested_commit": "9d56bf51f04c7ef4a3dd348abd39814656b4db85",
+      "tested_tree": "f8e15c4665212a78635cb49bf1ba0cfa478f1c0b",
+      "variants": {
+        "E08.03": [
+          {
+            "query": "allowed_same_source_serialized"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 exact-source PASS. One real SDK domain creates twelve ordinary storage records, then two concurrent reader coroutines independently request three two-row cursor pages per category. All six successful ephemeral query receipts have distinct sequence/message IDs; on both hosts five pairs have overlapping actual SDK request intervals and completion order alpha0/beta0/alpha1/beta1/alpha2/beta2. Both cursors yield their six expected rows exactly once and separately, matched by record IDs, values and insert IDs against forensic copied SQLite. Each host has one matching Durable outer call, no persistent ephemeral query audit, zero live/outbox and integrity OK. Seven exact Git sources, pinned artifacts and nine CLI records per host; original DB hashes unchanged. First dual-native run had incorrect fixture expectation of durable StorageQuery audit; actual policy was ephemeral and both results were already correct. Corrected exact-source run PASS. E08.03 allowed same-source serialization bounded client requests and observed completion order only, not a proof of SQL execution serialization or parallelism, latency SLA, unrelated-domain availability, pressure or full-family/current-mainline qualification.",
+      "runs": {
+        "windows": [
+          "e2757ad6e520d129238a81b63cd2f22db6922194225576fd9fe6e7aecad01411",
+          "5d5d6a4b80d19ed3a0b0fa7a39b255e2800b48e4b59a1855e5e928d428b4b7f4"
+        ],
+        "linux": [
+          "c532cdbefdaac13f80243ff64e44570839136d7cbbedd41e1b07d5271f93088e",
+          "0e668e6160809a4f410799ba5451ed7e732f0396115043685d248b502b12bd5a"
+        ]
+      }
     }
   ]
 }

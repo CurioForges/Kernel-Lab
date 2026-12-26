@@ -2447,3 +2447,14 @@ Test revision 83b56d0945c00f07adf42bef99edf14f5e8b7182 / tree
 |---|---|---|---|---|
 | Windows x64 | `ed54b2512bbd40bac839b7d91c923431b93ee6c9ec5586c423b18fd03c52536c` | `05446c922077963d868638e6049f5cef9aaaaefa4cb40da039421fbb2fa77fec` | `b9133a7464a2da39a576fb37173e4624bd92d7054d381b18d0cc959ab2deb0ae` | `ca236a0dfc797d171fcd9961a97a196e599c8b05bce90dbeaf6be52c12e7d259` |
 | Debian x64 | `260b72ac6759762bb05963c2f6b7095006d0fe46e8f76771b59e360b6058e6ee` | `2d3603977426fe74811fb0d715d362babc9a5c2f2891a7bf084c7d667730be71` | `7e209c16af3a5991614238e54e4b9a3fba3c156847841c7894a5255858564bba` | `90c0ab408778522595430078fd8e2dd192597cc0789574555ddbdb95243bc923` |
+
+## B475: Overlapping same-source cursor queries (E08.03)
+
+Frozen ab9780cb native Windows and Debian x64 exact-source PASS. One real SDK domain creates twelve ordinary storage records, then two concurrent reader coroutines independently request three two-row cursor pages per category. All six successful ephemeral query receipts have distinct sequence/message IDs; on both hosts five pairs have overlapping actual SDK request intervals and completion order alpha0/beta0/alpha1/beta1/alpha2/beta2. Both cursors yield their six expected rows exactly once and separately, matched by record IDs, values and insert IDs against forensic copied SQLite. Each host has one matching Durable outer call, no persistent ephemeral query audit, zero live/outbox and integrity OK. Seven exact Git sources, pinned artifacts and nine CLI records per host; original DB hashes unchanged. First dual-native run had incorrect fixture expectation of durable StorageQuery audit; actual policy was ephemeral and both results were already correct. Corrected exact-source run PASS. E08.03 allowed same-source serialization bounded client requests and observed completion order only, not a proof of SQL execution serialization or parallelism, latency SLA, unrelated-domain availability, pressure or full-family/current-mainline qualification.
+
+Test revision `9d56bf51f04c7ef4a3dd348abd39814656b4db85` / tree `f8e15c4665212a78635cb49bf1ba0cfa478f1c0b`.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | same-source-pages.jsonl SHA-256 |
+|---|---|---|---|
+| Windows x64 | `e2757ad6e520d129238a81b63cd2f22db6922194225576fd9fe6e7aecad01411` | `5d5d6a4b80d19ed3a0b0fa7a39b255e2800b48e4b59a1855e5e928d428b4b7f4` | `5e32cdb05442e0b734c9821591d0e0f260bcdda92d80532ef798823823c16bdd` |
+| Debian x64 | `c532cdbefdaac13f80243ff64e44570839136d7cbbedd41e1b07d5271f93088e` | `0e668e6160809a4f410799ba5451ed7e732f0396115043685d248b502b12bd5a` | `af66572b9bbc6699d65cf59577668541eaa30c8e8bab5cf04032c2bd65db4c77` |
