@@ -11571,6 +11571,30 @@
           "1797e548511013e69446ad5389842dfc45afbf25f10ec691612417f6fb6b207a"
         ]
       }
+    },
+    {
+      "batch": 453,
+      "module": "python_slots_after_normal_close",
+      "tested_commit": "94398239b26729500fe17b55e90dfe1fefa62c8e",
+      "tested_tree": "01839031f0b2224db7bc8931fdb54a39f9c08d81",
+      "variants": {
+        "L03.03": [
+          {
+            "phase": "after_close"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first matched PASS on frozen ab9780cb. Public Python SDK builds two owned and unconsumed result slots (one terminal observed, one durable Started); independent controller confirms real audit and live/outbox before normal shutdown. Both hosts observe 0/2/2/0 slots at baseline/before shutdown/on_close/after run_async returns, with public transport_closed false at on_close and true after cleanup. Release only the already-admitted ordinary peer business; the two exact peer executions both complete, outer request and both peer receipts/audits reconcile, source process exits and its route disappears. Unmatched receipt counter after cleanup was 0 Windows and 1 Debian, consistent with local close discarding owned slots, not lost authoritative business. Eight exact test source hashes, pinned artifacts, 26/20 CLI rows, three original audits, copied DB integrity and zero live/outbox independently verified. L03.03 after_close only for Python, not a pending waiter, genuine accidental EOF, all SDKs, repeated resource trend, process-wide memory, full family or current-mainline claim.",
+      "runs": {
+        "windows": [
+          "8b2e3a23d903167cfbfbbef4e23e776227f8da42b873217bbe95bbef9af42190",
+          "b853379da61f323a02404d4ba8aae9070b5c3c6d6adf3bd581295809e4692e4e"
+        ],
+        "linux": [
+          "42fee7c506012624ee6dc01732fb2cd1fbd35f876a0fc2b0899613235ea5a890",
+          "f47ca5113964a2ae456c7b4f072a86e7c2b381695dc2538adbb6d3c574a8d338"
+        ]
+      }
     }
   ]
 }
