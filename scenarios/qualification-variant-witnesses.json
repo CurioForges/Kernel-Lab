@@ -11487,6 +11487,42 @@
           "b76183b091e1fddeae29a77ad2489f460c45055aec015794bc671d5d3f47d0bd"
         ]
       }
+    },
+    {
+      "batch": 447,
+      "module": "corrupt_outbox",
+      "tested_commit": "ca778a0cfee20e60b78f70951b193fe364566e60",
+      "tested_tree": "2423b0642a687a24e3f08c6c1b3b1b45cb5ca438",
+      "variants": {
+        "D11.01": [
+          {
+            "field": "outbox_frame"
+          },
+          {
+            "field": "outbox_priority"
+          },
+          {
+            "field": "outbox_delivery_id"
+          }
+        ],
+        "D11.02": [
+          {
+            "input": "bad_outbox",
+            "entry": "boot"
+          }
+        ]
+      },
+      "limits": "Three ordinary isolated stopped-database corruption fixtures in one existing persisted outbox row, each refused with exact row marker; observed live/audit status and explicitly read raw row unchanged before restoring original. No malformed IPC transmission, no bad history, index, physical media fault, other cutpoint, whole-family or current-mainline claim.",
+      "runs": {
+        "windows": [
+          "704f952ee560c367cc7a95e9c40d5b6fdfae7579c4f8c191d3a9f831752fd46b",
+          "66cbc0bb184742b6e6e09c77819421142b8124d630dcb3fbe7539e3381080137"
+        ],
+        "linux": [
+          "dc31b6b4dc6061f929eecba696252e1995e6fa5eed9959bf5f38f9d114fbcd7d",
+          "f17057672f0f95e4901d2d1e1f0779d85d08795faeeb5ca4f053e5653e63b687"
+        ]
+      }
     }
   ]
 }
