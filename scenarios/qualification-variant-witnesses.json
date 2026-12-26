@@ -11232,6 +11232,63 @@
           "b46be5ae09d9ff00089e7a6d876eda2e891e75ae6d5f0ecec6910882ceb27cc8"
         ]
       }
+    },
+    {
+      "batch": 438,
+      "module": "supervisor_lifecycle_resource_samples",
+      "tested_commit": "ed19105f185fef78b6b0136c16d34e93de76b6cd",
+      "tested_tree": "d86b1433d2b61b4b53bcb2b332036d9eccf306d8",
+      "variants": {
+        "J14.03": [
+          {
+            "resource": "rss",
+            "samples": "baseline"
+          },
+          {
+            "resource": "rss",
+            "samples": "periodic"
+          },
+          {
+            "resource": "rss",
+            "samples": "post_drain"
+          },
+          {
+            "resource": "handles_or_fds",
+            "samples": "baseline"
+          },
+          {
+            "resource": "handles_or_fds",
+            "samples": "periodic"
+          },
+          {
+            "resource": "handles_or_fds",
+            "samples": "post_drain"
+          },
+          {
+            "resource": "threads",
+            "samples": "baseline"
+          },
+          {
+            "resource": "threads",
+            "samples": "periodic"
+          },
+          {
+            "resource": "threads",
+            "samples": "post_drain"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. Three ordinary attach/call/detach warmup rounds then three baseline root process samples and ten further ordinary rounds, each with actual active sample and post-exit/drained sample; constant keeper route/PID, exact 13 worker executions and two keeper controls, 15 durable audits, live/outbox/object counts zero after every round, legitimate audit growth separately counted. Native Windows baseline RSS/handles/threads [11608064,99,15], active counts 111/19 every round, drained counts 99/15 every round, last drained RSS 12005376 (+397312 bytes); Debian baseline [14712832,25,13], active counts 31/17, drained 25/13 every round, last RSS 15142912 (+430080 bytes). RSS is not flat, but no three consecutive drains exceeded predeclared max(32 MiB,15%) warning and no monotonic count warning (net growth >=3 with nondecreasing samples). Independent audit, exact control snapshots and PIDs, 142/114 CLI, 8 source blobs, pinned binaries, raw fingerprints, integrity and zero live/outbox/objects. J14.03 RSS, handles/FD and threads baseline/periodic/post-drain only; short low-load root process attach/detach, not 1000 cycles, rolling update trend, full process tree, proof of no leak, stress, or full family.",
+      "runs": {
+        "windows": [
+          "a8fce398b628faabe1ecc63fd8e99c1f21b68bf03d617bdf270e0885b66bdf2c",
+          "6dfe82a447ecbe164df134dd1374a584b9087c2f76b8211d5cc579994c2bec4f"
+        ],
+        "linux": [
+          "0cd4943c01a580fed11c2ee707e13e0bffdadbc8b2827091041c94f05f849f26",
+          "421ba68ad8080c01efeb26d8d08fa398de9617875fe8d87555eac32ad5ac7b86"
+        ]
+      }
     }
   ]
 }
