@@ -24,7 +24,7 @@ def run(lab):
         rc, reply = lab.ctl("attach", "--spec", str(spec))
         assert rc == 0, reply
         lab.names.add(role)
-        wait_for(lambda: lab.ctl("handlers", "--target", role + "." + handler, "--json")[1]["data"]["count"] == 1,
+        wait_for(lambda: lab.ctl("handlers", "--target", role + "." + handler, "--json")[1].get("data", {}).get("count") == 1,
                  role + " ready")
 
     def read(name):
