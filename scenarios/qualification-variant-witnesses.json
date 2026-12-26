@@ -11652,6 +11652,30 @@
           "3314fa684904d2a05025dd82c3b3a39afef6a0c8c3720d5210eb22aefd5a9a09"
         ]
       }
+    },
+    {
+      "batch": 457,
+      "module": "transient_target_replacement",
+      "tested_commit": "ccf7edd5d9e7eb236348ed37487fc6da4c52bac3",
+      "tested_tree": "517be3f41f601cc58496a9ed3afe852a90cf69fd",
+      "variants": {
+        "C12.02": [
+          {
+            "boundary": "target_replacement"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64, frozen ab9780cb. One ordinary Volatile and one Ephemeral request each reaches real Started with no durable live/outbox/audit. Explicit target detach resolves each original request execution_failed/target_domain_faulted/unknown; source then detaches and both are explicitly reattached. Normal first SDK seq=2 reused while logical and message IDs are distinct; both target and source generations changed, no old replay or effect, two new controls actually enter and complete. Four actual entries and two effects, 16 observed receipts, four separate durable outer audits but zero inner durable rows; forensic integrity OK and zero live/outbox, original DB unchanged. Nine exact source hashes and frozen artifacts, 110/81 recorded CLI calls. Target replacement only, not Kernel restart, forged sequence/ID replay, identity memory trend, whole family, or current mainline.",
+      "runs": {
+        "windows": [
+          "4f2a76a82c3ab205be47e10918b1a56fec6087c3685c548bbe11fb71576bd477",
+          "ddd2b4fcb0d372ff77b8a4334e984451e21ec237913685f28ca364ae8bb707f6"
+        ],
+        "linux": [
+          "5a0ba45c1623a05cfc9601ea8b5501f089d6ee4aae6ff29919f5668338b4714a",
+          "0ab970dc8694c6178aea07fdb624eb23148c579d2fd9d86fdce856c2f0a839ee"
+        ]
+      }
     }
   ]
 }
