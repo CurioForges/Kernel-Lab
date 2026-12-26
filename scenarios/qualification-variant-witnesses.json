@@ -11390,6 +11390,70 @@
           "154a7e0b6559714de536414939079f04f83d64fc0cf81cf4db66fe76f73c8082"
         ]
       }
+    },
+    {
+      "batch": 444,
+      "module": "durable_received_update_abort",
+      "tested_commit": "5ffb436cfca73678cff8b9de8df394c77bbc7e47",
+      "tested_tree": "105ace3e8df55b45edbe5f1799866b5d2c828fc2",
+      "variants": {
+        "D04.01": [
+          {
+            "phase": "received",
+            "point": "before_update",
+            "fault": "statement_abort"
+          }
+        ],
+        "D04.03": [
+          {
+            "phase": "received",
+            "outcome": "unknown"
+          }
+        ]
+      },
+      "limits": "Exact isolated BEFORE UPDATE statement abort at received with independent retained predecessor/outbox and original request failure; actual handler entry once and restart unknown terminal, no replay. No after-UPDATE/COMMIT or publish cutpoint, process-exit at failed statement, D04.02 live nonterminal receipt ordering without such a trace, known_not_executed, whole-family credit or current-mainline claim. Existing module, native exact source/artifacts.",
+      "runs": {
+        "windows": [
+          "9a0915e74ea6e0c61667621adb36750fb8d925363017f729f764452823c17f7c",
+          "0702c3fdbee0345d2c18a99a21affceb0b36459fa4a1c6e06b53531d69011b83"
+        ],
+        "linux": [
+          "994c2e870eddc7a23d9bd87bf63811e75e805b33a06d0fdb09163596562649c9",
+          "70e10d839fcc39648255bffd80a86d2f9dbe4e7298322a0a3ed02f77016e6e77"
+        ]
+      }
+    },
+    {
+      "batch": 445,
+      "module": "durable_started_update_abort",
+      "tested_commit": "5ffb436cfca73678cff8b9de8df394c77bbc7e47",
+      "tested_tree": "105ace3e8df55b45edbe5f1799866b5d2c828fc2",
+      "variants": {
+        "D04.01": [
+          {
+            "phase": "started",
+            "point": "before_update",
+            "fault": "statement_abort"
+          }
+        ],
+        "D04.03": [
+          {
+            "phase": "started",
+            "outcome": "unknown"
+          }
+        ]
+      },
+      "limits": "Exact isolated BEFORE UPDATE statement abort at started with independent retained predecessor/outbox and original request failure; actual handler entry once and restart unknown terminal, no replay. No after-UPDATE/COMMIT or publish cutpoint, process-exit at failed statement, D04.02 live nonterminal receipt ordering without such a trace, known_not_executed, whole-family credit or current-mainline claim. Existing module, native exact source/artifacts.",
+      "runs": {
+        "windows": [
+          "bf79088c8303cc09d112a63c1df65b1ec93157c6ee30381c5c4745b5a8305f2e",
+          "c469452de4eaf288f2a7c244b0513332748ad373c7176ee7b7ca25d0e378cadc"
+        ],
+        "linux": [
+          "ccf84185b18c97ace1f5c8d715829f91b8a5d623d2f7730f2bd05e9ff38d3d22",
+          "0163c0ff07e759966d9e3610d0ab10175eab0a1761aeb8646636d5a6c9e8387a"
+        ]
+      }
     }
   ]
 }
