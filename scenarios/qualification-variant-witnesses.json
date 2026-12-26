@@ -4539,9 +4539,15 @@
             "metric": "handles_or_fds",
             "samples": "drained"
           }
+        ],
+        "E10.03": [
+          {
+            "iteration": "repeated",
+            "probe": "normal_workload"
+          }
         ]
       },
-      "limits": "One warmed Kernel process on each platform; three bounded traffic epochs. The periodic samples were bracketed by independently observed terminal counts. No queue trend, thread trend, CPU saturation, clock change, or whole-family qualification.",
+      "limits": "One warmed Kernel process on each platform; three bounded traffic epochs. The periodic samples were bracketed by independently observed terminal counts. No queue trend, thread trend, CPU saturation, clock change, or whole-family qualification. B472 retrospective: exact retained B171 native Windows/Debian evidence for E10.03 repeated/normal_workload. No new traffic. After 300 warmup, three separate ordinary mixed-policy epochs of 1800 each completed under the same fixture; three recorded drain checkpoints at 2100/3900/5700 inner completions each zero live/outbox. All 5700 unique child IDs, original sent, handler and terminal records match on each native with 1900 durable audit rows and four successful ordinary outer calls. Independent forensic DB integrity OK, zero final live/outbox and original physical DB hashes unchanged. Six Git source hashes match both original manifests, pinned artifacts including original Debian wheel, 15 CLI each; original manifest/result fingerprints unchanged. Only repeatable normal traffic after drain for these observed epochs, no new pressure, recovery, throughput, temporary-spool or whole-family/current-mainline verdict.",
       "runs": {
         "windows": [
           "8e08d51821faa477d378300a17cdc9fdca7cb81d2e22046fea21903b67aefb99",
