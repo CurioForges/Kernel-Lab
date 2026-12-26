@@ -11294,6 +11294,66 @@
           "421ba68ad8080c01efeb26d8d08fa398de9617875fe8d87555eac32ad5ac7b86"
         ]
       }
+    },
+    {
+      "batch": 441,
+      "module": "terminal_messages_delete_abort",
+      "tested_commit": "962378100fd7e7e538652a34fce8bd698ef59c65",
+      "tested_tree": "22f90bfbc42b336e02eb99959a23c0e0b8fb2a8d",
+      "variants": {
+        "D06.01": [
+          {
+            "point": "delete_live",
+            "fault": "statement_abort"
+          }
+        ],
+        "D06.02": [
+          {
+            "fault": "delete_live_abort"
+          }
+        ]
+      },
+      "limits": "One bounded isolated live terminal DELETE FROM messages statement abort, not failure at SQLite COMMIT or a crash before COMMIT. Existing native Windows/Debian frozen candidate runs now matched against exact source/artifacts. A subsequent deliberate owned-process exit and restart is a separate recovery observation, not a new crash-cutpoint or D06.03 claim. No whole-family credit.",
+      "runs": {
+        "windows": [
+          "5f02d8d2ae61809900c53711699ed836b92c20a6134020afc0211ef297b6491f",
+          "9fde7964fa4ee405060dd66366b231b710aeb2f86b0505ade3ee7a3a23e75477"
+        ],
+        "linux": [
+          "1570b1acfc768e06cacef711150481d673e6f2668fb0cb0cd4fcf19a10070333",
+          "b1b801db00a5cea4dc5027c37930fcfad5b5b57f13f29fd5d25e7c308f469caa"
+        ]
+      }
+    },
+    {
+      "batch": 442,
+      "module": "terminal_outbox_delete_abort",
+      "tested_commit": "962378100fd7e7e538652a34fce8bd698ef59c65",
+      "tested_tree": "22f90bfbc42b336e02eb99959a23c0e0b8fb2a8d",
+      "variants": {
+        "D06.01": [
+          {
+            "point": "delete_outbox",
+            "fault": "statement_abort"
+          }
+        ],
+        "D06.02": [
+          {
+            "fault": "delete_outbox_abort"
+          }
+        ]
+      },
+      "limits": "One bounded isolated live terminal DELETE FROM kernel_outbox statement abort, not failure at SQLite COMMIT or a crash before COMMIT. Existing native Windows/Debian frozen candidate runs now matched against exact source/artifacts. A subsequent deliberate owned-process exit and restart is a separate recovery observation, not a new crash-cutpoint or D06.03 claim. No whole-family credit.",
+      "runs": {
+        "windows": [
+          "57dc7f527f627986ee1ff5ca5a3545a92e280eace21b70bc45da011084751827",
+          "b63569e9eb6998d52f058572dd15afb361ad57dc7edd312b8e05816917874c8f"
+        ],
+        "linux": [
+          "25733e6ddc13ed63d6dfae950d9bda758948290501c1048ad4af5ca61bd21f13",
+          "ff8cf61f402d40f753a2a8423005d694855adde4e9751d9019a098b5345584cc"
+        ]
+      }
     }
   ]
 }
