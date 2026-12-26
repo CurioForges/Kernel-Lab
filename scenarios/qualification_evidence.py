@@ -56,9 +56,10 @@ def validate(plan, crosswalk, oracles):
     return rows
 
 
-def validate_witnesses(index, oracles):
+def validate_witnesses(index, oracles, plan):
     """Check index pointers and scoped axes, without grading whole atoms."""
     require(index["candidate"] == "ab9780cb1f42c665a1dec819b45ff2c82da157d9", "wrong witness candidate")
+    platforms = {r["id"]: r["platform"] for r in plan["requirements"]}
     batches = [b["batch"] for b in index["batches"]]
     require(batches == sorted(set(batches)), "batches must be ordered and unique")
     seen = set()
@@ -82,7 +83,11 @@ def validate_witnesses(index, oracles):
                         f"bad indexed variant: {atom}")
                 if len(native) == 1:
                     platform = next(iter(native))
-                    require(v.get("platform") == platform + "_x64",
+                    # A platform can be explicit in the oracle variant or in the
+                    # formal requirement itself (for example, native_linux guard).
+                    # Portable requirements without a matching axis still need both.
+                    require(v.get("platform") == platform + "_x64" or
+                            ("platform" not in axes and platforms.get(atom) == "native_" + platform),
                             f"single-platform witness needs matching explicit platform: {atom}")
     return index["batches"]
 
@@ -124,7 +129,7 @@ def main():
     oracles=json.loads(ORACLES.read_text(encoding="utf-8"))
     rows=validate(plan,cross,oracles)
     index = json.loads(WITNESSES.read_text(encoding="utf-8"))
-    records = validate_witnesses(index, oracles)
+    records = validate_witnesses(index, oracles, plan)
     if args.atom:
         require(args.atom in oracles["rows"], "unknown requirement")
         matching = [r for r in records if args.atom in r["variants"]]

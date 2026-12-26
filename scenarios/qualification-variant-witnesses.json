@@ -11749,6 +11749,26 @@
           "10cb8beae658e0915887ca425b86b0538be968907302f70d294432c829d643d6"
         ]
       }
+    },
+    {
+      "batch": 461,
+      "module": "linux_group_guard_positive",
+      "tested_commit": "65d32533296f3ec9fedeccbf0262e23a49f7941f",
+      "tested_tree": "09377af1cf013daa0c743bec0ca3385cd6f9a6e4",
+      "variants": {
+        "J12.02": [
+          {
+            "linux_guard": "success_control"
+          }
+        ]
+      },
+      "limits": "Native Debian x64 only, as the formal J12.02 requirement is native_linux. Frozen ab9780cb first exact-source PASS. Ordinary admitted SDK worker is session/group leader, the live frozen-kernel executable guard is independently observed in the same session but another group. Both owned original pidfds are live before actual business; explicit normal detach removes the route and both pidfds become readable, with no running members of that session. A distinct peer completes before and after, three actual entries and three matching durable audits, 15 CLI records, seven exact source blobs and both pinned artifacts. Forensic DB integrity ok, zero live/outbox, physical original DB files unchanged. Only the positive guard admission control is credited; no guard initialization failure injection, physical fault, forced host exit, internal readiness trace, Windows or whole-family/current-mainline verdict.",
+      "runs": {
+        "linux": [
+          "0c6ec9e38e8c8943d09013bc883d1324eb23cc57c6e02de18e15d6b937fbe9dd",
+          "107c17c87e153844b2523661ad66edc75b568451d585c0f249387c101d76f378"
+        ]
+      }
     }
   ]
 }
