@@ -11360,6 +11360,36 @@
           "ff8cf61f402d40f753a2a8423005d694855adde4e9751d9019a098b5345584cc"
         ]
       }
+    },
+    {
+      "batch": 443,
+      "module": "terminal_write_failure",
+      "tested_commit": "8bf4ea3e186397cec4f703ad7e5916013d530188",
+      "tested_tree": "68fb1fc9d72334e3d5c0beb904089bc2e4d38dd3",
+      "variants": {
+        "D06.01": [
+          {
+            "point": "insert_audit",
+            "fault": "statement_abort"
+          }
+        ],
+        "D06.02": [
+          {
+            "fault": "insert_audit_abort"
+          }
+        ]
+      },
+      "limits": "One bounded isolated live terminal audit INSERT statement abort, not SQLite COMMIT failure or a pre-COMMIT crash. Subsequent owned kernel exit and recovery are separate observations; no D06.03 or whole-family credit. Existing module, exact matched native candidate evidence; no current-mainline claim.",
+      "runs": {
+        "windows": [
+          "cc69348914faf7bc60cba8ec4d326689e0cc52aeaeca819d0fee23f229f83ccd",
+          "4ffda22dd64cf4270775c02663488be3412fac32ce63332bda73efacd376512b"
+        ],
+        "linux": [
+          "23a164cb0b80ae9e017b475ba7486af41c212872b04cd9f9dc34e98d091f7ef6",
+          "154a7e0b6559714de536414939079f04f83d64fc0cf81cf4db66fe76f73c8082"
+        ]
+      }
     }
   ]
 }
