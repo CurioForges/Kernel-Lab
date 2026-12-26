@@ -2741,6 +2741,14 @@
           {
             "generation": "new_active",
             "ra": "fixture_receipt"
+          },
+          {
+            "generation": "old_bound",
+            "ra": "authority_route"
+          },
+          {
+            "generation": "new_active",
+            "ra": "authority_route"
           }
         ],
         "M02.03": [
@@ -2754,7 +2762,7 @@
           }
         ]
       },
-      "limits": "One successful, gated cutover for Node-to-Python only. This does not cover candidate failure, the reverse SDK pair, Rust, a delayed raw frame, or a timing guarantee.",
+      "limits": "One successful, gated cutover for Node-to-Python only. This does not cover candidate failure, the reverse SDK pair, Rust, a delayed raw frame, or a timing guarantee. B449 retrospective: original native B123 records independently verify public full catalog worker.work active instance 4/4 (legacy input and old_result output) before and while the candidate waits, then active instance 6 (current input and new_result output) before the new Node call; the update receipt names instance 6 with a changed PID. The held old call returns its original terminal only after the distinct new call completes. Three exact message IDs and ordered old/new worker entries/effects, three catalog replies, three outer Node replies and three inner terminals reconcile to the nine original durable audit rows. Integrity and zero live/outbox confirmed from a private forensic copy; original DB/WAL/SHM and original manifest/results byte hashes unchanged. Windows 33 and Debian 48 CLI rows, eleven source digests, frozen executable/wheel and Node SDK digest matched. M02.02 old_bound/new_active authority_route only; no new execution, continuously sampled transition, other pair, failure mode, timing guarantee, or whole-family qualification.",
       "runs": {
         "windows": [
           "58ed0d85d17e1ccff0c39dd8b1d8cbd728a5a6fecbb998bd4ac239e0592b8456",
