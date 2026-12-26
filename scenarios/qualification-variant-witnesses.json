@@ -3525,9 +3525,14 @@
             "commit": "failed",
             "client_receipt": "not_success"
           }
+        ],
+        "D06.02": [
+          {
+            "fault": "deferred_fk_commit"
+          }
         ]
       },
-      "limits": "One isolated SQLite deferred foreign-key terminal commit failure with a previously successful unrelated request; does not credit saturated control output, a full volume, or lifetime traffic isolation.",
+      "limits": "One isolated SQLite deferred foreign-key terminal commit failure with a previously successful unrelated request; does not credit saturated control output, a full volume, or lifetime traffic isolation. B440 re-audited the same raw native B145 runs and additionally indexes D06.02 deferred_fk_commit: Started and exact persistent outbox remain, no terminal audit or success receipt for the failed request. No new run, no other fault mechanism, no full-family credit.",
       "runs": {
         "windows": [
           "f9befe9fe731ca94a344c73e0e051ac11a0d89b818fe02aab42433f1eb3b2053",
