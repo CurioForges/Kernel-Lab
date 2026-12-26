@@ -2458,3 +2458,14 @@ Test revision `9d56bf51f04c7ef4a3dd348abd39814656b4db85` / tree `f8e15c4665212a7
 |---|---|---|---|
 | Windows x64 | `e2757ad6e520d129238a81b63cd2f22db6922194225576fd9fe6e7aecad01411` | `5d5d6a4b80d19ed3a0b0fa7a39b255e2800b48e4b59a1855e5e928d428b4b7f4` | `5e32cdb05442e0b734c9821591d0e0f260bcdda92d80532ef798823823c16bdd` |
 | Debian x64 | `c532cdbefdaac13f80243ff64e44570839136d7cbbedd41e1b07d5271f93088e` | `0e668e6160809a4f410799ba5451ed7e732f0396115043685d248b502b12bd5a` | `af66572b9bbc6699d65cf59577668541eaa30c8e8bab5cf04032c2bd65db4c77` |
+
+## B476: Retrospective original audit preservation during competing-owner recovery (D14.03)
+
+B476 retrospective: explicitly reverified the original B454 pre-termination two completed audit rows against the after-recovery audit snapshot and forensic SQLite copy, on the same frozen native Windows/Debian evidence. Each original message ID retains exactly one completed row with the exact target/status/raw stored JSON data; the original outer CLI receipts agree. Both prior rows match byte-equivalent canonical row encodings before/after, while the separately identified interrupted row has one unknown failure and the fresh control completes. Original 12 Git sources, pinned artifacts, 18/14 CLI records and four actual entries, winner/loser evidence and original manifests/results reproduced by the read-only verifier; copied DB integrity OK, zero live/outbox, all original physical and raw evidence hashes unchanged. This adds only D14.03 original_audit, not independent internal recovery trace or OS owner-lock proof, no new run, no duplicate run fingerprints.
+
+Original test `a182ff0c9e48f20fad91c2ecb097ee1d1a50a14d` / tree `a0db35cc6c06cbed2da7dbd9254e5f97eb50e023`.
+
+| Native host | before-owner-exit.json SHA-256 | winner-authority.json SHA-256 | Two original canonical audit-row hashes |
+|---|---|---|---|
+| Windows x64 | `16faa6065396c3113545673639b878e958c0ba43d5b14a7bc5e1cf45bbee7a7a` | `18e5f8df16e42825574424ef6f76bc2f3ab9e94fa4a422686cff56d93825ba1a` | `d1da4f3d028828233e1d9f03ff4b788aea719fdae78ed52714a1d21dbcee0d50`, `b49986f756f0d7ff4df8121f09f928372a4b7e41e20a64401aebb3227751a9d3` |
+| Debian x64 | `07576f4e01d168da0ef8af28ff026a74772abac4ef9e038bdd6b9ed1d3263812` | `b182b392c2ff83632dded49137b76311b8c022023bf49a8adfe98d4db834859d` | `c83e75083401a391671dbe090392639c6f7d4b9732014656cf0a499dfecbef20`, `78416bca7a58accd3aae243095bf23f4f117cf919cd3a242152345c81d3f6710` |
