@@ -4488,9 +4488,15 @@
           {
             "visibility": "restart_audit"
           }
+        ],
+        "D10.03": [
+          {
+            "db": "still_failed",
+            "client": "unreachable"
+          }
         ]
       },
-      "limits": "Public Observer diagnostic was not delivered to the original SDK source. Fault is exact-ID audit INSERT statement abort, not COMMIT, volume failure, or same-session retry. Restart writes a distinct durable unknown outcome, not the live diagnostic. No whole-family qualification.",
+      "limits": "Public Observer diagnostic was not delivered to the original SDK source. Fault is exact-ID audit INSERT statement abort, not COMMIT, volume failure, or same-session retry. Restart writes a distinct durable unknown outcome, not the live diagnostic. No whole-family qualification. B465 retrospective independent reconciliation of the retained B170 native runs only. The original source's actual detach, route withdrawal and same-PID child exit precede the exact-ID audit INSERT abort and target release. The ordinary target effect occurred once. While the targeted persistence fault was still armed the independent public Observer query reported Sent/Received/Started/ExecutionFailed with the exact unpersisted kernel_persistence_failed diagnostic; original source unreachable, separate outer source.begin failure is not the inner terminal. After removing the fault and restarting, one distinct durable execution_failed/unknown audit was created, not the in-memory diagnostic, no automatic replay. Fresh real target control completed. Twelve exact source blobs, fixed original artifacts, unchanged original run fingerprints, 27/24 CLI rows, two target entry/effect pairs, four matching audits each and copied DB integrity OK, zero live/outbox, original physical files unchanged. D10.03 still_failed/unreachable is limited to the particular failed write, not full DB outage, observer subscription, actual COMMIT fault, or new run. No duplicate run fingerprints.",
       "runs": {
         "windows": [
           "fc8539ed6671e036e2dfe0b707cf6babb2c0325684a9dddaa9adcecd32d6a825",
