@@ -11627,6 +11627,31 @@
           "466e341c1c818c05a5496a62d28405283fe8bb57f1248acd6879098b2826db01"
         ]
       }
+    },
+    {
+      "batch": 456,
+      "module": "domain_fault_endpoint_retirement",
+      "tested_commit": "93b9b992260faa39a4707ba8a3b57c07a1d98c6f",
+      "tested_tree": "ec5201a8d3d1086a26f24f2d5267bfda76876327",
+      "variants": {
+        "J09.03": [
+          {
+            "work": "remaining_started",
+            "resource": "endpoint"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 on frozen ab9780cb. Owned regular SDK target captured two assigned OS transport objects, both present during one independently observed Started business entry and one retained outbox row; only its own process self-exits through a fixture gate, observed code 37 and IPC EOF. Both OS objects vanish by metadata-only observation without opening a retired connection. Old ID has one exact execution_failed/target_domain_faulted/unknown receipt and audit, route removed and unrelated genuine peer call succeeds. Two actual entries/two terminal audits per host, final forensic DB integrity OK and zero live/outbox; original DB files unchanged. Exact 11 source hashes, frozen artifacts, Windows 22 and Debian 17 recorded CLI results. This newly binds endpoint retirement with remaining_started only; not a not_delivered obligation, send failure, open handle inventory, all resource cleanup, whole family or current mainline.",
+      "runs": {
+        "windows": [
+          "b0970406690d24eb819a592835669c7754f7aa3c80954d16f19ea5c1c9747c6a",
+          "4352c925f0a6a0f994ed032cf2f9f5ec06c694cbbab525189b3f556876a16611"
+        ],
+        "linux": [
+          "6a76e26e0eec9dbce2d21ec5e33898341eb866a9c0b4acc76dc25df82f0a63da",
+          "3314fa684904d2a05025dd82c3b3a39afef6a0c8c3720d5210eb22aefd5a9a09"
+        ]
+      }
     }
   ]
 }
