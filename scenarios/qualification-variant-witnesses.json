@@ -11207,6 +11207,31 @@
           "541406010c03527b0afe27bc4d9aa2d9d2b40b89c5e8b662cb9b9f9ecbecee49"
         ]
       }
+    },
+    {
+      "batch": 437,
+      "module": "sdk_close_delivery_drain",
+      "tested_commit": "60882babf27271cf171e1c13b1b76bfeea24ac50",
+      "tested_tree": "3325d444a6a17cde596e4cf156cfb6b3f1657ac7",
+      "variants": {
+        "E06.03": [
+          {
+            "boundary": "sdk_close",
+            "resource": "kernel_queue"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. Ordinary Python SDK source submits one gated Durable peer request; actual Started and exact persistent outbox row are present. Normal SDK shutdown callback records no transport fault; source PID exits and its public route disappears, while the still-running target retains the same pending record and outbox row. Target gate released, same ID completes once, durable live/outbox return from 1/1 to 0/0 baseline; two subsequent ordinary target controls complete and queues remain empty. Independent verification of five terminal audit rows, four real target executions, four CLI receipts, attachment PIDs, route removal, 21/15 CLI, nine source blobs, pinned artifacts, integrity and raw fingerprints. Only E06.03 sdk_close/kernel_queue persistent delivery control; not internal transport queue measurement, local SDK slot reclamation (source still owned one result slot at callback), stress or repeated-close trend, whole family.",
+      "runs": {
+        "windows": [
+          "68b9ab7e4d49a3d859ccc9204c7bdd5b913ee35a3f75a486140c1ea7d78f4bb4",
+          "7af3a3dea8efb156a48a9272073275e6861e19a1859b68041309e41a8a95d3f9"
+        ],
+        "linux": [
+          "51ac45c465642b2e121f7ccd9eb0d4af68c2d27c48a2d84cc3aab2d88321702a",
+          "b46be5ae09d9ff00089e7a6d876eda2e891e75ae6d5f0ecec6910882ceb27cc8"
+        ]
+      }
     }
   ]
 }
