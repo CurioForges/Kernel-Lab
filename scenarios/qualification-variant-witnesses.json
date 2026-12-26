@@ -11595,6 +11595,32 @@
           "f47ca5113964a2ae456c7b4f072a86e7c2b381695dc2538adbb6d3c574a8d338"
         ]
       }
+    },
+    {
+      "batch": 454,
+      "module": "database_owner_race",
+      "tested_commit": "a182ff0c9e48f20fad91c2ecb097ee1d1a50a14d",
+      "tested_tree": "a0db35cc6c06cbed2da7dbd9254e5f97eb50e023",
+      "variants": {
+        "D14.02": [
+          {
+            "phase": "first_owner_forced_exit",
+            "contenders": "two_or_more",
+            "start": "overlapped"
+          }
+        ]
+      },
+      "limits": "First matched native Windows and Debian x64 PASS using the existing owner race module on frozen ab9780cb. Two real completed controls and one genuinely Started durable request with one outbox row before terminating the isolated original Kernel; actual old worker exited. A second owner during original service explicitly rejected. Two ordinary contenders launched before probing either control endpoint, first still alive after the second launched, original already exited. One control-ping winner, one explicit exclusive-owner refusal; this establishes overlapping process lifetimes, not simultaneous execution inside recovery. Prior completed audit payloads identical after recovery; the interrupted ID has one execution_failed/unknown terminal and one original entry, no replay, fresh winner request completed. Independent recheck of 12 exact Git blobs, pinned artifacts, 18/14 raw CLI rows, four actual worker entries and four forensic-copy audit rows, integrity ok/live and outbox zero. Original DB/WAL/SHM hashes preserved. Credit D14.02 only; no second in-recovery termination, independent recovery-internal trace D14.03, simultaneous lock acquisition, physical media fault or whole-family/current-mainline claim.",
+      "runs": {
+        "windows": [
+          "8493059b8f29a28bc5d05411e40a283921555699fc8cf49da0440063375d7d71",
+          "b33f73d5d04504a14181646fe7dcdfb4f4967cb5e76fb2c104d88a422e74bca9"
+        ],
+        "linux": [
+          "0e3114fabf38fd7b6312d4d274abb9a9db99f4ccabaa9417ffce7487dbe2da80",
+          "466e341c1c818c05a5496a62d28405283fe8bb57f1248acd6879098b2826db01"
+        ]
+      }
     }
   ]
 }
