@@ -431,9 +431,15 @@
           {
             "after": "target_replacement"
           }
+        ],
+        "E05.03": [
+          {
+            "target": "same_name_new_instance",
+            "work": "new_control"
+          }
         ]
       },
-      "limits": "Only a gated target self-exit; partial effect is between two durable business steps, not mid-write. No kernel exit or power loss.",
+      "limits": "Only a gated target self-exit; partial effect is between two durable business steps, not mid-write. No kernel exit or power loss. B455 independently reconciles the original B61 Windows/native Debian runs, not a new execution. Three original Started IDs with one outbox each self-exited and ended execution_failed/unknown. Each explicit same-name reattach has a distinct PID and active instance (2→3, 4→5, 6→7); new controls have distinct IDs, actual fresh entries exactly once, Completed payload and matching audit. Six entries and six audit rows per host, old effects unchanged, final live/outbox empty and forensic DB integrity OK. Nine original source hashes, frozen artifacts and original run fingerprints agree. This supports new_control only; the old operations were Started, not queued, and the unrecorded original asynchronous caller stdout is not independently reconstructed. No old_queued or whole-family verdict.",
       "runs": {
         "linux": [
           "623337414a3781689f27491cc7a430e9acde9c179fe55f27dad6b38de7112da8",
