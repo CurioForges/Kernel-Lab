@@ -2415,3 +2415,35 @@ Tested revision `6f428dcc29f0aec75786b0f3b7fee3d0a0ce03c2`, tree `d5151dc294310f
 windows manifest/result SHA-256 `5c4437f575d449780e867de8d7c6f6b0153e9d61549618386d8971eb0d1be3de` / `0f08a3495dd4f02fc77bced60eab1ddaf430ae071c849d211ecdebf54ae7e1b2`; independent cut, source, worker, terminal traces `537f54cb9c347f4cab3b99894ed9159c7f1b9aeb8150f2495d55fafab32091fb` / `d7480e47740b81d55c5638e919bb6f76c7737c3cd686c7adace3ff342928f6f5` / `d7480e47740b81d55c5638e919bb6f76c7737c3cd686c7adace3ff342928f6f5` / `6442ab40097e83af462119509c93573a9f53fdd6957e6d726d522db0677bd2a3`.
 
 linux manifest/result SHA-256 `4a7f0a33ba0c9d075bae60a05f2ad9482f6b66cc76b4a84801538da6df347df5` / `eeb1f73a4d04e3e3fafc130a2956fc81759ca9c1c4b2dccc191a53c42b93a437`; independent cut, source, worker, terminal traces `08d2f674c939cecc9f20e6511b2b6aa2801167c00d77a830ae2ad278fc67cf0f` / `05937062b2b2649a1a127ef2627f3410d5a7738e080bb37655a0d433ab2bb972` / `05937062b2b2649a1a127ef2627f3410d5a7738e080bb37655a0d433ab2bb972` / `b987262f78d4447448e7673d2534b7e89aef523971fcb74713c19d706fc4f10a`.
+
+## B474: Normal Python SDK shutdown with an actual known-ID waiter (L05.03; negative evidence)
+
+Frozen ab9780cb native Windows/Debian x64 exact-source FAIL at the specific
+known-ID normal-close oracle. An ordinary Python send returned a real ID; its
+unbounded wait_result task entered after Sent/Received/Started. The target's
+one actual business entry was gated, with one Started row, one original
+Durable outbox row and no terminal audit. Normal public SDK shutdown ran the
+on_close callback and run_async returned, but both hosts still had one result
+slot and a pending waiter after a separate two-second observation interval
+(Windows 2.008395s; Debian 2.001255s). The application did not cancel the waiter during
+observation. The actual wait ended as asyncio.CancelledError only on ordinary
+asyncio.run teardown, not an SDK transport_closed outcome. This is a bounded
+observation, not a claim of an infinite hang or contractual two-second SLA.
+After confirming source process and route exit, the controller verified the
+same peer Started/outbox and no effect/audit, then released the gate. Exactly
+one original peer Completed, and an independent fresh target call completed.
+The three authoritative audit rows and target effect traces agree on both
+hosts. Independent recheck of ten exact Git source blobs, pinned frozen
+artifacts, 18/13 CLI records, actual snapshots and forensic-copy SQLite
+integrity OK/live and outbox zero; original physical database hashes unchanged.
+This concerns frozen SDK local waiter completion, not an incorrect business
+result, lost peer work, mainline behavior, or whole-family qualification. No
+passing L05.03 witness is added. Node B408 is separate negative evidence.
+
+Test revision 83b56d0945c00f07adf42bef99edf14f5e8b7182 / tree
+9e6a9993abac427347865842a1dd7092a5b30649.
+
+| Native host | manifest.json SHA-256 | results.jsonl SHA-256 | close-observation.json SHA-256 | peer-authority.json SHA-256 |
+|---|---|---|---|---|
+| Windows x64 | `ed54b2512bbd40bac839b7d91c923431b93ee6c9ec5586c423b18fd03c52536c` | `05446c922077963d868638e6049f5cef9aaaaefa4cb40da039421fbb2fa77fec` | `b9133a7464a2da39a576fb37173e4624bd92d7054d381b18d0cc959ab2deb0ae` | `ca236a0dfc797d171fcd9961a97a196e599c8b05bce90dbeaf6be52c12e7d259` |
+| Debian x64 | `260b72ac6759762bb05963c2f6b7095006d0fe46e8f76771b59e360b6058e6ee` | `2d3603977426fe74811fb0d715d362babc9a5c2f2891a7bf084c7d667730be71` | `7e209c16af3a5991614238e54e4b9a3fba3c156847841c7894a5255858564bba` | `90c0ab408778522595430078fd8e2dd192597cc0789574555ddbdb95243bc923` |
