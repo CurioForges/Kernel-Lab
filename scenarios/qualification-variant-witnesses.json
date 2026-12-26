@@ -1094,10 +1094,14 @@
           {
             "connection": "new",
             "drain_boundary": "above_limit_if_contract"
+          },
+          {
+            "connection": "new",
+            "drain_boundary": "at_limit"
           }
         ]
       },
-      "limits": "Bounded real N=2 per platform, monotonic observation from Ready release with the retirement start bracketed by the update reply (10 ms observed). At-limit evidence means EOF observed near the documented budget, not exact internal deadline or universal upper latency. Fresh traffic verified after observed retirement. No hard real-time or simultaneous per-port cutoff claim.",
+      "limits": "Bounded real N=2 per platform, monotonic observation from Ready release with the retirement start bracketed by the update reply (10 ms observed). At-limit evidence means EOF observed near the documented budget, not exact internal deadline or universal upper latency. Fresh traffic verified after observed retirement. No hard real-time or simultaneous per-port cutoff claim. B451 retrospective: the exact original drain observer invokes public_checks(\"near_budget\", \"new\", new) after the 29-second monotonic gate and before the sample at 29.005 seconds. On each of both public listeners the source checks a distinct fresh accepted-socket identity, exact payload and replacement backend, then checks the preexisting old socket identity. The original result explicitly records near_budget fresh=new, preexisting=old, ports=2; both old streams then show actual EOF, with new traffic after retirement. Seven source blobs, both native candidate executable/wheel digests and unchanged original manifest/results fingerprints reconcile; 18/16 original CLI records and 8/6 matching durable topology audits show stable public bindings mapped to the replacement generation before and after retirement, and a forensic database copy reconciles integrity and zero live/outbox. Original DB/WAL/SHM hashes unchanged. This adds only new/at_limit in the same near-budget observational sense as the original preexisting/at_limit credit, not an exact 30.000-second connect, raw retained per-socket payload capture, simultaneous multi-port cutover, deadline guarantee, stress, new run or full-family acceptance.",
       "runs": {
         "linux": [
           "c4d1b637a3bb087fd0e8c117202c4453eedd437864f1928caf819f5440b79012",
