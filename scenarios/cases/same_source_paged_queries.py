@@ -28,8 +28,9 @@ def run(lab):
         assert [v["page"] for v in events]==[0,1,2]
         for item in events:
             index=item["page"]
-            assert item["receipt"]["status"]=="completed" and item["start_ns"]<item["end_ns"]
+            assert item["receipt"]["status"]=="completed" and item["receipt"]["policy"]=="ephemeral" and item["start_ns"]<item["end_ns"]
             check_page(item["receipt"]["data"],[f"{category}-{i}" for i in range(index*2,index*2+2)],index<2)
+            assert [r["data"] for r in item["receipt"]["data"]["items"]]==[{"value":i} for i in range(index*2,index*2+2)]
         assert all(a["end_ns"]<=b["start_ns"] for a,b in zip(events,events[1:]))
     overlap=[(a["receipt"]["message_id"],b["receipt"]["message_id"]) for a in pages for b in pages
              if a["category"]=="alpha" and b["category"]=="beta"
@@ -38,7 +39,8 @@ def run(lab):
     rows=query(lab.db,"SELECT record_id,category FROM store_samepages ORDER BY record_id")
     assert rows==[(f"{c}-{i}",c) for c in ("alpha","beta") for i in range(6)]
     audits=dict(query(lab.db,"SELECT message_id,status FROM audit"))
-    assert all(audits.get(v["receipt"]["message_id"])=="completed" for v in pages)
+    assert audits=={outer["message_id"]:"completed"}
+    assert all(v["receipt"]["message_id"] not in audits for v in pages)
     final=snapshot(lab.db)
     assert final["integrity"]==[("ok",)] and final["live"]==final["outbox"]==0
     lab.save(lab.root/"same-source-observation.json",{"outer":outer,"overlap":overlap,"rows":rows,
