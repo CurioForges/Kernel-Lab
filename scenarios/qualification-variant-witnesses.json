@@ -11454,6 +11454,39 @@
           "0163c0ff07e759966d9e3610d0ab10175eab0a1761aeb8646636d5a6c9e8387a"
         ]
       }
+    },
+    {
+      "batch": 446,
+      "module": "durable_live_corruption_refusal",
+      "tested_commit": "0d40ffd3215dc6a0b7609157d94571b03de0e62a",
+      "tested_tree": "e45406f9bfd33c2384d80f0ca3a37f6108acb08d",
+      "variants": {
+        "D11.01": [
+          {
+            "field": "live_status"
+          },
+          {
+            "field": "live_json"
+          }
+        ],
+        "D11.02": [
+          {
+            "input": "bad_live",
+            "entry": "boot"
+          }
+        ]
+      },
+      "limits": "Two fixed corrupt columns in the actual private Started ledger row of an isolated stopped kernel. Both startup attempts explicitly CorruptLedgerRecord with the same ID; failed starts preserve the row and outbox, restoration allows normal recovery and one fresh call. No wire input, outbox corruption, history, on-demand checker, physical crash during startup transaction or whole-family claim. Frozen candidate only.",
+      "runs": {
+        "windows": [
+          "f7fda4a009fca43f069463af28ec7b1dfb2886f0d4210a820899e4f06660b04b",
+          "fc6027e3bcf16b38e67a7de50d759860f191687b258cd22f19cff866a8f8c916"
+        ],
+        "linux": [
+          "c3623c4ff156be9fbb086b25f56ac2bd7e996c8f3a3e40797c45b50b17339e18",
+          "b76183b091e1fddeae29a77ad2489f460c45055aec015794bc671d5d3f47d0bd"
+        ]
+      }
     }
   ]
 }
