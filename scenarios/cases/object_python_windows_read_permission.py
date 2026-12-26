@@ -68,7 +68,7 @@ def run(lab):
     script_acl = r"""
 $ErrorActionPreference='Stop'
 $p=$env:LAB_C4_ACL_TARGET
-$a=Get-Acl -LiteralPath $p
+$a=[System.IO.File]::GetAccessControl($p)
 $r=[System.Security.AccessControl.RawSecurityDescriptor]::new($a.GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access))
 $b=New-Object byte[] $r.DiscretionaryAcl.BinaryLength
 $r.DiscretionaryAcl.GetBinaryForm($b,0)
