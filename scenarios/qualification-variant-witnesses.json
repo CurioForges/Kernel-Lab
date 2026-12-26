@@ -11917,6 +11917,32 @@
           "b283d90f9e43654cb7865eb1fe2fcde82b746839d098b71505c2bb759a7e2ae2"
         ]
       }
+    },
+    {
+      "batch": 469,
+      "module": "large_reference_wire_metadata",
+      "tested_commit": "85bc21b20890cc7eb4715ed62c17091bc9e9116d",
+      "tested_tree": "df949746efba173b94e8c6fd4fcd59d64ce15b98",
+      "variants": {
+        "G08.02": [
+          {
+            "payload": "large",
+            "observation": "wire_metadata",
+            "payload_bytes": "declared_large"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first exact-source business run PASS. A single declared 256 MiB ordinary object, streamed in 256 KiB blocks. The source actual successful SDK write and receiving endpoint actual complete newline-terminated Deliver (every original read returned unchanged) are 207 and 474 bytes on both natives, the same byte lengths as the separately measured small case B468; source/reference owner and path only, no inline object bytes. Sequence, child and logical IDs, actual receiving domain SHA-256 and same-path 23-byte distinct receiver object, persisted delivery at Started, four terminal audits and physical object bytes reconcile. Nine exact source blobs, pinned artifacts, 23/15 CLI records, copied SQLite integrity OK, zero live/outbox and original physical DB hashes unchanged. Only G08.02 large/wire_metadata/declared_large for measured two business units, not aggregate IPC accounting, 1 GiB, throughput, disk pressure, B436 receiver_digest again, full-family or current-mainline acceptance.",
+      "runs": {
+        "windows": [
+          "addd9919ec40a084c00312fd14b839bba3ccce30cbe21d695ab8b3ee31946b44",
+          "ee17d5edba47f70d62f7e69065bd9481ba663ebad429c368a33eb620574dfb93"
+        ],
+        "linux": [
+          "01ee2be09f2d7ffd7e3a0d946e5c97c8a5c902915df9e8980624482092cd3852",
+          "261f8c8bb6deaba92af53028ca87268241f5964b43b909a2cb6a0e709fe62153"
+        ]
+      }
     }
   ]
 }
