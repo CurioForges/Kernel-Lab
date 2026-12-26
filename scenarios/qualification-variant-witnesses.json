@@ -11181,6 +11181,32 @@
           "52fa5759535fd595c65f2db34b89a6fe46940206801a0673649d7c118a24eb01"
         ]
       }
+    },
+    {
+      "batch": 436,
+      "module": "large_reference_receiver_digest",
+      "tested_commit": "512d05455b32905ef75d0633b2bcdc710adcbb28",
+      "tested_tree": "437d1c2052f50b53e72b55fa95be6e4757cc4b05",
+      "variants": {
+        "G08.02": [
+          {
+            "payload": "large",
+            "observation": "receiver_digest",
+            "payload_bytes": "declared_large"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first-run PASS. One declared large 256 MiB ordinary object, generated/written in 256 KiB chunks, sent by normal SDK VFS reference between real domains. Recipient streams 268435456 bytes in 256 KiB blocks and measures SHA-256 d31c1ee83a30b4e6156964bcf49309a575d1c34451680e28a6ea0eeba7e81cdd on both hosts; separate same-path 23-byte local control remains distinct. Independent streaming hash of physical file/index matches predetermined data and receiver result; while receiver gated, one actual Started and pending outbox has exact C4 reference, then same ID completes. Independent four audits, both objects, 22/31 CLI, nine source blobs, pinned artifacts, raw fingerprints, integrity/live/outbox zero. Only G08.02 large/receiver_digest/declared_large: persisted reference is not actual wire measurement; no 1 GiB, throughput, saturation or whole-family claim.",
+      "runs": {
+        "windows": [
+          "12c0f9bd46450ac732d0c59ff71fe8b85d6ac9a589a50abce1f282a18653fe8c",
+          "dae5086214b985d2f67a3e56a98fc0ac2305424c43c83174bc9af745f5be4920"
+        ],
+        "linux": [
+          "d48d67d4903b113bf77423334ad831c63e169d930fb2b5b5967520cae164b702",
+          "541406010c03527b0afe27bc4d9aa2d9d2b40b89c5e8b662cb9b9f9ecbecee49"
+        ]
+      }
     }
   ]
 }
