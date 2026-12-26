@@ -11943,6 +11943,35 @@
           "261f8c8bb6deaba92af53028ca87268241f5964b43b909a2cb6a0e709fe62153"
         ]
       }
+    },
+    {
+      "batch": 470,
+      "module": "durable_stage_positive_witness",
+      "tested_commit": "fe98afa2e4121fe546a17cb022e319c8b0b91484",
+      "tested_tree": "dece94b7ba386171fcbd92803a9f1f0a31d87d8b",
+      "variants": {
+        "D04.02": [
+          {
+            "phase": "received",
+            "persisted": "yes"
+          },
+          {
+            "phase": "started",
+            "persisted": "yes"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 matching exact final source PASS. One actual ordinary SDK target sends Received normally; its own genuine Started write is held before any bytes are forwarded. At the original sender's actual Received receipt callback an independent read-only transaction sees exactly Received, one matching durable delivery/outbox and no audit; controller confirms the same phase, no target entry/effect or actual Started write, then releases only the owned gate. Actual unchanged Started write and source Started callback follow; the independent callback transaction sees exactly Started, same logical/child ID and one delivery, no audit. Real target entry may see Received or Started; it is not proof of committed Started. Hold owned effect gate through both callbacks, release for one actual effect, matching Completed and two audits. First source revision's Debian fixture incorrectly required target entry to see Started; original evidence retained, corrected oracle requires the sender callback, both natives exact final PASS. Seven exact sources, pinned artifacts, 21/14 CLI, four callbacks, two audits and copied DB integrity OK/zero live/outbox, original physical DB hashes unchanged. Only D04.02 Received/yes and Started/yes at actual receipt observation with deterministic gates, not a measured internal pre-COMMIT cutpoint, failed-store cases, whole family or latest-mainline verdict.",
+      "runs": {
+        "windows": [
+          "61f076e36536bc49d2036300ca18e5356d1c2cb8929c7af901c5f7ecf21ccea6",
+          "57cfb197821c1a8f51a5b6272daf86ad52182fea9a9437bf85edc7e18710c2e6"
+        ],
+        "linux": [
+          "106a84465ba538cccef5d277f9d3c22b31f9785b5bb42416e15781951b4bc4b7",
+          "170898f83ac0999438f5a699592867fcf35733aaa46ac05cab75ba714aa3bb2f"
+        ]
+      }
     }
   ]
 }
