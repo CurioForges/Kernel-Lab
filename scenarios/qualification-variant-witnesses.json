@@ -11700,6 +11700,28 @@
           "add78c3d30a272136102ca15b5b6bb1918e05f3f63eeb02a8b90808f6b8648b5"
         ]
       }
+    },
+    {
+      "batch": 459,
+      "module": "linux_smoke_exit_database_owner",
+      "tested_commit": "d50af32ee02558169fd412b755c7beca5388dddf",
+      "tested_tree": "d2bb37012057897bc5ce6f8ade5f7595ee27e751",
+      "variants": {
+        "A09.03": [
+          {
+            "termination": "process_exit",
+            "contender": "after_release",
+            "platform": "linux_x64"
+          }
+        ]
+      },
+      "limits": "Native Debian x64 frozen ab9780cb only, documented --config --smoke-test registration-only process-exit path. Isolated original process registered ordinary worker0.echo/file/read, returned exit 0 after explicit smoke cleanup; registered owned PID observed exited. A fresh control host with different PID acquired the identical physical ledger (device/inode held) and explicitly reattached a different worker PID. One independently recorded fresh business entry and exact Completed payload/audit; no original business or historical rows before exit. Eight exact Git source hashes, fixed artifact hashes, eight CLI records, final forensic copy integrity OK and zero live/outbox; original DB/WAL/SHM unchanged. This is only Linux after-release successful process_exit; not a simultaneous contender, unclean exit, general headless normal shutdown or Drop with in-flight work, or Windows rerun, whole family or current mainline.",
+      "runs": {
+        "linux": [
+          "db158637bd7fe3a56d9bdc723e928eb5e855b3bb4d5ae674839471b0baf903d2",
+          "09459ab5f35627cb08d3a762f1d92799ff2f8c7486d6083a5c6dd1b75d6ade4c"
+        ]
+      }
     }
   ]
 }
