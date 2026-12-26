@@ -6028,9 +6028,15 @@
             "source_only": "disconnect",
             "target": "received_and_gated"
           }
+        ],
+        "E06.03": [
+          {
+            "boundary": "source_disconnect",
+            "resource": "kernel_queue"
+          }
         ]
       },
-      "limits": "Strengthens existing Batch 57 witness rather than adding a new atomic variant. The source native process exited before release; the same target process, route and Started state persisted. After the gate opened, one matching effect and one durable Completed audit remained, with no live delivery. No claim for kernel exit before Sent (D02.01), raw transport cutpoints, or family qualification.",
+      "limits": "Strengthens existing Batch 57 witness rather than adding a new atomic variant. The source native process exited before release; the same target process, route and Started state persisted. After the gate opened, one matching effect and one durable Completed audit remained, with no live delivery. No claim for kernel exit before Sent (D02.01), raw transport cutpoints, or family qualification. B448 independently rechecked the retained B219 (not a new execution or a new batch fingerprint). Both native results record an empty-boot fixture and real source detach/child exit; the exact tested source asserts one pending durable outbox and unchanged live/outbox state across source detach, before release. The same target retains its callable route, executes once and reaches one authoritative Completed; final pre-cleanup ledger reports live/outbox=0/0, corroborated against a separate SQLite DB/WAL/SHM forensic copy, with the outer caller's failure distinct from the target's success. E06.03 source_disconnect/kernel_queue only measures the persistent business delivery queue reaching zero after drain; it does not measure hidden transport buffering, SDK local slots, repeated-round trends or the whole family.",
       "runs": {
         "windows": [
           "069c98dc12be4f0b10aa92fd2083f6d65b670d0aa00ad380ee12fe32deba8f30",
