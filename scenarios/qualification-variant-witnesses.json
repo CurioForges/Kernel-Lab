@@ -11546,6 +11546,31 @@
           "f17057672f0f95e4901d2d1e1f0779d85d08795faeeb5ca4f053e5653e63b687"
         ]
       }
+    },
+    {
+      "batch": 452,
+      "module": "sdk_kernel_replacement_endpoints",
+      "tested_commit": "249fcc0632e7aaa79f3cb494e6791d02de50a380",
+      "tested_tree": "0beba13884efdb25c92025240d0901da00671cd8",
+      "variants": {
+        "A05.01": [
+          {
+            "transition": "kernel_restart",
+            "endpoint": "retired_vs_fresh"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 PASS on frozen ab9780cb. Ordinary owned SDK domain registered and responded to one business call, two OS transport objects actually present; no pending delivery when the isolated controller-owned Kernel is terminated with domain still attached. Old worker exit and retirement of both objects observed through native WaitNamedPipe metadata-only or /proc/net/unix namespace inspection before restarting. Same lab DB, fresh zero-domain boot, same explicit attach spec, four distinct opaque endpoint equality labels across both boots and a new real Completed call. Original audit retained; two durable receipts and final copied ledger integrity, live/outbox zero verified independently. 13 exact test-source hashes, native artifacts and 30 Windows/22 Debian CLI records; raw endpoint marker and key removed. Earlier two Windows functional passes had CRLF-transformed test files and are excluded; the final Windows replay uses exact repository blobs, not a changed test or repeated claimed qualification. No endpoint connection attempt to retired paths, credential use, graceful shutdown, claim of globally unique instance IDs across kernel boot, other SDK, whole family or current mainline.",
+      "runs": {
+        "windows": [
+          "389cb9a46763906dd57462a7cd79b101b64dba28b94dc9e8c4e60f5501e63897",
+          "53a1cafd3957878ed32a5a960b8c1b4d0d92e616f1531b857679786d61792819"
+        ],
+        "linux": [
+          "d406d0e1b88d7278da14c8822c17448f1254843527bab720f259133f883b108a",
+          "1797e548511013e69446ad5389842dfc45afbf25f10ec691612417f6fb6b207a"
+        ]
+      }
     }
   ]
 }
