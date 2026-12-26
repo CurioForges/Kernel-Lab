@@ -11676,6 +11676,30 @@
           "0ab970dc8694c6178aea07fdb624eb23148c579d2fd9d86fdce856c2f0a839ee"
         ]
       }
+    },
+    {
+      "batch": 458,
+      "module": "transient_kernel_restart",
+      "tested_commit": "2ebed947aa1c1df26b7ac8256065bd3846d5f171",
+      "tested_tree": "d9817eea840acb6393cf94875d4c8a51cda0dbe7",
+      "variants": {
+        "C12.02": [
+          {
+            "boundary": "kernel_restart"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 frozen ab9780cb, first matched run. Volatile and Ephemeral each genuinely Started without durable inner live/outbox/audit; only owned isolated Kernel terminated and both old SDK processes exited. On new boot the durable outer request recovered once as execution_failed/kernel_restarted_with_inflight_delivery/unknown, with no terminal event observed for the disconnected transient inner request. Same-name explicit reattach and normal SDK seq 2 reuse, distinct logical and child IDs, only the two new controls complete and effect; four actual entries, two effects, 14 observed inner receipts and four outer audits, no inner audit. Twelve exact source blobs and frozen artifacts, 83/56 CLI records, forensic-copy integrity OK/zero live/outbox, original DB unchanged. Kernel restart only; no forced SDK sequence injection, intentional old ID reuse, graceful shutdown, sustained memory measurement, entire family or current mainline.",
+      "runs": {
+        "windows": [
+          "4ee927c7b0db8e7ef4fc2f36e9f82f649c761ed91f0fdacacf95acf5864c8103",
+          "73674c09db0ea90b27dd70491c38bc48b3ab9dd1c3675051193bee3f5961a35b"
+        ],
+        "linux": [
+          "72ad7699d7c61c96e6f0c7da67c943ef965f89297f733d72ca66a379314b8b3a",
+          "add78c3d30a272136102ca15b5b6bb1918e05f3f63eeb02a8b90808f6b8648b5"
+        ]
+      }
     }
   ]
 }
