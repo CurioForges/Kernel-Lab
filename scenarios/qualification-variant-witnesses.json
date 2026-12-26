@@ -11857,6 +11857,35 @@
           "b2a3783c35e1b56474963877173d6a42d730238f4f910582b37286c35e65a2e3"
         ]
       }
+    },
+    {
+      "batch": 466,
+      "module": "sdk_orphan_new_request",
+      "tested_commit": "93b3770ee4b4eacbb80f97b7717bf0308903d741",
+      "tested_tree": "17c49b114c997d5add2897c54b9f8b292fec2ce4",
+      "variants": {
+        "L04.02": [
+          {
+            "observer": "pending",
+            "control": "new_request"
+          },
+          {
+            "observer": "orphan",
+            "control": "new_request"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first exact-source PASS. Two distinct ordinary SDK sends on one live source, original bytes forwarded unchanged and actual successful writes recorded. Under isolated main database writer lock the first actual send's local wait is cancelled, retaining one orphan association; the second actual send starts before the lock is released, so one orphan and one new pending association coexist with zero receipts, result slots, live/outbox and target entries. Independent competing writer returns SQLITE_BUSY. Release the lock; the two original sequences each yield four genuine callbacks, distinct IDs, actual public new send returns its own new ID and both waits recover the corresponding exact payload, each target executes once. No repeat, unmatched receipt or orphan drop; local slots return to zero. Two independent controls and ready call complete, five matching audits, copied DB integrity ok/zero live/outbox and original physical files unchanged. Nine exact source hashes, pinned artifacts, 20/16 CLI records. L04.02 pending and orphan versus new_request association at ordinary overlap only; not saturation, capacity-bound proof, dropped diagnostic, full family or current mainline.",
+      "runs": {
+        "windows": [
+          "0951311948aa2b2d2202ceb9559c2403c2e6abf4fc4830a71454a80a66d25a4f",
+          "47b26e8ed0623e3a8545f2b11db2562d2314aadfcab556cc8cff4bfa9e3823e6"
+        ],
+        "linux": [
+          "328a42ee96d150a21aed1197ec850c37a398936c25f528386be1dffca1e7f221",
+          "8f150093cd23fa3f4c002e14a8b6c8641367f3838e79574532fa73408cdc2626"
+        ]
+      }
     }
   ]
 }
