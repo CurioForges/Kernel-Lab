@@ -5,7 +5,7 @@ import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
-from atelier_sdk import AtelierDomain
+from atelier_sdk import AtelierDomain, DomainRequestError
 
 root = Path.cwd()
 domain = AtelierDomain("source")
@@ -33,6 +33,10 @@ def observe(receipt):
      "result_schema":{"type":"object"},"example":{"params":{},"data":{"id":"sample"},"result":{}}}]})
 async def drive(msg):
     mid = await domain.send("worker0.echo","Echo",{},{"id":msg.data["id"],"mode":"echo"},timeout=6)
-    return {"id":mid,"result":await domain.wait_result(mid,timeout=8)}
+    try:
+        result = await domain.wait_result(mid,timeout=8)
+    except DomainRequestError as exc:
+        return {"id":mid,"result":None,"wait_error":{"status":exc.status,"data":exc.data,"message_id":exc.message_id}}
+    return {"id":mid,"result":result,"wait_error":None}
 
 asyncio.run(domain.run_async())

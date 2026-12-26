@@ -27,9 +27,16 @@ def run(lab):
         return [r for r in jsonl(lab.root/"source-receipt.jsonl") if r["message_id"]==mid]
     def call(label):
         outer=require(lab.call("source.drive","Drive",{"id":label}),"completed")
-        payload=outer["data"]; inner=payload["result"]
-        assert payload["id"]==inner["message_id"]
+        payload=outer["data"]
         rows=wait_for(lambda: (rs if (rs:=receipts(payload["id"])) and rs[-1]["status"] in ("completed","execution_failed") else None),label+" sender terminal callback")
+        if payload["wait_error"] is not None:
+            assert payload["result"] is None
+            inner=rows[-1]
+            assert payload["wait_error"]=={k:inner[k] for k in ("status","data","message_id")}
+        else:
+            inner=payload["result"]
+            assert inner["status"]=="completed"
+        assert payload["id"]==inner["message_id"]
         assert all((r["message_id"],r["logical_id"],r["seq"],r["target"])==(inner["message_id"],inner["logical_id"],rows[0]["seq"],"worker0.echo") for r in rows)
         assert rows[-1]["status"]==inner["status"] and rows[-1]["data"]==inner["data"]
         return outer,inner,rows
