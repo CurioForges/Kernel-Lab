@@ -11972,6 +11972,35 @@
           "170898f83ac0999438f5a699592867fcf35733aaa46ac05cab75ba714aa3bb2f"
         ]
       }
+    },
+    {
+      "batch": 471,
+      "module": "durable_stage_negative_witness",
+      "tested_commit": "444f2ba721e9ae6c0caae0b4e68b374ec05b0f6e",
+      "tested_tree": "7379fafd6bce6978bfd55105e0eda70934566b07",
+      "variants": {
+        "D04.02": [
+          {
+            "phase": "received",
+            "persisted": "no"
+          },
+          {
+            "phase": "started",
+            "persisted": "no"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 final exact-source PASS. Two actual ordinary SDK calls receive failure on isolated SQLite BEFORE UPDATE trigger aborts of Received/Started. Original sender callbacks respectively Sent→ExecutionFailed and Sent→Received→ExecutionFailed, actual wait_result raises matching DomainRequestError, no uncommitted stage callback. At failure callback an independent read-only transaction sees retained Sent/Received respectively, matching normal durable Deliver and no audit. Both handlers actually entered once, three normal same-generation controls complete, failure rows unchanged, no restart/replay assertion. First both runs caught an incorrect fixture expectation for wait_result (it raises on failure); corrected fixture both PASS, Windows rerun with exact Git bytes after archive CRLF mismatch; original records retained. Nine exact source blobs, pinned artifacts, 23/18 CLI, 17 callbacks, five entries, eight successful outer/control audits, two retained live/outbox rows, copied DB integrity OK and original physical DB unchanged. Only D04.02 received/no and started/no at actual sender callback, not a COMMIT failure, D10 independent observer, recovery, whole family or current-mainline verdict.",
+      "runs": {
+        "windows": [
+          "7df2707ada56cde4a42352580f67c384de4cd19de3d114c0c63b5d4461f01dd2",
+          "d1055140f9c967d8818ddb9051cc470b57732716ad9224f72663f542dd0c907d"
+        ],
+        "linux": [
+          "792958d3870ec0c55104a49d11a9b6f5b0d06300f32efb8930cd396bea939085",
+          "48a63cda13a93b2622bb7680c5baae976e35355876f6495378aaa7ae3574420a"
+        ]
+      }
     }
   ]
 }
