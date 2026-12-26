@@ -11769,6 +11769,30 @@
           "107c17c87e153844b2523661ad66edc75b568451d585c0f249387c101d76f378"
         ]
       }
+    },
+    {
+      "batch": 462,
+      "module": "durable_admission_positive_witness",
+      "tested_commit": "98268660146f8591df61d759833d2ab3a6bd96d2",
+      "tested_tree": "60410ff56c699ae3531cffb3688f16e4b6aac2cd",
+      "variants": {
+        "D01.03": [
+          {
+            "commit": "success_control"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb exact-source native Windows and Debian x64 final PASS. One real SDK Durable send/wait, genuine Sent receipt callback and actual target handler entry each take a separate read-only SQLite transaction. One matching committed live row and one Deliver outbox row with identical logical and child IDs, no terminal audit, visible at both observations. Live status was Started/Started on Windows and Sent/Sent on Debian; this is observation timing, not a claim that the send or handler entry is synchronized with a specific ledger progress stage. Target effect held until the controller observes all three nonterminal receipts and an actual Started row. Release results in one target effect, four lifecycle receipts, one inner and one outer Durable Completed audit with matching payloads. Seven exact sources, fixed artifacts, 20/16 CLI records, forensic-copy integrity OK and zero live/outbox with originals unchanged. Initial Debian fixture assumed route-ready response contained data; fixed to use the existing readiness polling pattern and reran both on exact final source, excluded earlier runs. Only positive committed admission D01.03 success_control; no precommit or failed commit, internal publication cutpoint or submission index observation D01.02, exact SQL stage ordering, full family or current mainline.",
+      "runs": {
+        "windows": [
+          "15d2802746b8975657a2ace5665b09bc9dbe1844502a29249b57dad116030555",
+          "7b678e7af257293199d8800cb39290d2a6dedcce9e8cd49f272d7591d05aefd3"
+        ],
+        "linux": [
+          "06af769fee06e411491ca6090c1d5cf894737fc83c2babc43f10b7c3fd5cc76f",
+          "de9463c2e3ad597177bd405fe70ccc80c6db3910f252eae07c727b8f469f6b77"
+        ]
+      }
     }
   ]
 }
