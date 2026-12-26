@@ -11722,6 +11722,33 @@
           "09459ab5f35627cb08d3a762f1d92799ff2f8c7486d6083a5c6dd1b75d6ade4c"
         ]
       }
+    },
+    {
+      "batch": 460,
+      "module": "object_python_windows_read_permission",
+      "tested_commit": "8edd26084833497300e623360243293bebc7061a",
+      "tested_tree": "14f98bdb3364ebc35eec3c5743876765e90b788d",
+      "variants": {
+        "G06.02": [
+          {
+            "fault": "permission_denied",
+            "phase": "failed",
+            "platform": "windows_x64"
+          },
+          {
+            "fault": "permission_denied",
+            "phase": "recovered",
+            "platform": "windows_x64"
+          }
+        ]
+      },
+      "limits": "Windows x64 only (native Debian counterpart already covered). Actual one-file isolated read denial EACCES/13 via temporary explicit read-deny ACE on the test-owned object's current-user access rule; Python CRT did not expose a winerror. Original access ACE bytes and inheritance protection verified by the test after removal of its own rule; automatic inheritance metadata not asserted. Independent verification matches 7 exact sources, frozen artifacts, 18 CLI, five terminal audits, object index and retained final bytes, forensic ledger integrity and unchanged original DB fingerprints. First attempt failed its fixture winerror assumption and privileged ACL restore; independently restored original ACE bytes and read access, with automatic-inheritance flag difference; second failed module loading before any ACL mutation; neither counted. Final run passed without privilege escalation. No full volume, shared machine permissions, production, entire family or current-mainline claim.",
+      "runs": {
+        "windows": [
+          "650e68e8debf05645345bbce01ebbbc0b910928bf3e9b6551b86c7d15284888a",
+          "10cb8beae658e0915887ca425b86b0538be968907302f70d294432c829d643d6"
+        ]
+      }
     }
   ]
 }
