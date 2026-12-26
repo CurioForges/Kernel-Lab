@@ -54,12 +54,18 @@ def run(lab):
             written, = read("started-written")
             assert written["id"] == mid and written["bytes"] > 0
             assert all(r["message_id"] == mid and r["logical_id"] == stages[0]["logical_id"] for r in stages)
-            for phase, snap in (("received", stages[1]["snapshot"]), ("started", stages[2]["snapshot"]), ("started", entry["snapshot"])):
+            for phase, snap in (("received", stages[1]["snapshot"]), ("started", stages[2]["snapshot"])):
                 live, = snap["live"]
                 assert live == [stages[0]["logical_id"], mid, stages[0]["seq"], "source", "target.work", "durable", phase]
                 delivery, = snap["outbox"]
                 assert delivery[0] == mid and not snap["audit"]
                 assert mid in delivery[1] and stages[0]["logical_id"] in delivery[1]
+            # Actual SDK handler entry need not await Kernel durable acceptance
+            # of Started. The sender callback, not entry, is the phase oracle.
+            target_live, = entry["snapshot"]["live"]
+            assert target_live[:6] == [stages[0]["logical_id"], mid, stages[0]["seq"], "source", "target.work", "durable"]
+            assert target_live[6] in ("received", "started")
+            assert not entry["snapshot"]["audit"] and len(entry["snapshot"]["outbox"]) == 1
             assert not read("effect") and proc.poll() is None
             assert query(lab.db, "SELECT status FROM messages WHERE message_id=?", (mid,)) == [("started",)]
             lab.save(lab.root / "started-cut.json", {"id": mid, "stages": stages, "entry": entry, "written": written, "effect_count": 0})
