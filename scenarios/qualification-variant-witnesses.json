@@ -12007,6 +12007,31 @@
           "48a63cda13a93b2622bb7680c5baae976e35355876f6495378aaa7ae3574420a"
         ]
       }
+    },
+    {
+      "batch": 473,
+      "module": "durable_history_byte_accounting",
+      "tested_commit": "6f428dcc29f0aec75786b0f3b7fee3d0a0ce03c2",
+      "tested_tree": "d5151dc294310f9bd890475bf4e1edfd35650c7e",
+      "variants": {
+        "E10.04": [
+          {
+            "storage": "expected_history",
+            "metric": "bytes"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first exact-source PASS. Three ordinary six-message mixed-policy rounds: six Durable child calls and three outer Durable calls retained, twelve Volatile/Ephemeral child calls absent from audit. Independent expected compact UTF-8 JSON data from submitted labels/outer count equals exact audit data bytes at each drain: 49,128,229 with 3,6,9 records; zero live/outbox. At both natives dbstat reports one audit table page (4096 allocated bytes) at all three drains; record payload byte count within it grows 719,1469,2241. Payload and allocated bytes are distinct; not aggregate DB/WAL or index size and no inference about temporary spill/other resources. Actual source, handler, result traces reconcile 18 unique child IDs, three outer CLI calls and nine audits, six exact Git sources, pinned artifacts, 18/14 CLI, forensic DB integrity OK and original physical hashes unchanged. Only E10.04 expected_history/bytes for measured legitimate history content and contextual audit page allocation, not temporary_residue, repeated load, pressure, full-family or latest-mainline verdict.",
+      "runs": {
+        "windows": [
+          "5c4437f575d449780e867de8d7c6f6b0153e9d61549618386d8971eb0d1be3de",
+          "0f08a3495dd4f02fc77bced60eab1ddaf430ae071c849d211ecdebf54ae7e1b2"
+        ],
+        "linux": [
+          "4a7f0a33ba0c9d075bae60a05f2ad9482f6b66cc76b4a84801538da6df347df5",
+          "eeb1f73a4d04e3e3fafc130a2956fc81759ca9c1c4b2dccc191a53c42b93a437"
+        ]
+      }
     }
   ]
 }
