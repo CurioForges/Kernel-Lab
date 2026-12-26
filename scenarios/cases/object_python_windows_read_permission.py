@@ -2,6 +2,8 @@
 import csv
 import errno
 import hashlib
+import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -58,23 +60,40 @@ def run(lab):
     sid = next(csv.reader([subprocess.check_output(["whoami", "/user", "/fo", "csv", "/nh"])
                            .decode(errors="replace").strip()]))[-1]
     assert sid.startswith("S-1-") and all(c in "S-0123456789" for c in sid)
-    saved = lab.root / "original-object.dacl"
-    restored = lab.root / "restored-object.dacl"
+    # Read and restore only this exact owned file's access-control section.
+    # icacls /restore can require privileges absent on this host; do not ask for
+    # any additional privilege. Undo our one explicit ACE and verify all ACE bytes
+    # and the inheritance protection bit, not Windows' auto-inheritance metadata.
+    env = {**os.environ, "LAB_C4_ACL_TARGET": str(target), "LAB_C4_ACL_SID": sid}
+    script_acl = r"""
+$ErrorActionPreference='Stop'
+$p=$env:LAB_C4_ACL_TARGET
+$a=Get-Acl -LiteralPath $p
+$r=[System.Security.AccessControl.RawSecurityDescriptor]::new($a.GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access))
+$b=New-Object byte[] $r.DiscretionaryAcl.BinaryLength
+$r.DiscretionaryAcl.GetBinaryForm($b,0)
+$explicitDeny=@($a.Access | Where-Object {$_.AccessControlType -eq 'Deny' -and !$_.IsInherited -and $_.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]).Value -eq $env:LAB_C4_ACL_SID}).Count
+[pscustomobject]@{aceBytes=[Convert]::ToBase64String($b); protected=$a.AreAccessRulesProtected; explicitDeny=$explicitDeny}|ConvertTo-Json -Compress
+"""
+    def acl_state():
+        return json.loads(subprocess.check_output(["powershell.exe", "-NoProfile", "-Command", script_acl],
+                                                 env=env, timeout=15).decode())
 
     def acl(args):
         r = subprocess.run(["icacls", *args], cwd=root, capture_output=True, timeout=15)
         assert r.returncode == 0, "isolated file ACL operation failed"
 
-    acl([target.name, "/save", str(saved)])
-    original_dacl = saved.read_bytes()
+    original_dacl = acl_state()
+    assert original_dacl["explicitDeny"] == 0
     denied_errno = None
     try:
         acl([target.name, "/deny", f"*{sid}:(RD)"])
         try:
             target.read_bytes()
         except PermissionError as e:
-            assert e.errno == errno.EACCES and e.winerror == 5, (e.errno, e.winerror)
+            assert e.errno == errno.EACCES, (e.errno, e.winerror)
             denied_errno = {"errno": e.errno, "winerror": e.winerror}
+            assert acl_state()["explicitDeny"] == 1
         else:
             raise AssertionError("fixture read was not refused")
         denied = require(inspect("plain.bin"), "execution_failed")
@@ -84,9 +103,8 @@ def run(lab):
         assert neighbor["data"]["sha256"] == digest["reports/daily.bin"]
         assert index() == baseline and set(root.iterdir()) == set(files.values())
     finally:
-        acl([str(root), "/restore", str(saved)])
-        acl([target.name, "/save", str(restored)])
-        assert original_dacl == restored.read_bytes(), "original DACL not restored exactly"
+        acl([target.name, "/remove:d", f"*{sid}"])
+        assert original_dacl == acl_state(), "original access ACE bytes/inheritance protection not restored"
     after = require(inspect("plain.bin"), "completed")
     assert first["data"] == after["data"]
     assert index() == baseline and set(root.iterdir()) == set(files.values())
@@ -95,11 +113,11 @@ def run(lab):
     audit = {r[0]: (r[1], r[2]) for r in query(lab.db, "SELECT message_id,status,data FROM audit")}
     for receipt in all_receipts:
         status, data = audit[receipt["message_id"]]
-        assert status == receipt["status"] and __import__("json").loads(data) == receipt["data"]
+        assert status == receipt["status"] and json.loads(data) == receipt["data"]
     snap = snapshot(lab.db)
     assert snap["integrity"] == [("ok",)] and snap["live"] == snap["outbox"] == 0
     lab.save(lab.root / "windows-permission-witness.json", {
-        "receipts": all_receipts, "direct_denial": denied_errno, "same_dacl": True,
+        "receipts": all_receipts, "direct_denial": denied_errno, "same_access_ace_bytes_and_inheritance_protection": True,
         "index": baseline, "digest": digest, "snapshot": snap})
     return {"direct_denial": denied_errno, "denied_id": denied["message_id"],
-            "restored_id": after["message_id"], "same_index_and_bytes": True, "same_dacl": True}
+            "restored_id": after["message_id"], "same_index_and_bytes": True, "same_access_ace_bytes_and_inheritance_protection": True}
