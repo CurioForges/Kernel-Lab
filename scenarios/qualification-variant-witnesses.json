@@ -11891,6 +11891,32 @@
           "8f150093cd23fa3f4c002e14a8b6c8641367f3838e79574532fa73408cdc2626"
         ]
       }
+    },
+    {
+      "batch": 468,
+      "module": "small_reference_wire_metadata",
+      "tested_commit": "c89a717849510768111a27f85850d5c248e1029a",
+      "tested_tree": "87580e9a90849c4dd6b14b50dcdfae65a16aab78",
+      "variants": {
+        "G08.02": [
+          {
+            "payload": "small",
+            "observation": "wire_metadata",
+            "payload_bytes": "small"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first actual business run PASS. For one ordinary 1024-byte C4 object transfer, the source observer preserves and records the actual successful SDK write including newline; the target observer returns every genuine read unchanged and reconstructs the actual complete Deliver line at the receiving endpoint. Both natives 207-byte Send and 474-byte Deliver, not the 1024-byte file contents; exact reference owner/path, original sequence, child/logical IDs and persisted same delivery agree with actual receiver digest and completed result. Separate 23-byte same-path local control remains distinct. Eight exact source blob hashes, pinned artifacts, 23/17 CLI records, four matching audit outcomes, both physical objects, copied DB integrity OK/zero live/outbox with original physical hashes unchanged. Debian initial preflight rejected a mistyped artifact hash before business; corrected exact pinned artifact first business run PASS. Only G08.02 small/wire_metadata/small for the two measured complete business units, not full IPC accounting, aggregate transport cost, large payload, pressure, throughput or full-family/current-mainline acceptance. Existing B433 digest variant is not counted again.",
+      "runs": {
+        "windows": [
+          "379c8fe53e13304b14207a4450b238685c29e30e96b7ca1b69e7a412309abd05",
+          "8862582bd26e49298ee342d2490075780c51472ef62975d97358b0ba4a55d802"
+        ],
+        "linux": [
+          "c12812b4407f113670e92dde4f506bdcc5fe68e3a6e31f3c61c5f9d04f872232",
+          "b283d90f9e43654cb7865eb1fe2fcde82b746839d098b71505c2bb759a7e2ae2"
+        ]
+      }
     }
   ]
 }
