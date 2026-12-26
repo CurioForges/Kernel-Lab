@@ -11793,6 +11793,35 @@
           "de9463c2e3ad597177bd405fe70ccc80c6db3910f252eae07c727b8f469f6b77"
         ]
       }
+    },
+    {
+      "batch": 463,
+      "module": "durable_fault_observation",
+      "tested_commit": "d33c07d713ba9704aaa99ab3fbaec0c4b06db357",
+      "tested_tree": "de0865dbe25826ca69e777c12e52b6b9e1edebc2",
+      "variants": {
+        "D10.02": [
+          {
+            "phase": "progress",
+            "commit": "no"
+          },
+          {
+            "phase": "terminal",
+            "commit": "no"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first exact-source PASS. A separate ordinary SDK subscriber records real live observation callbacks while two isolated test-only SQLite statement aborts prevent durable Started and Completed publication respectively. The progress failure emits Sent, Received, ExecutionFailed; the terminal failure emits Sent, Received, Started, ExecutionFailed. Both match original CLI failure and precise diagnostic, no uncommitted success observation; one actual handler entry per failed call, durable prior statuses Received and Started with matching outbox and no terminal audit, unchanged after fresh successful control calls. Three normal business controls complete; 19 live observations with zero reported drops, five actual entries, four successful audits including subscriber setup, two retained failed live/outbox records checked independently in copied DB with integrity OK and original physical hashes unchanged. Nine exact source blobs and fixed artifacts, 15/13 CLI rows. Only D10.02 progress/no and terminal/no; no restart recovery, failed COMMIT rather than statement abort, other failure types or whole-family/current-mainline verdict.",
+      "runs": {
+        "windows": [
+          "f8aea2ba54efe78a43ee6946cc0dc7210b33c015eb21e736d6319aaf888386ac",
+          "189943ae27a8d6329193dc0ecbce59ce4b5c7e22d52b3fa4ec7295cc08af54c7"
+        ],
+        "linux": [
+          "c5b6ea4106ca8dc386b62e6ba760682168f2bc72ee10458bed15f83221948e97",
+          "a3dd3b9872039842f250724cfeec9392acd4c1bd3a6dc46f09156d0858df15dd"
+        ]
+      }
     }
   ]
 }
