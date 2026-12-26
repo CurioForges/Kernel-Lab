@@ -11822,6 +11822,35 @@
           "a3dd3b9872039842f250724cfeec9392acd4c1bd3a6dc46f09156d0858df15dd"
         ]
       }
+    },
+    {
+      "batch": 464,
+      "module": "sdk_pre_id_local_stop",
+      "tested_commit": "614f44e173658b0bb182fe66389ced5444dc02c9",
+      "tested_tree": "a7097c2ef7bfe7b84e77fec3e2ac79060e8b8ef5",
+      "variants": {
+        "L02.01": [
+          {
+            "local_event": "timeout",
+            "span": "submitted_no_id"
+          },
+          {
+            "local_event": "cancel",
+            "span": "submitted_no_id"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 matching exact-source PASS. Two independent ordinary Python SDK sends with the original bytes forwarded unchanged and observed successful write, held by an isolated main SQLite writer transaction. For one the real SDK send timeout .4 s occurs, for the other an active send wait is cancelled after its actual write. At each local decision zero receipts/known IDs, zero live/outbox and target entries, independent competing writer SQLITE_BUSY; local pending/result/orphan counts 0/0/0 before, 0/0/1 after. Release the isolated lock; each original sequence obtains four genuine callbacks and one matching Completed terminal/result via the subsequently known ID and one actual target execution, local slots return to zero, no retry. Two independent control calls and ready call complete, five matching audits and integrity OK/zero live/outbox on copied DB, original physical files unchanged. Nine exact source hashes, pinned artifacts, 20/17 CLI records. Windows initial CLI argument digest typo failed before execution, excluded; corrected exact pinned digest passed on first business run. Only L02.01 timeout/cancel submitted_no_id, no pre-submit/after-terminal or explicit SDK submitted classification, internal admission cutpoint, cross-SDK or entire family/current-mainline verdict.",
+      "runs": {
+        "windows": [
+          "d0b6e6107c7ea1ce161ce1f87d7293b9cf2864a20042844967cef9e6e0132384",
+          "8122d21feb912ff39da8bdbb4b193b593259296d59352e82bc1ff035a2df266c"
+        ],
+        "linux": [
+          "e56dce0959684c5f770518739e58fa622e93d530d0090718b059bbeacb6fb1f4",
+          "b2a3783c35e1b56474963877173d6a42d730238f4f910582b37286c35e65a2e3"
+        ]
+      }
     }
   ]
 }
