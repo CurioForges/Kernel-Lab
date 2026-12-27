@@ -12252,6 +12252,31 @@
           "40b5b25371cc4cc7dc85dc965d6398582135dea91c0d45cb27099e5b55eff3d3"
         ]
       }
+    },
+    {
+      "batch": 496,
+      "module": "supervisor_process_tree_drain",
+      "tested_commit": "f2f3a034b79848f2c07419afea7ede7e582b7084",
+      "tested_tree": "4db85b53d413a8a82aaf15a77f466a832dbf6bff",
+      "variants": {
+        "E10.02": [
+          {
+            "after": "complete_drain",
+            "metric": "pids"
+          }
+        ]
+      },
+      "limits": "Dual-native frozen ab9780cb ordinary process-tree census. Three equal baseline live PID/create-time/parent samples, three normal attach/call/detach rounds restore the identical baseline including independent keeper: Windows 3->4->3 each round, Debian 2->3->2. Each added worker observed alive and then gone; route retired and unchanged keeper control before/after. Five exact durable calls/audits and zero live/outbox after each drain; 34/33 CLI, eight exact test sources, pinned artifacts, forensic copy integrity and original physical database unchanged. Windows first run PASS with checkout CRLF normalization, retained but excluded from exact source witness; LF checkout rerun only for exact byte provenance. Linux verifier corrected repeated identical CLI records using positional indices without product rerun. Counts are observed live descendants and root only, not detached processes outside the tree, hidden handles, subscriptions, saturation, long-run resource trend, whole family, or current mainline.",
+      "runs": {
+        "windows": [
+          "94727c07308d4e2c760bbd3ebd0618d0868b0d7da3713e2f21c6df4c40e67a19",
+          "fc54b88adf0b7c499dc80dff774ccba5b70c357e86b6608cb3b98911aaed4762"
+        ],
+        "linux": [
+          "fd59d22f8f7892bfbd3b12812d34910d29065a8e7d1fa32829c3ad740455d8fe",
+          "575e4fc9d306626849de70dc20fd5f9155d9991323230331ad59333318b171e9"
+        ]
+      }
     }
   ]
 }
