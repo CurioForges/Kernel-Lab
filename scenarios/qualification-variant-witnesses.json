@@ -12223,6 +12223,35 @@
           "bedfdc0156d52040489a180200d0af50d1283476b8406fa6a2f35794bed8311c"
         ]
       }
+    },
+    {
+      "batch": 494,
+      "module": "sdk_mixed_sibling_lifecycle",
+      "tested_commit": "e017e3a2ec6cd9d8c7e729933661b6aed0e3727c",
+      "tested_tree": "0832c635f5bb251a728372f6d612b484ec14eb6b",
+      "variants": {
+        "C05.04": [
+          {
+            "fanout_policy": "ephemeral_plus_retained",
+            "child": "finished_ephemeral"
+          },
+          {
+            "fanout_policy": "ephemeral_plus_retained",
+            "child": "retained_other"
+          }
+        ]
+      },
+      "limits": "First exact-source dual-native frozen ab9780cb gated normal SDK mixed sibling lifecycle. After original Ephemeral QueryRuntime terminal and independently held Durable receiver entry, second ordinary QueryRuntime shows 1 ephemeral active (probe itself), 2 durable active (outer and sibling), 3 resident, 0 volatile. During closed gate outer call pending, sibling has exact Started logical ID in SQLite, no effect, no child audit; release completes exact original child once, two distinct durable audits (sibling and driver), no ephemeral query audits, 12 actual receipt stages, forensic copy integrity ok, live/outbox zero, original file hashes unchanged. Seven exact source hashes, 16/15 CLI records and both frozen artifacts. Linux asynchronous Started receipt delivered after second query Sent; initially overstrict independent verifier rejected cross-child order, corrected against actual gate, durable Started DB row and per-child receipt trace without rerunning product. This proves removal of the ephemeral active record and retained sibling obligation, not disposal of the mixed submission dedup identity, replay or pressure, C02.04 duplicate credit or whole-family/current-mainline qualification.",
+      "runs": {
+        "windows": [
+          "d84df6449da0890bd0a4aa32418bf530abc3ad529da443c49235c623f221f856",
+          "666ed70683008913ad232dcfafc0d49d7f24b0a53248979412db94904469825d"
+        ],
+        "linux": [
+          "5715c328f97ae97c5c0b706d0f1617ca371edd43bd3fd622709ba179bd1023f7",
+          "40b5b25371cc4cc7dc85dc965d6398582135dea91c0d45cb27099e5b55eff3d3"
+        ]
+      }
     }
   ]
 }
