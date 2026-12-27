@@ -12178,6 +12178,27 @@
           "5db280a8f2db1ab39b58fb422f2a7a97fdcc235febae17c3ca38192a53f8b455"
         ]
       }
+    },
+    {
+      "batch": 489,
+      "module": "process_group_running_exit",
+      "tested_commit": "367e2364aea1bf0cafb59fca565187a5eaba84f7",
+      "tested_tree": "dd61ff800f98780c265e478ce09b2d7733477c5b",
+      "variants": {
+        "J12.01": [
+          {
+            "linux_child": "original_group",
+            "parent": "forced_exit"
+          }
+        ]
+      },
+      "limits": "Native Debian x64 only (J12.01 native Linux). First exact-source PASS on frozen ab9780cb for the separate ordinary non-stopped original-group variant; no SIGSTOP or injection into the group. Three lab-owned group members had exact parent/group/session metadata, original live pidfds and ordinary OS sleep state S/S/S before the isolated host SIGKILL (exit -9). All original pidfds became readable before fixture cleanup. Pre-exit real SDK receipt and distinct post-restart peer receipt match two durable audit rows, new peer execution recorded. Nine exact Git sources, eleven CLI records, pinned binary/wheel verified, forensic copy integrity ok, zero live/outbox, original physical hashes unchanged. Only original_group/forced_exit, no escaped/unmanaged descendants, Windows, physical power loss or whole family/current-mainline claim.",
+      "runs": {
+        "linux": [
+          "e44b3cdc9daf4cab6b84f75b7158fb18f95447c1b7b270bc671fd2b1bba80507",
+          "35e49233a95d8cd041f9f7b627b729f98af13610f24c7af38e736b351c820888"
+        ]
+      }
     }
   ]
 }
