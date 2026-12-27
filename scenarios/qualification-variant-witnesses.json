@@ -12132,6 +12132,31 @@
           "a71d030157f901081e522ba9838afbeefdaa9299064c92a68f31b28bfeded99d"
         ]
       }
+    },
+    {
+      "batch": 482,
+      "module": "domain_env_case_alias",
+      "tested_commit": "2acb623c447d74b37b1bcc65a000b8bae6264dcf",
+      "tested_tree": "b2c1467137173ae7848e68b12a56a6eeafe10949",
+      "variants": {
+        "A03.01": [
+          {
+            "class": "case_alias_collision",
+            "control": "non_reserved_env"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first exact-source PASS on frozen ab9780cb. Public ordinary attach rejects two synthetic nonreserved environment keys differing only by ASCII case with invalid_spec and explicit cause. No candidate spawn marker or route exists; original peer PID remains the same and an ordinary call completes. The same candidate spec with only the valid uppercase synthetic key actually starts and registers; independent fixture reads exactly its synthetic value and distinct PID. Two separate actual receipts, effects and two durable audit entries agree; final live/outbox zero, forensic-copy SQLite integrity OK and original physical DB hashes unchanged, nine exact source hashes and pinned artifacts verified, 24/21 CLI records. Only A03.01 case_alias_collision/non_reserved_env, no reserved keys, real environment secrets, general validation, other entry, whole family or current mainline.",
+      "runs": {
+        "windows": [
+          "4b315e122c93357e80d2640f7f771be7bcc8366397f391de8287aa855fe7d413",
+          "b1ac07cb4733297b0c7f879519d7a828d4883c628e6f5924edb84c99d48d0e23"
+        ],
+        "linux": [
+          "3dee1962727fd766e871a316d834b35ca376dea7b253ce767a28986bc6f8587f",
+          "f03e05925385e64d7f97c7916ba5bb267f7703d4ba0ee652b7cde0fde0db3f4b"
+        ]
+      }
     }
   ]
 }
