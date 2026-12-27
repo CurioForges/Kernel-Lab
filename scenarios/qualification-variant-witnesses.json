@@ -12199,6 +12199,30 @@
           "35e49233a95d8cd041f9f7b627b729f98af13610f24c7af38e736b351c820888"
         ]
       }
+    },
+    {
+      "batch": 493,
+      "module": "sdk_mixed_resolved_fanout",
+      "tested_commit": "7441d4d0a9c7bf44f1114f867d0974d51c2c89ae",
+      "tested_tree": "992b616754601b728343a6d1787a1d80723d76ae",
+      "variants": {
+        "C02.04": [
+          {
+            "policy": "mixed_if_supported"
+          }
+        ]
+      },
+      "limits": "First exact-source normal public SDK fan-out on frozen ab9780cb native Windows and native Debian: one QueryRuntime type and one send to the documented topology processor kernel.runtime and a separately registered synthetic receiver with the same valid input contract. The real topology reply identifies the receiver, independently equals its attach PID, and receipt policy is Ephemeral; ordinary receiver executes once with marker and policy Durable. Two different child IDs share one logical ID and seq, each has four exact stages and independent terminal result. Only Durable child and outer driver appear in two exact audit rows, no Ephemeral child; copied DB integrity ok, zero live/outbox, original physical hashes unchanged, seven exact source hashes and 16/14 CLI records. No caller-level delivery override, private SDK access, raw frame, replay, simultaneous reclamation, C05.04, pressure or whole-family/current-mainline qualification.",
+      "runs": {
+        "windows": [
+          "07066bc88c276456cd204155867f255bf9810cd678fef7916dcc64e6ec2cf3b9",
+          "a47aeeba05aef1c50385d99a112f3a2b70dcb6259b4509fea7dcd92822876338"
+        ],
+        "linux": [
+          "dfa28b094b8b8753464e3bc9baa44ac4f39d023127906edc3822a7c828924781",
+          "bedfdc0156d52040489a180200d0af50d1283476b8406fa6a2f35794bed8311c"
+        ]
+      }
     }
   ]
 }
