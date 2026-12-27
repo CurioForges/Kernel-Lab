@@ -12157,6 +12157,27 @@
           "f03e05925385e64d7f97c7916ba5bb267f7703d4ba0ee652b7cde0fde0db3f4b"
         ]
       }
+    },
+    {
+      "batch": 488,
+      "module": "process_group_crash",
+      "tested_commit": "d8dadf75ff0d45c9884e7c0218f79a4540f89f6a",
+      "tested_tree": "80ac2113498d5f991dd8fcb9cce8da8691eea17b",
+      "variants": {
+        "J12.01": [
+          {
+            "linux_child": "original_group_sigstop",
+            "parent": "forced_exit"
+          }
+        ]
+      },
+      "limits": "Native Debian x64 only (J12.01 native Linux), frozen ab9780cb with retained pinned binaries. Existing exact-source process_group_crash now observed on the native Debian host, not the older CI artifact. Three owned original group members (domain leader plus two children) were independently checked by the fixture through process metadata and original pidfds. All three were stopped before owned Kernel SIGKILL (exit -9); all three original pidfds became readable before fixture cleanup. Initial ordinary SDK business receipt and post-restart independent worker receipt each match a distinct durable audit; new worker's physical effect recorded. Eight exact Git source hashes, ten CLI records, forensic-copy integrity OK, zero live/outbox, original physical DB hashes unchanged. Only the stopped original group variant (original_group_sigstop/forced_exit), not the separate non-stopped group, escaped descendants, Windows, real workloads, whole family or current mainline.",
+      "runs": {
+        "linux": [
+          "f9af9a8277f625dc91e6f7d651cc8f86dc8b687b0ab71a5c9e7f13ff4fb3f4bd",
+          "5db280a8f2db1ab39b58fb422f2a7a97fdcc235febae17c3ca38192a53f8b455"
+        ]
+      }
     }
   ]
 }
