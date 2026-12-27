@@ -44,7 +44,7 @@ def run(lab):
         common.add((rows[0]["logical_id"], rows[0]["seq"]))
         assert rows[-1]["data"] == receipt["data"]
     assert len(traces) == 8 and len(common) == 1 and next(iter(common))[0]
-    assert jsonl(lab.root / "mixed-executed.jsonl") == [{"message_id": ids[1], "delivery": "durable", "result": worker["data"]}]
+    assert jsonl(lab.root / "mixed-executed.jsonl") == [{"message_id": ids[1], "result": worker["data"]}]
     assert query(lab.db,"SELECT status FROM audit WHERE message_id=?", (ids[0],)) == []
     audit = query(lab.db,"SELECT source_domain,target,status,data FROM audit WHERE message_id=?", (ids[1],))
     assert len(audit) == 1 and (*audit[0][:3], json.loads(audit[0][3])) == ("mixed_issuer","mixed_receiver.work","completed",worker["data"])

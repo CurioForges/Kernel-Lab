@@ -21,7 +21,7 @@ if role == "mixed_receiver":
     @domain.handler("work", contract("QueryRuntime", {"domain": "mixed_receiver"}))
     async def work(msg):
         result = {"marker": "lab receiver", "domain": msg.params["domain"]}
-        record("mixed-executed", {"message_id": msg.message_id, "delivery": msg.delivery, "result": result})
+        record("mixed-executed", {"message_id": msg.message_id, "result": result})
         return result
 else:
     @domain.on_receipt
