@@ -12316,6 +12316,35 @@
           "51455d009aa8a0c7b365605e1f8bccefd10a8063d8883bec21d1c59bac3d17cb"
         ]
       }
+    },
+    {
+      "batch": 503,
+      "module": "sdk_pre_submit_local_controls",
+      "tested_commit": "84d5a41687a689ceee565c33c0b2d20048ce766a",
+      "tested_tree": "e067900cd00428f5e0908595493ffb2fa5b13872",
+      "variants": {
+        "L02.01": [
+          {
+            "local_event": "timeout",
+            "span": "before_submit"
+          },
+          {
+            "local_event": "cancel",
+            "span": "before_submit"
+          }
+        ]
+      },
+      "limits": "Frozen native Windows and Debian first exact-source run. Actual caller-owned asyncio zero-deadline wait_for and cancel-before-first-step prevent two normal SDK send coroutines from starting; timeout and cancellation separately observed, no writes/receipts or local pending/result/orphan slots added. A subsequent genuine SDK send executes once, all four receipts, unchanged bytes observed at write, one exact target audit and outer audit, no other IDs/executions. 14/13 CLI, 8 byte-exact source hashes, pinned products, copied DB integrity OK and zero live/outbox, original DB/WAL/SHM hashes unchanged. Only caller-scheduling pre-submit timeout/cancel, not SDK-internal timeout during write or admission, other SDKs, concurrency, entire family or current mainline.",
+      "runs": {
+        "windows": [
+          "3852228e6a8fb1bba721ee45c1e896a1c68d5470a7eecba5e8abc6da5a712145",
+          "4bfd75fc3e94871024bc0b99ffadae719d6b81cb7558f170b06eea076b09f4af"
+        ],
+        "linux": [
+          "e543e6c4433506b6f5fdb2c90a2ed140dcdda417a8e6011b260d0230b5228b10",
+          "fa25ee894bc33b53bf1c1ae8c596ed741d8c8f00cfac2038ebd96b1a00be8460"
+        ]
+      }
     }
   ]
 }
