@@ -12287,6 +12287,35 @@
           "575e4fc9d306626849de70dc20fd5f9155d9991323230331ad59333318b171e9"
         ]
       }
+    },
+    {
+      "batch": 502,
+      "module": "sdk_terminal_local_controls",
+      "tested_commit": "6d8ab19e1f30019c60ce4c7b06b9584cb41e8759",
+      "tested_tree": "81babda21e433867eda1a49261c34b951c306e0f",
+      "variants": {
+        "L02.01": [
+          {
+            "local_event": "timeout",
+            "span": "after_terminal"
+          },
+          {
+            "local_event": "cancel",
+            "span": "after_terminal"
+          }
+        ]
+      },
+      "limits": "Dual-native exact-source frozen ab9780cb first run. Two ordinary SDK sends each produce all four actual callbacks and a single target execution, before initiating a local control. With an already processed Completed receipt, wait_result(timeout=0) returns the same terminal immediately (no timeout exception); after independent terminal receipt, a newly created local wait task is cancelled before its first step, and a later wait returns the unchanged terminal. Both slots return to baseline and a consumed ID cannot be waited again. Two target audits plus outer audit, 15/14 CLI, 8 exact source hashes, pinned native products, original DB/WAL/SHM unchanged after forensic copy integrity checks. Bounded after-terminal deadline/cancel control outcomes only; no claim of an actual timeout exception after terminal, cancellation of an already-running waiter, before-submit timing, concurrent terminal race, other SDKs, whole family or current mainline. Independent verifier initially retained an unrelated old proof filename; corrected verifier only, no product rerun.",
+      "runs": {
+        "windows": [
+          "4e586f6197acf21066f8abcfa8e65b8dbdefb3510006d2479d1a4fe49368e44d",
+          "2fa0da00466d408f5e9c17e53d0cc98f6260c5a85fd5673cff908899f9faa6f5"
+        ],
+        "linux": [
+          "e776f0effffd8f7b7d4707fc9e00ec992714871f8eee16442ea335f6db2836f3",
+          "51455d009aa8a0c7b365605e1f8bccefd10a8063d8883bec21d1c59bac3d17cb"
+        ]
+      }
     }
   ]
 }
