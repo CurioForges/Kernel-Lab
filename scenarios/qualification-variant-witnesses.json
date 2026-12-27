@@ -12091,6 +12091,31 @@
           "ad654d22afc98a03bdde08bc2fa5262093328b5df3eb1b7cdfdb75ef5b41515e"
         ]
       }
+    },
+    {
+      "batch": 478,
+      "module": "control_independent_business",
+      "tested_commit": "28504ff346722a58dd6e451ca15a6ecd8416a87a",
+      "tested_tree": "fee4e36d7506b17ac96ec99d88964463a11e153e",
+      "variants": {
+        "K07.03": [
+          {
+            "control": "concurrent_channel",
+            "business": "independent_call"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows/Debian x64 first exact-source PASS. Ordinary driver SDK handler armed before authorized CLI update on another worker; actual candidate reaches startup gate, update process still pending, old and unrelated worker0 PIDs alive. Only then driver sends one real SDK Echo request to worker0. Independent SDK completed receipt, matching actual execution and audit observed within the held update interval before gate release; actual SDK call spans 15.9009/50.223865 ms inside 39.5862/61.038809 ms observed intervals. No latency SLA. Gate then released, update returns distinct worker PID, worker0 remains same PID, before/during/after ordinary calls have distinct IDs and execute once each; outer result matches inner SDK receipt. Ten exact Git sources, fixed artifacts, 36/28 CLI, four durable audits, copied DB integrity OK and zero live/outbox, original evidence hashes unchanged. Only K07.03 concurrent_channel/independent_call for ordinary isolated business during occupied control, not failed auth, raw transport, duplicate K07.02, pressure, full-family or current-mainline qualification.",
+      "runs": {
+        "windows": [
+          "c622cd9a805c3833639ea9c98e0f4fb792180999507da152daf697ec74d72048",
+          "6487d5292e0952fd35cd3a6ce82407a5cd8bb016cc9f88cb6741eff26d6f9a29"
+        ],
+        "linux": [
+          "8ec63a83c9579a28057dc131b74df1468269f2f4441ee5ffe0437e35c711941a",
+          "a71d030157f901081e522ba9838afbeefdaa9299064c92a68f31b28bfeded99d"
+        ]
+      }
     }
   ]
 }
