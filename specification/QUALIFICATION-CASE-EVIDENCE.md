@@ -2802,3 +2802,14 @@ First exact-source native Windows/Debian x64 PASS on frozen ab9780cb. Two ordina
 | linux | 50 | 11 | 5 | 1.964 | `169e48af9dc82b070a4c943050de528cf2ffeb715576fedd5ed17353a4cbdead` | `c9d0c90f86252d54e9f449074363bb763c17383f382e450d81cc8d3e1230f4c8` | `7cdfa03e3619a128084e3b2ddcecef0a9127400434d81de6a16be0a14c867329` | `1e896ebad62cf824f08dee6c713172dfdd75831d012abb2023f792daa280cf30` |
 
 Only the reciprocal/on variant is added; B121 one-way control remains independent.
+
+
+## B538: Actual native Linux file descriptor and database-ownership lock release (J11.04)
+
+Frozen ab9780cb native Debian x64 first exact-source PASS. Official --cli demo has two active original domains; independently inspect isolated owner /proc/PID/fd to observe 16 actual descriptors for eight regular files (main DB/WAL/SHM, log-spool DB/WAL/SHM, owner lock and console log). Exact device/inode of the owner lock matches a real WRITE entry for the live owner in /proc/locks and remains held after two real normal four-stage calls. Normal menu 0 exit code zero, both owned children and owner exit. The same lock file inode remains physically present but exact lock no longer appears in /proc/locks, and owner descriptor namespace is absent. Independent replay-free verifier matches seven exact test-source hashes, ten frozen demo/SDK source blobs, pinned native kernel/wheel, two exact business audit rows, forensic copy integrity OK, live/outbox zero, original DB files unchanged. Only J11.04 Linux handle_where_available for these observed file descriptors and ownership lock, no Windows/unnamed handles, all filesystem handles, IPC endpoint or unrelated process inventory, leak proof, whole family or current-mainline claim. Test revision `be3943d90d8cb46a1fabfeee0b937567a0cace25`, tree `2d8b4c5301d99267a4c5eec97e82ccd43ee78a28`; elapsed 0.953 s. Original B523 Unix endpoint evidence remains separately indexed and is not reused as a generic file-descriptor count.
+
+- manifest_sha256: `214dcf4d71785b2623821562201e1cc050563a590c5ba92ab45629604f57f35b`
+- result_sha256: `7da47b2dc7fb40360a45bf3d58fa102907f45e927ac60da8a21141180122e7d3`
+- before_sha256: `6c9a192d8cf675fbe96bf94fdc83d5f33b7d3e9d331fb517582dfd8e59f45fb1`
+- after_sha256: `0e8fd6a6e536c6ef3a4a35d8fc25bd4aa0a40115aafc2f0519fd63cf0d689437`
+- log_sha256: `2f3178ce0adccdd1f27b2a614fd5ac635d450888f1dc0c36835fb2f641d3d6a3`

@@ -12728,6 +12728,27 @@
           "c9d0c90f86252d54e9f449074363bb763c17383f382e450d81cc8d3e1230f4c8"
         ]
       }
+    },
+    {
+      "batch": 538,
+      "module": "linux_repl_file_handle_release",
+      "tested_commit": "be3943d90d8cb46a1fabfeee0b937567a0cace25",
+      "tested_tree": "2d8b4c5301d99267a4c5eec97e82ccd43ee78a28",
+      "variants": {
+        "J11.04": [
+          {
+            "platform": "linux_x64",
+            "resource": "handle_where_available"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Debian x64 first exact-source PASS. Official --cli demo has two active original domains; independently inspect isolated owner /proc/PID/fd to observe 16 actual descriptors for eight regular files (main DB/WAL/SHM, log-spool DB/WAL/SHM, owner lock and console log). Exact device/inode of the owner lock matches a real WRITE entry for the live owner in /proc/locks and remains held after two real normal four-stage calls. Normal menu 0 exit code zero, both owned children and owner exit. The same lock file inode remains physically present but exact lock no longer appears in /proc/locks, and owner descriptor namespace is absent. Independent replay-free verifier matches seven exact test-source hashes, ten frozen demo/SDK source blobs, pinned native kernel/wheel, two exact business audit rows, forensic copy integrity OK, live/outbox zero, original DB files unchanged. Only J11.04 Linux handle_where_available for these observed file descriptors and ownership lock, no Windows/unnamed handles, all filesystem handles, IPC endpoint or unrelated process inventory, leak proof, whole family or current-mainline claim.",
+      "runs": {
+        "linux": [
+          "214dcf4d71785b2623821562201e1cc050563a590c5ba92ab45629604f57f35b",
+          "7da47b2dc7fb40360a45bf3d58fa102907f45e927ac60da8a21141180122e7d3"
+        ]
+      }
     }
   ]
 }
