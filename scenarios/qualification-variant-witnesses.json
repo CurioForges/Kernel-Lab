@@ -12823,6 +12823,39 @@
           "ad2bbda227287372b1aba157e4f65481ff8d393f996629ba8b800b3ae1c40e40"
         ]
       }
+    },
+    {
+      "batch": 543,
+      "module": "storage_peer_write_refusal",
+      "tested_commit": "1b586a1db7c0c475bc471a0a7aa806395aed68dc",
+      "tested_tree": "eae0db781d99052edd0e902954db6bce02868700",
+      "variants": {
+        "F02.02": [
+          {
+            "actor": "other_owner",
+            "op": "insert"
+          },
+          {
+            "actor": "other_owner",
+            "op": "update"
+          },
+          {
+            "actor": "other_owner",
+            "op": "delete"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows x64 and Debian x64 first exact-source PASS. Two disposable ordinary SDK storage domains own independent rows with the same sample record ID. The documented M3 owner-only write contract explicitly rejects each normal peer StorageInsert, StorageUpdate and StorageDelete specifying the other test domain, with three distinct real IDs and execution_failed/storage_execution_failed, naming both domains. After each refusal, both complete eight-column rows (including timestamps, message IDs and parameters) match the original values, and each owner queries its own unchanged data; a prior cross-domain read is allowed. Independent verifier matches 13 actual SDK receipts to 13 outer durable CLI audits, 25/24 CLI records and all full row fields, forensic copy integrity OK/live and outbox zero, original physical DB hashes unchanged during verification; six exact Git test source hashes and pinned artifacts per platform. Only F02.02 other_owner insert/update/delete ordinary documented public operations on independent synthetic data. No access to real foreign storage, protocol manipulation, other SDK, stress, attack, or whole-family/current-mainline claim.",
+      "runs": {
+        "windows": [
+          "92ff1ed23c4d26b818260d797115a6c04da524ea1d8499c1d14022afde2803fa",
+          "6c372c2b2bd8da2818c6f0aeee530526413cc30e8dbcf00632bfbf5a85c3a44a"
+        ],
+        "linux": [
+          "7a3b7f8182b6a1a36e61b2a3e44f6969637c469955d74b7a475e7ab57bd26643",
+          "73db0d4ba4187f092e2748a1cff91bea6a97a13f920a5798374adb04a5d728e0"
+        ]
+      }
     }
   ]
 }

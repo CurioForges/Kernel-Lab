@@ -2842,3 +2842,14 @@ Test revision 46858ab95ef4aecc851f9b50e291ecea16e8b0c4, tree 53ba7599d8ccfe1fdf9
 windows: 0.254 s; manifest 530c4b764f65bfd160c9384818a6f9439e6f9da167633b31c561388b8b72859d, result 54b1b066d9b899991bc53a440af6017b048109ce08a8f96023fa0ba8d389141d, CLI 9742dbf01455480e28cabed4107ed5a1f3289f2db7adb605f0a7f66d89f6cd28, witness 830224dc5ac2026a702ef8b25e30e24da1575ddeef37653885f0ff59511927cc.
 
 linux: 0.262 s; manifest 32bbfa5b2c4225bfa8abe36ab263d8eec84e391355ab9a3a144dd37f9e2a90c6, result ad2bbda227287372b1aba157e4f65481ff8d393f996629ba8b800b3ae1c40e40, CLI ccbb08d89556b17e2ab05fc2e113cb82222ed4d905fa84072743cfb8613031f7, witness 3bfc4a7d7ed9d366f2f2a7cd6c5b91c385933f2fda691582f2d038f5eab2ed65.
+
+
+## B543: Documented owner-only storage mutation refusal (F02.02)
+
+Frozen ab9780cb native Windows x64 and Debian x64 first exact-source PASS. Two disposable ordinary SDK storage domains own independent rows with the same sample record ID. The documented M3 owner-only write contract explicitly rejects each normal peer StorageInsert, StorageUpdate and StorageDelete specifying the other test domain, with three distinct real IDs and execution_failed/storage_execution_failed, naming both domains. After each refusal, both complete eight-column rows (including timestamps, message IDs and parameters) match the original values, and each owner queries its own unchanged data; a prior cross-domain read is allowed. Independent verifier matches 13 actual SDK receipts to 13 outer durable CLI audits, 25/24 CLI records and all full row fields, forensic copy integrity OK/live and outbox zero, original physical DB hashes unchanged during verification; six exact Git test source hashes and pinned artifacts per platform. Only F02.02 other_owner insert/update/delete ordinary documented public operations on independent synthetic data. No access to real foreign storage, protocol manipulation, other SDK, stress, attack, or whole-family/current-mainline claim.
+
+Test revision 1b586a1db7c0c475bc471a0a7aa806395aed68dc, tree eae0db781d99052edd0e902954db6bce02868700.
+
+windows: 1.377 s; manifest 92ff1ed23c4d26b818260d797115a6c04da524ea1d8499c1d14022afde2803fa, result 6c372c2b2bd8da2818c6f0aeee530526413cc30e8dbcf00632bfbf5a85c3a44a, CLI 6279de22c6ba8514c976f4731074d015eaed0737a08edd1d4e824f9a8d4ef1ce, witness 4f0a91dba79bf10474c09ea5f5c5d1af554db8a83e2db735fc4e089a7b09b19f.
+
+linux: 1.284 s; manifest 7a3b7f8182b6a1a36e61b2a3e44f6969637c469955d74b7a475e7ab57bd26643, result 73db0d4ba4187f092e2748a1cff91bea6a97a13f920a5798374adb04a5d728e0, CLI 0681175d6569a5fa79397b901dbf7e2abe01f67fd12207dc09815db54e41c45d, witness c5a63486c6f2d57816588e2d81e2ef498fb84f97f4a0d05446ab931900f2e030.
