@@ -8037,9 +8037,14 @@
           {
             "trigger": "natural_exit"
           }
+        ],
+        "J09.02": [
+          {
+            "tail": "complete_terminal"
+          }
         ]
       },
-      "limits": "Public Python SDK natural target shutdown only. A single complete final receipt with 4,096 payload bytes survives in the persisted audit; process reaped and route absent, new target request rejected, independent worker successful. No intentional transport-close variant, incomplete frames, strict persistence-versus-cleanup ordering, or family acceptance.",
+      "limits": "Public Python SDK natural target shutdown only. A single complete final receipt with 4,096 payload bytes survives in the persisted audit; process reaped and route absent, new target request rejected, independent worker successful. No intentional transport-close variant, incomplete frames, strict persistence-versus-cleanup ordering, or family acceptance. B527 independently rechecks the same retained B279 evidence and corrects the ordering limitation only for the observed complete terminal before ordinary RX EOF and natural exit: the exact frozen synchronous RX callback returns after Durable advance/commit and receipt emission, before that receiver records EOF; terminal receipt timestamp is 13.009/8.655 ms before same PID/generation EOF and 27.364/9.273 ms before observed child_exit. The complete 4096-byte payload and ID are identical in the CLI and exact persisted audit, independent entry occurs once, late call rejected, unrelated peer completes, three matching audits, 20/15 CLI, nine exact original test Git blobs plus retained native archives and pinned binaries/wheels. No strict physical commit timestamp, no kernel timing SLA, no injected drain race, no incomplete control or entire family. No new run/fingerprint.",
       "runs": {
         "windows": [
           "63f218380aea2fac1f4dd607202b7c2118928103f26b2afcfb0d4a9847b8a327",
