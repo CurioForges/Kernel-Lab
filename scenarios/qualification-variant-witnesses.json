@@ -12770,6 +12770,30 @@
           "fddb7b005a27966f6f87b3a0ab89d6fa165846c53e268841c4db46e3937b9afc"
         ]
       }
+    },
+    {
+      "batch": 541,
+      "module": "sdk_repeated_started_receipt",
+      "tested_commit": "1774a2091f7b19a9030bf4e3cbb4ca974232e929",
+      "tested_tree": "ecd282b7009b49fb5f1b8247e24e8ed69509f6c4",
+      "variants": {
+        "C07.01": [
+          {
+            "repetition": "started"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows x64 and Debian x64 PASS. One ordinary Durable delivery reaches actual Started, then the authenticated owning target handler calls the public SDK report_receipt with the same actual message ID, own target and same truthful Started status exactly once more. A same-transport normal StorageQuery empty-result readback establishes subsequent progress while the handler remains gated; independent live Started row and original outbox envelope are byte-identical before and after, no audit or effect before release, source receives only the original Sent/Received/Started and one Completed. Actual effect once, exact terminal and outer audit, eight exact Git source hashes, pinned artifacts, 20/19 CLI records, forensic copy integrity OK/live and outbox zero/original DB unchanged. Only C07.01 repetition=started for this actual ordinary authenticated SDK delivery, no crafted or raw IPC frame, other identities, fabricated state, Received replay, Completed replay, illegal transitions, pressure or whole-family claim. Windows initial case passed on d39542f; initial Debian discovery failed before launch due to a Windows-only msvcrt import introduced in B539. Move import into the Windows helper only, preserving old witness, then rerun both on exact repaired tree; no B539 product rerun. No current-mainline claim.",
+      "runs": {
+        "windows": [
+          "4903f66714f9de538dfa527f68a84c035b561dfa3fc19e5c7e4448010706400b",
+          "5c448dd0cf03b8bc31e6232b122b192d38c89ca57164504584f16e9028e4444f"
+        ],
+        "linux": [
+          "43fc7a1055632001ffdf36b7796c042ea660f2a54af15490eb83832be643fb25",
+          "06b5c799e7968f9cbaea6a1f3c3847494f3ee352d4fa3660b92148b20a928e71"
+        ]
+      }
     }
   ]
 }
