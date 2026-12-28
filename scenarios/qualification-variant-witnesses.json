@@ -12703,6 +12703,31 @@
           "30e894b961cc1320ec3b421729b12162172e0fe2967540c7be2cab6af1e415a8"
         ]
       }
+    },
+    {
+      "batch": 537,
+      "module": "sdk_supervisor_reciprocal_updates",
+      "tested_commit": "7e05f0d54a4636f9bbc676461c92b5c6c1df1062",
+      "tested_tree": "3ec0347b79298f1217eae251d9aa0ace11e94e78",
+      "variants": {
+        "C11.03": [
+          {
+            "issuer": "one_domain_controls_other",
+            "reciprocal": "on"
+          }
+        ]
+      },
+      "limits": "First exact-source native Windows/Debian x64 PASS on frozen ab9780cb. Two ordinary old Python SDK domains each send a public UpdateDomain targeting the other; both accepted unique IDs and both replacement startup gates are held concurrently while old routes and all four actual PIDs are present. Unrelated ordinary business completes before release. Both independent supervisor Completed observations and durable audits report updated and the exact corresponding old/new PIDs and replacement generation. Both outer requests report execution_failed/unknown because their old handler generations retire, not failed management operations or receipt success to old sources. Both actual replacement handlers answer independent healthy calls, old PIDs are gone; cleanup diagnostics account for four generations. Five real business effects, 11 exact audit records, 53/50 CLI records, 10 exact test source hashes, pinned binaries/wheels, forensic-copy integrity OK/live and outbox zero, original DB files unchanged. Only C11.03 reciprocal/on for these two concurrent rolling updates; no claim of all reciprocal control combinations, SLA, whole family or current mainline.",
+      "runs": {
+        "windows": [
+          "1b67d4b1203df9bb9ff3c35543483b05abab137512bd1f38c2883bc87e332889",
+          "d78751cbf29fc46e71b0716de746989023eb1f5bc00ecd8b5e9efdea98d05356"
+        ],
+        "linux": [
+          "169e48af9dc82b070a4c943050de528cf2ffeb715576fedd5ed17353a4cbdead",
+          "c9d0c90f86252d54e9f449074363bb763c17383f382e450d81cc8d3e1230f4c8"
+        ]
+      }
     }
   ]
 }
