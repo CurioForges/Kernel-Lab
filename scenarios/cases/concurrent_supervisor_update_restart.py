@@ -6,7 +6,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 from scenarios.cases.candidate_startup_rejections import has_running_pid
-from scenarios.cases.concurrent_supervisor_update_stop import wait_for
+from scenarios.cases.rolling_generation_contracts import wait_for
 from scenarios.common import require
 
 CASE = {
@@ -14,7 +14,6 @@ CASE = {
     "families": ["J07"], "scope": "partial family sample", "platforms": ["linux", "windows"],
     "sources": ["controller/lab.py", "domains/python/probe.py", "domains/python/supervisor_restart_race_probe.py",
                 "domains/python/rolling_restart_probe.py", "scenarios/cases/candidate_startup_rejections.py",
-                "scenarios/cases/concurrent_supervisor_update_stop.py",
                 "scenarios/cases/rolling_generation_contracts.py", "scenarios/common.py"],
 }
 
