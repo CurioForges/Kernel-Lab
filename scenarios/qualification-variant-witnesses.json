@@ -12543,6 +12543,31 @@
           "51cea10df43ecb11f4be149222338be02edc83f5adaa2b18e254b2b97fbe4038"
         ]
       }
+    },
+    {
+      "batch": 526,
+      "module": "rolling_serving_candidate_exit",
+      "tested_commit": "05f78d04b57a6595dc6e318cb4942660a7e234c0",
+      "tested_tree": "a8530b6d1ff858386b9e7c6731185a1f8eb60b8a",
+      "variants": {
+        "J04.01": [
+          {
+            "cut": "after_cutover",
+            "failure": "isolated_candidate_exit"
+          }
+        ]
+      },
+      "limits": "First exact-source native Windows and Debian x64 PASS on frozen ab9780cb. Ordinary rolling update commits successfully; old generation 2 actually exits after cleanup, new active generation 4 uniquely serves a business call with physical effect and matching Completed audit before its autonomous isolated self-exit code 37. Actual child_exit diagnostic shows same PID and generation 4, after_cleanup_request=false, after actual Completed. Both candidate and retired old routes are absent and reject normal requests with target_invalid, without reactivating old generation; unrelated generation 3 remains unchanged and executes a genuine call. Five matching durable audits (three Completed, two target_invalid), nine exact test sources, pinned native kernel/wheel, 24/23 CLI observations, forensic-copy integrity OK/live/outbox zero, original DB files unchanged. Credit only J04.01 after_cutover; no claim about in-flight interruption, auto-restart, alternate cutpoints, whole family, or current mainline.",
+      "runs": {
+        "windows": [
+          "d20024cd22c8054267f34891e713cfc5bd5110af968e0031b08841be2846dab7",
+          "7752397b73d37b7a0c3566b51c7933af197a81b8540bfd7e8647dbf34bd951ed"
+        ],
+        "linux": [
+          "a40981534731e61ce30cae82016ba3b0e597fb1f89ae2400b9d02b0b067c2ee5",
+          "4aa8c077d92866cec6c6711516ae4100021949adf3023e228260be01392c82e1"
+        ]
+      }
     }
   ]
 }
