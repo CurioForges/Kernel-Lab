@@ -11756,9 +11756,15 @@
             "contender": "after_release",
             "platform": "linux_x64"
           }
+        ],
+        "J11.04": [
+          {
+            "platform": "linux_x64",
+            "resource": "pid"
+          }
         ]
       },
-      "limits": "Native Debian x64 frozen ab9780cb only, documented --config --smoke-test registration-only process-exit path. Isolated original process registered ordinary worker0.echo/file/read, returned exit 0 after explicit smoke cleanup; registered owned PID observed exited. A fresh control host with different PID acquired the identical physical ledger (device/inode held) and explicitly reattached a different worker PID. One independently recorded fresh business entry and exact Completed payload/audit; no original business or historical rows before exit. Eight exact Git source hashes, fixed artifact hashes, eight CLI records, final forensic copy integrity OK and zero live/outbox; original DB/WAL/SHM unchanged. This is only Linux after-release successful process_exit; not a simultaneous contender, unclean exit, general headless normal shutdown or Drop with in-flight work, or Windows rerun, whole family or current mainline.",
+      "limits": "Native Debian x64 frozen ab9780cb only, documented --config --smoke-test registration-only process-exit path. Isolated original process registered ordinary worker0.echo/file/read, returned exit 0 after explicit smoke cleanup; registered owned PID observed exited. A fresh control host with different PID acquired the identical physical ledger (device/inode held) and explicitly reattached a different worker PID. One independently recorded fresh business entry and exact Completed payload/audit; no original business or historical rows before exit. Eight exact Git source hashes, fixed artifact hashes, eight CLI records, final forensic copy integrity OK and zero live/outbox; original DB/WAL/SHM unchanged. This is only Linux after-release successful process_exit; not a simultaneous contender, unclean exit, general headless normal shutdown or Drop with in-flight work, or Windows rerun, whole family or current mainline. B510 independently rechecked original exact eight source files and frozen artifacts, original smoke process exit and owned worker PID observation; original diagnostics explicitly show cleanup_requested / child_exit_after_cleanup for the same worker and generation, and the fresh owner and worker have different PIDs. J11.04 witness is limited to this documented smoke cleanup PID resource, not general headless shutdown, Drop, endpoint or handle reclamation. No new execution or fingerprint.",
       "runs": {
         "linux": [
           "db158637bd7fe3a56d9bdc723e928eb5e855b3bb4d5ae674839471b0baf903d2",
