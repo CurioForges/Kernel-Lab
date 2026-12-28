@@ -12403,6 +12403,33 @@
           "86cac8d58c2bd9111a4df3d924cd8a6a00a8d8596d01ffa46c9b05a385c9ba77"
         ]
       }
+    },
+    {
+      "batch": 512,
+      "module": "rust_python_rolling_rejection",
+      "tested_commit": "44f74c6811c9deb0ac972e8bb4405ecc4ab0aa7b",
+      "tested_tree": "2d8ea3198a0aa6f3d9003a22d7b8ca67f9b804d6",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "rust",
+            "sdk_target": "peer_declared",
+            "rolling": "failed_control",
+            "delayed": "old_receipt"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first exact-source PASS. Two real Rust SDK domains use the verified release crate against a Python worker. While an old durable request remains Started, a replacement enters its controlled on_start, then rejects startup and exits; update_failed and unchanged original instance/legacy contract are observed through independent discovery. A normal current-contract request is rejected and the failed candidate never handles business. An ordinary Rust invocation after rejection completes on the old worker, then the original held request returns its own matching ID and result. Exactly two target entries/effects in reversed completion order; no replay. Independent 13 exact Git source hashes, six frozen crate source files, identical Cargo.lock, pinned executables/wheel/crate, real Rust binary, 33/35 CLI records and ten exact audit rows each, forensic-copy integrity and zero live/outbox with original DB files unchanged. Only M02.01 rust/peer_declared/failed_control/old_receipt; not whole family, current mainline, or other candidate failure mechanisms.",
+      "runs": {
+        "windows": [
+          "9466e13c6d0eb89abfd3c73f6934d4f541b16c0eea432a72cc057e72bec6e117",
+          "4957ddb77bc311f6a66729f0c4369612b6ce952602099c54b1dab17eaa0f165c"
+        ],
+        "linux": [
+          "ef61a4fc18e1dd7446c3a1a86ff7e2fed8554230425b18db6bec712a3c8d216f",
+          "83ebb9ee4c28b053cae35040c3dee4e03fac201e23bc650d71cf8c208a462ecb"
+        ]
+      }
     }
   ]
 }
