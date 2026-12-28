@@ -70,6 +70,67 @@
       }
     },
     {
+      "batch": 41,
+      "module": "constitution_static_source_checks",
+      "tested_commit": "afc87d975490aa98a043e61e56944cadd19cc3f9",
+      "tested_tree": "f4d8a50fc2cf55b55b3bbce2e0e83a1683cefdff",
+      "variants": {
+        "A07.01": [
+          {
+            "language": "python",
+            "rule": "private_import"
+          },
+          {
+            "language": "python",
+            "rule": "direct_sqlite"
+          },
+          {
+            "language": "python",
+            "rule": "private_endpoint"
+          },
+          {
+            "language": "node",
+            "rule": "private_import"
+          },
+          {
+            "language": "node",
+            "rule": "direct_sqlite"
+          },
+          {
+            "language": "node",
+            "rule": "private_endpoint"
+          },
+          {
+            "language": "rust",
+            "rule": "private_import"
+          },
+          {
+            "language": "rust",
+            "rule": "direct_sqlite"
+          },
+          {
+            "language": "rust",
+            "rule": "private_endpoint"
+          },
+          {
+            "language": "rust",
+            "rule": "c4_path"
+          }
+        ]
+      },
+      "limits": "Retrospective re-verification of original B41, no new product run. Both native frozen ab9780cb binaries and original wheels match; three exact Git test-source hashes match each original manifest. Original 14 never-executed synthetic static source files match their declared fixture content, and 14 actual --check records per host independently show exact target path, exit status, and expected rule report with source path and line number for each of 10 rejected fixtures; four legal controls pass. Canonical manifest/result digests equal the original evidence crosswalk, indexed once here. Credit only ten explicit A07.01 language/rule combinations, not Python or Node C4 path, indirect/runtime enforcement, whole-family or current-mainline conclusions. Existing A07.02 evidence not re-counted.",
+      "runs": {
+        "windows": [
+          "cefc8b610f1b54b42f253d7b5c263f615c1fb5932097f1cddb8836b77520d42d",
+          "0bedae739f1dfc87de26ae27c900ca50f188219aa0b3d83ce89ca0f92e42f335"
+        ],
+        "linux": [
+          "d3031ce6fb24aa4dcff51e6ab11d9f2ebf250e602480748bd8faa302cae707f5",
+          "fc0c99676b6209c5521a1f8c3e47f3263aea8ca4ccbf24c0ad418cc3aa25d5fa"
+        ]
+      }
+    },
+    {
       "batch": 42,
       "module": "subprocess_stdio_is_not_ipc",
       "tested_commit": "13748da34cec3373be955e26c4863a81a88c7b2c",
