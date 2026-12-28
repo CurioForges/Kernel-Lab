@@ -12573,6 +12573,32 @@
           "4aa8c077d92866cec6c6711516ae4100021949adf3023e228260be01392c82e1"
         ]
       }
+    },
+    {
+      "batch": 529,
+      "module": "ephemeral_identity_rounds",
+      "tested_commit": "4acb3f36a950e21ca4abfb9175355e47b5492d05",
+      "tested_tree": "44bba816d17873bedf84c9c271534f6f1862fc01",
+      "variants": {
+        "C12.03": [
+          {
+            "policy": "ephemeral",
+            "load": "predeclared_rounds",
+            "phase": "post_drain"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first exact-source PASS. Same live Python source/worker, three bounded sequential ordinary batches of 3/4/5 Ephemeral work calls and four actual Ephemeral QueryRuntime samples. At baseline and each drained batch, resident/durable/volatile/ephemeral/submissions/logical_groups/child_links = 2/1/0/1/4/2/2, including the sole outer Durable driver and the current probe; total sent and terminal advance by 4/5/6, each work ID has exactly one real independent effect and four matching receipts. Sixteen unique Ephemeral IDs, only the outer Durable audit remains, zero live/outbox after its terminal. Seven exact sources, both pinned products, independent 16/15 CLI records and forensic copy integrity OK with original DB files unchanged. Only exact count stability across these small rounds; no heap bytes, high-watermark, stress, long-term leak proof, whole family or current mainline.",
+      "runs": {
+        "windows": [
+          "4f5f9cb2654504a52718fe0dad922d19daea7cea64b7e0c2a1fc6c70efddabc5",
+          "d6efbc41ea922866042d874d30471856771e67d7fabb30b066c35ff4200ba283"
+        ],
+        "linux": [
+          "9cc71bb421e1d94a5c82e2433e3f89d628cca71767151d958bfb70c5ccf7c7d8",
+          "30e894b961cc1320ec3b421729b12162172e0fe2967540c7be2cab6af1e415a8"
+        ]
+      }
     }
   ]
 }
