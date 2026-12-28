@@ -12794,6 +12794,35 @@
           "06b5c799e7968f9cbaea6a1f3c3847494f3ee352d4fa3660b92148b20a928e71"
         ]
       }
+    },
+    {
+      "batch": 542,
+      "module": "constitution_c4_literal_paths",
+      "tested_commit": "46858ab95ef4aecc851f9b50e291ecea16e8b0c4",
+      "tested_tree": "53ba7599d8ccfe1fdf99d9b1a08d88ec235f350f",
+      "variants": {
+        "A07.01": [
+          {
+            "language": "python",
+            "rule": "c4_path"
+          },
+          {
+            "language": "node",
+            "rule": "c4_path"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows x64 and Debian x64 first exact-source PASS. Four never-executed ordinary source samples passed through the public --check entry: Python open and Node fs.readFileSync with the literal relative fixture-data.txt each return exit 1 and exactly C4 at the actual source path/line (1 and 2 respectively); corresponding vfs://demo/fixture-data.txt literals return exit 0 and no violations. The fixture bytes are identical before and after; no fixture data file is created and none of the sample code executes. Independently match three exact Git test source hashes and both pinned artifacts, four actual check records plus one control ping per native platform. Only A07.01 Python and Node c4_path static diagnostic examples; no runtime file behavior, no variable/indirect analysis, no exemption-bypass claim, no repeated Rust witness, no full family or current-mainline claim. Linux verifier initially treated systemd-detect-virt exit 1 for none as an error, corrected read-only verification without a product rerun.",
+      "runs": {
+        "windows": [
+          "530c4b764f65bfd160c9384818a6f9439e6f9da167633b31c561388b8b72859d",
+          "54b1b066d9b899991bc53a440af6017b048109ce08a8f96023fa0ba8d389141d"
+        ],
+        "linux": [
+          "32bbfa5b2c4225bfa8abe36ab263d8eec84e391355ab9a3a144dd37f9e2a90c6",
+          "ad2bbda227287372b1aba157e4f65481ff8d393f996629ba8b800b3ae1c40e40"
+        ]
+      }
     }
   ]
 }
