@@ -12345,6 +12345,31 @@
           "fa25ee894bc33b53bf1c1ae8c596ed741d8c8f00cfac2038ebd96b1a00be8460"
         ]
       }
+    },
+    {
+      "batch": 509,
+      "module": "rust_pre_id_uncertainty",
+      "tested_commit": "6dc3a1a01736e17b7dfbed77833c7edf2c697221",
+      "tested_tree": "8068c297ec7b2896803734234866d0aaddc9f07c",
+      "variants": {
+        "L02.03": [
+          {
+            "sdk": "rust",
+            "state": "possibly_submitted"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 exact-source PASS with a verified released atelier-sdk 0.0.9 Rust crate. The actual public SDK send deadline expires after queue admission, returning local_timeout with submitted=true and message_id=None, zero callbacks, one retained orphan and no observed target execution or live/outbox admission at a controller-held isolated SQLite writer transaction (independent competing writer returns SQLITE_BUSY). Following lock release, without resending, the same single ordinary target invocation yields four matching callbacks, one actual execution and a matching authoritative Completed result retrieved by the subsequently known ID; local pending/orphan/result slots return to zero. Independent verification 10 exact Git blobs, six pinned Rust SDK files, crate/executable/Cargo.lock fingerprints, 13 CLI records and four durable audits per platform; forensic-copy integrity OK, live/outbox zero and original DB files unchanged. First Debian run passed behavior but git archive produced CRLF bytes not the exact Git blobs; retained separately and excluded; native Debian rerun uses exact blobs and verified. Credit L02.03 Rust possibly_submitted only, not physical wire send count at timeout, definitive admission at local decision, disconnect/EOF, other SDKs, whole family or current mainline.",
+      "runs": {
+        "windows": [
+          "ba207dda7dccedc57c389dd0a5314548c8d90b328f783a799878103225f5cd94",
+          "12302eeb8cc6dfa0890a337313ec2808cf3105aa38471bf9fffb2ddd9c07e3b6"
+        ],
+        "linux": [
+          "9e95ae3e14a9b33dfa3b182bb43c99b1298728a8df3e9c7273499b81c74e07bc",
+          "57dc1c8cbd4c8fec020b40d3aa25cfe39555a39a863a27e59b1ddf0e32a768b4"
+        ]
+      }
     }
   ]
 }
