@@ -12518,6 +12518,31 @@
           "bc1be59db7eacf6dbd7c05228ad2111c6d86f0a8839ad9abaa1cc7f7f585ba06"
         ]
       }
+    },
+    {
+      "batch": 525,
+      "module": "rolling_registered_candidate_exit",
+      "tested_commit": "3c95f2662df15a3e427e32b618df33b311045b0e",
+      "tested_tree": "50139ebeefb8b0e51b630dc4c6acf9880be4140a",
+      "variants": {
+        "J04.01": [
+          {
+            "cut": "before_ready",
+            "failure": "isolated_candidate_exit"
+          }
+        ]
+      },
+      "limits": "First exact-source native Windows and Debian x64 PASS on frozen ab9780cb. Actual candidate receives four matching registration phases ending Completed with candidate_ready and candidate-only private route. Public SDK on_start is held before returning/Ready. While update is demonstrably pending, independently queried full old public catalog unchanged and old generation serves an ordinary business call. Explicit isolated candidate process exit code 37 occurs without returning on_start; actual supervisor child_exit confirms code 37, after_cleanup_request=false, generation 4 vs old 2, no replacement. Update explicitly fails and same old routes/contract continue serving. Three exact old calls, three catalog calls and six durable audits per host; 10 exact test-source blobs, pinned native kernel/wheel, 22/21 CLI, forensic-copy integrity OK/live/outbox zero and original DB files unchanged. Only J04.01 before_ready; observed registration confirms the cut, not a second after_register cut, no READY-to-cutover interval or after-cutover failure, no whole-family/current-mainline claim.",
+      "runs": {
+        "windows": [
+          "668966f7551ec43271a45a80d63f8e7524adf5880e78c3308f5017e52a8083ae",
+          "553bde42039b200c536d215f1717db3ae042941c25583c9a801ca2b17e6c1f43"
+        ],
+        "linux": [
+          "0dc298b984a688789b21b4e900502a1d53422a62720f7ad2bbfa59a40c291624",
+          "51cea10df43ecb11f4be149222338be02edc83f5adaa2b18e254b2b97fbe4038"
+        ]
+      }
     }
   ]
 }
