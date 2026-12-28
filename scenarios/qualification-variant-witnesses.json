@@ -12451,6 +12451,31 @@
           "099a6c5b9f1e4820c61b5ca36fedc763c0f270f651580871d7502186ecb7a7ac"
         ]
       }
+    },
+    {
+      "batch": 517,
+      "module": "rust_normal_close_known_wait",
+      "tested_commit": "e7b4385f9ca0347796e5f9aa95f06727d70d02dc",
+      "tested_tree": "4d4ce767efa4f8305f7df844ec0e1dbf2398926a",
+      "variants": {
+        "L05.03": [
+          {
+            "waiting": "known_id",
+            "shutdown": "normal"
+          }
+        ]
+      },
+      "limits": "First exact-source native Windows and Debian x64 PASS on frozen ab9780cb, Rust caller only. Public wait_result(id,None) actually returns Pending on its first poll, while the already admitted Python target is Started and held. Ordinary Rust SDK shutdown returns transport_closed for that same waiter before application runtime teardown; local result slots 1 to 0, no fabricated peer terminal; observed source close and route/PID removal in 57.6/46.7 ms. During that entire close peer state remains Started with one outbox row and no effect/audit; after separate release exact original child and independent control complete once. Eleven exact Git sources, six frozen crate files, same consumer lock, pinned kernel/wheel/crate and actual executable, 12/13 CLI rows, three exact audits and forensic-copy integrity/zero live/outbox with unchanged original DB files. Only L05.03 known_id/normal for Rust; the previous Python and Node negative results remain, no faulted close or unbound wait, entire family or current mainline.",
+      "runs": {
+        "windows": [
+          "16547406b1e0a472a81a1076da1e7edc3a474b4a39fcd65805213acd6721a817",
+          "8f9449cbb6e39b5d51eaec649a02a091a918121edf708d97416882495d4efa8e"
+        ],
+        "linux": [
+          "bd6f51620fd710d53c0d6e3cf7104674d0b00eae4c893be9e7249e5323583a26",
+          "6d8c77c5447188a8aa8f6c13cb1e4074d0ea3bfb26e39c0133fbb776e03ae549"
+        ]
+      }
     }
   ]
 }
