@@ -12376,6 +12376,33 @@
           "57dc1c8cbd4c8fec020b40d3aa25cfe39555a39a863a27e59b1ddf0e32a768b4"
         ]
       }
+    },
+    {
+      "batch": 511,
+      "module": "rust_python_rolling_delivery",
+      "tested_commit": "689cd5c7370bb4731c040406ceb4d5c666b27394",
+      "tested_tree": "b9238dd101eeae3808be0a1ea0c7184e8e73a012",
+      "variants": {
+        "M02.01": [
+          {
+            "sdk_src": "rust",
+            "sdk_target": "peer_declared",
+            "rolling": "ready_hold_then_success",
+            "delayed": "old_receipt"
+          }
+        ]
+      },
+      "limits": "Native Windows and Debian x64 first exact-source PASS on frozen ab9780cb. Two independent public Rust SDK caller domains use the verified release crate. A held old Python request is Started; replacement readiness remains gated, ordinary old-contract new request completes; release readiness, independently query distinct new instance/contract, and complete a new-contract request before releasing original old request. The old request finally returns its own matching ID/result to Rust, with exactly three target entries/effects and old effect after new completion, no replay. Independently verify 11 exact source hashes and six frozen crate files, matching Cargo.lock, pinned executables and wheel, actual Rust binary, 32/31 CLI rows, 10/9 durable audit rows, copied DB integrity and zero live/outbox with original files unchanged. Only M02.01 rust/peer_declared/ready_hold_then_success/old_receipt; neither rejected candidate nor different source/receiver, entire family, worst-case concurrency or current mainline.",
+      "runs": {
+        "windows": [
+          "5cf014a68c3e1c8a2a8493ca73f614275de59337d9ac73e134fbfe03803bd885",
+          "8c2066710d00708a0b00c1938cb5acf167bd07bd4b17dd79d4963b4d7a7c64a4"
+        ],
+        "linux": [
+          "c77060e4fe3daf51eef182e5b7e1951c405541e58178ac72825f877e673e4cc3",
+          "86cac8d58c2bd9111a4df3d924cd8a6a00a8d8596d01ffa46c9b05a385c9ba77"
+        ]
+      }
     }
   ]
 }
