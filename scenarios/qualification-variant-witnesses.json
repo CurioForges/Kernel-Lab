@@ -12476,6 +12476,27 @@
           "6d8c77c5447188a8aa8f6c13cb1e4074d0ea3bfb26e39c0133fbb776e03ae549"
         ]
       }
+    },
+    {
+      "batch": 518,
+      "module": "windows_repl_documented_drop",
+      "tested_commit": "eb725ce26f3a23d9a908772d74fd95ff5c8e9329",
+      "tested_tree": "4f8cba3e0d322287922da47344142358167eee31",
+      "variants": {
+        "J11.01": [
+          {
+            "shutdown": "documented_drop",
+            "platform": "windows_x64"
+          }
+        ]
+      },
+      "limits": "First exact-source native Windows x64 PASS on frozen ab9780cb. Official --cli demo frontend opened its original Python order and Node inventory domains from ten exact frozen blobs. Menu 1 independently observed both Active routes and direct OS-child identities; menu 2/3 each completed a genuine four-stage invocation with corresponding exact durable audit. Menu 0 finished code 0; both actual direct children and owner were independently absent; cleanup_requested and child_exit_after_cleanup match each PID/generation. Supervisor terminates the children, not cooperative child exit. Seven exact Git test sources, ten frozen demo/SDK files, pinned kernel and wheel, two exact audits, forensic-copy integrity OK/live and outbox zero with unchanged original DB files. Only J11.01 Windows documented_drop; not host-event shutdown, pending work, endpoint release, uncontrolled descendants, whole-family or current mainline. B515 Linux witness remains separate and was not rerun.",
+      "runs": {
+        "windows": [
+          "5425539248e7c1eb0e4ebbb4aa6f22c871328412522a99bdb1c7deeb5219faf1",
+          "2b2bddceefedb9602fe2959a6e93d88caf7fbc67f4955f14446e448706ce9d5e"
+        ]
+      }
     }
   ]
 }
