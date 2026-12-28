@@ -12430,6 +12430,27 @@
           "83ebb9ee4c28b053cae35040c3dee4e03fac201e23bc650d71cf8c208a462ecb"
         ]
       }
+    },
+    {
+      "batch": 515,
+      "module": "linux_repl_documented_drop",
+      "tested_commit": "abe94b33fa8889f983e3051e249afa653a86d187",
+      "tested_tree": "16534ed2a08138fce0113c7e2f96291b585420c9",
+      "variants": {
+        "J11.01": [
+          {
+            "shutdown": "documented_drop",
+            "platform": "linux_x64"
+          }
+        ]
+      },
+      "limits": "First exact-source native Debian x64 PASS on frozen ab9780cb. The official documented --cli test frontend started original Python order and Node inventory demo domains using ten exact frozen Git demo/SDK files; menu 1 independently confirms both Active/routes and process identities, menu 2/3 each produces a genuine four-stage receipt and matching exact durable audit. Menu 0 (not a host signal) exits with code 0 and both owned PIDs are absent, with cleanup_requested and child_exit_after_cleanup for their exact generations. Independent six Git test sources, ten frozen demo/SDK sources, pinned kernel and wheel, two audited completions, forensic-copy integrity OK/live/outbox zero with original database files unchanged. Only J11.01 Linux documented_drop via the REPL normal menu exit, not a normal Linux headless stop API, pending active work, endpoints, unmanaged descendants, Windows, entire family, or current mainline.",
+      "runs": {
+        "linux": [
+          "7ab52fd60cf4e07e9150dcc1fb702363240e55a7765786a74c2c554364238c81",
+          "099a6c5b9f1e4820c61b5ca36fedc763c0f270f651580871d7502186ecb7a7ac"
+        ]
+      }
     }
   ]
 }
