@@ -1,0 +1,2 @@
+# Laboratory process-tree inspection and scenario discovery.
+psutil==7.1.2

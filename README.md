@@ -18,6 +18,8 @@ The current construction campaign records native Windows and Linux results again
 
 ## Run the initial laboratory
 
+Install the laboratory's own dependencies in its Python environment with `python -m pip install -r requirements.txt`. This is separate from the matching Kernel SDK wheel installed by the runner.
+
 Requires Linux or Windows, Python 3.11+ with pip, an executable Kernel release/CI binary and its matching SDK wheel. Obtain both artifacts from the Kernel build/release and check the published hashes; the lab does not download or modify them. The supplied build SHA is recorded as a declaration; hashes bind the actual bytes, not proof of the build's provenance.
 
 ```sh
