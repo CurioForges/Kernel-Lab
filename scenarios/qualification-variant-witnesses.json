@@ -70,6 +70,37 @@
       }
     },
     {
+      "batch": 37,
+      "module": "concurrent_supervisor_update_stop",
+      "tested_commit": "cf77b3496eaf909a7bbe8c5d8e924227b580b26c",
+      "tested_tree": "fafd5ee9331441f78131f1383db229abe3548ce3",
+      "variants": {
+        "J07.01": [
+          {
+            "operation_pair": "stop_update",
+            "target": "same"
+          }
+        ],
+        "J07.02": [
+          {
+            "operation_pair": "overlapping",
+            "target": "distinct"
+          }
+        ]
+      },
+      "limits": "Original B37 frozen ab9780cb native Windows and Debian x64 retained run; B531 independently rechecked nine exact Git sources, both pinned artifacts, canonical crosswalk pair, raw CLI and three public SDK control responses with accepted IDs, two actual old-generation effects, nine audit rows, two distinct worker cleanup PIDs and unrelated worker cleanup. Candidate startup was explicitly gated. Independent SDK StopDomain of worker0 completed before ordinary old worker business while both worker UpdateDomain and StopDomain were pending; after release UpdateDomain completed before same-domain StopDomain and route disappeared. Only this SDK update-then-stop order and SDK distinct stop during gated update. Not opposite order, other pairs, precise concurrency timing/SLA or CLI overlap; B312 distinct CLI update/detach negative remains separate. No rerun or current-mainline claim.",
+      "runs": {
+        "windows": [
+          "e0866e7e2e05befd6f70b2ba47e9e11f043c33aa6befe448e46c390b03ebebf6",
+          "8bc87dbefacb3a2141de0f78170c95acd400361177b3649886a78d492fe57a95"
+        ],
+        "linux": [
+          "d4203be611f3007feeafdeab8006a3593d8d11582003d3bb03819ce252afc97d",
+          "37d85e0cc8a5e801e2c7db826416f17b79af1b72df0e5c6678ca79a5258884d4"
+        ]
+      }
+    },
+    {
       "batch": 41,
       "module": "constitution_static_source_checks",
       "tested_commit": "afc87d975490aa98a043e61e56944cadd19cc3f9",
