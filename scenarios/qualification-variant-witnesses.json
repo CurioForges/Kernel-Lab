@@ -12749,6 +12749,27 @@
           "7da47b2dc7fb40360a45bf3d58fa102907f45e927ac60da8a21141180122e7d3"
         ]
       }
+    },
+    {
+      "batch": 539,
+      "module": "windows_repl_file_handle_release",
+      "tested_commit": "1a3dc5b5424d78527113d98b91b2abfdd2f1eda9",
+      "tested_tree": "a038f0105f4347ee17bd64a090c4cf84047de397",
+      "variants": {
+        "J11.04": [
+          {
+            "platform": "windows_x64",
+            "resource": "handle_where_available"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows x64 first exact-source PASS. Original documented REPL demo enters two active domains. psutil open_files reports eight actual isolated owner file entries (main DB/WAL/SHM, log-spool DB/WAL/SHM, owner lock, console log); the Windows process-wide handle count is 225 before and after two actual normal four-stage calls, not a complete handle identity inventory. Independent nonblocking LockFileEx first-byte exclusive lock on the existing isolated owner file returns ERROR_LOCK_VIOLATION (33) while the owner is alive, both before and after work. Menu 0 normal owner exit zero and both owned children exit. The same file device/inode/size remains; exclusive lock now acquires and releases, with independent msvcrt reacquisition; no file writes. Seven exact test sources, ten frozen demo/SDK source blobs, pinned native kernel/wheel, two exact audits, forensic copy integrity OK/live and outbox zero/original DB unchanged. Only J11.04 Windows handle_where_available for these observed file entries and actual ownership lock, no complete handle IDs/count release, unrelated processes, IPC endpoints, long-term leak or whole-family/current-mainline claim. B538 is separate Linux evidence.",
+      "runs": {
+        "windows": [
+          "6725531cbd6dbd62d29084e34a62fcb2b1cd209f94c93ab72f0fa15ff01ed342",
+          "fddb7b005a27966f6f87b3a0ab89d6fa165846c53e268841c4db46e3937b9afc"
+        ]
+      }
     }
   ]
 }
