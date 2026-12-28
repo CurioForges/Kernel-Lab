@@ -176,9 +176,21 @@
             "stream": "stderr",
             "line": "invalid_utf8_if_documented"
           }
+        ],
+        "A06.01": [
+          {
+            "stream": "stdout",
+            "content": "protocol_shaped_fixture",
+            "load": "declared_lines"
+          },
+          {
+            "stream": "stderr",
+            "content": "protocol_shaped_fixture",
+            "load": "declared_lines"
+          }
         ]
       },
-      "limits": "Retrospective B417 review of original B42, frozen ab9780cb native Windows and Debian x64. The frozen supervisor diagnostic decoder explicitly uses UTF-8 replacement. Independently matched exactly two retained diagnostic records (stdout INFO and stderr WARNING, each attributed to noisy) in the original text log and final read-only SQLite hub_logs, with one replacement character each. Two ordinary worker calls before/after are corroborated by their CLI receipts, execution entries and durable audits. Both native artifacts, seven original source blobs, 14 CLI records per host and original canonical manifest/result fingerprints independently verified. No new run, no credit for any other input, protocol/frame behavior, EOF, pressure, throughput or whole-family qualification.",
+      "limits": "Retrospective B417 review of original B42, frozen ab9780cb native Windows and Debian x64. The frozen supervisor diagnostic decoder explicitly uses UTF-8 replacement. Independently matched exactly two retained diagnostic records (stdout INFO and stderr WARNING, each attributed to noisy) in the original text log and final read-only SQLite hub_logs, with one replacement character each. Two ordinary worker calls before/after are corroborated by their CLI receipts, execution entries and durable audits. Both native artifacts, seven original source blobs, 14 CLI records per host and original canonical manifest/result fingerprints independently verified. No new run, no credit for any other input, protocol/frame behavior, EOF, pressure, throughput or whole-family qualification. B533 independent read-only recheck of the same original B42: on each platform 120 retained JSON diagnostic records per stream match exactly the original text log and SQLite record attribution; 60 of each stream are protocol-shaped diagnostic text, not actual IPC. Exactly three ordinary completed audit rows (two worker controls and the emitter), two independent worker effects, no live/outbox residue, copied DB integrity OK, original bytes unchanged. The ordinary JSON variants have separate B303 witnesses. Add only the two protocol-shaped diagnostic text variants, no new input generation or execution, no dynamic security guarantee, malformed IPC experiment, rate/pressure/EOF or whole-family claim.",
       "runs": {
         "windows": [
           "e06339a109a5ffd1b234575336e826c63ef4e139e50d833164b4b3a262950109",

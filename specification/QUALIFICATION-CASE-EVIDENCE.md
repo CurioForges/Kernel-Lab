@@ -2752,3 +2752,14 @@ Frozen source diagnosis: `src/supervisor/mod.rs` blob `b66a39b1f234cfec9d1a1a429
 | Debian | 38 | 7 | `25cd7791e23a810841184fee0750576c96aeb6061e788066c334cb01c4dbcbfd` | `57055ea7f08cf40d616c0e42ea5799a4f3f5bef1f51c1bd948edcb6bb58e021a` | `79e0dc7048a4a109cae76da2d3e9a05d058a744d70ff2e9c91bbfb1c9be9be7f` | `f379d857ae2c1bb0388da4e1da6822767fdf5857af950cab19e76f17a32926ba` |
 
 Only actual negative J07.01 restart_update/same evidence; no positive index entry or whole-family qualification.
+
+## B533: Retained B42 process diagnostics remain distinct from the business channel (A06.01)
+
+No product rerun. Original frozen ab9780cb native Windows/Debian B42, tested commit `13748da34cec3373be955e26c4863a81a88c7b2c`, tree `958282454aa86a52fcab9cec7640d7d98642b1cf`. Seven original test-source digests verified against exact Git blobs and both retained manifests; both native kernel and original Python wheel hashes and canonical manifest/result crosswalk fingerprints match. Each host retained 244 diagnostic log rows, including 120 JSON rows per stream. Within each ordinary stdout and stderr group, 60 rows were protocol-shaped diagnostic text; the complete original diagnostic text of all 120 JSON rows in each stream matched the native process log and persisted hub_logs with exact attribution and severity. No such diagnostic record produced a business call: only three actual ordinary completed audit rows exist (two worker controls and the emitter), two matching independent worker effects, forensic database integrity OK and zero live/outbox, original DB/WAL/SHM unchanged. No fixture was executed or new diagnostic text generated; no raw IPC, current-mainline, stress or broad security assurance. Original B42 witness indexed once; its B417 invalid UTF-8 evidence is preserved, and ordinary JSON variant is separate B303. Read-only verifier initially reported a shadowed CLI counter; corrected report only, no product rerun.
+
+| Platform | CLI | protocol-shaped stdout / stderr | actual audit / effects | raw manifest SHA-256 | raw result SHA-256 | client trace SHA-256 | process log SHA-256 |
+|---|---:|---:|---:|---|---|---|---|
+| windows | 14 | 60 / 60 | 3 / 2 | `b0532fe66b79d8209f6e8dcac5cb70d62fbafa8d2928b2596f092670b4faea36` | `1324a6ed0ed465bd28ffa206d470d10ca21838a37bf22d574b8fe5a1238733df` | `7c044f7d991c9f0cdcfcf96a2606a197a523c06f0cf5ebfb0e6c91ba42bd339b` | `1d75523b21b0514283211e8d6cc8b71167cfbb100224d9f866a224c981d40bbb` |
+| linux | 14 | 60 / 60 | 3 / 2 | `af44b93b16948341ee7189bc8b34e74c617df86e128a16b61c39d3e908be266d` | `50dcce207154d7efbf4d68ad4211df01d78eafe94861438a5502e1d24edeec5a` | `6314b9e5c5c419d5e50c347c88135382ab3bc57f828a1b792fcd3fce925481b5` | `428fbae892c8a7c6d375c4246b5ffd2bce7720f765e3b321f0b1eff5b12c9ec8` |
+
+Only A06.01 stdout/stderr protocol_shaped_fixture / declared_lines for the retained sample; no duplicate run fingerprint or whole family closure.
