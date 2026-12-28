@@ -2,7 +2,6 @@
 import json
 import ctypes
 from ctypes import wintypes
-import msvcrt
 import psutil
 import os
 from pathlib import Path
@@ -40,6 +39,7 @@ def owned_files(pid, root):
 
 
 def probe_owner_lock(path):
+    import msvcrt
     # Ordinary nonblocking exclusive lock on the first byte of the isolated
     # test's existing ownership file. Never write or change its contents.
     class OVERLAPPED(ctypes.Structure):
