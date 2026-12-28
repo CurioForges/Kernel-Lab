@@ -12497,6 +12497,27 @@
           "2b2bddceefedb9602fe2959a6e93d88caf7fbc67f4955f14446e448706ce9d5e"
         ]
       }
+    },
+    {
+      "batch": 523,
+      "module": "linux_repl_endpoint_release",
+      "tested_commit": "4406b75b291fec34c75fb5547d179a6a415e0735",
+      "tested_tree": "8177241130649d22bccba4e01c73203dd78d62ca",
+      "variants": {
+        "J11.04": [
+          {
+            "platform": "linux_x64",
+            "resource": "endpoint"
+          }
+        ]
+      },
+      "limits": "Native Debian x64 frozen ab9780cb, first exact-source PASS. Documented --cli menu1 activates original Python and Node demo domains. Independent /proc owner fd socket-inode matching against /proc/net/unix confirms four distinct connected actual Unix IPC endpoints (two directions per domain) while active. Menu2/3 complete actual operations, four endpoints still owned; menu0 exits zero, both children and kernel exit, all exact observed paths absent in /proc/net/unix and filesystem, independently rechecked. Seven test-source digests, ten exact frozen demo/SDK blobs, pinned native kernel/wheel, two actual four-stage receipts and matching audits; copied DB integrity OK with live/outbox zero and original DB files unchanged. Only Linux J11.04 endpoint release (Unix IPC, not TCP ports), no inspection of unrelated processes or raw frames, no credit for generic handle reclamation, duplicate PID or documented_drop witness, whole family, or current mainline.",
+      "runs": {
+        "linux": [
+          "4f1ecc0b03b9d7577c100309efff77fc7dfda2438dda55b1feafdf2764fa1ba6",
+          "bc1be59db7eacf6dbd7c05228ad2111c6d86f0a8839ad9abaa1cc7f7f585ba06"
+        ]
+      }
     }
   ]
 }
