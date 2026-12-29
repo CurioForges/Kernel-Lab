@@ -11791,9 +11791,15 @@
             "work": "remaining_started",
             "resource": "endpoint"
           }
+        ],
+        "E05.02": [
+          {
+            "phase": "post_termination_drain",
+            "resource": "delivery"
+          }
         ]
       },
-      "limits": "Native Windows and Debian x64 on frozen ab9780cb. Owned regular SDK target captured two assigned OS transport objects, both present during one independently observed Started business entry and one retained outbox row; only its own process self-exits through a fixture gate, observed code 37 and IPC EOF. Both OS objects vanish by metadata-only observation without opening a retired connection. Old ID has one exact execution_failed/target_domain_faulted/unknown receipt and audit, route removed and unrelated genuine peer call succeeds. Two actual entries/two terminal audits per host, final forensic DB integrity OK and zero live/outbox; original DB files unchanged. Exact 11 source hashes, frozen artifacts, Windows 22 and Debian 17 recorded CLI results. This newly binds endpoint retirement with remaining_started only; not a not_delivered obligation, send failure, open handle inventory, all resource cleanup, whole family or current mainline.",
+      "limits": "Native Windows and Debian x64 on frozen ab9780cb. Owned regular SDK target captured two assigned OS transport objects, both present during one independently observed Started business entry and one retained outbox row; only its own process self-exits through a fixture gate, observed code 37 and IPC EOF. Both OS objects vanish by metadata-only observation without opening a retired connection. Old ID has one exact execution_failed/target_domain_faulted/unknown receipt and audit, route removed and unrelated genuine peer call succeeds. Two actual entries/two terminal audits per host, final forensic DB integrity OK and zero live/outbox; original DB files unchanged. Exact 11 source hashes, frozen artifacts, Windows 22 and Debian 17 recorded CLI results. This newly binds endpoint retirement with remaining_started only; not a not_delivered obligation, send failure, open handle inventory, all resource cleanup, whole family or current mainline. B553 independently reverified the original B456 exact source and both native records: the specific old durable delivery reached Started with pending=1 and no audit, then check_target_exit asserted no live row, pending=0, exactly one execution_failed/unknown audit and one original entry before the unrelated control and before fixture cleanup. This binds E05.02 delivery only for that observed persistent obligation; no claim about private transport buffer occupancy, temporary files, open handles, slow-reader/paused-reader pressure, all old obligations, or new test execution.",
       "runs": {
         "windows": [
           "b0970406690d24eb819a592835669c7754f7aa3c80954d16f19ea5c1c9747c6a",
