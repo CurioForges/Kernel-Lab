@@ -12970,6 +12970,31 @@
           "8aef2fbcfe82014f1ebe241941435e364bd7898dc25d030d9fd73c78c6622a1e"
         ]
       }
+    },
+    {
+      "batch": 558,
+      "module": "python_async_subscription_task_drain",
+      "tested_commit": "910e142d423c14be0153876e1d7d6fec4bad087e",
+      "tested_tree": "104452b31af84101779a104ec010c7db715604f7",
+      "variants": {
+        "L07.04": [
+          {
+            "exit": "cancel_subscription",
+            "resource": "tasks"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first exact-source PASS. An ordinary public Python SDK asyncio Notify callback actually enters an application gate. Three independent subscribe/unsubscribe cycles observe the exact active asyncio callback task before and after UnsubscribeNotify, then normal callback completion and no matching unfinished task after drain and ordinary resubscribe. The unsubscribed interval delivers one event only to the independent peer in each cycle; both receive positive resubscribe controls. Baseline 0, active 1, after drain 0, three times on the same subject PID. Seven subject and ten peer callbacks match ten persisted Notify records and 29 unique durable CLI audit receipts per platform. Eight exact archive sources match Git, pinned products, 49/48 CLI records, forensic DB integrity/live and outbox zero, original physical DB hashes unchanged. Only L07.04 cancel_subscription/tasks for actual Python callback coroutine task drain after application release; unsubscribe does not promise to cancel already executing application code. No claim about all asyncio tasks, registered callback objects, handles, SDK close, other languages, load, long-running stability, whole-family qualification or current mainline.",
+      "runs": {
+        "windows": [
+          "b97174b8c4f0ba02f1841b2a081b149e82063c53e7317ae45fd34a41a2660ff5",
+          "6c3e5d8b073451d199ce37b1ba19a4a021c6d92deec75e2d0148b389b7510218"
+        ],
+        "linux": [
+          "735437f95fabac03be17439496abec134a4c36510e3ab362a41ca564a0d8b9cb",
+          "0bce6fd57d75813e9acf828607032f39a9187aac4d759a5629380a5bc271d8fe"
+        ]
+      }
     }
   ]
 }
