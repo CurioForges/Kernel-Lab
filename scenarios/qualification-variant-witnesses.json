@@ -12945,6 +12945,31 @@
           "c4996b12830742ba1cdb08079ffb566aaa0b0f47106be4f35a7aa70ac4206a47"
         ]
       }
+    },
+    {
+      "batch": 555,
+      "module": "domain_fault_handle_recovery",
+      "tested_commit": "224f16f42e500d305a10a3ce1b7650bd18e7759d",
+      "tested_tree": "ecf683af769f8fa0a0a1652dbd37f0f1ce2a0179",
+      "variants": {
+        "E05.02": [
+          {
+            "phase": "post_termination_drain",
+            "resource": "open_handles_if_visible"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first exact-source PASS. One ordinary target self-exit after independently observed Started and one pending Durable delivery. Same live Kernel root PID and creation time: three warmed baseline/active/post-retirement/final OS handle or FD counts, Windows 223/236/223/223, Debian 25/32/25/25, each sample triplet identical. Before post-retirement sampling the target PID and both observed assigned endpoints were gone, public route removed, same delivery unique execution_failed/unknown terminal and no live/outbox. Independent peer calls bracket the exit; three matching durable audits, two real peer effects and one real target entry. Eleven exact archive sources match both platform manifests and normalized Git LF; 18 CLI records each, pinned products, copied DB integrity OK and original physical hashes unchanged. Only E05.02 open_handles_if_visible for observed root total count restoration and two known endpoints; no enumeration of every handle identity, other processes, temporary file/spill, slow/paused reader, pressure, long-term trend, whole-family qualification or current mainline.",
+      "runs": {
+        "windows": [
+          "fb1db517fefe8b56986ccbac979ca6cbcb35322c273860b78d14470a406a0603",
+          "1b585a9999960f65031511cfad5f46589f9e2a619f5a88d4b954d3f80f024be1"
+        ],
+        "linux": [
+          "43535bea8e9b6a29569961247e7679f7af8fe4c653b9d152bfbaa2ec8935dc42",
+          "8aef2fbcfe82014f1ebe241941435e364bd7898dc25d030d9fd73c78c6622a1e"
+        ]
+      }
     }
   ]
 }
