@@ -12882,9 +12882,15 @@
           {
             "repetition": "completed"
           }
+        ],
+        "C07.03": [
+          {
+            "stage": "after_committed_terminal",
+            "later_transition": "ignored_or_rejected"
+          }
         ]
       },
-      "limits": "Frozen ab9780cb native Windows and Debian x64 PASS. The actual authenticated target performs one ordinary Durable business effect, reports its real Completed result through public SDK, then repeats the identical truthful terminal after the first observed receipt and readback barrier. Both normal same-transport StorageQuery barriers complete, authoritative audit payload remains byte-identical and live/outbox remain empty, source receives exactly one original four-stage progression, and outer and inner durable audit entries each exist exactly once. The actual handler return remains unchanged; no claim of exact physical repeat frame count. Eight archive source hashes match on both platforms and Git LF blobs after normalization (archive produced CRLF), 20/19 CLI, two pinned artifact fingerprints, forensic copy integrity OK, original DB unchanged. Initial read-only verifier corrected archive CRLF and relative Linux URI without rerun; never synthesized an ID, result or private frame. Only C07.01 repetition=completed for an actual completed ordinary authenticated Python SDK delivery; not Received, invalid identities, other SDKs, stress or whole-family/current-mainline claim.",
+      "limits": "Frozen ab9780cb native Windows and Debian x64 PASS. The actual authenticated target performs one ordinary Durable business effect, reports its real Completed result through public SDK, then repeats the identical truthful terminal after the first observed receipt and readback barrier. Both normal same-transport StorageQuery barriers complete, authoritative audit payload remains byte-identical and live/outbox remain empty, source receives exactly one original four-stage progression, and outer and inner durable audit entries each exist exactly once. The actual handler return remains unchanged; no claim of exact physical repeat frame count. Eight archive source hashes match on both platforms and Git LF blobs after normalization (archive produced CRLF), 20/19 CLI, two pinned artifact fingerprints, forensic copy integrity OK, original DB unchanged. Initial read-only verifier corrected archive CRLF and relative Linux URI without rerun; never synthesized an ID, result or private frame. Only C07.01 repetition=completed for an actual completed ordinary authenticated Python SDK delivery; not Received, invalid identities, other SDKs, stress or whole-family/current-mainline claim. B565 read-only native re-verification of the original same manifests/results adds C07.03 for the specific truthful repeated Completed after committed terminal: first/second barrier, identical audit payload and one observed terminal/one durable row. Frozen ledger 793-794 returns DuplicateOrStale before commit_advance and Router 2601-2622 publishes only Advanced. Does not exercise a different or conflicting terminal payload, regressive stage, exact physical write/copy count or another fault path. No new execution or fingerprint.",
       "runs": {
         "windows": [
           "077604fd325fcf9eb6eff89d1e0404d72cb28ca53e896a5434b41f1242d4bff0",
