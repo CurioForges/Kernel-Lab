@@ -12856,6 +12856,30 @@
           "73db0d4ba4187f092e2748a1cff91bea6a97a13f920a5798374adb04a5d728e0"
         ]
       }
+    },
+    {
+      "batch": 549,
+      "module": "sdk_repeated_completed_receipt",
+      "tested_commit": "b75ace9d5b47c5021ace09d69a38a08696e9b1a7",
+      "tested_tree": "63b6279ff3bc58684cf8541251c7320de5e656b4",
+      "variants": {
+        "C07.01": [
+          {
+            "repetition": "completed"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 PASS. The actual authenticated target performs one ordinary Durable business effect, reports its real Completed result through public SDK, then repeats the identical truthful terminal after the first observed receipt and readback barrier. Both normal same-transport StorageQuery barriers complete, authoritative audit payload remains byte-identical and live/outbox remain empty, source receives exactly one original four-stage progression, and outer and inner durable audit entries each exist exactly once. The actual handler return remains unchanged; no claim of exact physical repeat frame count. Eight archive source hashes match on both platforms and Git LF blobs after normalization (archive produced CRLF), 20/19 CLI, two pinned artifact fingerprints, forensic copy integrity OK, original DB unchanged. Initial read-only verifier corrected archive CRLF and relative Linux URI without rerun; never synthesized an ID, result or private frame. Only C07.01 repetition=completed for an actual completed ordinary authenticated Python SDK delivery; not Received, invalid identities, other SDKs, stress or whole-family/current-mainline claim.",
+      "runs": {
+        "windows": [
+          "077604fd325fcf9eb6eff89d1e0404d72cb28ca53e896a5434b41f1242d4bff0",
+          "8b75e39cd9c84b5dd45e70b797958e4dd87a07956d8c1bf9883d22e1897c6825"
+        ],
+        "linux": [
+          "b181ec39a7ed1e72b6ea3db246431043c3dce2c0e1b1b199be6bb810122d04f1",
+          "2cde4fea9daa33c693f6344c02cd72b45cfd1e5128365c9734655898182db0ba"
+        ]
+      }
     }
   ]
 }
