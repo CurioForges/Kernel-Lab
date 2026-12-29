@@ -260,9 +260,15 @@
             "stop_reason": "row_budget",
             "position": "lookahead_record"
           }
+        ],
+        "M08.02": [
+          {
+            "check": "storage_order",
+            "scenario": "equality_or_clock_reversal"
+          }
         ]
       },
-      "limits": "Retained dual-native traces; 2,001 small records with exact 2,000+1 and 1+2,000 traversal. The 2,000-row response remains below 1 MiB.",
+      "limits": "Retained dual-native traces; 2,001 small records with exact 2,000+1 and 1+2,000 traversal. The 2,000-row response remains below 1 MiB. B569 independently reverified original native Windows and Debian traces for the narrower equal stored timestamp comparator: the isolated fixture seeded every one of 2,001 small records with created_at=updated_at=1, not generated application timestamps or a real clock change. Four actual public SDK StorageQuery pages without order_by returned precisely r0000..r1999 then r2000, and r0000 then r0001..r2000; actual next cursors and all returned timestamps matched, no missing or repeated item per traversal. Frozen pagination.rs (blob 52369f5b9b1db6ec16fe9e7113351db9fb524495), lines 226, 291, 305-318 specify created_at ascending and record_id tie-break/keyset boundary. Independent audit/source/manifest/DB artifact checks passed; credit only storage_order equal stored timestamp on an explicitly seeded isolated table, not natural insert equality, descending order, logical identity, real clock reversal, controllable clock or whole-family acceptance. No new runtime or fingerprints.",
       "runs": {
         "windows": [
           "9428148d5f90eb16278621d366b23e68222d32746df76b7d8a8d99cd6577ac45",
