@@ -13005,6 +13005,30 @@
           "0bce6fd57d75813e9acf828607032f39a9187aac4d759a5629380a5bc271d8fe"
         ]
       }
+    },
+    {
+      "batch": 566,
+      "module": "recovery_os_owner_witness",
+      "tested_commit": "e65e8a102411e6d307636c320a1b2550568d89a1",
+      "tested_tree": "d5b8b29d54cb27ada9649936a2dfc5b751e869f5",
+      "variants": {
+        "D14.03": [
+          {
+            "observer": "os_owner"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first exact-source PASS. Real isolated Started durable delivery, one pending outbox, original owner lock held, lock identity unchanged and unheld after the owned old native process exits, then two ordinary contender lifetimes overlap and one healthy/rejected outcome. The exact same OS lock inode/device is owned by actual winner before and after fresh business. Windows owner file handle plus independent LockFileEx conflict code 33/acquired then immediately unlocked/33/33; Linux exact /proc/fd and /proc/locks WRITE PID/missing/WRITE winner/WRITE winner. Original audit preserved, interrupted unknown terminal once, no replay, fresh Completed, 3 entries/3 audit, forensic DB integrity/zero live/outbox, original DB unchanged. Sixteen exact Git archive source hashes, pinned binaries/wheels, 13/11 CLI and original evidence digests independently reconciled. OS lock external observations at four boundaries, not continuous ownership during the internal recovery transaction, not distinct recovery trace or whole-family/current-mainline qualification.",
+      "runs": {
+        "windows": [
+          "914fce55d210b3335284abc67870affc3edfe561939d11c6bcf4eeea5d0144ad",
+          "0af50d155a95a84501ed622e4c7daf565d03e757c5899b365ae1ff49d62b8065"
+        ],
+        "linux": [
+          "1f46648c28bcc0e269b2e95de41bc2ef4dc5e08267a1c19c537e51ad7c34a668",
+          "f36503683ec8fd2f56ca52116d481cfdbdf95b314d8e7ee11c989f1a324cbf9f"
+        ]
+      }
     }
   ]
 }
