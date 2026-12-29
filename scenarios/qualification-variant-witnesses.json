@@ -12905,6 +12905,35 @@
           "e71bab2abb9d653cfd81f88f0350b68c7fbfe456d485c1e72d37b8f6ad99ca2c"
         ]
       }
+    },
+    {
+      "batch": 552,
+      "module": "registration_generation_witness",
+      "tested_commit": "56840d6f203094d17956698b81332622d0dff5be",
+      "tested_tree": "e2b95c8c4d555d1138c63107341b108bff3c76be",
+      "variants": {
+        "C08.03": [
+          {
+            "operation": "register",
+            "relative_call": "after"
+          },
+          {
+            "operation": "unregister",
+            "relative_call": "before"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb Windows x64 and native Debian x64 first exact-source PASS. Two sequential ordinary attach/detach cycles of the same domain establish distinct live PIDs and public instance IDs. Four genuine Durable Inspect calls, after each completed registration and before each unregistration, return their executing OS PID, the original message ID and the active instance ID obtained by the actual target through public query_runtime from inside its handler. Independent control snapshots and full contract directory agree before and after each call; four exact execution records and seven unique outer durable audit entries agree with actual CLI returns. Three absent-target controls are explicitly target_invalid and both retired fixture PIDs have exited. Eight archive source hashes match both platforms and normalized Git LF sources; 40/42 CLI, pinned artifacts, independent forensic copy integrity OK, zero live/outbox, original files unchanged. Only C08.03 register/after and unregister/before sequential positive generation identity witness. The absent controls do not count as additional admitted-request variants; not a direct instrumentation of private admission internals, not during-registration/unregistration race, alternate SDK, whole-family or current-mainline claim.",
+      "runs": {
+        "windows": [
+          "6cca13a2251dbfcd501cfc24e6a2d97bc602b7214958e2ab80bfbf3a900b4a55",
+          "29bd4151a94591150f3c777c00024de8601124031af62d796675476b1718d3be"
+        ],
+        "linux": [
+          "fa524dcc3703dfc828b4f4b4da2d269290945250124165798ce54010e16157f9",
+          "c4996b12830742ba1cdb08079ffb566aaa0b0f47106be4f35a7aa70ac4206a47"
+        ]
+      }
     }
   ]
 }
