@@ -12345,9 +12345,15 @@
           {
             "policy": "mixed_if_supported"
           }
+        ],
+        "M08.02": [
+          {
+            "check": "message_identity",
+            "scenario": "equality_or_clock_reversal"
+          }
         ]
       },
-      "limits": "First exact-source normal public SDK fan-out on frozen ab9780cb native Windows and native Debian: one QueryRuntime type and one send to the documented topology processor kernel.runtime and a separately registered synthetic receiver with the same valid input contract. The real topology reply identifies the receiver, independently equals its attach PID, and receipt policy is Ephemeral; ordinary receiver executes once with marker and policy Durable. Two different child IDs share one logical ID and seq, each has four exact stages and independent terminal result. Only Durable child and outer driver appear in two exact audit rows, no Ephemeral child; copied DB integrity ok, zero live/outbox, original physical hashes unchanged, seven exact source hashes and 16/14 CLI records. No caller-level delivery override, private SDK access, raw frame, replay, simultaneous reclamation, C05.04, pressure or whole-family/current-mainline qualification.",
+      "limits": "First exact-source normal public SDK fan-out on frozen ab9780cb native Windows and native Debian: one QueryRuntime type and one send to the documented topology processor kernel.runtime and a separately registered synthetic receiver with the same valid input contract. The real topology reply identifies the receiver, independently equals its attach PID, and receipt policy is Ephemeral; ordinary receiver executes once with marker and policy Durable. Two different child IDs share one logical ID and seq, each has four exact stages and independent terminal result. Only Durable child and outer driver appear in two exact audit rows, no Ephemeral child; copied DB integrity ok, zero live/outbox, original physical hashes unchanged, seven exact source hashes and 16/14 CLI records. No caller-level delivery override, private SDK access, raw frame, replay, simultaneous reclamation, C05.04, pressure or whole-family/current-mainline qualification. B568 independent retrospective re-verification of original exact dual-native manifests/results: each genuine mixed fan-out produced two distinct child messages within exactly the same Unix millisecond and same kernel instance component, suffixes 8 and 9; both unique child identities traverse four real stages with appropriate separate policies/terminal results. Frozen ledger 436-442 and 470-471 plus protocol 516-517 establish the generated millisecond/instance/counter components. Credit M08.02 message_identity only for natural timestamp equality in the same logical group; no clock reversal, distinct logical-group identity, storage ordering, pressure or M08.01 controllable-clock claim; no new run/fingerprint.",
       "runs": {
         "windows": [
           "07066bc88c276456cd204155867f255bf9810cd678fef7916dcc64e6ec2cf3b9",
