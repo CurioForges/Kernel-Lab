@@ -13029,6 +13029,35 @@
           "f36503683ec8fd2f56ca52116d481cfdbdf95b314d8e7ee11c989f1a324cbf9f"
         ]
       }
+    },
+    {
+      "batch": 567,
+      "module": "schema_moderate_resource_envelope",
+      "tested_commit": "2997ca4df65d234f83ba45ec832a8a3ec2b878b9",
+      "tested_tree": "b3f380f4faae78c80fa3bed0f3c544122936227b",
+      "variants": {
+        "B04.05": [
+          {
+            "metric": "cpu_or_wall_time",
+            "scale": "moderate"
+          },
+          {
+            "metric": "peak_memory",
+            "scale": "moderate"
+          }
+        ]
+      },
+      "limits": "Frozen ab9780cb native Windows and Debian x64 first exact-source PASS. Ordinary synthetic 24-field inventory schema with 24 document-local references to a shared bounded integer definition, 4 real valid inputs/2 ordinary contract refusals, 2 independent controls. Predeclared fixture envelopes: 10 s registration, 5 s per invocation, 5 s cumulative root CPU, 64 MiB sampled root RSS delta, nominal 5 ms sampling. Windows/Linux registration .2145/.0844 s, longest public call .0348/.0487 s, root CPU .046875/.0300 s, sampled RSS delta 593920/2654208 bytes, 30/58 observations. Eight exact archived Git sources, pinned artifacts, 23/23 CLI, 8 matching audits/6 entries, forensic-copy integrity OK/live/outbox zero, originals unchanged. Credit only moderate observed CPU/wall and sampled peak-memory metrics. Includes registration/public CLI/other root work, not isolated contract algorithm or continuous absolute peak, no SLA/admitted-limit/stress/network-attempt instrumentation or full-family/current-mainline claim. Only local references present; absence of network resolution is not independently measured and network metric remains unqualified.",
+      "runs": {
+        "windows": [
+          "798c345b0cacccdf476f6ce7581d24a56154eba1a7e29d5ac2a99dd0a2836372",
+          "3913eb0c709825ace18599e06f3f7bbb687c86ca5c669a2c954a2994bc0eacd3"
+        ],
+        "linux": [
+          "94de3da8e98023ef8af3bd722e54a0199f48a6654d54bf91a192ec8bbf1e1ca9",
+          "2e9eab3bf035ab84283eea3a4595255d2510efc2d74a3d3140ba9398244f2e13"
+        ]
+      }
     }
   ]
 }
