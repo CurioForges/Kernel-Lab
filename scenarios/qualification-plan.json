@@ -1,0 +1,6680 @@
+{
+  "schema_version": 1,
+  "spec_baseline": "03d4d9ee6684c1d7d13a6ecc5e2edadfcc147da7",
+  "scope_note": "仅本轮原生 Linux 和 Windows x64；保留公共规范全部平台条目；矩阵未运行，不计资格成绩。",
+  "catalog_semantics": [
+    {
+      "id": "A01",
+      "scenario": "正常启动、空域启动、启动文件装配、控制面动态接入；使用真实发布包",
+      "expected": "所有合法组合启动；空域仍登记 C4 根；版本/路径正确",
+      "invariants": "I11,I17,I19"
+    },
+    {
+      "id": "A02",
+      "scenario": "缺少入口、错误工作目录、未知字段、错误类型、重复域 ID、非法域/handler 名",
+      "expected": "在对应入口明确拒绝；无意外进程或路由；已有实例不受影响",
+      "invariants": "I01,I11,I19"
+    },
+    {
+      "id": "A03",
+      "scenario": "保留环境变量伪造、大小写别名冲突、非法 env 键值、子域 env 覆盖",
+      "expected": "非法配置拒绝；合法覆盖只影响该子域，其他域及宿主不变",
+      "invariants": "I01,I19"
+    },
+    {
+      "id": "A04",
+      "scenario": "帧中伪造 source_domain/log 来源/目标拥有者；第三域伪造回执",
+      "expected": "身份取自真实端点；越权回执不改变真实记录；日志来源正确",
+      "invariants": "I01,I04,I13"
+    },
+    {
+      "id": "A05",
+      "scenario": "重启、重复 attach、滚动更新后尝试旧端点和旧代际回执",
+      "expected": "已撤销代际不能准入/注册；新端点不复用；合法排空旧工作不被错杀",
+      "invariants": "I01,I15,I16"
+    },
+    {
+      "id": "A06",
+      "scenario": "stdout/stderr 大量 JSON、伪协议帧、非 JSON/截断行",
+      "expected": "不进入业务 IPC；诊断来源可追溯；合法消息不受污染",
+      "invariants": "I01,I13,I18"
+    },
+    {
+      "id": "A07",
+      "scenario": "M4/M5 静态正反例：三语言跨域私有导入、直接 SQLite、专用端点、C4 明确路径；合法公共 SDK/第三方库",
+      "expected": "`--check` 对声明范围内的违规拒绝，对合法写法通过；间接调用等未承诺覆盖列为边界",
+      "invariants": "I19"
+    },
+    {
+      "id": "A08",
+      "scenario": "核心表和域表列漂移、缺失或非法历史记录；执行 `--check` 与启动路径",
+      "expected": "按各入口校验范围明确拒绝；不静默改表或删除历史；区分按需历史校验",
+      "invariants": "I11,I19"
+    },
+    {
+      "id": "A09",
+      "scenario": "并发打开同一 DB（含规范路径/软链接别名）、索引维护与运行实例冲突；崩溃后重新取得所有权",
+      "expected": "同一持久库仅一个所有者；失败不执行恢复性写入；OS 锁释放后可重新启动",
+      "invariants": "I11,I15"
+    },
+    {
+      "id": "A10",
+      "scenario": "独立两内核实例、相同域名、不同 DB/root/端点",
+      "expected": "数据、身份、端口及 CLI 实例选择不串；消息 ID 跨内核实例唯一",
+      "invariants": "I01,I03,I10,I17"
+    },
+    {
+      "id": "B01",
+      "scenario": "三语言注册正常契约，多 handler、多 message_type、多版本示例",
+      "expected": "路由与契约均准确发布，合法调用按契约执行",
+      "invariants": "I02,I19"
+    },
+    {
+      "id": "B02",
+      "scenario": "批次含一个非法 handler；重复名/类型、空 purpose、错误 version、缺 Schema/example、示例不合法",
+      "expected": "整批拒绝；不留部分新路由；无旧契约意外覆盖",
+      "invariants": "I02"
+    },
+    {
+      "id": "B03",
+      "scenario": "注册数量 128、类型数量 32、名称 128 UTF-8 字节、声明 1 MiB 的界前/界上/界后值",
+      "expected": "实际契约边界一致、超限显式拒绝；按序列化字节测量而非字符",
+      "invariants": "I02,I18"
+    },
+    {
+      "id": "B04",
+      "scenario": "Schema 16 KiB、32 层、512 展开节点边界；本地引用、循环/动态引用、嵌套 `$id`、高复杂 regex",
+      "expected": "合法子集接受；禁用/超预算规则拒绝；验证耗时/内存有界，不访问网络",
+      "invariants": "I02,I18"
+    },
+    {
+      "id": "B05",
+      "scenario": "params 不是对象、非法 data、错误消息类型、未知字段/缺失字段、null 与缺失区分、合法 JSON 原始值",
+      "expected": "per-target 校验；不合法者从未进入 handler；合法者准确接收",
+      "invariants": "I02,I04"
+    },
+    {
+      "id": "B06",
+      "scenario": "handler 返回错误结构、DomainExecutionFailed、未处理异常；副作用后返回非法成功值",
+      "expected": "分别报告原业务失败/兜底失败/ResponseContractInvalid；无伪成功；不自动重试",
+      "invariants": "I02,I04,I09"
+    },
+    {
+      "id": "B07",
+      "scenario": "同一显式扇出混合合法、无效、不同契约目标",
+      "expected": "各子消息分别准入与终结，合法子不被非法子阻断",
+      "invariants": "I02,I03"
+    },
+    {
+      "id": "B08",
+      "scenario": "动态注册/注销与并发调用；候选使用不同 Schema，旧调用晚回结果",
+      "expected": "请求使用实际投递时契约；候选未公开；旧调用成功结果按绑定旧 Schema 判定",
+      "invariants": "I02,I16"
+    },
+    {
+      "id": "B09",
+      "scenario": "SDK/原始 IPC/Control Pipe/CLI 离线内置 discovery：directory/full、scope、exact AND 过滤、inactive、message_type",
+      "expected": "各入口符合各自投影；CLI literal 精确裁剪，不误称直接协议也裁剪；不执行示例",
+      "invariants": "I02,I19"
+    },
+    {
+      "id": "B10",
+      "scenario": "discovery 空结果、非法过滤器、3 MiB 响应预算、候选和 draining 查询",
+      "expected": "错误明确、无静默截断，候选/排空契约不公开；缩小合法筛选可查询",
+      "invariants": "I02,I18"
+    },
+    {
+      "id": "B11",
+      "scenario": "CLI 示例含单双引号、反斜杠、Unicode、嵌套 JSON；POSIX shell/受支持 PowerShell 7.3+",
+      "expected": "从发现到真实调用，params/data/message_type 保真；`--db`/`--config` 指向正确实例；帮助不执行",
+      "invariants": "I02,I17,I19"
+    },
+    {
+      "id": "C01",
+      "scenario": "每种投递策略的正常单目标全链路；请求与 send/wait 两种 API",
+      "expected": "合法阶段顺序、身份一致、业务结果正确；策略决定持久性",
+      "invariants": "I03,I04,I08"
+    },
+    {
+      "id": "C02",
+      "scenario": "扇出含重复目标，混合合法/非法与三种策略",
+      "expected": "去重后顺序及 distinct child ID 正确；同一 logical_id；每目标执行计数符合契约",
+      "invariants": "I03,I04,I08"
+    },
+    {
+      "id": "C03",
+      "scenario": "同来源代际同正 seq 并发重复、已完成重复、相同 seq 不同请求",
+      "expected": "窗口内重放原身份/权威回执，不接受新业务执行或生成新的 ID",
+      "invariants": "I03"
+    },
+    {
+      "id": "C04",
+      "scenario": "2048 去重窗口边界，逐出后旧 seq，序号空洞、倒退、高水位",
+      "expected": "Durable/Volatile/混合投递对已逐出旧提交显式 stale_submission，不盲重执行",
+      "invariants": "I03,I18"
+    },
+    {
+      "id": "C05",
+      "scenario": "Ephemeral 在途重复、终态回收后同 seq、seq=0、混合扇出子回收",
+      "expected": "与各策略明确去重语义一致，不强加 Durable 语义给 Ephemeral",
+      "invariants": "I03,I08"
+    },
+    {
+      "id": "C06",
+      "scenario": "不同域同 seq、同域新代际同 seq、宿主重启同 seq",
+      "expected": "身份归属不冲突；会话去重按代际重置；历史 ID 不碰撞",
+      "invariants": "I01,I03,I06"
+    },
+    {
+      "id": "C07",
+      "scenario": "重复 Received/Started/Completed，倒退、提前/非法状态、伪造终态",
+      "expected": "只接受允许转换；终态不覆盖；非法或重复不引发第二次业务执行",
+      "invariants": "I03,I04"
+    },
+    {
+      "id": "C08",
+      "scenario": "目标不存在、未 Active、刚停止、注册/注销竞争、同名新代际",
+      "expected": "无效目标前置拦截且不形成未来待投递；有效目标绑定实际代际",
+      "invariants": "I01,I02,I04,I07"
+    },
+    {
+      "id": "C09",
+      "scenario": "发送端断开，已交付请求继续执行；终态回执不可达",
+      "expected": "不伪造取消/失败结果给其他代际；已提交结果可按现有 ledger API 检索",
+      "invariants": "I04,I06,I09"
+    },
+    {
+      "id": "C10",
+      "scenario": "目标异常退出前已经写出完整终态，IPC 缓冲未读；与显式 stop/restart 对照",
+      "expected": "故障排空按契约保留已写回执；显式取消按规则处理；无重复/冲突终态",
+      "invariants": "I04,I06,I15"
+    },
+    {
+      "id": "C11",
+      "scenario": "源/目标断开同时发生，生命周期控制从本域发起，并发对方控制",
+      "expected": "无来源锁死锁；控制结果及旧在途义务按契约收敛",
+      "invariants": "I07,I15,I18"
+    },
+    {
+      "id": "C12",
+      "scenario": "Volatile/Ephemeral 临时传输、终态结果回收、宿主重启",
+      "expected": "不出现持久业务记录；不跨代际重放；Ephemeral 身份不随完成量增长",
+      "invariants": "I07,I08,I18"
+    },
+    {
+      "id": "C13",
+      "scenario": "原始协议帧分片/合并、CRLF、合法 Unicode、非法 UTF-8/JSON、超长无换行及合法边界",
+      "expected": "依据端点协议正确解码/拒绝；不污染下一合法帧或其他域；资源有界",
+      "invariants": "I01,I04,I18"
+    },
+    {
+      "id": "D01",
+      "scenario": "CP02 全部子切点：事务未提交时故障或进程崩溃",
+      "expected": "没有虚假的持久 Sent 或交付；无接收三件套的半提交",
+      "invariants": "I05"
+    },
+    {
+      "id": "D02",
+      "scenario": "接收提交后、发送方收到 Sent 前宿主退出；源断开但宿主存活对照",
+      "expected": "宿主重启审计明确失败、可能未知；源断开不自动撤销合法交付",
+      "invariants": "I05,I06,I07"
+    },
+    {
+      "id": "D03",
+      "scenario": "CP03 物理写前、部分写、写完/flush 后但未 Received 崩溃",
+      "expected": "不能将物理传输当作业务成功；旧代际不重放",
+      "invariants": "I04,I07"
+    },
+    {
+      "id": "D04",
+      "scenario": "CP04 Received 与 Started 事务及发布切点故障",
+      "expected": "无回执领先账本的伪成功；未知状态按契约恢复",
+      "invariants": "I04,I05,I07"
+    },
+    {
+      "id": "D05",
+      "scenario": "CP05 副作用前/后内核或目标强杀、处理器回包前强杀",
+      "expected": "恢复故障原因真实、执行结果未知；独立副作用账本不出现重放新增",
+      "invariants": "I06,I07"
+    },
+    {
+      "id": "D06",
+      "scenario": "CP06 终态事务逐步失败/崩溃：live 删除、outbox 删除、audit 插入及 commit",
+      "expected": "事务原子；已提交终态不可消失或覆盖；未提交成功不得发布",
+      "invariants": "I05,I06,I07"
+    },
+    {
+      "id": "D07",
+      "scenario": "CP07 已提交成功后发送回执失败、部分发送、控制帧待写清除失败",
+      "expected": "权威终态及载荷仍可查；没有对新代际主动补发；旧待写安全回收",
+      "invariants": "I06,I07"
+    },
+    {
+      "id": "D08",
+      "scenario": "PR #20：真实 Started 后 SIGKILL；重启两次；存在 audit 终态但无 live 行的 orphan deliver",
+      "expected": "旧投递和失效控制回执按契约清除；审计保留；不盲重放。测试必须证明原故障前有 outbox 行",
+      "invariants": "I06,I07"
+    },
+    {
+      "id": "D09",
+      "scenario": "CP08 恢复事务执行中再次杀内核/模拟写失败，之后恢复正常介质",
+      "expected": "恢复可重复，未完成恢复不暴露半状态；最终无旧在途/孤立行",
+      "invariants": "I07,I11"
+    },
+    {
+      "id": "D10",
+      "scenario": "账本接收/推进/终态真实 SQLITE_FULL、BUSY/LOCKED、IOERR、只读；故障解除再合法提交",
+      "expected": "未持久成功不发布；故障回执不依赖同一失效 DB；既有历史保留；恢复后新工作可推进",
+      "invariants": "I05,I06,I20"
+    },
+    {
+      "id": "D11",
+      "scenario": "非法状态、损坏 JSON、坏 outbox frame/priority/delivery ID、损坏索引；正常历史对照",
+      "expected": "启动按契约拒绝坏 live/outbox，历史坏行由 --check/按需入口发现；不以清空掩盖损坏",
+      "invariants": "I07,I11"
+    },
+    {
+      "id": "D12",
+      "scenario": "大历史账本（10万、100万条分档），重启、按 message_id/logical_id 查完整结果",
+      "expected": "保留终态与身份；启动不全量展开历史载荷；内存不与历史载荷线性增长",
+      "invariants": "I06,I18"
+    },
+    {
+      "id": "D13",
+      "scenario": "持久化失败同时源回执不可达、随后该源同会话重复/重启",
+      "expected": "无 durable 成功假象；明确区分进程内故障反馈和可跨重启审计的结果",
+      "invariants": "I03,I05,I06"
+    },
+    {
+      "id": "D14",
+      "scenario": "两实例竞争库所有权 + 第一实例故障恢复 + 并发重复启动",
+      "expected": "先独占再恢复；无并发修库；唯一安全所有者恢复服务",
+      "invariants": "I11,I20"
+    },
+    {
+      "id": "E01",
+      "scenario": "目标域读速率降到 1/10、暂停读取、恢复读取；Durable 信封溢出内存窗口",
+      "expected": "持久信封积压、目标恢复后按规则交付；RSS 不复制全部载荷；无关域可调用",
+      "invariants": "I05,I08,I18"
+    },
+    {
+      "id": "E02",
+      "scenario": "Volatile/Ephemeral 的同等慢读压力，跨内存窗口进入临时文件",
+      "expected": "不升级业务持久化策略；合法积压不因窗口大小杀域；按契约回收临时帧",
+      "invariants": "I08,I18"
+    },
+    {
+      "id": "E03",
+      "scenario": "12 MiB 合法存储查询结果（非分页路径）、1500 条非观察积压及其邻界；观察流同时拥塞",
+      "expected": "合法大结果完整，目标代际保持；丢失只在允许的观察副本；其他域可响应",
+      "invariants": "I08,I14,I18"
+    },
+    {
+      "id": "E04",
+      "scenario": "控制回执出口饱和，业务信封积压；持久 DB 与临时卷分别耗尽",
+      "expected": "回执优先与有界出口按契约；故障明确，无未持久成功；无全局阻塞",
+      "invariants": "I05,I08,I18"
+    },
+    {
+      "id": "E05",
+      "scenario": "慢/不读目标被 stop/kill；故障后新同名代际接入",
+      "expected": "旧义务收敛，旧队列/临时文件释放，不向新代际发旧信封",
+      "invariants": "I07,I08,I15"
+    },
+    {
+      "id": "E06",
+      "scenario": "源不读回执、SDK 停止消费、已知结果未 forget；然后断开",
+      "expected": "内核和 SDK 按各自资源契约工作；没有未经授权自动释放调用者拥有的未消费结果",
+      "invariants": "I08,I09,I18"
+    },
+    {
+      "id": "E07",
+      "scenario": "长 handler、同步卡死域、CPU 密集域、异常洪泛域并存；其他域低速探针",
+      "expected": "不把 handler 完成时间当内核 SLA；无关域查询、调用、生命周期控制仍可推进",
+      "invariants": "I18,I20"
+    },
+    {
+      "id": "E08",
+      "scenario": "SQLite 长写锁、长分页/日志导入与无关内核查询同时发生",
+      "expected": "不持全局路由锁等待库；按文档允许的同源/分页串行，不无故阻塞无关工作",
+      "invariants": "I10,I13,I18"
+    },
+    {
+      "id": "E09",
+      "scenario": "FD/句柄/线程/域数等实际内部预算前后；资源不足后释放并接入",
+      "expected": "拒绝或明确失败，现有域不受无关故障牵连，资源可回收",
+      "invariants": "I15,I18,I20"
+    },
+    {
+      "id": "E10",
+      "scenario": "逐轮 10k/100k/1M 业务消息，停止负载、排空、再次负载",
+      "expected": "在途、临时帧、订阅、进程资源返回契约允许基线；合法持久历史增长单独统计",
+      "invariants": "I06,I08,I18"
+    },
+    {
+      "id": "F01",
+      "scenario": "CRUD、存在/不存在记录、重复插入/upsert、patch/整体替换、合法 JSON null",
+      "expected": "与现有操作契约及独立 map oracle 一致；失败不误覆盖",
+      "invariants": "I10"
+    },
+    {
+      "id": "F02",
+      "scenario": "跨域只读查询、跨域插入/更新/删除、本域合法写入",
+      "expected": "跨域读按契约允许，越域写拒绝；目标真实数据未改变",
+      "invariants": "I10,I19"
+    },
+    {
+      "id": "F03",
+      "scenario": "并发写同一 ID 与不同 ID、跨域混合并发、读写交错",
+      "expected": "每个操作符合事务语义；不存在半更新、损坏 JSON 或越域写入；不强加无承诺的业务级多操作事务",
+      "invariants": "I10"
+    },
+    {
+      "id": "F04",
+      "scenario": "JSON 过滤：缺失/null、布尔/整数/浮点、对象/数组、Unicode/字面键、data/params 任一列匹配、多键组合",
+      "expected": "与独立 oracle 完全一致；limit 在过滤后应用；不因索引改变结果",
+      "invariants": "I10"
+    },
+    {
+      "id": "F05",
+      "scenario": "无索引、索引构建后、删除索引、字段新出现于另一列；维护中止后重试",
+      "expected": "查询结果一致；字段登记/索引语义正确；维护可接续且不静默丢字段",
+      "invariants": "I10,I11"
+    },
+    {
+      "id": "F06",
+      "scenario": "CP12 记录写入、字段登记及 commit 前后故障；索引构建失败、磁盘恢复",
+      "expected": "原子记录/字段登记；失败显式；成功后查询可用；维护不破坏业务记录",
+      "invariants": "I10,I11"
+    },
+    {
+      "id": "F07",
+      "scenario": "分页所有排序列/类型/方向，重复排序值与 record_id tie-break；静态数据遍历",
+      "expected": "每页与独立排序 oracle 一致；静态集合无漏无重；has_more/cursor/count 正确",
+      "invariants": "I10"
+    },
+    {
+      "id": "F08",
+      "scenario": "1/2000 limit 边界、2 MiB 结果预算、超大单条、2 MiB 附近的完整游标",
+      "expected": "合法截页、不跳记录；单条装不下明确 resource_exhausted；无虚假末页",
+      "invariants": "I10,I18"
+    },
+    {
+      "id": "F09",
+      "scenario": "损坏/篡改 cursor、换域/过滤/排序使用、另一独立 DB；同库重启及完整 DB 副本",
+      "expected": "绑定与签名规则正确；非法拒绝；同库重启及合法同身份副本按契约可用",
+      "invariants": "I10,I11"
+    },
+    {
+      "id": "F10",
+      "scenario": "页间插入、删除、修改排序键/过滤成员、翻页时并发修改 limit",
+      "expected": "按文档的跨页弱一致性判定，单页一致；不误要求动态集合静态遍历",
+      "invariants": "I10"
+    },
+    {
+      "id": "F11",
+      "scenario": "损坏 params/data，patch/查询/索引维护；合法 null 与显式替换对照",
+      "expected": "读取与 patch 不能把损坏当 null 静默覆盖；显式允许的替换遵守契约",
+      "invariants": "I10,I11"
+    },
+    {
+      "id": "F12",
+      "scenario": "字段发现待处理额度 64 前后、索引稀疏匹配、深层分页",
+      "expected": "额度和提示有界，缺索引不影响正确性；性能按预先声明规模测试",
+      "invariants": "I10,I18"
+    },
+    {
+      "id": "G01",
+      "scenario": "各 SDK 正常创建、覆盖、get/list/delete；0 字节、小文件、8 MiB、256 MiB 分档",
+      "expected": "读回 SHA-256 与独立原始内容一致；索引/size/type/path 正确；覆盖复用物理身份，删除幂等",
+      "invariants": "I12"
+    },
+    {
+      "id": "G02",
+      "scenario": "Python/Node vfs 拦截关闭归档；Rust 显式 staging/put；Rust Drop 未 put",
+      "expected": "Python/Node 正常完成按契约归档；Rust 未显式 put 不发布；不要求统一语言内部 API",
+      "invariants": "I12,I19"
+    },
+    {
+      "id": "G03",
+      "scenario": "A 域创建，B 域跨域 get/list/delete；B 尝试以 A 身份 put",
+      "expected": "合法跨域操作成功，归属域写入受约束；原始数据不被越权 put 修改",
+      "invariants": "I12"
+    },
+    {
+      "id": "G04",
+      "scenario": "路径规范、非法路径、同名不同 owner、重复覆盖、特殊字符",
+      "expected": "按实际 C4 命名空间规则处理；无越过逻辑命名空间的内核接口效果",
+      "invariants": "I12"
+    },
+    {
+      "id": "G05",
+      "scenario": "CP14 staging 写失败/半写、关闭前域异常退出、索引提交前后宿主退出",
+      "expected": "不伪称成功；已知物理文件无未索引对象；暂存残留单列，不擅自清理业务对象",
+      "invariants": "I12,I20"
+    },
+    {
+      "id": "G06",
+      "scenario": "rename/stat/unlink 故障、缺物理文件、磁盘满、权限拒绝，随后恢复",
+      "expected": "错误真实且符合各 API 语义；无伪成功/未索引域根文件；显式记录索引存在但文件缺失的边界",
+      "invariants": "I12"
+    },
+    {
+      "id": "G07",
+      "scenario": "put 成功后重启域/内核，重复 get/list；域卸载、历史消息清理",
+      "expected": "文件索引不因域退出或消息删除而消失；无隐式 TTL；实际读回字节正确（在支持持久性条件内）",
+      "invariants": "I12"
+    },
+    {
+      "id": "G08",
+      "scenario": "三语言互发 `__atelier_file__` 引用；大文件通过引用而非 IPC 内容；同一路径不同 owner",
+      "expected": "真实文件读回正确，语言差异符合文档；Rust 显式解引用不冒充自动转型",
+      "invariants": "I12,I19"
+    },
+    {
+      "id": "G09",
+      "scenario": "put 结果未知、调用者保留 staging 后读取权威状态；并发 put/get/delete 同路径",
+      "expected": "不自动重放未知 put；合法竞态结果按契约；无未索引域根文件，未定义并发语义标 SPEC_GAP",
+      "invariants": "I12,I20"
+    },
+    {
+      "id": "H01",
+      "scenario": "普通结构化日志、stdout/stderr、console_only/ephemeral；并发多域",
+      "expected": "来源真实；普通持久接收与实时副本区分；非入库模式不误持久化",
+      "invariants": "I01,I13"
+    },
+    {
+      "id": "H02",
+      "scenario": "主库持写锁时产生至少 12,500 条普通日志；解锁、flush、查询",
+      "expected": "独立 WAL 已确认接收的日志全数导入，无重；主库锁不造成已确认日志丢失",
+      "invariants": "I13,I18"
+    },
+    {
+      "id": "H03",
+      "scenario": "CP13 每个切点：缓冲 commit、导入事务、游标、缓冲清除前后崩溃/写失败",
+      "expected": "接收成功先持久；导入与游标原子，重启不重复；flush 不虚报",
+      "invariants": "I13"
+    },
+    {
+      "id": "H04",
+      "scenario": "日志缓冲卷耗尽、主库不可写、flush 超时；恢复后继续",
+      "expected": "写入/flush 失败显式、健康可观测；已确认且介质可读的日志最终正确导入",
+      "invariants": "I13,I20"
+    },
+    {
+      "id": "H05",
+      "scenario": "日志分页 before_id/limit 1..2000、过滤改变、2 MiB 预算及单条超限；并发追加",
+      "expected": "稳定 ID 顺序、游标正确，不混入未导入缓存；单条过大显式失败不跳过",
+      "invariants": "I13"
+    },
+    {
+      "id": "H06",
+      "scenario": "Progress：running/completed/failed/cancelled、state 优先于 done、非法状态、同 key 不同域/代际、域退出/滚动",
+      "expected": "终态归一化 done=true/waiting=false 并移除活动条目，保留 frac；旧实例清理不误删新实例，非法状态拒绝；进度不入持久日志，查不到不代表成功",
+      "invariants": "I13,I14"
+    },
+    {
+      "id": "H07",
+      "scenario": "四类系统流订阅/取消：callback 先注册/后注册、同名业务 message_type",
+      "expected": "系统推流零业务回执；同名业务 handler 仍正常四阶段；取消及退出解除订阅",
+      "invariants": "I08,I14,I19"
+    },
+    {
+      "id": "H08",
+      "scenario": "慢/不读订阅者、超大观察事件、高频遥测/通知，与业务负载叠加",
+      "expected": "实时允许缺口；累计丢弃计数可观测；无永久阻塞、无持久事件副本升级",
+      "invariants": "I14,I18"
+    },
+    {
+      "id": "H09",
+      "scenario": "QueryObserver 反复读取大历史、QueryRuntime/其他只读内置查询",
+      "expected": "查询结果只给请求方，观察事件仅有界元数据；不形成自包含放大或持久结果累积",
+      "invariants": "I08,I14,I18"
+    },
+    {
+      "id": "H10",
+      "scenario": "订阅初始镜像、注册/停止/故障/自动重启/成功或失败滚动更新；迟到旧状态",
+      "expected": "真实状态转换，候选失败不改旧状态，stream/revision 不回退；当前镜像一致",
+      "invariants": "I14,I16"
+    },
+    {
+      "id": "H11",
+      "scenario": "饱和观察队列期间多次状态切换，恢复读取，随后内核重启",
+      "expected": "普通历史可丢；最新镜像最终收敛；新 stream_id 建立新基线，不强制补发所有历史",
+      "invariants": "I14"
+    },
+    {
+      "id": "H12",
+      "scenario": "计数器及速率采样、同实例差分、实例重启、观察事件丢失",
+      "expected": "与各自计数定义一致；不以事件数或 sent−terminal 冒充准确消息数/速率；诊断非原子限制明确",
+      "invariants": "I14"
+    },
+    {
+      "id": "H13",
+      "scenario": "Telemetry 调用者自定义消息类型、保留控制类型；Notify 的原始 data、severity、params、订阅者断开",
+      "expected": "来源可信；遥测不虚构历史指标，通知保持 details 原包且写入约定日志审计；通知受理不代表观察者收到或已读",
+      "invariants": "I01,I13,I14"
+    },
+    {
+      "id": "H14",
+      "scenario": "QueryObserver 按 message_id/target/source_domain 过滤、limit 默认100/上限1000；Node 透传 snake_case，错误 camelCase 对照",
+      "expected": "查询仅保留窗口内事实；过滤及参数透传符合文档，不将丢失的阶段解释为业务结果；无自包含放大",
+      "invariants": "I14,I19"
+    },
+    {
+      "id": "J01",
+      "scenario": "Start/Stop/Restart/Update/attach/detach 正常路径、对不存在域及重复操作",
+      "expected": "状态与文档错误一致；不存在的目标不误创建，重复 attach 不静默替换",
+      "invariants": "I15,I16,I17"
+    },
+    {
+      "id": "J02",
+      "scenario": "启动程序不存在、启动后立即退出、连接一半、注册失败、on_start 失败、候选不 ready",
+      "expected": "失败显式；不发布不合格候选，不破坏旧服务；无漏进程/端点",
+      "invariants": "I15,I16"
+    },
+    {
+      "id": "J03",
+      "scenario": "正常注册、应用 ready 延迟，候选换用不同路由与契约；持续调用",
+      "expected": "仅就绪成功才切换；新请求走新路由/契约；在途旧请求按原规则收敛",
+      "invariants": "I02,I16"
+    },
+    {
+      "id": "J04",
+      "scenario": "候选注册后故障、ready 前故障、切换前后故障；反复滚动成功/失败",
+      "expected": "旧代际保留或新代际实际提交事实正确；没有错误代际投递",
+      "invariants": "I01,I15,I16"
+    },
+    {
+      "id": "J05",
+      "scenario": "文件装配无 spec update 重读配置；文件删除域/无法读取/非法新配置",
+      "expected": "读取最新有效规格；不合法保持旧代际，错误明确",
+      "invariants": "I11,I16"
+    },
+    {
+      "id": "J06",
+      "scenario": "动态域无 spec update、零域宿主无启动文件；显式 spec 更新",
+      "expected": "使用正确的规格来源，不要求业务域读取启动文件；约束合法",
+      "invariants": "I16,I17"
+    },
+    {
+      "id": "J07",
+      "scenario": "并发 stop/restart/update/detach、同域及不同域组合；域内发起自生命周期控制",
+      "expected": "操作所有权串行，结果可线性化；不死锁、不重复启动、不误清除新代际",
+      "invariants": "I15,I16,I18"
+    },
+    {
+      "id": "J08",
+      "scenario": "kill/wait/join 延迟与 OS wait Interrupted/其他错误",
+      "expected": "主槽位 PID 保留至真实回收；Interrupted 重试；其他失败不启动替代进程；查询不等待回收锁",
+      "invariants": "I15,I18"
+    },
+    {
+      "id": "J09",
+      "scenario": "子域 IPC EOF 后进程继续运行、发送失败、进程自然退出、尾部回执缓冲",
+      "expected": "按契约先排空完整帧，收敛剩余消息，正确停止与清理",
+      "invariants": "I04,I07,I15"
+    },
+    {
+      "id": "J10",
+      "scenario": "auto_restart 开/关、最大次数、重启延迟、故障循环、停止期间禁止重启",
+      "expected": "与配置策略一致，无无限意外重启；错误时保持真实状态",
+      "invariants": "I15,I20"
+    },
+    {
+      "id": "J11",
+      "scenario": "内核正常关闭/Drop 与后台任务交错、关闭中尝试新生命周期命令",
+      "expected": "先表达关闭；拒绝新启动；后台引用不阻止资源回收；进程与句柄符合平台保证",
+      "invariants": "I15,I17"
+    },
+    {
+      "id": "J12",
+      "scenario": "Linux 内核异常退出：同原始进程组后代、业务进程 SIGSTOP、守护初始化失败；Windows Job Object 对等路径",
+      "expected": "Linux/Windows 按各自承诺回收；守护初始化不合格拒绝启动；排除脱离进程组/不受管后代",
+      "invariants": "I15"
+    },
+    {
+      "id": "J13",
+      "scenario": "macOS 主动停域、Windows `windows_job=false`、Linux 已离组后代",
+      "expected": "验证支持范围并标注已知限制；不虚构宿主强杀后自动回收保证",
+      "invariants": "I15"
+    },
+    {
+      "id": "J14",
+      "scenario": "连续 attach→update→detach 1,000 轮，混合失败候选；检查资源与域镜像",
+      "expected": "detach 真正卸载，不留路由/进程/监听/观察条目；无历史轮次线性资源泄漏",
+      "invariants": "I08,I14,I15,I18"
+    },
+    {
+      "id": "K01",
+      "scenario": "真实 TCP 双端口、多域并发，公开监听与内部 loopback，启动延迟",
+      "expected": "未切换前不显示 active_managed_ports；就绪后真实流量和当前代际拓扑匹配",
+      "invariants": "I16,I17"
+    },
+    {
+      "id": "K02",
+      "scenario": "公开端口冲突、重复名、非法地址/端口、运行中增删或变更绑定",
+      "expected": "按契约拒绝，不破坏原服务；不存在私有端口误报为公开入口",
+      "invariants": "I16,I17"
+    },
+    {
+      "id": "K03",
+      "scenario": "滚动期间持续短连接与长连接，候选成功换代",
+      "expected": "新连接到新代际，旧连接仍属旧代际；最多 30 秒排空，不声称跨代际迁移 TCP 会话",
+      "invariants": "I16,I17"
+    },
+    {
+      "id": "K04",
+      "scenario": "多端口部分切换失败、候选进程故障；在受控切点和真实 TCP 上复核",
+      "expected": "已声明失败回退保证成立；旧服务不被错误报告为新代际；过渡期是否跨端口原子按契约判定",
+      "invariants": "I16,I17"
+    },
+    {
+      "id": "K05",
+      "scenario": "杀死 relay；当前后端保持；故障后新连接恢复",
+      "expected": "自动恢复当前目标，新连接可用；旧连接断开允许；拓扑不冒充健康探测",
+      "invariants": "I17,I20"
+    },
+    {
+      "id": "K06",
+      "scenario": "Stop/Restart/Detach/宿主退出；端口无后端、再次接入、外部重绑端口",
+      "expected": "无后端关闭新连接；Stop 保留内核公开监听，Detach/宿主退出释放；实际 bind 可验证",
+      "invariants": "I15,I17"
+    },
+    {
+      "id": "K07",
+      "scenario": "Control Pipe 无/错误 token、未 hello、合法 token；第二连接竞争、断开重连",
+      "expected": "按本机握手/单连接契约拒绝或成功；已接入域继续运行；不要求控制命令四阶段回执",
+      "invariants": "I17"
+    },
+    {
+      "id": "K08",
+      "scenario": "Control Pipe 4 MiB 界值、坏 JSON、无换行超限、未知 op、错误 spec/ID",
+      "expected": "明确错误和继续/关闭连接行为符合文档；不影响业务路由",
+      "invariants": "I17,I18"
+    },
+    {
+      "id": "K09",
+      "scenario": "业务 CLI/HTTP 调用（按当前发布版启用方式），非法目标/类型/请求/结果，客户端中途断开",
+      "expected": "与原生业务准入、身份、终态一致；HTTP 不能绕开业务契约；外部连接断开不等于取消",
+      "invariants": "I02,I04,I09,I17"
+    },
+    {
+      "id": "K10",
+      "scenario": "多实例 CLI、实例 DB/config 错误、控制端点不存在；并发 update 及查询",
+      "expected": "不调用错误实例；选择失败显式；查询/控制不会泄露未授权业务数据或隐含重试",
+      "invariants": "I17,I18"
+    },
+    {
+      "id": "L01",
+      "scenario": "3×3 SDK 源→目标组合，正常、扇出、失败与三投递策略",
+      "expected": "wire 身份与行为一致；允许各 SDK API/类型差异，不比较具体异常类名称",
+      "invariants": "I01–I04,I19"
+    },
+    {
+      "id": "L02",
+      "scenario": "本地 timeout/cancel：尚未提交、提交后未获 ID、已获 ID、终态前后",
+      "expected": "不自动重发，不伪造内核终态，不把 timeout 当业务取消；submitted 语义按语言契约",
+      "invariants": "I09"
+    },
+    {
+      "id": "L03",
+      "scenario": "request 自有结果槽与 send/wait 已知 ID；并发等待、超时后再等、forget、消费失败终态",
+      "expected": "严格按所有权规则；forget 有等待者拒绝；无不应保留的已消费结果槽",
+      "invariants": "I09,I18"
+    },
+    {
+      "id": "L04",
+      "scenario": "初始回执迟到、孤儿关联 4096 前后、未匹配回执、未知状态、坏帧",
+      "expected": "有界关联与计数；不错误关联新请求；未知/坏帧可观测",
+      "invariants": "I09,I18"
+    },
+    {
+      "id": "L05",
+      "scenario": "shutdown/EOF/读写故障、关闭后再 send/request、传输中断",
+      "expected": "本地错误与权威终态区分；未提交拒绝明确；不永久挂起本地等待",
+      "invariants": "I09,I20"
+    },
+    {
+      "id": "L06",
+      "scenario": "无默认时限的正常长请求、显式短超时、目标恢复",
+      "expected": "无意外默认超时；等待停止不妨碍目标执行；已有结果按契约处理",
+      "invariants": "I09"
+    },
+    {
+      "id": "L07",
+      "scenario": "大量回调、慢同步回调、回调异常、日志/观察订阅、SDK 生命周期钩子",
+      "expected": "按语言已承诺行为执行；本地回调不保证自动恢复；退出/取消无 SDK 非预期资源泄漏",
+      "invariants": "I09,I14,I18"
+    },
+    {
+      "id": "L08",
+      "scenario": "使用 wheel/tgz/crate 实际安装后独立启动；文档示例、版本不匹配/旧 SDK 注册",
+      "expected": "匹配版本通过；不兼容明确失败且滚动保留旧代际；不以源码导入替代发行包测试",
+      "invariants": "I02,I16,I19"
+    },
+    {
+      "id": "M01",
+      "scenario": "Durable 负载 + 目标慢读 + 主库锁 + 观察饱和 + 无关探针",
+      "expected": "所有安全不变量成立；允许明确故障；无关域可推进",
+      "invariants": "I05,I08,I14,I18"
+    },
+    {
+      "id": "M02",
+      "scenario": "滚动更新 + 并发跨语言调用 + 旧代际迟到回执 + 候选失败",
+      "expected": "不错代际、不绑定错误 Schema，正确切换/保留及终态",
+      "invariants": "I01,I02,I04,I16"
+    },
+    {
+      "id": "M03",
+      "scenario": "正在导入日志 + C4 写入 + Durable 终态提交 + 宿主强杀并恢复",
+      "expected": "各持久设施分别符合其提交边界；不强求跨设施全局原子性",
+      "invariants": "I05,I07,I12,I13"
+    },
+    {
+      "id": "M04",
+      "scenario": "磁盘耗尽 + 业务写/临时溢出/日志缓冲 + 进程退出 + 空间恢复",
+      "expected": "不假成功，不丢已确认且介质完好事实，恢复后能执行新工作",
+      "invariants": "I05,I07,I08,I10,I13,I20"
+    },
+    {
+      "id": "M05",
+      "scenario": "源断连、目标断连、内核重启交错（含连续重启）；多个域与三策略混合",
+      "expected": "权威状态按模型收敛；无自动重放、无孤立传输记录",
+      "invariants": "I03–I09"
+    },
+    {
+      "id": "M06",
+      "scenario": "随机合法操作序列（调用、存储、生命周期、订阅、文件）+ 单故障注入",
+      "expected": "参考模型、独立执行账本、资源检查全部一致",
+      "invariants": "I01–I20"
+    },
+    {
+      "id": "M07",
+      "scenario": "两故障及三故障高风险组合 + 重复故障期间恢复再次失败",
+      "expected": "安全性不降级；依赖恢复后明确收敛；反例可复现",
+      "invariants": "I01–I20"
+    },
+    {
+      "id": "M08",
+      "scenario": "CPU 配额/调度压力、短暂停顿、墙钟前后跳、相同时间戳、长历史和高并发",
+      "expected": "不因时间回退生成冲突身份或错误顺序；排序按契约，资源不无界增长",
+      "invariants": "I03,I10,I14,I18"
+    },
+    {
+      "id": "M09",
+      "scenario": "VM 强制断电（若可用受控宿主）、恢复镜像，与 SIGKILL 结果区分",
+      "expected": "已承诺且具备介质持久前提的 SQLite 记录恢复；不将未验证的 C4 掉电性质当保证；报告实际 FS/缓存模式",
+      "invariants": "I05,I06,I11,I12"
+    },
+    {
+      "id": "M10",
+      "scenario": "72 小时混合负载、随机故障及周期性排空",
+      "expected": "无契约违约、无累积资源泄漏、无永久悬挂；稳定性门槛见 §7",
+      "invariants": "I01–I20"
+    },
+    {
+      "id": "M11",
+      "scenario": "30 天真实应用型负载 + 可控换代、重启及恢复；只用隔离测试应用",
+      "expected": "长期无新严重缺陷；长期资源趋势符合基线；历史与合法对象增长可解释",
+      "invariants": "I01–I20"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "A01.01",
+      "family": "A01",
+      "assertion": "正常启动与预装域可用",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A01.02",
+      "family": "A01",
+      "assertion": "零域启动且 C4 根登记",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A01.03",
+      "family": "A01",
+      "assertion": "配置装配按 spec",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A01.04",
+      "family": "A01",
+      "assertion": "动态 attach 路由就绪",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A01.05",
+      "family": "A01",
+      "assertion": "实际发布包版本及路径一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A02.01",
+      "family": "A02",
+      "assertion": "缺入口与错工作目录各拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A02.02",
+      "family": "A02",
+      "assertion": "未知字段与错误类型各拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A02.03",
+      "family": "A02",
+      "assertion": "重复域不替换旧域",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A02.04",
+      "family": "A02",
+      "assertion": "非法域名与 handler 名分别拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A02.05",
+      "family": "A02",
+      "assertion": "拒绝后无残余 PID/路由且原实例仍可用",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A03.01",
+      "family": "A03",
+      "assertion": "保留变量覆盖与大小写别名冲突各拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A03.02",
+      "family": "A03",
+      "assertion": "非法 env 键和值各拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A03.03",
+      "family": "A03",
+      "assertion": "合法覆盖仅子域可见",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A03.04",
+      "family": "A03",
+      "assertion": "兄弟域与宿主环境不变",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A04.01",
+      "family": "A04",
+      "assertion": "消息来源由端点确定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A04.02",
+      "family": "A04",
+      "assertion": "日志来源由端点确定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A04.03",
+      "family": "A04",
+      "assertion": "目标归属由内核判定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A04.04",
+      "family": "A04",
+      "assertion": "非权威域回执不能推进真实账本",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A05.01",
+      "family": "A05",
+      "assertion": "重启后旧端点不能注册或投递",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A05.02",
+      "family": "A05",
+      "assertion": "重复 attach 不复用有效端点",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A05.03",
+      "family": "A05",
+      "assertion": "滚动后旧端点失效而绑定旧任务的合法回执可排空",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A05.04",
+      "family": "A05",
+      "assertion": "合法新端点唯一",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A06.01",
+      "family": "A06",
+      "assertion": "stdout/stderr 大量 JSON 与协议形状仅为日志",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A06.02",
+      "family": "A06",
+      "assertion": "普通文本与截断行诊断可归因",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A06.03",
+      "family": "A06",
+      "assertion": "真实业务 IPC 仍按原身份执行",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A07.01",
+      "family": "A07",
+      "assertion": "三 SDK 静态样例分别检查私有导入、直接 SQLite、专用端点、C4 路径",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A07.02",
+      "family": "A07",
+      "assertion": "公共 SDK 与合法第三方库通过",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A07.03",
+      "family": "A07",
+      "assertion": "间接调用明确不在证明范围",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A08.01",
+      "family": "A08",
+      "assertion": "配置启动对核心漂移按范围拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A08.02",
+      "family": "A08",
+      "assertion": "--check 识别域表漂移和缺列",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A08.03",
+      "family": "A08",
+      "assertion": "--check 发现非法历史而正常启动不冒称全扫",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A08.04",
+      "family": "A08",
+      "assertion": "任何入口均不修表或删历史",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A09.01",
+      "family": "A09",
+      "assertion": "同库并发独占含别名路径",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A09.02",
+      "family": "A09",
+      "assertion": "活实例阻止维护进程写入",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A09.03",
+      "family": "A09",
+      "assertion": "故障退出后锁释放，下一合法所有者可启动",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A10.01",
+      "family": "A10",
+      "assertion": "两实例同域名而 DB/root/端点/监听相互独立",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A10.02",
+      "family": "A10",
+      "assertion": "CLI 选择明确且不串实例",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "A10.03",
+      "family": "A10",
+      "assertion": "同 seq 的不同内核身份不碰撞",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实入口回执、路由快照、独立进程/DB/日志读回"
+    },
+    {
+      "id": "B01.01",
+      "family": "B01",
+      "assertion": "三 SDK 合法多 handler 注册",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B01.02",
+      "family": "B01",
+      "assertion": "同 handler 多类型路由准确",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B01.03",
+      "family": "B01",
+      "assertion": "版本与示例契约可发现",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B01.04",
+      "family": "B01",
+      "assertion": "各合法请求按命中契约执行",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B02.01",
+      "family": "B02",
+      "assertion": "单坏项使整批拒绝（重复名、重复类型、空 purpose、错 version、缺 schema、缺 example、示例无效分别跑）",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B02.02",
+      "family": "B02",
+      "assertion": "无半注册",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B02.03",
+      "family": "B02",
+      "assertion": "旧路由与契约保持",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B03.01",
+      "family": "B03",
+      "assertion": "每个维度界前/界上/界后（128 handlers、32 types、128 UTF-8 字节、1 MiB 声明）",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B03.02",
+      "family": "B03",
+      "assertion": "失败不留部分路由",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B03.03",
+      "family": "B03",
+      "assertion": "证据记录实际序列化字节",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B04.01",
+      "family": "B04",
+      "assertion": "16 KiB/32 层/512 展开节点分别低于、等于、超过",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B04.02",
+      "family": "B04",
+      "assertion": "本地引用合法",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B04.03",
+      "family": "B04",
+      "assertion": "循环、动态引用、嵌套 id 分别拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B04.04",
+      "family": "B04",
+      "assertion": "复杂 regex 预算按契约评估",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B04.05",
+      "family": "B04",
+      "assertion": "无网络解析且耗时/内存有界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B05.01",
+      "family": "B05",
+      "assertion": "params 非对象/数据非法/类型不支持/未知字段/缺字段各拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B05.02",
+      "family": "B05",
+      "assertion": "null 与缺失分别判定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B05.03",
+      "family": "B05",
+      "assertion": "合法 JSON 原始值原样可达",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B05.04",
+      "family": "B05",
+      "assertion": "拒绝项独立执行计数为零",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B06.01",
+      "family": "B06",
+      "assertion": "结构化业务失败保真",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B06.02",
+      "family": "B06",
+      "assertion": "未处理异常显式失败",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B06.03",
+      "family": "B06",
+      "assertion": "非法成功结构拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B06.04",
+      "family": "B06",
+      "assertion": "已有副作用的错误输出不得报成功或自动重做",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B07.01",
+      "family": "B07",
+      "assertion": "同批目标各按目标契约准入",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B07.02",
+      "family": "B07",
+      "assertion": "非法子有独立终态",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B07.03",
+      "family": "B07",
+      "assertion": "合法子执行不受阻",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B08.01",
+      "family": "B08",
+      "assertion": "注册注销与调用竞态按投递绑定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B08.02",
+      "family": "B08",
+      "assertion": "未提交候选契约不可见",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B08.03",
+      "family": "B08",
+      "assertion": "旧在途完成按旧 Schema，不按新 Schema 重验",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B09.01",
+      "family": "B09",
+      "assertion": "SDK/协议/控制/CLI 离线各自入口",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B09.02",
+      "family": "B09",
+      "assertion": "directory/full、scope、inactive、精确 AND、类型筛选分别核对",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B09.03",
+      "family": "B09",
+      "assertion": "仅 CLI 裁剪具体类型",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B09.04",
+      "family": "B09",
+      "assertion": "帮助不执行示例",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B10.01",
+      "family": "B10",
+      "assertion": "空结果正常",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B10.02",
+      "family": "B10",
+      "assertion": "非法过滤明确拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B10.03",
+      "family": "B10",
+      "assertion": "3 MiB 边界无静默截断且窄查询恢复",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B10.04",
+      "family": "B10",
+      "assertion": "候选及 draining 契约不公开",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B11.01",
+      "family": "B11",
+      "assertion": "POSIX 和 PowerShell 复制命令（引号/反斜杠/Unicode/嵌套）",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B11.02",
+      "family": "B11",
+      "assertion": "params/data/type 原样到达",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B11.03",
+      "family": "B11",
+      "assertion": "--db 与 --config 各选对实例",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "B11.04",
+      "family": "B11",
+      "assertion": "帮助不执行",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "契约与真实请求回执、独立 handler 执行计数"
+    },
+    {
+      "id": "C01.01",
+      "family": "C01",
+      "assertion": "三策略各走 request 与 send/wait",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C01.02",
+      "family": "C01",
+      "assertion": "同一身份四阶段顺序与实际执行一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C01.03",
+      "family": "C01",
+      "assertion": "持久性按策略",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C02.01",
+      "family": "C02",
+      "assertion": "重复目标按契约去重保序",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C02.02",
+      "family": "C02",
+      "assertion": "各子唯一且同 logical_id",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C02.03",
+      "family": "C02",
+      "assertion": "合法/非法混合逐子结果与执行次数正确",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C02.04",
+      "family": "C02",
+      "assertion": "三策略矩阵",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C03.01",
+      "family": "C03",
+      "assertion": "同来源同代际同正 seq 在途并发重提",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C03.02",
+      "family": "C03",
+      "assertion": "已完成后重提",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C03.03",
+      "family": "C03",
+      "assertion": "同 seq 变更请求",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C03.04",
+      "family": "C03",
+      "assertion": "均不得造新身份或新增业务执行，窗口内返回权威结果",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C03.05",
+      "family": "C03",
+      "assertion": "CP01 完整接收/身份分配前后分别无伪受理且身份一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C04.01",
+      "family": "C04",
+      "assertion": "2048 窗口及逐出前后",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C04.02",
+      "family": "C04",
+      "assertion": "空洞、倒退与高水位",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C04.03",
+      "family": "C04",
+      "assertion": "Durable、Volatile 和混合组逐出后旧 seq 明确 stale，禁止重做",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C05.01",
+      "family": "C05",
+      "assertion": "Ephemeral 在途复用身份",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C05.02",
+      "family": "C05",
+      "assertion": "终态回收后同 seq 按其规则",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C05.03",
+      "family": "C05",
+      "assertion": "seq=0 独立取证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C05.04",
+      "family": "C05",
+      "assertion": "混合扇出子回收不连带篡改其他策略",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C06.01",
+      "family": "C06",
+      "assertion": "不同域同 seq 互不去重",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C06.02",
+      "family": "C06",
+      "assertion": "同名新代际同 seq 独立",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C06.03",
+      "family": "C06",
+      "assertion": "新内核同 seq 历史 ID 不碰撞",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C07.01",
+      "family": "C07",
+      "assertion": "Received/Started/Completed 逐阶段重复均无二次执行",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C07.02",
+      "family": "C07",
+      "assertion": "倒退、超前、非法状态分别拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C07.03",
+      "family": "C07",
+      "assertion": "已提交终态不可覆盖",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C08.01",
+      "family": "C08",
+      "assertion": "不存在/未 Active/刚停止逐项前置拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C08.02",
+      "family": "C08",
+      "assertion": "无未来待投",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C08.03",
+      "family": "C08",
+      "assertion": "注册与注销竞态的合法请求只进绑定代际",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C09.01",
+      "family": "C09",
+      "assertion": "已交付后源断开任务仍可完成",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C09.02",
+      "family": "C09",
+      "assertion": "新源代际不收旧终态",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C09.03",
+      "family": "C09",
+      "assertion": "已提交结果按 ledger 接口可查",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C10.01",
+      "family": "C10",
+      "assertion": "自然故障前完整尾部回执保留",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C10.02",
+      "family": "C10",
+      "assertion": "部分尾帧不得当终态",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C10.03",
+      "family": "C10",
+      "assertion": "显式 stop/restart 的取消对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C10.04",
+      "family": "C10",
+      "assertion": "每 ID 只有一个终态",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C11.01",
+      "family": "C11",
+      "assertion": "同时断源和目标后义务收敛",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C11.02",
+      "family": "C11",
+      "assertion": "自域控制不死锁",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C11.03",
+      "family": "C11",
+      "assertion": "并发对方控制不死锁且结果可归属",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C12.01",
+      "family": "C12",
+      "assertion": "Volatile/Ephemeral 不留持久业务记录",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C12.02",
+      "family": "C12",
+      "assertion": "跨代际不重放",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C12.03",
+      "family": "C12",
+      "assertion": "Ephemeral 恢复空闲后身份槽不随总完成量增长",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C13.01",
+      "family": "C13",
+      "assertion": "分片与合并、CRLF、合法 Unicode 逐项正确解析",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C13.02",
+      "family": "C13",
+      "assertion": "非法 UTF-8/JSON、超长无换行与合法边界逐项据协议拒绝或接收",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "C13.03",
+      "family": "C13",
+      "assertion": "后继合法帧及其他域隔离，资源有界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "SDK/协议回执、独立执行轨迹、历史/在途记录"
+    },
+    {
+      "id": "D01.01",
+      "family": "D01",
+      "assertion": "CP02 begin、账本写、信封写、索引写、commit 两侧逐点取证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D01.02",
+      "family": "D01",
+      "assertion": "未提交前三件套均不留半状态",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D01.03",
+      "family": "D01",
+      "assertion": "Sent 和交付不得早发",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D02.01",
+      "family": "D02",
+      "assertion": "接收已提交但 Sent 未到源时宿主退出，重启审计明确失败/未知",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D02.02",
+      "family": "D02",
+      "assertion": "仅源断开对照不撤销合法已交付请求",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D03.01",
+      "family": "D03",
+      "assertion": "CP03 出口入队、首字节前、部分写、最后字节及 flush 后分别故障",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D03.02",
+      "family": "D03",
+      "assertion": "未 Received 不称业务成功",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D03.03",
+      "family": "D03",
+      "assertion": "旧记录不投新代际",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D04.01",
+      "family": "D04",
+      "assertion": "CP04 Received 与 Started 分开在写入、提交、发布两侧取证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D04.02",
+      "family": "D04",
+      "assertion": "无回执领先账本",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D04.03",
+      "family": "D04",
+      "assertion": "恢复终态能区分已知与未知",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D05.01",
+      "family": "D05",
+      "assertion": "CP05 副作用前/中/后回包前分别以目标退出与宿主退出取证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D05.02",
+      "family": "D05",
+      "assertion": "故障归因和未知真实",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D05.03",
+      "family": "D05",
+      "assertion": "独立副作用记录无重放",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D06.01",
+      "family": "D06",
+      "assertion": "CP06 覆盖验证、删除 live、删除 outbox、插 audit、commit 两侧的故障或截点",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D06.02",
+      "family": "D06",
+      "assertion": "未提交不发布成功",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D06.03",
+      "family": "D06",
+      "assertion": "已提交完整终态可查且不变",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D07.01",
+      "family": "D07",
+      "assertion": "CP07 已提交后入队、局部写、完整写、清理前后逐点检查",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D07.02",
+      "family": "D07",
+      "assertion": "载荷仍可权威查询",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D07.03",
+      "family": "D07",
+      "assertion": "旧待写收回且不主动补发新代际",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D08.01",
+      "family": "D08",
+      "assertion": "Started 且物理 outbox 存在后强杀",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D08.02",
+      "family": "D08",
+      "assertion": "第二次重启仍无重放",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D08.03",
+      "family": "D08",
+      "assertion": "有 audit 无 live 的孤立投递清除",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D08.04",
+      "family": "D08",
+      "assertion": "已提交审计保留",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D09.01",
+      "family": "D09",
+      "assertion": "CP08 坏行校验、旧 live 收敛、outbox 清理、commit 两侧分别注入失败",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D09.02",
+      "family": "D09",
+      "assertion": "二次退出与写故障分证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D09.03",
+      "family": "D09",
+      "assertion": "依赖恢复后重复启动结果一致且无半恢复",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D10.01",
+      "family": "D10",
+      "assertion": "FULL、BUSY/LOCKED、IOERR、只读按接收/推进/终态矩阵",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D10.02",
+      "family": "D10",
+      "assertion": "未提交不发布",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D10.03",
+      "family": "D10",
+      "assertion": "故障反馈不依赖坏库",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D10.04",
+      "family": "D10",
+      "assertion": "既有历史完整且解除后新工作可推进",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D11.01",
+      "family": "D11",
+      "assertion": "坏状态、坏 JSON、坏 frame、坏 priority、坏 delivery ID、索引损坏分项",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D11.02",
+      "family": "D11",
+      "assertion": "启动拒绝处理范围内坏行",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D11.03",
+      "family": "D11",
+      "assertion": "历史由 --check/按需发现",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D11.04",
+      "family": "D11",
+      "assertion": "不清空历史或正常对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D12.01",
+      "family": "D12",
+      "assertion": "10万和100万历史分别按 message_id 与 logical_id 查询完整内容",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D12.02",
+      "family": "D12",
+      "assertion": "重启保留身份终态",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D12.03",
+      "family": "D12",
+      "assertion": "启动内存不随历史载荷线性增长",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D13.01",
+      "family": "D13",
+      "assertion": "持久化故障加源回执不可达",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D13.02",
+      "family": "D13",
+      "assertion": "同会话重提无伪成功",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D13.03",
+      "family": "D13",
+      "assertion": "重启后区分本地反馈与可追溯审计",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D14.01",
+      "family": "D14",
+      "assertion": "竞争时仅一所有者",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D14.02",
+      "family": "D14",
+      "assertion": "首实例异常后多方重启也只一方恢复写入",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "D14.03",
+      "family": "D14",
+      "assertion": "原始审计、恢复痕迹与独立 OS 所有权一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "故障切点证据、独立 SQLite 只读快照及副作用账本"
+    },
+    {
+      "id": "E01.01",
+      "family": "E01",
+      "assertion": "1/10 读速和完全停读分别取证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E01.02",
+      "family": "E01",
+      "assertion": "Durable 真实溢出内存",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E01.03",
+      "family": "E01",
+      "assertion": "恢复后按投递规则交付",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E01.04",
+      "family": "E01",
+      "assertion": "RSS 不复制总负载",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E01.05",
+      "family": "E01",
+      "assertion": "无关域能回包",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E02.01",
+      "family": "E02",
+      "assertion": "Volatile、Ephemeral 分别慢读溢出到临时文件",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E02.02",
+      "family": "E02",
+      "assertion": "窗口不是杀域理由",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E02.03",
+      "family": "E02",
+      "assertion": "业务审计不升级",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E02.04",
+      "family": "E02",
+      "assertion": "CP15 临时帧写入、送达、删除、代际关闭各边界分别无跨代际及资源残留",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E03.01",
+      "family": "E03",
+      "assertion": "12 MiB 非分页完整响应",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E03.02",
+      "family": "E03",
+      "assertion": "非观察积压 1500 界前/界上/界后",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E03.03",
+      "family": "E03",
+      "assertion": "并发观察饱和只丢允许副本",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E03.04",
+      "family": "E03",
+      "assertion": "目标存活且旁路健康",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E04.01",
+      "family": "E04",
+      "assertion": "控制出口饱和时回执优先、有界且业务无全局阻塞",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E04.02",
+      "family": "E04",
+      "assertion": "持久卷和临时卷分别耗尽、解除",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E04.03",
+      "family": "E04",
+      "assertion": "未持久化不报成功",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E05.01",
+      "family": "E05",
+      "assertion": "慢读/停读各与 stop、异常退出交叉",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E05.02",
+      "family": "E05",
+      "assertion": "旧队列与临时文件释放",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E05.03",
+      "family": "E05",
+      "assertion": "新同名代际不接旧投递",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E06.01",
+      "family": "E06",
+      "assertion": "源停止读与 SDK 停消费分别施压",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E06.02",
+      "family": "E06",
+      "assertion": "未 forget 的已知结果仍归调用者",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E06.03",
+      "family": "E06",
+      "assertion": "断开后内核与 SDK 分别按约定回收",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E07.01",
+      "family": "E07",
+      "assertion": "长 handler、同步卡死、CPU 压力、异常洪泛组合",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E07.02",
+      "family": "E07",
+      "assertion": "无关查询/调用/生命周期可推进",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E07.03",
+      "family": "E07",
+      "assertion": "业务耗时不冒充内核 SLA",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E08.01",
+      "family": "E08",
+      "assertion": "持长写锁、长分页、日志导入分别及并发",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E08.02",
+      "family": "E08",
+      "assertion": "探针量化无关路由推进",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E08.03",
+      "family": "E08",
+      "assertion": "允许的同源/分页串行单列",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E09.01",
+      "family": "E09",
+      "assertion": "FD、句柄、线程、域数分别到实际边界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E09.02",
+      "family": "E09",
+      "assertion": "不足明确拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E09.03",
+      "family": "E09",
+      "assertion": "既有域不被牵连",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E09.04",
+      "family": "E09",
+      "assertion": "释放后能接入",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E10.01",
+      "family": "E10",
+      "assertion": "1万/10万/100万逐轮负载",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E10.02",
+      "family": "E10",
+      "assertion": "每轮排空后核对在途/临时帧/订阅/进程",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E10.03",
+      "family": "E10",
+      "assertion": "再负载可用",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "E10.04",
+      "family": "E10",
+      "assertion": "历史合法增长单列",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实队列/流量、进程资源、无关探针及排空后独立计数"
+    },
+    {
+      "id": "F01.01",
+      "family": "F01",
+      "assertion": "新建及读取存在/不存在",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F01.02",
+      "family": "F01",
+      "assertion": "重复插入不误覆盖与 upsert",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F01.03",
+      "family": "F01",
+      "assertion": "patch 与整替",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F01.04",
+      "family": "F01",
+      "assertion": "删除已存在及不存在",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F01.05",
+      "family": "F01",
+      "assertion": "合法 null 对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F01.06",
+      "family": "F01",
+      "assertion": "每次结果以独立 map 核对",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F02.01",
+      "family": "F02",
+      "assertion": "跨域查合法",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F02.02",
+      "family": "F02",
+      "assertion": "跨域 insert/update/delete 分别拒绝且目标数据物理不变",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F02.03",
+      "family": "F02",
+      "assertion": "本域同项正对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F03.01",
+      "family": "F03",
+      "assertion": "相同记录并发更新不丢合规补丁",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F03.02",
+      "family": "F03",
+      "assertion": "不同记录与不同域同 ID 隔离",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F03.03",
+      "family": "F03",
+      "assertion": "并发读取不见半写",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F03.04",
+      "family": "F03",
+      "assertion": "完整数据不假设跨操作事务",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F04.01",
+      "family": "F04",
+      "assertion": "区分缺失/null、布尔/整数/浮点、对象/数组各类型",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F04.02",
+      "family": "F04",
+      "assertion": "Unicode 和含点等字面键",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F04.03",
+      "family": "F04",
+      "assertion": "data/params 两列命中",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F04.04",
+      "family": "F04",
+      "assertion": "多键交集与过滤后 limit",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F04.05",
+      "family": "F04",
+      "assertion": "索引前后相同",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F05.01",
+      "family": "F05",
+      "assertion": "无索引、建好、删除、另一列新见字段四态查询一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F05.02",
+      "family": "F05",
+      "assertion": "登记与索引独立核对",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F05.03",
+      "family": "F05",
+      "assertion": "维护中止不丢字段且重试完成",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F06.01",
+      "family": "F06",
+      "assertion": "CP12 数据写、登记写、commit 前后分别失败",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F06.02",
+      "family": "F06",
+      "assertion": "数据与登记原子",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F06.03",
+      "family": "F06",
+      "assertion": "索引构建失败不损坏记录",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F06.04",
+      "family": "F06",
+      "assertion": "模拟介质恢复后查询可用",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F07.01",
+      "family": "F07",
+      "assertion": "created_at/updated_at 和 data/params 中 integer/string 双向排列",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F07.02",
+      "family": "F07",
+      "assertion": "重复排序值 record_id tie-break",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F07.03",
+      "family": "F07",
+      "assertion": "逐页与稳定集合独立排序比较",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F07.04",
+      "family": "F07",
+      "assertion": "count/has_more/cursor 按末页边界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F08.01",
+      "family": "F08",
+      "assertion": "limit 1/2000 正对照与 0/2001 拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F08.02",
+      "family": "F08",
+      "assertion": "2 MiB 独立字节上限（含游标）",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F08.03",
+      "family": "F08",
+      "assertion": "页内剩余条目不得跳过",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F08.04",
+      "family": "F08",
+      "assertion": "单条超限 resource_exhausted，无虚假末页",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F09.01",
+      "family": "F09",
+      "assertion": "损坏和篡改游标拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F09.02",
+      "family": "F09",
+      "assertion": "换域/过滤/排序/独立库逐项拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F09.03",
+      "family": "F09",
+      "assertion": "同库重启继续",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F09.04",
+      "family": "F09",
+      "assertion": "完整同身份副本继续",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F10.01",
+      "family": "F10",
+      "assertion": "页间 insert/delete/change sort/改过滤成员按键集新视图判定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F10.02",
+      "family": "F10",
+      "assertion": "同一游标变化 limit",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F10.03",
+      "family": "F10",
+      "assertion": "并发写期间单页一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F10.04",
+      "family": "F10",
+      "assertion": "允许移动跨边界带来的重见或漏见",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F11.01",
+      "family": "F11",
+      "assertion": "坏 params 与坏 data 分别查询/维护失败",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F11.02",
+      "family": "F11",
+      "assertion": "坏 data patch 失败且物理不改",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F11.03",
+      "family": "F11",
+      "assertion": "合法 null 对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F11.04",
+      "family": "F11",
+      "assertion": "显式替换遵守契约且维护重试可恢复",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F12.01",
+      "family": "F12",
+      "assertion": "待处理 64 界前/界上/界后及处理后复用",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F12.02",
+      "family": "F12",
+      "assertion": "提示有界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F12.03",
+      "family": "F12",
+      "assertion": "缺索引时稀疏匹配仍正确",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "F12.04",
+      "family": "F12",
+      "assertion": "深层分页按预先声明规模量测",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开操作回执、独立参考 map/排序及隔离 SQLite 核对"
+    },
+    {
+      "id": "G01.01",
+      "family": "G01",
+      "assertion": "各 SDK 0/小/8MiB/256MiB 正常创建读回哈希",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G01.02",
+      "family": "G01",
+      "assertion": "get/list size/type/path 对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G01.03",
+      "family": "G01",
+      "assertion": "覆盖保留物理身份",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G01.04",
+      "family": "G01",
+      "assertion": "delete 重复幂等",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G02.01",
+      "family": "G02",
+      "assertion": "Python 与 Node 正常 close 归档且此前未发布",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G02.02",
+      "family": "G02",
+      "assertion": "Rust 显式 staging 后 put 才发布",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G02.03",
+      "family": "G02",
+      "assertion": "Rust 未 put Drop 不发表",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G02.04",
+      "family": "G02",
+      "assertion": "语言入口差异明示",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G03.01",
+      "family": "G03",
+      "assertion": "A 创建后 B 跨域 get/list/delete 各按契约",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G03.02",
+      "family": "G03",
+      "assertion": "归属写入拒绝非所有者并保留原数据",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G03.03",
+      "family": "G03",
+      "assertion": "owner 自身写正对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G04.01",
+      "family": "G04",
+      "assertion": "合法规范化与特殊字符按契约",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G04.02",
+      "family": "G04",
+      "assertion": "非法路径拒绝且无域根外效果",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G04.03",
+      "family": "G04",
+      "assertion": "同名不同 owner 隔离",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G04.04",
+      "family": "G04",
+      "assertion": "重复覆盖稳定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G05.01",
+      "family": "G05",
+      "assertion": "CP14 暂存写失败和半写、close 前退出、索引 commit 前/后退出分别取证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G05.02",
+      "family": "G05",
+      "assertion": "未完成不报成功",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G05.03",
+      "family": "G05",
+      "assertion": "无未索引域根文件",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G05.04",
+      "family": "G05",
+      "assertion": "报告暂存残留而不删业务对象",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G06.01",
+      "family": "G06",
+      "assertion": "rename/stat/unlink 故障逐项",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G06.02",
+      "family": "G06",
+      "assertion": "缺物理文件、卷满、权限拒绝逐项并恢复",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G06.03",
+      "family": "G06",
+      "assertion": "保留已索引但缺文件的契约边界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G06.04",
+      "family": "G06",
+      "assertion": "无未索引域根文件或伪成功",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G07.01",
+      "family": "G07",
+      "assertion": "put 后分别重启域和宿主仍可 get/list 且字节一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G07.02",
+      "family": "G07",
+      "assertion": "detach 与历史消息清理不删文件",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G07.03",
+      "family": "G07",
+      "assertion": "虚拟时间/长期观察按无隐式 TTL 约定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G08.01",
+      "family": "G08",
+      "assertion": "三 SDK 按各自入口互发引用",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G08.02",
+      "family": "G08",
+      "assertion": "至少大样本证明传引用而非内容",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G08.03",
+      "family": "G08",
+      "assertion": "同路径不同 owner 不串",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G08.04",
+      "family": "G08",
+      "assertion": "Rust 显式解析与自动解码区分",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G09.01",
+      "family": "G09",
+      "assertion": "未知 put 不默认重发",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G09.02",
+      "family": "G09",
+      "assertion": "保留调用者 staging 后读权威索引",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G09.03",
+      "family": "G09",
+      "assertion": "同路径并发 put/get/delete 逐个拟合合法结果，未约定标 SPEC_GAP",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "G09.04",
+      "family": "G09",
+      "assertion": "无未索引域根文件",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开对象 API、原始数据哈希、逻辑索引与物理文件对账"
+    },
+    {
+      "id": "H01.01",
+      "family": "H01",
+      "assertion": "结构化、stdout/stderr、console_only/ephemeral 的多域并发真实归因",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H01.02",
+      "family": "H01",
+      "assertion": "普通持久和实时副本对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H01.03",
+      "family": "H01",
+      "assertion": "非入库两模式不持久",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H02.01",
+      "family": "H02",
+      "assertion": "主库写锁期间至少 12500 条普通日志确认进入独立 WAL",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H02.02",
+      "family": "H02",
+      "assertion": "解锁并按可用入口 flush/轮询",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H02.03",
+      "family": "H02",
+      "assertion": "逐 ID 无漏无重",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H03.01",
+      "family": "H03",
+      "assertion": "CP13 缓冲 commit、导入、游标、清缓冲两侧各用崩溃/写故障取证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H03.02",
+      "family": "H03",
+      "assertion": "确认为持久后才承诺",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H03.03",
+      "family": "H03",
+      "assertion": "游标与导入原子",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H03.04",
+      "family": "H03",
+      "assertion": "flush 反馈真实",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H04.01",
+      "family": "H04",
+      "assertion": "缓冲卷满、主库不可写、flush 超时各报告健康与失败",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H04.02",
+      "family": "H04",
+      "assertion": "解除后已确认且介质可读日志完整导入",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H05.01",
+      "family": "H05",
+      "assertion": "before_id 顺序及 1..2000 独立边界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H05.02",
+      "family": "H05",
+      "assertion": "改过滤与并发追加不污染旧页",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H05.03",
+      "family": "H05",
+      "assertion": "只返回已导入项",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H05.04",
+      "family": "H05",
+      "assertion": "2 MiB 及单条超限不跳过",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H06.01",
+      "family": "H06",
+      "assertion": "running/completed/failed/cancelled 及非法状态逐项",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H06.02",
+      "family": "H06",
+      "assertion": "state 优先于 done",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H06.03",
+      "family": "H06",
+      "assertion": "终态标记与 frac 正确、清活动项",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H06.04",
+      "family": "H06",
+      "assertion": "同 key 多域和代际",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H06.05",
+      "family": "H06",
+      "assertion": "退出/滚动不误清新条目",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H06.06",
+      "family": "H06",
+      "assertion": "不写历史且缺项不证成功",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H07.01",
+      "family": "H07",
+      "assertion": "四流订阅与取消各验，callback 先后注册",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H07.02",
+      "family": "H07",
+      "assertion": "正常系统推流不发业务回执",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H07.03",
+      "family": "H07",
+      "assertion": "同名业务独立四阶段",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H07.04",
+      "family": "H07",
+      "assertion": "退出解除订阅",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H08.01",
+      "family": "H08",
+      "assertion": "慢/停读、大事件、高频遥测和通知分别加业务负载",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H08.02",
+      "family": "H08",
+      "assertion": "允许实时缺口但丢弃可观测",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H08.03",
+      "family": "H08",
+      "assertion": "业务无永久阻塞",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H08.04",
+      "family": "H08",
+      "assertion": "观察不升级持久",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H09.01",
+      "family": "H09",
+      "assertion": "大历史反复 QueryObserver 与 QueryRuntime/其他只读查询",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H09.02",
+      "family": "H09",
+      "assertion": "仅调用者收到结果",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H09.03",
+      "family": "H09",
+      "assertion": "有界观察元数据，无内容放大或持久堆积",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H10.01",
+      "family": "H10",
+      "assertion": "初始镜像",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H10.02",
+      "family": "H10",
+      "assertion": "注册、停止、故障、重启、滚动成功与失败分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H10.03",
+      "family": "H10",
+      "assertion": "失败保留旧镜像",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H10.04",
+      "family": "H10",
+      "assertion": "旧迟到状态不回退",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H10.05",
+      "family": "H10",
+      "assertion": "查询与流最后一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H11.01",
+      "family": "H11",
+      "assertion": "饱和时多次切换",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H11.02",
+      "family": "H11",
+      "assertion": "恢复读取观察最新镜像收敛",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H11.03",
+      "family": "H11",
+      "assertion": "重启换 stream_id/新基线",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H11.04",
+      "family": "H11",
+      "assertion": "历史缺口允许且非要求补发",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H12.01",
+      "family": "H12",
+      "assertion": "同实例差分和速率按定义，非 sent−terminal 或事件数",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H12.02",
+      "family": "H12",
+      "assertion": "重启计数新基线",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H12.03",
+      "family": "H12",
+      "assertion": "发生观察丢失时仍按口径",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H12.04",
+      "family": "H12",
+      "assertion": "非原子诊断限制明确",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H13.01",
+      "family": "H13",
+      "assertion": "Telemetry 自定义与保留类型分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H13.02",
+      "family": "H13",
+      "assertion": "Notify 原始 data/severity/params 保持与审计",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H13.03",
+      "family": "H13",
+      "assertion": "来源可信",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H13.04",
+      "family": "H13",
+      "assertion": "断开订阅者，不把受理当已送/已读",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H14.01",
+      "family": "H14",
+      "assertion": "message_id/target/source_domain 单项及组合",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H14.02",
+      "family": "H14",
+      "assertion": "默认100/上限1000",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H14.03",
+      "family": "H14",
+      "assertion": "Node snake_case 正例与 camelCase 对照",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "H14.04",
+      "family": "H14",
+      "assertion": "仅窗口事实，不递归放大且缺阶段不判定业务结果",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "独立日志或事件观测、库读回、订阅流和活性"
+    },
+    {
+      "id": "J01.01",
+      "family": "J01",
+      "assertion": "Start/Stop/Restart/Update/attach/detach 正常转换各验",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J01.02",
+      "family": "J01",
+      "assertion": "不存在域不误创建",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J01.03",
+      "family": "J01",
+      "assertion": "重复操作的结果明确",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J01.04",
+      "family": "J01",
+      "assertion": "重复 attach 不更换旧代际",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J02.01",
+      "family": "J02",
+      "assertion": "入口不存在、秒退、半连接、注册错、on_start 错、不 Ready 各单独",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J02.02",
+      "family": "J02",
+      "assertion": "候选不发布",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J02.03",
+      "family": "J02",
+      "assertion": "旧域继续",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J02.04",
+      "family": "J02",
+      "assertion": "无泄漏端点/PID",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J03.01",
+      "family": "J03",
+      "assertion": "注册后 Ready 延迟前后持续调用",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J03.02",
+      "family": "J03",
+      "assertion": "候选目录不提前出现",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J03.03",
+      "family": "J03",
+      "assertion": "就绪后新路由/契约正确",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J03.04",
+      "family": "J03",
+      "assertion": "旧在途按规则结束",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J04.01",
+      "family": "J04",
+      "assertion": "注册后、ready 前、切换前和切换后故障分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J04.02",
+      "family": "J04",
+      "assertion": "连续成功/失败滚动",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J04.03",
+      "family": "J04",
+      "assertion": "真实提交代际与收到消息匹配，无错代投递",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J05.01",
+      "family": "J05",
+      "assertion": "文件装配无显式 spec 时重读",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J05.02",
+      "family": "J05",
+      "assertion": "删除域、不可读、无效文件或新规格各拒绝并保留旧实例",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J06.01",
+      "family": "J06",
+      "assertion": "动态域无 spec 时用已保存规格",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J06.02",
+      "family": "J06",
+      "assertion": "零域宿主不读启动文件",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J06.03",
+      "family": "J06",
+      "assertion": "显式 spec 优先且非法拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J07.01",
+      "family": "J07",
+      "assertion": "stop/restart/update/detach 同域组合可串行化",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J07.02",
+      "family": "J07",
+      "assertion": "跨域互不阻塞",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J07.03",
+      "family": "J07",
+      "assertion": "域内自控制收敛",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J07.04",
+      "family": "J07",
+      "assertion": "不重复启动或清错代际",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J08.01",
+      "family": "J08",
+      "assertion": "kill/wait/join 延迟槽位保留直到真实回收",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J08.02",
+      "family": "J08",
+      "assertion": "OS Interrupted 重试",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J08.03",
+      "family": "J08",
+      "assertion": "其他 wait 错误不重复启动",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J08.04",
+      "family": "J08",
+      "assertion": "查询不等待回收锁",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J09.01",
+      "family": "J09",
+      "assertion": "IPC EOF、发送失败、自然退出分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J09.02",
+      "family": "J09",
+      "assertion": "完整尾帧按规则先排空",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J09.03",
+      "family": "J09",
+      "assertion": "剩余义务终结，PID 和端点清理",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J10.01",
+      "family": "J10",
+      "assertion": "auto_restart 开关",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J10.02",
+      "family": "J10",
+      "assertion": "最大重启次数、延迟和循环统计",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J10.03",
+      "family": "J10",
+      "assertion": "显式停止期间不重启，错误状态可查",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J11.01",
+      "family": "J11",
+      "assertion": "正常关闭与 Drop 分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J11.02",
+      "family": "J11",
+      "assertion": "关闭序态后拒新生命周期",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J11.03",
+      "family": "J11",
+      "assertion": "后台任务和引用不阻止回收",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J11.04",
+      "family": "J11",
+      "assertion": "跨平台 PID/句柄按承诺",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J12.01",
+      "family": "J12",
+      "assertion": "Linux 同原始组后代及 SIGSTOP 后代清理",
+      "platform": "native_linux",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J12.02",
+      "family": "J12",
+      "assertion": "守护初始化失败不准入",
+      "platform": "native_linux",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J12.03",
+      "family": "J12",
+      "assertion": "Windows Job Object 自身机制同等验收",
+      "platform": "native_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J12.04",
+      "family": "J12",
+      "assertion": "脱管组不承诺",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J13.01",
+      "family": "J13",
+      "assertion": "macOS 主动停域保留原规范原子（本轮 OUT_OF_SCOPE）",
+      "platform": "outside_round_macos",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J13.02",
+      "family": "J13",
+      "assertion": "Windows windows_job=false 标注不保证",
+      "platform": "native_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J13.03",
+      "family": "J13",
+      "assertion": "Linux 已离组后代限制实证或按契约标不适用",
+      "platform": "native_linux",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J14.01",
+      "family": "J14",
+      "assertion": "1000 轮 attach/update/detach 与混合失败",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J14.02",
+      "family": "J14",
+      "assertion": "空闲时无残余路由/PID/监听/观察条目",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "J14.03",
+      "family": "J14",
+      "assertion": "资源趋势无轮次线性增长",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "公开生命周期与路由查询、独立 OS PID/端点"
+    },
+    {
+      "id": "K01.01",
+      "family": "K01",
+      "assertion": "多域真实 TCP 双端口",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K01.02",
+      "family": "K01",
+      "assertion": "外部监听与内部 loopback 分开",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K01.03",
+      "family": "K01",
+      "assertion": "未就绪不报 active，切换后连到对应代际",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K02.01",
+      "family": "K02",
+      "assertion": "公口冲突、重名、非法地址/端口、运行中增删/改绑各拒绝并保留旧流量",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K02.02",
+      "family": "K02",
+      "assertion": "内部口不是公口",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K03.01",
+      "family": "K03",
+      "assertion": "真短连接与长连接随滚动",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K03.02",
+      "family": "K03",
+      "assertion": "新连新代际，已连仍旧代际，最长 30s 排空边界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K03.03",
+      "family": "K03",
+      "assertion": "不声称会话迁移",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K04.01",
+      "family": "K04",
+      "assertion": "多口部分故障和候选退出分别受控",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K04.02",
+      "family": "K04",
+      "assertion": "真实 TCP 回退与状态比对",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K04.03",
+      "family": "K04",
+      "assertion": "只断言文档保证的跨端口一致性",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K05.01",
+      "family": "K05",
+      "assertion": "relay 异常退出但后端不变",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K05.02",
+      "family": "K05",
+      "assertion": "新连接恢复当前代际",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K05.03",
+      "family": "K05",
+      "assertion": "旧连接可断",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K05.04",
+      "family": "K05",
+      "assertion": "拓扑不是健康探针",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K06.01",
+      "family": "K06",
+      "assertion": "stop/restart/detach/宿主退出分别核对",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K06.02",
+      "family": "K06",
+      "assertion": "无后端新连关闭",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K06.03",
+      "family": "K06",
+      "assertion": "Stop 保留绑定，Detach/退出真可重绑",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K06.04",
+      "family": "K06",
+      "assertion": "再接入恢复流量",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K07.01",
+      "family": "K07",
+      "assertion": "无/错误 token、缺 hello、正确握手分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K07.02",
+      "family": "K07",
+      "assertion": "第二连接竞争及重连",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K07.03",
+      "family": "K07",
+      "assertion": "域业务继续",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K07.04",
+      "family": "K07",
+      "assertion": "控制面不要求四阶段",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K08.01",
+      "family": "K08",
+      "assertion": "4 MiB 低于/等于/超过",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K08.02",
+      "family": "K08",
+      "assertion": "坏 JSON、无换行超限、未知 op、错误 spec/ID 分项",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K08.03",
+      "family": "K08",
+      "assertion": "明确保持或关连接",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K08.04",
+      "family": "K08",
+      "assertion": "业务不受影响",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K09.01",
+      "family": "K09",
+      "assertion": "CLI/已启用 HTTP 正常入口",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K09.02",
+      "family": "K09",
+      "assertion": "非法目标、类型、请求和结果各对照原生",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K09.03",
+      "family": "K09",
+      "assertion": "客户端断开不自动取消",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K09.04",
+      "family": "K09",
+      "assertion": "无契约绕行",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K10.01",
+      "family": "K10",
+      "assertion": "多实例 CLI 和错误 DB/config、缺控制端点分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K10.02",
+      "family": "K10",
+      "assertion": "并发 update 和查询",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "K10.03",
+      "family": "K10",
+      "assertion": "不串实例，不泄漏权限外数据，无隐式重试",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "真实本地 TCP 与控制/CLI 返回、OS 实际绑定"
+    },
+    {
+      "id": "L01.01",
+      "family": "L01",
+      "assertion": "3×3 源到目标 SDK",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L01.02",
+      "family": "L01",
+      "assertion": "正常/扇出/失败各适用三策略",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L01.03",
+      "family": "L01",
+      "assertion": "wire 身份和行为一致，不拿异常类名当契约",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L02.01",
+      "family": "L02",
+      "assertion": "本地 timeout 和 cancel 各在提交前/提交后未获 ID/已获 ID/终态前后",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L02.02",
+      "family": "L02",
+      "assertion": "不自动重发或伪造内核终态",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L02.03",
+      "family": "L02",
+      "assertion": "语言 submitted 语义分证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L03.01",
+      "family": "L03",
+      "assertion": "request 槽与 send/wait 槽各自所有权",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L03.02",
+      "family": "L03",
+      "assertion": "并发等待、超时再等、forget 有等待者、消费失败终态逐项",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L03.03",
+      "family": "L03",
+      "assertion": "无非预期残槽",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L04.01",
+      "family": "L04",
+      "assertion": "迟到初始回执、孤儿容量4096 前/上/后、未匹配回执、未知状态、坏帧分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L04.02",
+      "family": "L04",
+      "assertion": "关联不串新请求且容量有界、问题可观测",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L05.01",
+      "family": "L05",
+      "assertion": "shutdown/EOF/读失败/写失败分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L05.02",
+      "family": "L05",
+      "assertion": "关闭后 send/request 清楚拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L05.03",
+      "family": "L05",
+      "assertion": "本地 wait 不永挂",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L05.04",
+      "family": "L05",
+      "assertion": "不冒充权威结果",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L06.01",
+      "family": "L06",
+      "assertion": "无显式超时的长调用不意外失败",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L06.02",
+      "family": "L06",
+      "assertion": "短 timeout 放弃等待不阻断目标",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L06.03",
+      "family": "L06",
+      "assertion": "恢复后的已知权威结果按契约消费",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L07.01",
+      "family": "L07",
+      "assertion": "大量/慢同步/异常回调分别",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L07.02",
+      "family": "L07",
+      "assertion": "日志/观察订阅与启动退出钩子结合",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L07.03",
+      "family": "L07",
+      "assertion": "不承诺自动恢复",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L07.04",
+      "family": "L07",
+      "assertion": "取消或退出无额外资源泄漏",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L08.01",
+      "family": "L08",
+      "assertion": "wheel/tgz/crate 真实安装启动，不用源码冒充",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L08.02",
+      "family": "L08",
+      "assertion": "文档样例匹配版本",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L08.03",
+      "family": "L08",
+      "assertion": "旧版/不兼容拒绝",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "L08.04",
+      "family": "L08",
+      "assertion": "滚动保留原域",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "语言契约、SDK 调用/等待记录和内核权威结果对照"
+    },
+    {
+      "id": "M01.01",
+      "family": "M01",
+      "assertion": "Durable/慢读/主库锁/观察饱和同场叠加并记录重叠",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M01.02",
+      "family": "M01",
+      "assertion": "所有安全不变量",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M01.03",
+      "family": "M01",
+      "assertion": "独立无关域活性",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M02.01",
+      "family": "M02",
+      "assertion": "滚动+跨语言并发+迟到旧回执+候选失败同场",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M02.02",
+      "family": "M02",
+      "assertion": "实际代际路由和契约绑定",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M02.03",
+      "family": "M02",
+      "assertion": "终态与失败回退或成功切换一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M03.01",
+      "family": "M03",
+      "assertion": "日志导入、C4 写入、终态提交同场遇宿主异常退出",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M03.02",
+      "family": "M03",
+      "assertion": "分别判别各自提交边界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M03.03",
+      "family": "M03",
+      "assertion": "不得宣称全局事务",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M04.01",
+      "family": "M04",
+      "assertion": "受控卷满叠加业务写、临时溢出、日志缓冲和进程退出",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M04.02",
+      "family": "M04",
+      "assertion": "不假成功、不丢已确认且介质完好数据",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M04.03",
+      "family": "M04",
+      "assertion": "空间恢复后可续",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M05.01",
+      "family": "M05",
+      "assertion": "源/目标断开与多次内核重启交错",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M05.02",
+      "family": "M05",
+      "assertion": "多域三策略",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M05.03",
+      "family": "M05",
+      "assertion": "参考模型终态收敛，旧信封不重放、无孤立条目",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M06.01",
+      "family": "M06",
+      "assertion": "随机合法调用/存储/生命周期/订阅/文件序列保存种子",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M06.02",
+      "family": "M06",
+      "assertion": "每轮叠单故障",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M06.03",
+      "family": "M06",
+      "assertion": "参考模型、执行账本与资源三份证据一致",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M07.01",
+      "family": "M07",
+      "assertion": "双/三故障高风险组合",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M07.02",
+      "family": "M07",
+      "assertion": "恢复中再失败",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M07.03",
+      "family": "M07",
+      "assertion": "依赖恢复后收敛",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M07.04",
+      "family": "M07",
+      "assertion": "反例参数与种子可复核",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M08.01",
+      "family": "M08",
+      "assertion": "CPU 配额、调度压力、短暂停顿、墙钟前后跳、同时间戳及高并发长历史按矩阵运行",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M08.02",
+      "family": "M08",
+      "assertion": "身份无冲突且排序不误",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M08.03",
+      "family": "M08",
+      "assertion": "资源有界",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M09.01",
+      "family": "M09",
+      "assertion": "可控 VM 强制断电并恢复镜像，与 SIGKILL 两种证据分开",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M09.02",
+      "family": "M09",
+      "assertion": "记录文件系统与缓存条件",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M09.03",
+      "family": "M09",
+      "assertion": "只验承诺的 SQLite 持久事实，不把 C4 未验性质当保证",
+      "platform": "native_linux_and_windows",
+      "gate": "g1_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M10.01",
+      "family": "M10",
+      "assertion": "两目标平台各 72h 连续，负载/随机故障/周期排空有据",
+      "platform": "native_linux_and_windows",
+      "gate": "after_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M10.02",
+      "family": "M10",
+      "assertion": "不永久悬挂，无契约硬违约",
+      "platform": "native_linux_and_windows",
+      "gate": "after_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M10.03",
+      "family": "M10",
+      "assertion": "资源按 §7 门槛",
+      "platform": "native_linux_and_windows",
+      "gate": "after_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M10.04",
+      "family": "M10",
+      "assertion": "未过 G2 明示阻塞",
+      "platform": "native_linux_and_windows",
+      "gate": "after_g2",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M11.01",
+      "family": "M11",
+      "assertion": "固定候选隔离应用 30 天连续，换代/重启/恢复正对照",
+      "platform": "one_primary_native",
+      "gate": "after_g3",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M11.02",
+      "family": "M11",
+      "assertion": "资源趋势区别历史和泄漏，按 §7",
+      "platform": "one_primary_native",
+      "gate": "after_g3",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    },
+    {
+      "id": "M11.03",
+      "family": "M11",
+      "assertion": "未过 G3 明示阻塞",
+      "platform": "one_primary_native",
+      "gate": "after_g3",
+      "oracle": "固定候选上同场观测、参考模型、独立权威记录与资源时间序列"
+    }
+  ],
+  "aliases": [
+    {
+      "canonical": "A10.03",
+      "alias": "C06.03",
+      "why": "新宿主重启/独立实例重用 seq 时，以内核实例标识和持久 ID 核对不碰撞。"
+    },
+    {
+      "canonical": "B08.02",
+      "alias": "J03.02",
+      "why": "候选注册后仍未 Ready，检查目录不公开候选；就绪才允许切换。"
+    },
+    {
+      "canonical": "C09.01",
+      "alias": "D02.02",
+      "why": "同一因果对照：仅源断开而宿主存活，目标已收的合法任务继续完成。"
+    },
+    {
+      "canonical": "C10.01",
+      "alias": "J09.02",
+      "why": "自然故障后的完整尾部回执排空后才完成收敛，按收敛前账本与独立执行对照。"
+    },
+    {
+      "canonical": "C11.02",
+      "alias": "J07.03",
+      "why": "自域发起生命周期控制不会把自身锁死，以控制响应和真实 PID/路由作判据。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-boot-empty-attach",
+      "setup": "零域→装配/接入，保留版本/路径与路由证据",
+      "checks": [
+        "A01.02",
+        "A01.03",
+        "A01.04",
+        "A01.05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-db-owner-race",
+      "setup": "持有同库锁时加别名、维护和抢占者，之后故障与并发恢复",
+      "checks": [
+        "A09.01",
+        "A09.02",
+        "A09.03",
+        "D14.01",
+        "D14.02",
+        "D14.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-instance-identity",
+      "setup": "双库同名域与同 seq，分别选实例并检查 ID 及存储隔离",
+      "checks": [
+        "A10.01",
+        "A10.02",
+        "A10.03",
+        "K10.01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-admission-contract",
+      "setup": "同一真实目标发送合法与非法契约样本，独立记录执行次数",
+      "checks": [
+        "B05.01",
+        "B05.02",
+        "B05.03",
+        "B05.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-reply-contract",
+      "setup": "同一 handler 按返回模式切换，并将副作用与回执分别核对",
+      "checks": [
+        "B06.01",
+        "B06.02",
+        "B06.03",
+        "B06.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-mixed-fanout",
+      "setup": "一次混合扇出取子 ID、目标、回执、执行账本",
+      "checks": [
+        "B07.01",
+        "B07.02",
+        "B07.03",
+        "C02.01",
+        "C02.02",
+        "C02.03",
+        "C02.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-rolling-contract",
+      "setup": "有门控的 Ready 与旧代际在途，核对目录、真实路由及两份 Schema",
+      "checks": [
+        "B08.02",
+        "B08.03",
+        "J03.01",
+        "J03.03",
+        "J03.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-cli-examples",
+      "setup": "生成 shell 命令原样执行并独立核对实际目标和输入",
+      "checks": [
+        "B11.01",
+        "B11.02",
+        "B11.03",
+        "B11.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-source-detach",
+      "setup": "目标接收后只断源，对照执行、权威终态和新源不补发",
+      "checks": [
+        "C09.01",
+        "C09.02",
+        "C09.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-terminal-drain",
+      "setup": "目标自然退出与显式停止对照；记录完整、部分回执及端点回收",
+      "checks": [
+        "C10.01",
+        "C10.02",
+        "C10.03",
+        "C10.04",
+        "J09.01",
+        "J09.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-domain-self-control",
+      "setup": "域内发自身控制，独立观察运行状态和响应",
+      "checks": [
+        "C11.02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-transaction-cp08",
+      "setup": "隔离库模拟启动恢复中断、失败与再次启动",
+      "checks": [
+        "D08.01",
+        "D08.02",
+        "D08.03",
+        "D08.04",
+        "D09.01",
+        "D09.02",
+        "D09.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-ephemeral-backpressure",
+      "setup": "真实停读与排空中分开 Volatile/Ephemeral、检查内存/临时文件及业务审计",
+      "checks": [
+        "C12.01",
+        "C12.02",
+        "C12.03",
+        "E02.01",
+        "E02.02",
+        "E02.03",
+        "E02.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-storage-filter-and-index",
+      "setup": "同一独立参考数据集在多种索引状态下复用",
+      "checks": [
+        "F04.01",
+        "F04.02",
+        "F04.03",
+        "F04.04",
+        "F04.05",
+        "F05.01",
+        "F05.02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-storage-sort-all",
+      "setup": "静态排序、并列键和分页末尾逐页独立核对",
+      "checks": [
+        "F07.01",
+        "F07.02",
+        "F07.03",
+        "F07.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-storage-row-budget",
+      "setup": "小记录数据集独立验证条数边界，证实未触字节上限",
+      "checks": [
+        "F08.01",
+        "F08.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-storage-byte-budget",
+      "setup": "大记录逼近 2MiB，检查完整游标、翻页及独立超大单条",
+      "checks": [
+        "F08.02",
+        "F08.03",
+        "F08.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-storage-keyset-live",
+      "setup": "页间写入与并发写分对照；新视图独立排序",
+      "checks": [
+        "F10.01",
+        "F10.02",
+        "F10.03",
+        "F10.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-storage-stored-json",
+      "setup": "同数据集合法 null 和坏两列，检查读、patch、维护与替换",
+      "checks": [
+        "F11.01",
+        "F11.02",
+        "F11.03",
+        "F11.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-python-node-object-close",
+      "setup": "同一生命周期用语言适配器验证可见性与哈希，对照暂存/替换/删除",
+      "checks": [
+        "G01.01",
+        "G01.02",
+        "G01.03",
+        "G01.04",
+        "G02.01",
+        "G02.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-rust-object-adopt",
+      "setup": "Rust 流程单独观测 staging/put 及未 put 的 Drop",
+      "checks": [
+        "G01.01",
+        "G01.02",
+        "G01.03",
+        "G01.04",
+        "G02.02",
+        "G02.03",
+        "G02.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-cross-sdk-object-ref",
+      "setup": "正常 SDK 引用与 owner 隔离，校验文件哈希和 IPC 元数据；不把自动与显式解析混同",
+      "checks": [
+        "G04.03",
+        "G08.01",
+        "G08.02",
+        "G08.03",
+        "G08.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-log-spool-lock",
+      "setup": "主 DB 锁期间校准确认，解除并按 ID 核对导入",
+      "checks": [
+        "H02.01",
+        "H02.02",
+        "H02.03",
+        "H05.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-progressive-observer",
+      "setup": "门控故障、恢复与滚动，独立查询流状态与计数基线",
+      "checks": [
+        "H10.01",
+        "H10.02",
+        "H10.03",
+        "H10.04",
+        "H10.05",
+        "H11.03",
+        "H12.02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-observer-overload",
+      "setup": "叠加做慢观察、状态切换、限额与重启验证",
+      "checks": [
+        "H08.01",
+        "H08.02",
+        "H08.03",
+        "H11.01",
+        "H11.02",
+        "H11.03",
+        "H11.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-bounded-observer-query",
+      "setup": "读请求结果与观察推流分开取证；检查参数、元数据和窗口",
+      "checks": [
+        "H09.01",
+        "H09.02",
+        "H09.03",
+        "H14.01",
+        "H14.02",
+        "H14.03",
+        "H14.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-a01-remaining",
+      "setup": "正常启动、空域启动、启动文件装配、控制面动态接入；使用真实发布包。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "A01.01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-a02-remaining",
+      "setup": "缺少入口、错误工作目录、未知字段、错误类型、重复域 ID、非法域/handler 名。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "A02.01",
+        "A02.02",
+        "A02.03",
+        "A02.04",
+        "A02.05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-a03-remaining",
+      "setup": "保留环境变量伪造、大小写别名冲突、非法 env 键值、子域 env 覆盖。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "A03.01",
+        "A03.02",
+        "A03.03",
+        "A03.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-a04-remaining",
+      "setup": "帧中伪造 source_domain/log 来源/目标拥有者；第三域伪造回执。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "A04.01",
+        "A04.02",
+        "A04.03",
+        "A04.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-a05-remaining",
+      "setup": "重启、重复 attach、滚动更新后尝试旧端点和旧代际回执。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "A05.01",
+        "A05.02",
+        "A05.03",
+        "A05.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-a06-remaining",
+      "setup": "stdout/stderr 大量 JSON、伪协议帧、非 JSON/截断行。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "A06.01",
+        "A06.02",
+        "A06.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-a07-remaining",
+      "setup": "M4/M5 静态正反例：三语言跨域私有导入、直接 SQLite、专用端点、C4 明确路径；合法公共 SDK/第三方库。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "A07.01",
+        "A07.02",
+        "A07.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-a08-remaining",
+      "setup": "核心表和域表列漂移、缺失或非法历史记录；执行 `--check` 与启动路径。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "A08.01",
+        "A08.02",
+        "A08.03",
+        "A08.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-b01-remaining",
+      "setup": "三语言注册正常契约，多 handler、多 message_type、多版本示例。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "B01.01",
+        "B01.02",
+        "B01.03",
+        "B01.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-b02-remaining",
+      "setup": "批次含一个非法 handler；重复名/类型、空 purpose、错误 version、缺 Schema/example、示例不合法。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "B02.01",
+        "B02.02",
+        "B02.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-b03-remaining",
+      "setup": "注册数量 128、类型数量 32、名称 128 UTF-8 字节、声明 1 MiB 的界前/界上/界后值。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "B03.01",
+        "B03.02",
+        "B03.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-b04-remaining",
+      "setup": "Schema 16 KiB、32 层、512 展开节点边界；本地引用、循环/动态引用、嵌套 `$id`、高复杂 regex。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "B04.01",
+        "B04.02",
+        "B04.03",
+        "B04.04",
+        "B04.05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-b08-remaining",
+      "setup": "动态注册/注销与并发调用；候选使用不同 Schema，旧调用晚回结果。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "B08.01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-b09-remaining",
+      "setup": "SDK/原始 IPC/Control Pipe/CLI 离线内置 discovery：directory/full、scope、exact AND 过滤、inactive、message_type。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "B09.01",
+        "B09.02",
+        "B09.03",
+        "B09.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-b10-remaining",
+      "setup": "discovery 空结果、非法过滤器、3 MiB 响应预算、候选和 draining 查询。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "B10.01",
+        "B10.02",
+        "B10.03",
+        "B10.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c01-remaining",
+      "setup": "每种投递策略的正常单目标全链路；请求与 send/wait 两种 API。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C01.01",
+        "C01.02",
+        "C01.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c03-remaining",
+      "setup": "同来源代际同正 seq 并发重复、已完成重复、相同 seq 不同请求。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C03.01",
+        "C03.02",
+        "C03.03",
+        "C03.04",
+        "C03.05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c04-remaining",
+      "setup": "2048 去重窗口边界，逐出后旧 seq，序号空洞、倒退、高水位。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C04.01",
+        "C04.02",
+        "C04.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c05-remaining",
+      "setup": "Ephemeral 在途重复、终态回收后同 seq、seq=0、混合扇出子回收。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C05.01",
+        "C05.02",
+        "C05.03",
+        "C05.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c06-remaining",
+      "setup": "不同域同 seq、同域新代际同 seq、宿主重启同 seq。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C06.01",
+        "C06.02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c07-remaining",
+      "setup": "重复 Received/Started/Completed，倒退、提前/非法状态、伪造终态。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C07.01",
+        "C07.02",
+        "C07.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c08-remaining",
+      "setup": "目标不存在、未 Active、刚停止、注册/注销竞争、同名新代际。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C08.01",
+        "C08.02",
+        "C08.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c11-remaining",
+      "setup": "源/目标断开同时发生，生命周期控制从本域发起，并发对方控制。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C11.01",
+        "C11.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-c13-remaining",
+      "setup": "原始协议帧分片/合并、CRLF、合法 Unicode、非法 UTF-8/JSON、超长无换行及合法边界。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "C13.01",
+        "C13.02",
+        "C13.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d01-remaining",
+      "setup": "CP02 全部子切点：事务未提交时故障或进程崩溃。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D01.01",
+        "D01.02",
+        "D01.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d02-remaining",
+      "setup": "接收提交后、发送方收到 Sent 前宿主退出；源断开但宿主存活对照。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D02.01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d03-remaining",
+      "setup": "CP03 物理写前、部分写、写完/flush 后但未 Received 崩溃。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D03.01",
+        "D03.02",
+        "D03.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d04-remaining",
+      "setup": "CP04 Received 与 Started 事务及发布切点故障。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D04.01",
+        "D04.02",
+        "D04.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d05-remaining",
+      "setup": "CP05 副作用前/后内核或目标强杀、处理器回包前强杀。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D05.01",
+        "D05.02",
+        "D05.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d06-remaining",
+      "setup": "CP06 终态事务逐步失败/崩溃：live 删除、outbox 删除、audit 插入及 commit。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D06.01",
+        "D06.02",
+        "D06.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d07-remaining",
+      "setup": "CP07 已提交成功后发送回执失败、部分发送、控制帧待写清除失败。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D07.01",
+        "D07.02",
+        "D07.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d10-remaining",
+      "setup": "账本接收/推进/终态真实 SQLITE_FULL、BUSY/LOCKED、IOERR、只读；故障解除再合法提交。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D10.01",
+        "D10.02",
+        "D10.03",
+        "D10.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d11-remaining",
+      "setup": "非法状态、损坏 JSON、坏 outbox frame/priority/delivery ID、损坏索引；正常历史对照。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D11.01",
+        "D11.02",
+        "D11.03",
+        "D11.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d12-remaining",
+      "setup": "大历史账本（10万、100万条分档），重启、按 message_id/logical_id 查完整结果。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D12.01",
+        "D12.02",
+        "D12.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-d13-remaining",
+      "setup": "持久化失败同时源回执不可达、随后该源同会话重复/重启。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "D13.01",
+        "D13.02",
+        "D13.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e01-remaining",
+      "setup": "目标域读速率降到 1/10、暂停读取、恢复读取；Durable 信封溢出内存窗口。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E01.01",
+        "E01.02",
+        "E01.03",
+        "E01.04",
+        "E01.05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e03-remaining",
+      "setup": "12 MiB 合法存储查询结果（非分页路径）、1500 条非观察积压及其邻界；观察流同时拥塞。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E03.01",
+        "E03.02",
+        "E03.03",
+        "E03.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e04-remaining",
+      "setup": "控制回执出口饱和，业务信封积压；持久 DB 与临时卷分别耗尽。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E04.01",
+        "E04.02",
+        "E04.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e05-remaining",
+      "setup": "慢/不读目标被 stop/kill；故障后新同名代际接入。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E05.01",
+        "E05.02",
+        "E05.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e06-remaining",
+      "setup": "源不读回执、SDK 停止消费、已知结果未 forget；然后断开。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E06.01",
+        "E06.02",
+        "E06.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e07-remaining",
+      "setup": "长 handler、同步卡死域、CPU 密集域、异常洪泛域并存；其他域低速探针。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E07.01",
+        "E07.02",
+        "E07.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e08-remaining",
+      "setup": "SQLite 长写锁、长分页/日志导入与无关内核查询同时发生。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E08.01",
+        "E08.02",
+        "E08.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e09-remaining",
+      "setup": "FD/句柄/线程/域数等实际内部预算前后；资源不足后释放并接入。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E09.01",
+        "E09.02",
+        "E09.03",
+        "E09.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-e10-remaining",
+      "setup": "逐轮 10k/100k/1M 业务消息，停止负载、排空、再次负载。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "E10.01",
+        "E10.02",
+        "E10.03",
+        "E10.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-f01-remaining",
+      "setup": "CRUD、存在/不存在记录、重复插入/upsert、patch/整体替换、合法 JSON null。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "F01.01",
+        "F01.02",
+        "F01.03",
+        "F01.04",
+        "F01.05",
+        "F01.06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-f02-remaining",
+      "setup": "跨域只读查询、跨域插入/更新/删除、本域合法写入。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "F02.01",
+        "F02.02",
+        "F02.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-f03-remaining",
+      "setup": "并发写同一 ID 与不同 ID、跨域混合并发、读写交错。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "F03.01",
+        "F03.02",
+        "F03.03",
+        "F03.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-f05-remaining",
+      "setup": "无索引、索引构建后、删除索引、字段新出现于另一列；维护中止后重试。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "F05.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-f06-remaining",
+      "setup": "CP12 记录写入、字段登记及 commit 前后故障；索引构建失败、磁盘恢复。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "F06.01",
+        "F06.02",
+        "F06.03",
+        "F06.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-f09-remaining",
+      "setup": "损坏/篡改 cursor、换域/过滤/排序使用、另一独立 DB；同库重启及完整 DB 副本。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "F09.01",
+        "F09.02",
+        "F09.03",
+        "F09.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-f12-remaining",
+      "setup": "字段发现待处理额度 64 前后、索引稀疏匹配、深层分页。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "F12.01",
+        "F12.02",
+        "F12.03",
+        "F12.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-g03-remaining",
+      "setup": "A 域创建，B 域跨域 get/list/delete；B 尝试以 A 身份 put。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "G03.01",
+        "G03.02",
+        "G03.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-g04-remaining",
+      "setup": "路径规范、非法路径、同名不同 owner、重复覆盖、特殊字符。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "G04.01",
+        "G04.02",
+        "G04.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-g05-remaining",
+      "setup": "CP14 staging 写失败/半写、关闭前域异常退出、索引提交前后宿主退出。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "G05.01",
+        "G05.02",
+        "G05.03",
+        "G05.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-g06-remaining",
+      "setup": "rename/stat/unlink 故障、缺物理文件、磁盘满、权限拒绝，随后恢复。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "G06.01",
+        "G06.02",
+        "G06.03",
+        "G06.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-g07-remaining",
+      "setup": "put 成功后重启域/内核，重复 get/list；域卸载、历史消息清理。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "G07.01",
+        "G07.02",
+        "G07.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-g09-remaining",
+      "setup": "put 结果未知、调用者保留 staging 后读取权威状态；并发 put/get/delete 同路径。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "G09.01",
+        "G09.02",
+        "G09.03",
+        "G09.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h01-remaining",
+      "setup": "普通结构化日志、stdout/stderr、console_only/ephemeral；并发多域。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H01.01",
+        "H01.02",
+        "H01.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h03-remaining",
+      "setup": "CP13 每个切点：缓冲 commit、导入事务、游标、缓冲清除前后崩溃/写失败。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H03.01",
+        "H03.02",
+        "H03.03",
+        "H03.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h04-remaining",
+      "setup": "日志缓冲卷耗尽、主库不可写、flush 超时；恢复后继续。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H04.01",
+        "H04.02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h05-remaining",
+      "setup": "日志分页 before_id/limit 1..2000、过滤改变、2 MiB 预算及单条超限；并发追加。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H05.01",
+        "H05.02",
+        "H05.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h06-remaining",
+      "setup": "Progress：running/completed/failed/cancelled、state 优先于 done、非法状态、同 key 不同域/代际、域退出/滚动。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H06.01",
+        "H06.02",
+        "H06.03",
+        "H06.04",
+        "H06.05",
+        "H06.06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h07-remaining",
+      "setup": "四类系统流订阅/取消：callback 先注册/后注册、同名业务 message_type。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H07.01",
+        "H07.02",
+        "H07.03",
+        "H07.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h08-remaining",
+      "setup": "慢/不读订阅者、超大观察事件、高频遥测/通知，与业务负载叠加。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H08.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h12-remaining",
+      "setup": "计数器及速率采样、同实例差分、实例重启、观察事件丢失。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H12.01",
+        "H12.03",
+        "H12.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-h13-remaining",
+      "setup": "Telemetry 调用者自定义消息类型、保留控制类型；Notify 的原始 data、severity、params、订阅者断开。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "H13.01",
+        "H13.02",
+        "H13.03",
+        "H13.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j01-remaining",
+      "setup": "Start/Stop/Restart/Update/attach/detach 正常路径、对不存在域及重复操作。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J01.01",
+        "J01.02",
+        "J01.03",
+        "J01.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j02-remaining",
+      "setup": "启动程序不存在、启动后立即退出、连接一半、注册失败、on_start 失败、候选不 ready。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J02.01",
+        "J02.02",
+        "J02.03",
+        "J02.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j04-remaining",
+      "setup": "候选注册后故障、ready 前故障、切换前后故障；反复滚动成功/失败。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J04.01",
+        "J04.02",
+        "J04.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j05-remaining",
+      "setup": "文件装配无 spec update 重读配置；文件删除域/无法读取/非法新配置。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J05.01",
+        "J05.02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j06-remaining",
+      "setup": "动态域无 spec update、零域宿主无启动文件；显式 spec 更新。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J06.01",
+        "J06.02",
+        "J06.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j07-remaining",
+      "setup": "并发 stop/restart/update/detach、同域及不同域组合；域内发起自生命周期控制。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J07.01",
+        "J07.02",
+        "J07.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j08-remaining",
+      "setup": "kill/wait/join 延迟与 OS wait Interrupted/其他错误。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J08.01",
+        "J08.02",
+        "J08.03",
+        "J08.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j10-remaining",
+      "setup": "auto_restart 开/关、最大次数、重启延迟、故障循环、停止期间禁止重启。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J10.01",
+        "J10.02",
+        "J10.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j11-remaining",
+      "setup": "内核正常关闭/Drop 与后台任务交错、关闭中尝试新生命周期命令。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J11.01",
+        "J11.02",
+        "J11.03",
+        "J11.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j12-remaining",
+      "setup": "Linux 内核异常退出：同原始进程组后代、业务进程 SIGSTOP、守护初始化失败；Windows Job Object 对等路径。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J12.01",
+        "J12.02",
+        "J12.03",
+        "J12.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j13-remaining",
+      "setup": "macOS 主动停域、Windows `windows_job=false`、Linux 已离组后代。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J13.01",
+        "J13.02",
+        "J13.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-j14-remaining",
+      "setup": "连续 attach→update→detach 1,000 轮，混合失败候选；检查资源与域镜像。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "J14.01",
+        "J14.02",
+        "J14.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k01-remaining",
+      "setup": "真实 TCP 双端口、多域并发，公开监听与内部 loopback，启动延迟。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K01.01",
+        "K01.02",
+        "K01.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k02-remaining",
+      "setup": "公开端口冲突、重复名、非法地址/端口、运行中增删或变更绑定。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K02.01",
+        "K02.02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k03-remaining",
+      "setup": "滚动期间持续短连接与长连接，候选成功换代。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K03.01",
+        "K03.02",
+        "K03.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k04-remaining",
+      "setup": "多端口部分切换失败、候选进程故障；在受控切点和真实 TCP 上复核。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K04.01",
+        "K04.02",
+        "K04.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k05-remaining",
+      "setup": "杀死 relay；当前后端保持；故障后新连接恢复。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K05.01",
+        "K05.02",
+        "K05.03",
+        "K05.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k06-remaining",
+      "setup": "Stop/Restart/Detach/宿主退出；端口无后端、再次接入、外部重绑端口。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K06.01",
+        "K06.02",
+        "K06.03",
+        "K06.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k07-remaining",
+      "setup": "Control Pipe 无/错误 token、未 hello、合法 token；第二连接竞争、断开重连。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K07.01",
+        "K07.02",
+        "K07.03",
+        "K07.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k08-remaining",
+      "setup": "Control Pipe 4 MiB 界值、坏 JSON、无换行超限、未知 op、错误 spec/ID。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K08.01",
+        "K08.02",
+        "K08.03",
+        "K08.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k09-remaining",
+      "setup": "业务 CLI/HTTP 调用（按当前发布版启用方式），非法目标/类型/请求/结果，客户端中途断开。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K09.01",
+        "K09.02",
+        "K09.03",
+        "K09.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-k10-remaining",
+      "setup": "多实例 CLI、实例 DB/config 错误、控制端点不存在；并发 update 及查询。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "K10.02",
+        "K10.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-l01-remaining",
+      "setup": "3×3 SDK 源→目标组合，正常、扇出、失败与三投递策略。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "L01.01",
+        "L01.02",
+        "L01.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-l02-remaining",
+      "setup": "本地 timeout/cancel：尚未提交、提交后未获 ID、已获 ID、终态前后。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "L02.01",
+        "L02.02",
+        "L02.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-l03-remaining",
+      "setup": "request 自有结果槽与 send/wait 已知 ID；并发等待、超时后再等、forget、消费失败终态。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "L03.01",
+        "L03.02",
+        "L03.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-l04-remaining",
+      "setup": "初始回执迟到、孤儿关联 4096 前后、未匹配回执、未知状态、坏帧。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "L04.01",
+        "L04.02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-l05-remaining",
+      "setup": "shutdown/EOF/读写故障、关闭后再 send/request、传输中断。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "L05.01",
+        "L05.02",
+        "L05.03",
+        "L05.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-l06-remaining",
+      "setup": "无默认时限的正常长请求、显式短超时、目标恢复。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "L06.01",
+        "L06.02",
+        "L06.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-l07-remaining",
+      "setup": "大量回调、慢同步回调、回调异常、日志/观察订阅、SDK 生命周期钩子。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "L07.01",
+        "L07.02",
+        "L07.03",
+        "L07.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-l08-remaining",
+      "setup": "使用 wheel/tgz/crate 实际安装后独立启动；文档示例、版本不匹配/旧 SDK 注册。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "L08.01",
+        "L08.02",
+        "L08.03",
+        "L08.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m01-remaining",
+      "setup": "Durable 负载 + 目标慢读 + 主库锁 + 观察饱和 + 无关探针。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M01.01",
+        "M01.02",
+        "M01.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m02-remaining",
+      "setup": "滚动更新 + 并发跨语言调用 + 旧代际迟到回执 + 候选失败。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M02.01",
+        "M02.02",
+        "M02.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m03-remaining",
+      "setup": "正在导入日志 + C4 写入 + Durable 终态提交 + 宿主强杀并恢复。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M03.01",
+        "M03.02",
+        "M03.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m04-remaining",
+      "setup": "磁盘耗尽 + 业务写/临时溢出/日志缓冲 + 进程退出 + 空间恢复。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M04.01",
+        "M04.02",
+        "M04.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m05-remaining",
+      "setup": "源断连、目标断连、内核重启交错（含连续重启）；多个域与三策略混合。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M05.01",
+        "M05.02",
+        "M05.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m06-remaining",
+      "setup": "随机合法操作序列（调用、存储、生命周期、订阅、文件）+ 单故障注入。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M06.01",
+        "M06.02",
+        "M06.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m07-remaining",
+      "setup": "两故障及三故障高风险组合 + 重复故障期间恢复再次失败。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M07.01",
+        "M07.02",
+        "M07.03",
+        "M07.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m08-remaining",
+      "setup": "CPU 配额/调度压力、短暂停顿、墙钟前后跳、相同时间戳、长历史和高并发。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M08.01",
+        "M08.02",
+        "M08.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m09-remaining",
+      "setup": "VM 强制断电（若可用受控宿主）、恢复镜像，与 SIGKILL 结果区分。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M09.01",
+        "M09.02",
+        "M09.03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m10-remaining",
+      "setup": "72 小时混合负载、随机故障及周期性排空。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M10.01",
+        "M10.02",
+        "M10.03",
+        "M10.04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "case-m11-remaining",
+      "setup": "30 天真实应用型负载 + 可控换代、重启及恢复；只用隔离测试应用。共享环境并按列出的检查 ID 分别记录变体；不同故障、入口或门槛分开取证。",
+      "checks": [
+        "M11.01",
+        "M11.02",
+        "M11.03"
+      ],
+      "status": "planned"
+    }
+  ],
+  "matrix_axes": {
+    "B03.01": {
+      "dimension": [
+        "handlers:128",
+        "message_types:32",
+        "identifier_utf8_bytes:128",
+        "registration_bytes:1048576"
+      ],
+      "relative_value": [
+        "below",
+        "equal",
+        "above"
+      ]
+    },
+    "B04.01": {
+      "dimension": [
+        "schema_utf8_bytes:16384",
+        "nesting:32",
+        "expanded_nodes:512"
+      ],
+      "relative_value": [
+        "below",
+        "equal",
+        "above"
+      ]
+    },
+    "C01.01": {
+      "policy": [
+        "durable",
+        "volatile",
+        "ephemeral"
+      ],
+      "api": [
+        "request",
+        "send_wait"
+      ]
+    },
+    "C04.01": {
+      "position": [
+        "2047",
+        "2048",
+        "2049",
+        "evicted"
+      ]
+    },
+    "D05.01": {
+      "point": [
+        "before_effect",
+        "during_effect",
+        "after_effect_before_reply"
+      ],
+      "failure_subject": [
+        "target",
+        "kernel"
+      ]
+    },
+    "D10.01": {
+      "phase": [
+        "admission",
+        "progress",
+        "terminal"
+      ],
+      "fault": [
+        "full",
+        "busy_locked",
+        "ioerr",
+        "read_only"
+      ]
+    },
+    "D12.01": {
+      "rows": [
+        "100000",
+        "1000000"
+      ],
+      "lookup": [
+        "message_id",
+        "logical_id"
+      ]
+    },
+    "E10.01": {
+      "messages": [
+        "10000",
+        "100000",
+        "1000000"
+      ]
+    },
+    "F07.01": {
+      "built_in_column": [
+        "created_at",
+        "updated_at"
+      ],
+      "json_column": [
+        "data",
+        "params"
+      ],
+      "json_type": [
+        "integer",
+        "string"
+      ],
+      "direction": [
+        "asc",
+        "desc"
+      ]
+    },
+    "F08.01": {
+      "limit": [
+        "0",
+        "1",
+        "2000",
+        "2001"
+      ]
+    },
+    "G01.01": {
+      "sdk": [
+        "python",
+        "node",
+        "rust"
+      ],
+      "size": [
+        "0",
+        "small",
+        "8388608",
+        "268435456"
+      ]
+    },
+    "H07.01": {
+      "stream": [
+        "log",
+        "notification",
+        "telemetry",
+        "observer"
+      ],
+      "timing": [
+        "callback_before",
+        "callback_after"
+      ],
+      "transition": [
+        "subscribe",
+        "unsubscribe"
+      ]
+    },
+    "K08.01": {
+      "request_bytes": [
+        "below_4194304",
+        "equal_4194304",
+        "above_4194304"
+      ]
+    },
+    "L01.01": {
+      "source_sdk": [
+        "python",
+        "node",
+        "rust"
+      ],
+      "target_sdk": [
+        "python",
+        "node",
+        "rust"
+      ]
+    },
+    "L04.01": {
+      "orphan_count": [
+        "below_4096",
+        "equal_4096",
+        "above_4096"
+      ]
+    }
+  },
+  "existing_module_candidates": {
+    "A01": [
+      "empty_boot_attach"
+    ],
+    "A02": [
+      "invalid_attach"
+    ],
+    "A03": [
+      "invalid_attach"
+    ],
+    "A04": [],
+    "A05": [],
+    "A06": [
+      "subprocess_stdio_is_not_ipc"
+    ],
+    "A07": [
+      "constitution_static_source_checks"
+    ],
+    "A08": [
+      "schema_and_history_checks"
+    ],
+    "A09": [
+      "owner_lock"
+    ],
+    "A10": [
+      "instance_isolation"
+    ],
+    "B01": [
+      "registration_accept"
+    ],
+    "B02": [
+      "registration_reject_atomic"
+    ],
+    "B03": [
+      "registration_limits"
+    ],
+    "B04": [
+      "schema_registration_limits"
+    ],
+    "B05": [
+      "admission",
+      "message_admission_contract"
+    ],
+    "B06": [
+      "admission",
+      "message_response_contract"
+    ],
+    "B07": [
+      "wire_identity"
+    ],
+    "B08": [
+      "rolling_generation_contracts"
+    ],
+    "B09": [
+      "handler_discovery_views"
+    ],
+    "B10": [
+      "handler_discovery_views"
+    ],
+    "B11": [
+      "cli_example_roundtrip"
+    ],
+    "C01": [
+      "delivery_policy_trajectories",
+      "load"
+    ],
+    "C02": [
+      "wire_identity"
+    ],
+    "C03": [
+      "wire_identity"
+    ],
+    "C04": [],
+    "C05": [
+      "wire_identity"
+    ],
+    "C06": [],
+    "C07": [],
+    "C08": [
+      "admission",
+      "target_lifecycle_admission"
+    ],
+    "C09": [
+      "source_disconnect"
+    ],
+    "C10": [],
+    "C11": [],
+    "C12": [
+      "wire_identity"
+    ],
+    "C13": [],
+    "D01": [
+      "outbox_write_failure"
+    ],
+    "D02": [],
+    "D03": [],
+    "D04": [
+      "durable_received_update_abort",
+      "durable_started_update_abort"
+    ],
+    "D05": [
+      "crash",
+      "target_exit"
+    ],
+    "D06": [
+      "terminal_deferred_commit_failure",
+      "terminal_messages_delete_abort",
+      "terminal_outbox_delete_abort",
+      "terminal_write_failure"
+    ],
+    "D07": [],
+    "D08": [
+      "crash"
+    ],
+    "D09": [
+      "recovery_abort",
+      "recovery_outbox_delete_abort"
+    ],
+    "D10": [],
+    "D11": [
+      "corrupt_outbox"
+    ],
+    "D12": [],
+    "D13": [],
+    "D14": [
+      "database_owner_race"
+    ],
+    "E01": [
+      "durable_backpressure"
+    ],
+    "E02": [],
+    "E03": [],
+    "E04": [],
+    "E05": [
+      "target_exit"
+    ],
+    "E06": [],
+    "E07": [],
+    "E08": [],
+    "E09": [],
+    "E10": [],
+    "F01": [
+      "storage"
+    ],
+    "F02": [
+      "storage_ownership"
+    ],
+    "F03": [
+      "storage_concurrent_consistency"
+    ],
+    "F04": [
+      "storage_filters"
+    ],
+    "F05": [
+      "storage_index_rebuild_consistency"
+    ],
+    "F06": [
+      "storage_field_registration_atomicity"
+    ],
+    "F07": [
+      "storage_pagination"
+    ],
+    "F08": [
+      "storage_page_byte_limit_boundaries",
+      "storage_page_row_limit_boundaries"
+    ],
+    "F09": [
+      "storage_pagination"
+    ],
+    "F10": [
+      "storage_page_interleaved_writes"
+    ],
+    "F11": [
+      "storage_corrupt_json_is_not_null"
+    ],
+    "F12": [
+      "storage_pending_order_quota"
+    ],
+    "G01": [
+      "object_python_lifecycle"
+    ],
+    "G02": [
+      "object_python_lifecycle"
+    ],
+    "G03": [],
+    "G04": [],
+    "G05": [],
+    "G06": [],
+    "G07": [
+      "objects"
+    ],
+    "G08": [
+      "object_python_reference_roundtrip"
+    ],
+    "G09": [],
+    "H01": [
+      "log_mode_isolation"
+    ],
+    "H02": [
+      "log_spool_locked_database"
+    ],
+    "H03": [
+      "log_spool_import_cutpoints"
+    ],
+    "H04": [],
+    "H05": [
+      "log_history_byte_budget",
+      "log_history_cursors"
+    ],
+    "H06": [
+      "progress_state_isolation"
+    ],
+    "H07": [
+      "system_stream_subscription_lifecycle"
+    ],
+    "H08": [],
+    "H09": [
+      "observer_queries_bounded"
+    ],
+    "H10": [
+      "observer_lifecycle_snapshots",
+      "observer_restart_streams"
+    ],
+    "H11": [
+      "observer_restart_streams"
+    ],
+    "H12": [
+      "observer_instance_counter_deltas"
+    ],
+    "H13": [
+      "notify_telemetry_semantics"
+    ],
+    "H14": [
+      "node_observer_parameters",
+      "observer_queries_bounded"
+    ],
+    "J01": [
+      "invalid_attach",
+      "supervisor_public_lifecycle"
+    ],
+    "J02": [
+      "candidate_startup_rejections"
+    ],
+    "J03": [
+      "rolling"
+    ],
+    "J04": [
+      "rolling"
+    ],
+    "J05": [
+      "boot_file_update_specs"
+    ],
+    "J06": [
+      "dynamic_update_spec_sources"
+    ],
+    "J07": [
+      "concurrent_supervisor_update_stop"
+    ],
+    "J08": [],
+    "J09": [
+      "domain_terminal_transport_drain"
+    ],
+    "J10": [
+      "supervisor_restart_limits"
+    ],
+    "J11": [],
+    "J12": [
+      "process_group_crash"
+    ],
+    "J13": [],
+    "J14": [
+      "supervisor_repeated_lifecycles"
+    ],
+    "K01": [],
+    "K02": [],
+    "K03": [],
+    "K04": [],
+    "K05": [],
+    "K06": [],
+    "K07": [
+      "control_auth"
+    ],
+    "K08": [
+      "invalid_attach"
+    ],
+    "K09": [],
+    "K10": [],
+    "L01": [],
+    "L02": [],
+    "L03": [],
+    "L04": [],
+    "L05": [],
+    "L06": [],
+    "L07": [],
+    "L08": [],
+    "M01": [],
+    "M02": [],
+    "M03": [],
+    "M04": [],
+    "M05": [],
+    "M06": [],
+    "M07": [],
+    "M08": [],
+    "M09": [],
+    "M10": [],
+    "M11": []
+  },
+  "known_sample_candidates": [
+    {
+      "module": "storage_page_interleaved_writes",
+      "requirements": [
+        "F10.01",
+        "F10.02",
+        "F10.04"
+      ],
+      "evidence_limit": "两端顺序安排页间七次写入；不证明同页并发",
+      "verdict": "candidate_sample_not_qualification"
+    },
+    {
+      "module": "storage_corrupt_json_is_not_null",
+      "requirements": [
+        "F11.01",
+        "F11.02",
+        "F11.03",
+        "F11.04"
+      ],
+      "evidence_limit": "两端按 category 隔离，校准坏数据/坏参数/合法 null；不证明带索引所有坏行可见性",
+      "verdict": "candidate_sample_not_qualification"
+    },
+    {
+      "module": "storage_page_row_limit_boundaries",
+      "requirements": [
+        "F08.01",
+        "F08.03"
+      ],
+      "evidence_limit": "两端 2001 小行，只证条数边界",
+      "verdict": "candidate_sample_not_qualification"
+    },
+    {
+      "module": "storage_page_byte_limit_boundaries",
+      "requirements": [
+        "F08.02",
+        "F08.03",
+        "F08.04"
+      ],
+      "evidence_limit": "两端 2,096,431 B、2+1 及单条超限，不覆盖所有序列化极值",
+      "verdict": "candidate_sample_not_qualification"
+    },
+    {
+      "module": "storage_pending_order_quota",
+      "requirements": [
+        "F12.01",
+        "F12.03"
+      ],
+      "evidence_limit": "两端证明额度和该字段退化查询；不证稀疏性能或日志提示界限",
+      "verdict": "candidate_sample_not_qualification"
+    },
+    {
+      "module": "object_python_lifecycle",
+      "requirements": [
+        "G01.01",
+        "G01.02",
+        "G02.01"
+      ],
+      "evidence_limit": "仅 Python 0/257 B/8MiB；覆盖只测 257 B 字节替换，未验物理身份或删除幂等",
+      "verdict": "candidate_sample_not_qualification"
+    },
+    {
+      "module": "object_python_reference_roundtrip",
+      "requirements": [
+        "G08.01",
+        "G08.03",
+        "G04.03"
+      ],
+      "evidence_limit": "仅 Python↔Python、同名所有者；未抓帧测量 IPC，未证 G08.02",
+      "verdict": "candidate_sample_not_qualification"
+    }
+  ]
+}

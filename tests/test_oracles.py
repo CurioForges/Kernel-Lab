@@ -1,4 +1,5 @@
 """Mutation checks for the initial independent oracle, not kernel tests."""
+from contextlib import closing
 import json
 import sqlite3
 import tempfile
@@ -13,7 +14,7 @@ class OracleTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         self.db = self.root / "test.db"
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.executescript("CREATE TABLE audit(message_id TEXT,message_type TEXT,status TEXT);"
                                "CREATE TABLE messages(message_id TEXT); CREATE TABLE kernel_outbox(delivery_id TEXT);")
             conn.execute("INSERT INTO audit VALUES('m1','Echo','completed')")
@@ -47,13 +48,13 @@ class OracleTests(unittest.TestCase):
             check_load(self.root, self.db, 1)
 
     def test_duplicate_audit(self):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("INSERT INTO audit VALUES('m1','Echo','completed')")
         with self.assertRaises(AssertionError):
             check_load(self.root, self.db, 1)
 
     def test_stale_outbox(self):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("INSERT INTO kernel_outbox VALUES('m1')")
         with self.assertRaises(AssertionError):
             check_load(self.root, self.db, 1)

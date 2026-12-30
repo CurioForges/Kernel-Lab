@@ -1,6 +1,7 @@
 # Atelier Kernel 可靠性验证与稳定版准入规范 V1.0
 
-**用途：Atelier Kernel 的公开工程可靠性验收标准。实际成绩见 Kernel-Lab 实验报告。**  
+**用途：Atelier Kernel 的公开工程可靠性验收标准。实际成绩见 Kernel-Lab 实验报告。**
+
 **设计基线：2026-12-14，Kernel `master`：`713858ac22aed8b540cea5f9b2dddee6259924aa`，v0.0.9 契约。**  
 **适用范围：Kernel 正式运行产物、匹配版本 Rust/Python/Node.js SDK、内核公开控制面与静态检查器。**  
 **目标：以公开、可审查、可复现的测试证明 Atelier Kernel 达到可靠的应用基础设施标准，支持开发者与 AI 将其用于软件开发和生产应用。**

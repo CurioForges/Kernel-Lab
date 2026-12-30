@@ -81,6 +81,13 @@ else:
 
 
 async def start():
+    if generation == "held-reject":
+        (root / "held-candidate.pid").write_text(str(os.getpid()), encoding="utf-8")
+        for _ in range(2400):
+            if (root / "reject-candidate").is_file():
+                raise RuntimeError("deliberate rejection after startup gate")
+            await asyncio.sleep(.005)
+        raise RuntimeError("startup gate timed out")
     if generation == "fail":
         raise RuntimeError("intentional candidate failure")
     if role.startswith("worker"):

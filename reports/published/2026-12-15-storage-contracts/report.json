@@ -1,0 +1,799 @@
+{
+  "schema": 1,
+  "id": "2026-12-15-storage-contracts",
+  "recorded_at": "2026-12-14T16:29:57.079469+00:00",
+  "started_at": "2026-12-14T16:29:19.950005+00:00",
+  "finished_at": "2026-12-14T16:29:27.661689+00:00",
+  "state": "COMPLETED",
+  "qualification": "NOT_QUALIFIED",
+  "note": "Storage ownership, 24 exact-filter queries and pagination/cursor tests; actual PR #20 Linux x64 CI artifact. Final strengthened oracle.",
+  "manifest": {
+    "build_sha_declared": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
+    "kernel_sha256": "5f9dd18697684e86be2a3bd50eb28fc356fe2319a3f6204c6b48b6cf4c9f3269",
+    "wheel_sha256": "1ed05c200b0459a7f2f76f9df172dd8bd95e8674ba0400a842903c8a79ef01e2",
+    "kernel_version": "atelier-kernel 0.0.9",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "messages": 100,
+    "concurrency": 16,
+    "selected": [
+      "storage_ownership",
+      "storage_filters",
+      "storage_pagination"
+    ],
+    "qualification": "NOT_QUALIFIED",
+    "started_at": "2026-12-14T16:29:19.950005+00:00",
+    "case_sources": {
+      "storage_ownership": {
+        "scenarios/cases/storage_ownership.py": "3f2cbfaddde9a95639bbfcb2fd469e62c1e96204e3b37868a65fcaecf582aa5c",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/storage_fixture.py": "879859da2f6068d2884ad9a9620e9f7770d45614e7e83c6898ceadb2cf306d80",
+        "domains/python/storage_probe.py": "6d19a4edd94d480447e571414aae7fc606a25debd1ae1d6dc2fa5f0ce780d4bf",
+        "oracles/storage.py": "cca5cd5eb3089fa682b18c0c33a6b05eb33b2f6a56e83ac014f4f9245ceffe1e",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "storage_filters": {
+        "scenarios/cases/storage_filters.py": "ce0ef524df216689cd4191538b114098f7f049ebb8e83d3e203d5abe1ed9c36e",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/storage_fixture.py": "879859da2f6068d2884ad9a9620e9f7770d45614e7e83c6898ceadb2cf306d80",
+        "domains/python/storage_probe.py": "6d19a4edd94d480447e571414aae7fc606a25debd1ae1d6dc2fa5f0ce780d4bf",
+        "oracles/storage.py": "cca5cd5eb3089fa682b18c0c33a6b05eb33b2f6a56e83ac014f4f9245ceffe1e",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "storage_pagination": {
+        "scenarios/cases/storage_pagination.py": "168a47fb6778cda85e7038d6f3813fa26710e0c4e43ee9577a335bcbaffa0d84",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/storage_fixture.py": "879859da2f6068d2884ad9a9620e9f7770d45614e7e83c6898ceadb2cf306d80",
+        "domains/python/storage_probe.py": "6d19a4edd94d480447e571414aae7fc606a25debd1ae1d6dc2fa5f0ce780d4bf",
+        "oracles/storage.py": "cca5cd5eb3089fa682b18c0c33a6b05eb33b2f6a56e83ac014f4f9245ceffe1e",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "storage_ownership",
+      "families": [
+        "F02"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "cross_read": {
+          "count": 1,
+          "domain": "storea",
+          "items": [
+            {
+              "category": "proof",
+              "created_at": 1797265763657,
+              "data": {
+                "owner": "storea"
+              },
+              "message_id": "msg_1797265763657_9226c1f06a9741d0898ff8373264329e_00000000000000000008",
+              "message_type": "StorageInsert",
+              "params": {
+                "category": "proof",
+                "record_id": "same"
+              },
+              "record_id": "same",
+              "updated_at": 1797265763657
+            }
+          ]
+        },
+        "denied": [
+          {
+            "data": {
+              "error": "storage_execution_failed",
+              "reason": "cross-domain write forbidden: domain 'storeb' cannot modify storage of domain 'storea'"
+            },
+            "message_id": "msg_1797265763709_9226c1f06a9741d0898ff8373264329e_00000000000000000020",
+            "status": "execution_failed"
+          },
+          {
+            "data": {
+              "error": "storage_execution_failed",
+              "reason": "cross-domain write forbidden: domain 'storeb' cannot modify storage of domain 'storea'"
+            },
+            "message_id": "msg_1797265763715_9226c1f06a9741d0898ff8373264329e_00000000000000000022",
+            "status": "execution_failed"
+          },
+          {
+            "data": {
+              "error": "storage_execution_failed",
+              "reason": "cross-domain write forbidden: domain 'storeb' cannot modify storage of domain 'storea'"
+            },
+            "message_id": "msg_1797265763721_9226c1f06a9741d0898ff8373264329e_00000000000000000024",
+            "status": "execution_failed"
+          }
+        ],
+        "before": {
+          "storea": [
+            [
+              "same",
+              "proof",
+              "{\"owner\":\"storea\"}",
+              "{\"category\":\"proof\",\"record_id\":\"same\"}"
+            ]
+          ],
+          "storeb": [
+            [
+              "same",
+              "proof",
+              "{\"owner\":\"storeb\"}",
+              "{\"category\":\"proof\",\"record_id\":\"same\"}"
+            ]
+          ]
+        },
+        "after_denied": {
+          "storea": [
+            [
+              "same",
+              "proof",
+              "{\"owner\":\"storea\"}",
+              "{\"category\":\"proof\",\"record_id\":\"same\"}"
+            ]
+          ],
+          "storeb": [
+            [
+              "same",
+              "proof",
+              "{\"owner\":\"storeb\"}",
+              "{\"category\":\"proof\",\"record_id\":\"same\"}"
+            ]
+          ]
+        },
+        "after_own_update": {
+          "storea": [
+            [
+              "same",
+              "proof",
+              "{\"owner\":\"storea\"}",
+              "{\"category\":\"proof\",\"record_id\":\"same\"}"
+            ]
+          ],
+          "storeb": [
+            [
+              "same",
+              "proof",
+              "{\"owner\":\"changed-b\"}",
+              "{\"category\":\"proof\",\"record_id\":\"same\"}"
+            ]
+          ]
+        },
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              5
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 2.191,
+      "source_hashes": {
+        "scenarios/cases/storage_ownership.py": "3f2cbfaddde9a95639bbfcb2fd469e62c1e96204e3b37868a65fcaecf582aa5c",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/storage_fixture.py": "879859da2f6068d2884ad9a9620e9f7770d45614e7e83c6898ceadb2cf306d80",
+        "domains/python/storage_probe.py": "6d19a4edd94d480447e571414aae7fc606a25debd1ae1d6dc2fa5f0ce780d4bf",
+        "oracles/storage.py": "cca5cd5eb3089fa682b18c0c33a6b05eb33b2f6a56e83ac014f4f9245ceffe1e",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "storage_ownership.zip",
+        "sha256": "9b88978fbbaac96f1751f4c8e13bdcb1a94bb0ba039ae864d6e5fae5e40e571e",
+        "bytes": 5569,
+        "members": {
+          "client.jsonl": {
+            "sha256": "313451a13c00e0849d6f21214045211d59a8190760fa26445d11eca964ef5fc4",
+            "bytes": 17283
+          },
+          "kernel.log": {
+            "sha256": "39b11f6221471cd2fd23f8e8b987adf8a715b0afd617be026363a3947bc5f684",
+            "bytes": 2569
+          },
+          "ledger-extract.json": {
+            "sha256": "c264cf984c06e4c516f86730852e09a7e851d3ced9e2c2f58cd49bfc38f2cb19",
+            "bytes": 6895
+          },
+          "result.json": {
+            "sha256": "aa893504f138a7d592ce4e3dd556dc3da1280a8305ad4ce20916c06091c6a11a",
+            "bytes": 3160
+          },
+          "storea-receipts.jsonl": {
+            "sha256": "5ce3f60ecdcde9dea08b8e09a53d711179521125259331a3d96da2999224ee53",
+            "bytes": 578
+          },
+          "storeb-receipts.jsonl": {
+            "sha256": "9c25fe28e26b677eb13d2deb2b28bde884864467c822f5b4cf861ba763236051",
+            "bytes": 3198
+          }
+        }
+      }
+    },
+    {
+      "case": "storage_filters",
+      "families": [
+        "F04"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "records": 10,
+        "checks": [
+          {
+            "filter": {
+              "x": null
+            },
+            "limit": 1,
+            "expected": [
+              "r00"
+            ],
+            "actual": [
+              "r00"
+            ]
+          },
+          {
+            "filter": {
+              "x": null
+            },
+            "limit": 50,
+            "expected": [
+              "r00",
+              "r09"
+            ],
+            "actual": [
+              "r00",
+              "r09"
+            ]
+          },
+          {
+            "filter": {
+              "x": true
+            },
+            "limit": 1,
+            "expected": [
+              "r02"
+            ],
+            "actual": [
+              "r02"
+            ]
+          },
+          {
+            "filter": {
+              "x": true
+            },
+            "limit": 50,
+            "expected": [
+              "r02"
+            ],
+            "actual": [
+              "r02"
+            ]
+          },
+          {
+            "filter": {
+              "x": 1
+            },
+            "limit": 1,
+            "expected": [
+              "r03"
+            ],
+            "actual": [
+              "r03"
+            ]
+          },
+          {
+            "filter": {
+              "x": 1
+            },
+            "limit": 50,
+            "expected": [
+              "r03"
+            ],
+            "actual": [
+              "r03"
+            ]
+          },
+          {
+            "filter": {
+              "x": 1.25
+            },
+            "limit": 1,
+            "expected": [
+              "r04"
+            ],
+            "actual": [
+              "r04"
+            ]
+          },
+          {
+            "filter": {
+              "x": 1.25
+            },
+            "limit": 50,
+            "expected": [
+              "r04"
+            ],
+            "actual": [
+              "r04"
+            ]
+          },
+          {
+            "filter": {
+              "x": [
+                "a",
+                1
+              ]
+            },
+            "limit": 1,
+            "expected": [
+              "r05"
+            ],
+            "actual": [
+              "r05"
+            ]
+          },
+          {
+            "filter": {
+              "x": [
+                "a",
+                1
+              ]
+            },
+            "limit": 50,
+            "expected": [
+              "r05"
+            ],
+            "actual": [
+              "r05"
+            ]
+          },
+          {
+            "filter": {
+              "x": {
+                "a": 1
+              }
+            },
+            "limit": 1,
+            "expected": [
+              "r06"
+            ],
+            "actual": [
+              "r06"
+            ]
+          },
+          {
+            "filter": {
+              "x": {
+                "a": 1
+              }
+            },
+            "limit": 50,
+            "expected": [
+              "r06"
+            ],
+            "actual": [
+              "r06"
+            ]
+          },
+          {
+            "filter": {
+              "a.b": "literal"
+            },
+            "limit": 1,
+            "expected": [
+              "r07"
+            ],
+            "actual": [
+              "r07"
+            ]
+          },
+          {
+            "filter": {
+              "a.b": "literal"
+            },
+            "limit": 50,
+            "expected": [
+              "r07"
+            ],
+            "actual": [
+              "r07"
+            ]
+          },
+          {
+            "filter": {
+              "x": "雪"
+            },
+            "limit": 1,
+            "expected": [
+              "r07"
+            ],
+            "actual": [
+              "r07"
+            ]
+          },
+          {
+            "filter": {
+              "x": "雪"
+            },
+            "limit": 50,
+            "expected": [
+              "r07",
+              "r08"
+            ],
+            "actual": [
+              "r07",
+              "r08"
+            ]
+          },
+          {
+            "filter": {
+              "x": "雪",
+              "tag": "second"
+            },
+            "limit": 1,
+            "expected": [
+              "r08"
+            ],
+            "actual": [
+              "r08"
+            ]
+          },
+          {
+            "filter": {
+              "x": "雪",
+              "tag": "second"
+            },
+            "limit": 50,
+            "expected": [
+              "r08"
+            ],
+            "actual": [
+              "r08"
+            ]
+          },
+          {
+            "filter": {
+              "x": null,
+              "category": "proof"
+            },
+            "limit": 1,
+            "expected": [
+              "r00"
+            ],
+            "actual": [
+              "r00"
+            ]
+          },
+          {
+            "filter": {
+              "x": null,
+              "category": "proof"
+            },
+            "limit": 50,
+            "expected": [
+              "r00",
+              "r09"
+            ],
+            "actual": [
+              "r00",
+              "r09"
+            ]
+          },
+          {
+            "filter": {
+              "record_id": "r03"
+            },
+            "limit": 1,
+            "expected": [
+              "r03"
+            ],
+            "actual": [
+              "r03"
+            ]
+          },
+          {
+            "filter": {
+              "record_id": "r03"
+            },
+            "limit": 50,
+            "expected": [
+              "r03"
+            ],
+            "actual": [
+              "r03"
+            ]
+          },
+          {
+            "filter": {
+              "missing": null
+            },
+            "limit": 1,
+            "expected": [],
+            "actual": []
+          },
+          {
+            "filter": {
+              "missing": null
+            },
+            "limit": 50,
+            "expected": [],
+            "actual": []
+          }
+        ],
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              25
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 1.339,
+      "source_hashes": {
+        "scenarios/cases/storage_filters.py": "ce0ef524df216689cd4191538b114098f7f049ebb8e83d3e203d5abe1ed9c36e",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/storage_fixture.py": "879859da2f6068d2884ad9a9620e9f7770d45614e7e83c6898ceadb2cf306d80",
+        "domains/python/storage_probe.py": "6d19a4edd94d480447e571414aae7fc606a25debd1ae1d6dc2fa5f0ce780d4bf",
+        "oracles/storage.py": "cca5cd5eb3089fa682b18c0c33a6b05eb33b2f6a56e83ac014f4f9245ceffe1e",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "storage_filters.zip",
+        "sha256": "80136b0fc802af7410977ce621b4bdb6b2eb0deeceffb552f284b7b15babe9f1",
+        "bytes": 8632,
+        "members": {
+          "client.jsonl": {
+            "sha256": "9d767d77ed8ca1d0a05f44de66acc8aaea50bff51bd8a1c3c82cd1bd12aa450b",
+            "bytes": 45590
+          },
+          "kernel.log": {
+            "sha256": "d253f25c26e41090f64165d170a1350d3b27682412b4f06613ad206be872a0a3",
+            "bytes": 802
+          },
+          "ledger-extract.json": {
+            "sha256": "918bec255cddcec3391da22ed8b1dad1163b8233d259e946d946202e9403bfe1",
+            "bytes": 40770
+          },
+          "result.json": {
+            "sha256": "e48d3b33a1084d079fa26ff73697709615b46deb573a9063764641597455b053",
+            "bytes": 5145
+          },
+          "storea-receipts.jsonl": {
+            "sha256": "c816e2492ec1ee62f4c2d6e731891ee37a24d60195a572f7e0d5f8c498c7eba1",
+            "bytes": 26947
+          }
+        }
+      }
+    },
+    {
+      "case": "storage_pagination",
+      "families": [
+        "F07",
+        "F09"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "checks": [
+          {
+            "order": {
+              "column": "data",
+              "key": "n",
+              "type": "integer",
+              "direction": "asc"
+            },
+            "wanted": [
+              "a",
+              "b"
+            ],
+            "actual": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "order": {
+              "column": "data",
+              "key": "n",
+              "type": "integer",
+              "direction": "asc"
+            },
+            "wanted": [
+              "c",
+              "d"
+            ],
+            "actual": [
+              "c",
+              "d"
+            ]
+          },
+          {
+            "order": {
+              "column": "data",
+              "key": "n",
+              "type": "integer",
+              "direction": "desc"
+            },
+            "wanted": [
+              "d",
+              "c"
+            ],
+            "actual": [
+              "d",
+              "c"
+            ]
+          },
+          {
+            "order": {
+              "column": "data",
+              "key": "n",
+              "type": "integer",
+              "direction": "desc"
+            },
+            "wanted": [
+              "b",
+              "a"
+            ],
+            "actual": [
+              "b",
+              "a"
+            ]
+          },
+          {
+            "order": {
+              "column": "data",
+              "key": "s",
+              "type": "string",
+              "direction": "asc"
+            },
+            "wanted": [
+              "c",
+              "d"
+            ],
+            "actual": [
+              "c",
+              "d"
+            ]
+          },
+          {
+            "order": {
+              "column": "data",
+              "key": "s",
+              "type": "string",
+              "direction": "asc"
+            },
+            "wanted": [
+              "b",
+              "a"
+            ],
+            "actual": [
+              "b",
+              "a"
+            ]
+          },
+          {
+            "order": {
+              "column": "data",
+              "key": "s",
+              "type": "string",
+              "direction": "desc"
+            },
+            "wanted": [
+              "a",
+              "b"
+            ],
+            "actual": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "order": {
+              "column": "data",
+              "key": "s",
+              "type": "string",
+              "direction": "desc"
+            },
+            "wanted": [
+              "d",
+              "c"
+            ],
+            "actual": [
+              "d",
+              "c"
+            ]
+          }
+        ],
+        "tampered_and_wrong_order_rejected": true,
+        "same_db_cursor_after_restart": true,
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              13
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 2.498,
+      "source_hashes": {
+        "scenarios/cases/storage_pagination.py": "168a47fb6778cda85e7038d6f3813fa26710e0c4e43ee9577a335bcbaffa0d84",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/storage_fixture.py": "879859da2f6068d2884ad9a9620e9f7770d45614e7e83c6898ceadb2cf306d80",
+        "domains/python/storage_probe.py": "6d19a4edd94d480447e571414aae7fc606a25debd1ae1d6dc2fa5f0ce780d4bf",
+        "oracles/storage.py": "cca5cd5eb3089fa682b18c0c33a6b05eb33b2f6a56e83ac014f4f9245ceffe1e",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "storage_pagination.zip",
+        "sha256": "79bb10051cc55372bf04cc77e9808469105e7919ccf2fd87f62df9ea4f3b5ecd",
+        "bytes": 7857,
+        "members": {
+          "client.jsonl": {
+            "sha256": "b3dbc39fd8ed431d9adb29ed193204779167002f36f4405d6280db65b9607900",
+            "bytes": 36626
+          },
+          "faults.jsonl": {
+            "sha256": "401daae24f113bd616e98a3a3eb34a832e17ae9dd991618057f0a8c1b06bcced",
+            "bytes": 95
+          },
+          "kernel.log": {
+            "sha256": "158ba03c91005c9461461a6829dc70896ce3ce7a76b8c6c054e4e50fcf6a021f",
+            "bytes": 1652
+          },
+          "ledger-extract.json": {
+            "sha256": "5505bb90cb2d22f241c818f22ea4a9d096f6e2776faea515be47897ce50c42d7",
+            "bytes": 24101
+          },
+          "result.json": {
+            "sha256": "da123dcaa718d34ddba940ee27b5d754326dcd5464d56e7dde897291cdfdd2cd",
+            "bytes": 2721
+          },
+          "storea-receipts.jsonl": {
+            "sha256": "cb864f2471a9e00d7dc048d7d0d6b3942362e4ceaf6db78c6452a5914df08fb0",
+            "bytes": 17712
+          }
+        }
+      }
+    }
+  ],
+  "publication_scope": "Synthetic run. Exact selected log/receipt/fault files, read-only SQL extract, result JSON and hashed test sources. Raw DB/WAL, env and object payloads excluded. Export is not an independent third-party attestation."
+}

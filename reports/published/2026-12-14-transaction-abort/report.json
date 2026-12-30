@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "id": "2026-12-14-transaction-abort",
+  "recorded_at": "2026-12-14T15:31:11.333089+00:00",
+  "started_at": "2026-12-14T15:30:32.989783+00:00",
+  "finished_at": "2026-12-14T15:30:39.722761+00:00",
+  "state": "COMPLETED",
+  "qualification": "NOT_QUALIFIED",
+  "note": "Linux x64 CI artifact from Kernel PR #20 head ab9780c; targeted transaction statement abort samples and regression. Not power loss. Full four-platform CI not completed.",
+  "manifest": {
+    "build_sha_declared": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
+    "kernel_sha256": "5f9dd18697684e86be2a3bd50eb28fc356fe2319a3f6204c6b48b6cf4c9f3269",
+    "wheel_sha256": "1ed05c200b0459a7f2f76f9df172dd8bd95e8674ba0400a842903c8a79ef01e2",
+    "kernel_version": "atelier-kernel 0.0.9",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "messages": 100,
+    "concurrency": 16,
+    "selected": [
+      "outbox_write_failure",
+      "terminal_write_failure",
+      "crash"
+    ],
+    "qualification": "NOT_QUALIFIED",
+    "started_at": "2026-12-14T15:30:32.989783+00:00",
+    "case_sources": {
+      "outbox_write_failure": {
+        "scenarios/cases/outbox_write_failure.py": "235429c6295c879b383e395009f12321ab6905872b520f9f658ed63271708505",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "oracles/transaction_fault.py": "ec7c292375ed55ed2aedfc8f32378b2650920a3cab06903c1dae11ee94a74d93",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "terminal_write_failure": {
+        "scenarios/cases/terminal_write_failure.py": "23bd84ccc5f51c1cb988a61addc765fb883ac79f0f49b2519456885d9c5a1576",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "oracles/transaction_fault.py": "ec7c292375ed55ed2aedfc8f32378b2650920a3cab06903c1dae11ee94a74d93",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "crash": {
+        "scenarios/cases/crash.py": "dcc63798d4723f0602877a4bc91dad47dbeb93711e69cb65fc84953b72d56dc8",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "outbox_write_failure",
+      "families": [
+        "D01"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "injection": "SQLite BEFORE INSERT RAISE(ABORT), not SQLITE_FULL or power loss",
+        "marker": "lab_outbox_abort",
+        "reply": {
+          "logical_id": "logical_1797262235456_253a35b7c49042f4aa6082e3fc578bc4_00000000000000000005",
+          "message_id": "msg_1797262235456_253a35b7c49042f4aa6082e3fc578bc4_00000000000000000006",
+          "seq": 2,
+          "target": "worker0.echo",
+          "message_type": "Echo",
+          "policy": "durable",
+          "status": "execution_failed",
+          "data": {
+            "error": "kernel_persistence_failed",
+            "execution_outcome": "unknown",
+            "persisted": false,
+            "previous_status": "sent",
+            "reason": "sqlite error: lab_outbox_abort"
+          },
+          "timestamp": 1797262235457
+        },
+        "executions": [
+          {
+            "id": "before-fault",
+            "role": "worker0",
+            "generation": "old",
+            "message_id": "msg_1797262235415_253a35b7c49042f4aa6082e3fc578bc4_00000000000000000004",
+            "mode": "echo"
+          },
+          {
+            "id": "after-fault",
+            "role": "worker0",
+            "generation": "old",
+            "message_id": "msg_1797262235462_253a35b7c49042f4aa6082e3fc578bc4_00000000000000000008",
+            "mode": "echo"
+          }
+        ],
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              2
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 0.951,
+      "source_hashes": {
+        "scenarios/cases/outbox_write_failure.py": "235429c6295c879b383e395009f12321ab6905872b520f9f658ed63271708505",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "oracles/transaction_fault.py": "ec7c292375ed55ed2aedfc8f32378b2650920a3cab06903c1dae11ee94a74d93",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "outbox_write_failure.zip",
+        "sha256": "3fa4dec3a639605fb0fd5e2e045e701b779012fc8493b7c1cd9e188eb96ac24b",
+        "bytes": 3548,
+        "members": {
+          "client.jsonl": {
+            "sha256": "a32c8c24e303f358cddca2f5a6dff02913c6a08f9c287a6b96fca89389fe275b",
+            "bytes": 7188
+          },
+          "kernel.log": {
+            "sha256": "93fe1bc23f0b4912f1e2a4eb04f07633e8bb834c402ea541431fe61286744fa4",
+            "bytes": 801
+          },
+          "ledger-extract.json": {
+            "sha256": "eea5c1b18893682ad73323da1e2e6567cf04edc4ebc29b55d963cdfe53474ca8",
+            "bytes": 1590
+          },
+          "result.json": {
+            "sha256": "9b334a4f9b2b47fbc84a3220ca149d1b73ad44160e2155ffb4c28508c83dbe71",
+            "bytes": 1613
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "2efa07a7395bdba346842054be10b9fcbccd7d0da2822dee17f5b56a2d1efc5e",
+            "bytes": 335
+          }
+        }
+      }
+    },
+    {
+      "case": "terminal_write_failure",
+      "families": [
+        "D06"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "injection": "SQLite BEFORE INSERT RAISE(ABORT), not power loss",
+        "marker": "lab_terminal_abort",
+        "reply": {
+          "logical_id": "logical_1797262236579_c8e9daf3dacd41d996c626e178f6de66_00000000000000000005",
+          "message_id": "msg_1797262236579_c8e9daf3dacd41d996c626e178f6de66_00000000000000000006",
+          "seq": 2,
+          "target": "worker0.echo",
+          "message_type": "Echo",
+          "policy": "durable",
+          "status": "execution_failed",
+          "data": {
+            "error": "kernel_persistence_failed",
+            "execution_outcome": "unknown",
+            "persisted": false,
+            "previous_status": "completed",
+            "reason": "sqlite error: lab_terminal_abort"
+          },
+          "timestamp": 1797262236585
+        },
+        "before_restart": {
+          "live": [
+            [
+              "started"
+            ]
+          ],
+          "audit": [],
+          "outbox": 1
+        },
+        "recovery": {
+          "error": "kernel_restarted_with_inflight_delivery",
+          "execution_outcome": "unknown",
+          "reason": "previous process generation disconnected; no automatic replay"
+        },
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              2
+            ],
+            [
+              "execution_failed",
+              1
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 1.821,
+      "source_hashes": {
+        "scenarios/cases/terminal_write_failure.py": "23bd84ccc5f51c1cb988a61addc765fb883ac79f0f49b2519456885d9c5a1576",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "oracles/transaction_fault.py": "ec7c292375ed55ed2aedfc8f32378b2650920a3cab06903c1dae11ee94a74d93",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "terminal_write_failure.zip",
+        "sha256": "392ac8be161784b6d82255fd40e55fe214bdf91068621fdff5cc789d73697f17",
+        "bytes": 4118,
+        "members": {
+          "client.jsonl": {
+            "sha256": "bcbcec4023280e4c9e9b1764e489d5d8cda0de56c1a465a0d12baa740a597098",
+            "bytes": 12198
+          },
+          "faults.jsonl": {
+            "sha256": "d8eb247f8c17305d2e49e3190473e968f2a2b614623c315c83fc7d2a1f3a980e",
+            "bytes": 107
+          },
+          "kernel.log": {
+            "sha256": "31660f2104d642ca15d2372a96e318d482b099c2d2097980042e68b3e541512f",
+            "bytes": 1036
+          },
+          "ledger-extract.json": {
+            "sha256": "a81874803149bfab6de512474f9cc2d7e388bf53883652dd244aa6c9170e33dc",
+            "bytes": 2269
+          },
+          "result.json": {
+            "sha256": "c729a3bd495102f050e40a0f079fde4b06b84aaf0223a5bd49c3d27de4e0c8b1",
+            "bytes": 1535
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "3ebb47908dcbb2dedf14e03aaefa46f71ff5f5ad3164cc20c63ded4db293c939",
+            "bytes": 513
+          }
+        }
+      }
+    },
+    {
+      "case": "crash",
+      "families": [
+        "D05",
+        "D08"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": [
+        {
+          "restart": 1,
+          "old_outbox": 0,
+          "ledger": {
+            "integrity": [
+              [
+                "ok"
+              ]
+            ],
+            "audit": [
+              [
+                "completed",
+                1
+              ],
+              [
+                "execution_failed",
+                1
+              ]
+            ],
+            "duplicate_terminal": [],
+            "live": 0,
+            "outbox": 0
+          }
+        },
+        {
+          "restart": 2,
+          "old_outbox": 0,
+          "ledger": {
+            "integrity": [
+              [
+                "ok"
+              ]
+            ],
+            "audit": [
+              [
+                "completed",
+                2
+              ],
+              [
+                "execution_failed",
+                1
+              ]
+            ],
+            "duplicate_terminal": [],
+            "live": 0,
+            "outbox": 0
+          }
+        }
+      ],
+      "elapsed_seconds": 2.413,
+      "source_hashes": {
+        "scenarios/cases/crash.py": "dcc63798d4723f0602877a4bc91dad47dbeb93711e69cb65fc84953b72d56dc8",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "crash.zip",
+        "sha256": "6c38fea79a1e0160330e48f7aeb5775ce10014095bdf6724157611790de25b77",
+        "bytes": 4596,
+        "members": {
+          "before-crash.json": {
+            "sha256": "16e9d55e1628840e3f10000e9e56eceb346a929e72af7c041ace9326b795da83",
+            "bytes": 132
+          },
+          "client.jsonl": {
+            "sha256": "41f15d00822180857cb0c3110f5321438e6121258701237efe785c7448630453",
+            "bytes": 15149
+          },
+          "faults.jsonl": {
+            "sha256": "7d633a30d47501f042a6576c1d9fe3578015128576f0583f80e9ee5a817c490c",
+            "bytes": 199
+          },
+          "interrupted-call.log": {
+            "sha256": "6484e4e40b0f14ee3eef3292bc72872bbf2c2f3044a16e191aa9972e925def6c",
+            "bytes": 78
+          },
+          "kernel.log": {
+            "sha256": "bb2b1f25950c3dfad771436f3c4afbb8230bff16ef1596c319c643e1955e64c3",
+            "bytes": 1173
+          },
+          "ledger-extract.json": {
+            "sha256": "7231857cee61e7dd11027e72343b4269eacb134a4c606aa5e65261712d65fbfb",
+            "bytes": 2264
+          },
+          "recovery-checks.json": {
+            "sha256": "c44e3d429b797f74719de6f246274608fa204fa45ef405799b6166e8697277e6",
+            "bytes": 695
+          },
+          "result.json": {
+            "sha256": "88441eba046586b4bb2f94364b66ed8acc7568711f5fe3f5cc130b8f9fb65f09",
+            "bytes": 956
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "4225cfaa9c0a997a5ab7a49e85d6da6ce04e2161b2198fe7282e061d0ea76565",
+            "bytes": 498
+          }
+        }
+      }
+    }
+  ],
+  "publication_scope": "Synthetic run. Exact selected log/receipt/fault files, read-only SQL extract, result JSON and hashed test sources. Raw DB/WAL, env and object payloads excluded. Export is not an independent third-party attestation."
+}

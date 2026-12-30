@@ -1,0 +1,2 @@
+# Published evidence source snapshots are hashed byte-for-byte.
+reports/sources/*.txt -text

@@ -1,20 +1,26 @@
 # Kernel-Lab
 
-[Atelier Kernel](https://github.com/CurioForges/Kernel)'s public engineering reliability verification laboratory. Kernel-Lab establishes confidence in the Kernel through contract checks, fault injection, stress testing, independent verdicts and sustained operation. Every test and its recorded evidence is open to review and reproduction.
+[Atelier Kernel](https://github.com/CurioForges/Kernel)'s public engineering reliability verification laboratory. Kernel-Lab establishes confidence in the Kernel through contract checks, fault injection, stress testing, independent verdicts and sustained operation. The controller runs outside the system under test, using synthetic domains and isolated storage. Every test and its recorded evidence is open to review and reproduction.
 
 **Passing the complete engineering reliability suite (G2) establishes that the Kernel meets the standard for stable, reliable application infrastructure, suitable for software development and production applications.** Continuous and long-duration tests (G3/G4) add evidence of sustained stability.
 
-[View reliability test results](https://curioforges.github.io/Kernel-Lab/) · [Acceptance standard](specification/QUALIFICATION-v1.md) · [Implementation progress](specification/IMPLEMENTATION-BACKLOG.md). The suite is being implemented incrementally; the dashboard publishes actual results as evidence becomes available.
+[View reliability test results](https://curioforges.github.io/Kernel-Lab/) · [Acceptance standard](specification/QUALIFICATION-v1.md) · [Implementation progress](specification/IMPLEMENTATION-STATUS.md). The suite is being implemented incrementally; the dashboard publishes actual results as evidence becomes available.
+
+The current construction campaign records native Windows and Linux results against the frozen candidate; the generated inventory and evidence report show actual progress toward G2. G3/G4 results are published separately when those stages run.
 
 ## Contract and coverage
 
 - [Qualification specification V1.0](specification/QUALIFICATION-v1.md): 20 invariants, 136 required scenario families, fault boundaries and release gates.
 - [Scenario catalog](scenarios/catalog.json): machine-readable index of all families. Each implemented sample is mapped to one or more families; no sample certifies a full family.
+- [Qualification case matrix](specification/QUALIFICATION-CASE-MATRIX.md): atomic requirements, reusable test designs, and evidence mapping rules. Check consistency with "python scenarios/qualification_plan.py --check".
+- [Existing evidence crosswalk](specification/QUALIFICATION-EVIDENCE-CROSSWALK.md): scoped review and run fingerprints for the 75 baseline modules; no automatic requirement verdicts.
 - [Bootstrap evidence](reports/bootstrap-2026-12-14.md): first Linux experiment, including the known PR #20 failure.
 
 ## Run the initial laboratory
 
-Requires Linux, Python 3.11+ with pip, an executable Kernel release/CI binary and its matching SDK wheel. Obtain both artifacts from the Kernel build/release and check the published hashes; the lab does not download or modify them. The supplied build SHA is recorded as a declaration; hashes bind the actual bytes, not proof of the build's provenance.
+Install the laboratory's own dependencies in its Python environment with `python -m pip install -r requirements.txt`. This is separate from the matching Kernel SDK wheel installed by the runner.
+
+Requires Linux or Windows, Python 3.11+ with pip, an executable Kernel release/CI binary and its matching SDK wheel. Obtain both artifacts from the Kernel build/release and check the published hashes; the lab does not download or modify them. The supplied build SHA is recorded as a declaration; hashes bind the actual bytes, not proof of the build's provenance.
 
 ```sh
 python controller/lab.py \
@@ -27,7 +33,7 @@ python controller/lab.py \
   --messages 1000 --concurrency 32
 ```
 
-The output directory must not exist. The controller allocates a unique local control endpoint, synthetic token, private DB and C4 root per scenario, installs the wheel without fetching dependencies, and records raw evidence. Never give it a production database or run a production domain in this harness. Run on an isolated host or VM. Preserve the entire output directory when investigating failures. Use `--case crash` to run only the PR #20 regression; repeat `--case` to select cases. Default is all discovered executable samples. Run with assertions enabled.
+The output directory must not exist. The controller allocates a unique local control endpoint, synthetic token, private DB and C4 root per scenario, installs the wheel without fetching dependencies, and records raw evidence. Never give it a production database or run a production domain in this harness. Run on an isolated host or VM. Preserve the entire output directory when investigating failures. Use `--case crash` to run only the PR #20 regression; repeat `--case` to select cases. Default is all executable samples declared for the host platform. An explicitly requested unsupported sample is rejected before starting the Kernel. The example above uses POSIX shell continuation; on Windows run the same arguments on one line with the native executable and Windows paths. Run with assertions enabled.
 
 The executable inventory is discovered from `scenarios/cases/`; the generated evidence dashboard lists the current cases, their family mappings and results. Run `python controller/lab.py --help` to see the current case IDs.
 

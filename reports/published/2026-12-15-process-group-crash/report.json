@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "id": "2026-12-15-process-group-crash",
+  "recorded_at": "2026-12-14T16:48:36.876158+00:00",
+  "started_at": "2026-12-14T16:48:14.572462+00:00",
+  "finished_at": "2026-12-14T16:48:18.049764+00:00",
+  "state": "COMPLETED",
+  "qualification": "NOT_QUALIFIED",
+  "note": "Linux x64 PR #20 CI artifact; original process group suspended then kernel SIGKILL, pidfd exit evidence and restart probe.",
+  "manifest": {
+    "build_sha_declared": "ab9780cb1f42c665a1dec819b45ff2c82da157d9",
+    "kernel_sha256": "5f9dd18697684e86be2a3bd50eb28fc356fe2319a3f6204c6b48b6cf4c9f3269",
+    "wheel_sha256": "1ed05c200b0459a7f2f76f9df172dd8bd95e8674ba0400a842903c8a79ef01e2",
+    "kernel_version": "atelier-kernel 0.0.9",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "messages": 100,
+    "concurrency": 16,
+    "selected": [
+      "process_group_crash"
+    ],
+    "qualification": "NOT_QUALIFIED",
+    "started_at": "2026-12-14T16:48:14.572462+00:00",
+    "case_sources": {
+      "process_group_crash": {
+        "scenarios/cases/process_group_crash.py": "55ef6f8b35ab0edcc645c4df87f8bde70fbb1afc89d50ac632d442ab3c3b5914",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/python/group_probe.py": "3c6284039e2c0cf232c68ed769157a202d3bddf3156be343da167d7079f318d2",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/process_group.py": "d5b31cd801b5663d0004ca96a2ea0f4567fc7717f76d802b8484cfd01e8d136b",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "process_group_crash",
+      "families": [
+        "J12"
+      ],
+      "scope": "partial family sample",
+      "status": "PASS",
+      "evidence": {
+        "parent": 6980,
+        "child": 6997,
+        "group": 6980,
+        "stopped": {
+          "6980": true,
+          "6997": true
+        },
+        "exits": {
+          "6980": true,
+          "6997": true
+        },
+        "ledger": {
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "audit": [
+            [
+              "completed",
+              2
+            ]
+          ],
+          "duplicate_terminal": [],
+          "live": 0,
+          "outbox": 0
+        }
+      },
+      "elapsed_seconds": 1.809,
+      "source_hashes": {
+        "scenarios/cases/process_group_crash.py": "55ef6f8b35ab0edcc645c4df87f8bde70fbb1afc89d50ac632d442ab3c3b5914",
+        "controller/lab.py": "419afb5c2462ab90943d2e7f95e0636e8684aee1d1f47428a7b1bc50bac524db",
+        "domains/python/group_probe.py": "3c6284039e2c0cf232c68ed769157a202d3bddf3156be343da167d7079f318d2",
+        "domains/python/probe.py": "d97bac15477244fa7e08338889236c95160ac8746f5c5e4e0c9b6da21c531573",
+        "oracles/process_group.py": "d5b31cd801b5663d0004ca96a2ea0f4567fc7717f76d802b8484cfd01e8d136b",
+        "oracles/ledger.py": "5cf2834c40ae1dd5e45a6443563bf08ca7a73a4c391988fadb53a020bdb092d4",
+        "scenarios/common.py": "b20ee29d0f5a186f02737f4b1510051247b89396b4e471098d2626da44c21474",
+        "scenarios/registry.py": "f34b1d09e1f0acb79798fd92e12b9dd63b6f97a8b6e108d1620c4cad86c71993"
+      },
+      "archive": {
+        "file": "process_group_crash.zip",
+        "sha256": "75f6982d5fa61fed8f76290dcc0e6d3e6435eaa0b7120d7a339f71668667fae2",
+        "bytes": 4120,
+        "members": {
+          "before-crash.json": {
+            "sha256": "b92b4e6edbe3f72f312593f3b611dc14c789fa84446d49a605ffe4cf16818f86",
+            "bytes": 110
+          },
+          "client.jsonl": {
+            "sha256": "0bcf5ef670d57102a610eb1ad799c8ad2f86c5ebbeffc719733b61cbf776c325",
+            "bytes": 6514
+          },
+          "faults.jsonl": {
+            "sha256": "547eab4a5347edcc8c96daad0ec85a1dd2e60ba065c3ee256c23a2fc7880ebd3",
+            "bytes": 103
+          },
+          "group-executions.jsonl": {
+            "sha256": "b7cb049aa174bb038824016e1f4be9bf1c808959acc0f9ed9cd70f44b6286ac4",
+            "bytes": 47
+          },
+          "kernel.log": {
+            "sha256": "0e7952261ff93966b5f9602821f0917aafc73f5835e8b614e5d966ca8af7857b",
+            "bytes": 1025
+          },
+          "ledger-extract.json": {
+            "sha256": "7dfe9ce9f0ff35525f8353c6a6faf5ec273eaf8f368f4205375980d8515b0e66",
+            "bytes": 1616
+          },
+          "recovery-checks.json": {
+            "sha256": "ab5152f33ae8dda74c60c64ba64d2bdafb97305bfa0507befaab89542fa78e72",
+            "bytes": 56
+          },
+          "result.json": {
+            "sha256": "3e2e1d2e862097844336c36f14ac3a9938d31194f30de21d0cdb5376d9549b0d",
+            "bytes": 589
+          },
+          "worker0-executions.jsonl": {
+            "sha256": "90522b639a5c33b9b42da41e13ee4d62693ca015b0c74cf2c75810ecf3acb053",
+            "bytes": 173
+          }
+        }
+      }
+    }
+  ],
+  "publication_scope": "Synthetic run. Exact selected log/receipt/fault files, read-only SQL extract, result JSON and hashed test sources. Raw DB/WAL, env and object payloads excluded. Export is not an independent third-party attestation."
+}

@@ -1,5 +1,6 @@
 """Independent read-only checks; no imports from the kernel or SDK."""
 import collections
+from contextlib import closing
 import json
 import sqlite3
 from pathlib import Path
@@ -14,7 +15,7 @@ def executions(root):
 
 
 def query(db, sql, args=()):
-    with sqlite3.connect(Path(db).resolve().as_uri() + "?mode=ro", uri=True, timeout=5) as conn:
+    with closing(sqlite3.connect(Path(db).resolve().as_uri() + "?mode=ro", uri=True, timeout=5)) as conn:
         return conn.execute(sql, args).fetchall()
 
 
